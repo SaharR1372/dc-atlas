@@ -1,0 +1,93 @@
+id: mint-2026
+type: paper
+title: 'MINT: Modality-Interaction Transition Matching for Multimodal Dataset Distillation'
+short: MINT
+arxiv: '2612.07069'
+url: null
+date: '2026-12-04'
+venue:
+  name: arXiv 2026
+  status: preprint
+authors:
+- Anqi Zhao
+- Xin Zhang
+- Wen Li
+- Lixin Duan
+- Joey Tianyi Zhou
+kind: method
+settings:
+- vision-language
+families:
+- trajectory-matching
+facets:
+  regime: single-level
+  prior:
+  - trained-experts
+  scale:
+  - flickr30k-coco
+tier: catalogued
+links:
+  code: null
+  project: null
+  pdf: https://arxiv.org/pdf/2612.07069
+status:
+  verified: true
+  verified_on: '2026-12-16'
+  source: arxiv-api
+  depth: full-text
+summary: MINT distills image-text corpora into a few synthetic pairs by adding, to bi-trajectory parameter matching,
+  a loss that aligns the direction of teacher and student changes in a bilinear proxy of the two projection heads.
+  It also averages stage-aligned expert checkpoints and mixes embeddings on the hypersphere. It reports 54.2% IR@10
+  and 65.5% TR@10 on Flickr30K at 100 pairs (NFNet+BERT), above the strongest compared baseline, APM.
+abstract: 'Multimodal Dataset Distillation (MDD) compresses a large image-text corpus into a few synthetic pairs
+  that retain its training utility for cross-modal learning. Leading trajectory-based MDD methods reproduce real-data
+  training dynamics by matching the image and text projectors through separate parameter distances. However, we
+  observe that students with comparable parameter-matching errors can induce markedly different changes in image-text
+  relations. We term this a parameter-relation mismatch: parameter error alone does not reliably indicate how well
+  teacher-induced relation changes are preserved. This mismatch arises because image-text similarity depends jointly
+  on both projectors, whereas separate parameter distances do not explicitly account for the combined effects of
+  their errors. To address this mismatch, we propose Modality-INTeraction transition matching (MINT), which retains
+  full-head parameter matching while aligning the directions of teacher and student changes in a cross-modal interaction
+  proxy. This complementary supervision encourages synthetic pairs to better preserve the relation changes induced
+  by real-data training. We further average stage-aligned expert checkpoints to improve target reliability and introduce
+  Synchronous Hyperspherical Mixup to enrich student training signals. Experiments on Flickr30K and MS-COCO demonstrate
+  improved relation alignment and retrieval performance across distillation budgets. With only 100 synthetic pairs
+  on MS-COCO, MINT surpasses the strongest baseline by 6.4 and 5.1 percentage points on IR@10 and TR@10, respectively.'
+explained:
+  before: Leading multimodal dataset distillation methods built on bi-trajectory matching, which matches the image
+    and text projection heads to expert trajectories through separate parameter distances.
+  problem: Students with similar branch-wise parameter errors can reproduce teacher-induced image-text similarity
+    changes very differently, because similarity depends jointly on both projectors. The paper calls this a parameter-relation
+    mismatch.
+  idea: Keep full-head parameter matching but add supervision on how the joint interaction of the two projectors
+    changes. A bilinear proxy W_I^T W_T is matched in direction between teacher and student transitions from a shared
+    checkpoint.
+  method: Synthetic image-text pairs are optimized by backpropagating through a student unroll with the loss L_BTM
+    plus lambda times a cosine loss on the proxy transitions. Teacher start and target checkpoints are averaged
+    across K experts. Synchronous Hyperspherical Mixup spherically interpolates paired image and text embeddings
+    with shared partners and coefficients during student training, with the baseline similarity supervision retained.
+    Encoders are frozen and only projection heads are trained.
+  evidence: On Flickr30K with 100 pairs and NFNet+BERT for distillation and evaluation, MINT reaches 54.2 IR@10
+    and 65.5 TR@10 versus APM at 47.1 and 57.2. On MS-COCO with a nominal 100-pair budget (99 pairs synthesized)
+    and NFNet+BERT, it gains 6.4 and 5.1 percentage points on IR@10 and TR@10 over APM. In an ablation on MS-COCO
+    at 100 pairs (NFNet+BERT for distillation and evaluation), Mean recall rises from 14.4 to 21.5 with all components,
+    and adding the proxy loss alone gives 16.6. For Flickr30K at 500 pairs (499 for MINT), distilled with NFNet+BERT
+    and evaluated with ResNet+BERT or RegNet+BERT, MINT has the best IR and Mean on both, while RepBlend has the
+    higher TR on RegNet+BERT. With frozen DINOv2+BGE encoders on Flickr30K at 100 pairs, MINT beats BTM and RepBlend
+    on all six retrieval metrics. On Flickr30K at 100 pairs with NFNet+BERT, distillation takes 2.1 s per iteration
+    versus 1.7 for RepBlend.
+  limitations: The proxy uses the linear mappings within the projection heads, while later nonlinear transformations
+    and normalization can modify the joint effects, so it only approximates the full heads. Gram-term augmentation
+    gave no consistent benefit across datasets. The method does not eliminate the parameter-relation mismatch, only
+    adds complementary supervision.
+builds_on:
+- mtt-vl-2024
+- repblend-2025
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of Advanced Intelligence and Computing
+- Singapore Management University
+- University of Electronic Science and Technology of China
+venue_checked_on: '2026-12-16'
+notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
+  (Codex CLI), approved by Claude opus. Held by the reviewers, then resolved by hand.'

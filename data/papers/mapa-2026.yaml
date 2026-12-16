@@ -1,0 +1,98 @@
+id: mapa-2026
+type: paper
+title: 'MAPA: Mode-Aware Prototype Allocation for Latent Dataset Distillation in 3D Medical Classification'
+short: MAPA
+arxiv: '2611.09956'
+url: null
+date: '2026-10-26'
+venue:
+  name: WACV 2027
+  status: conference
+authors:
+- Weiqi Zhang
+- Hiroyuki Kubo
+kind: method
+settings:
+- image-classification
+families:
+- distribution-matching
+- generative-latent-optimization
+facets:
+  regime: single-level
+  prior:
+  - random-networks
+  parameterization:
+  - generative-latent
+applications:
+- medical
+tier: catalogued
+links:
+  code: null
+  project: null
+  pdf: https://arxiv.org/pdf/2611.09956
+status:
+  verified: true
+  verified_on: '2026-12-16'
+  source: arxiv-api
+  depth: full-text
+summary: MAPA distills 3D medical volumes into latent prototypes stored in the space of a frozen autoencoder. It
+  keeps class-level distribution matching and adds a soft assignment of prototypes to fixed K-means anchors of real
+  latents, an anti-collapse term and a curriculum weight, which spreads prototypes more evenly across the estimated
+  intra-class modes. IPC values are voxel-space reference budgets, and every latent method stores IPC × ρ prototypes
+  per class (ρ = 32 for MosMedData, 4 for the three MedMNIST3D tasks, 64 for MRNet). Over 11 task-budget settings
+  (MosMedData at IPC 1, 10 and 20; four other tasks at IPC 1 and 10), it reports an unweighted mean balanced accuracy
+  of 74.06 with a 3D ConvNet, against 69.91 for the strongest aggregate latent baseline, Latent-DM, at the same
+  prototype count.
+abstract: Dataset distillation (DD) synthesizes a small training set from a large one, but applying it to 3D medical
+  classification is constrained by the memory and optimization costs of synthesizing full volumetric samples. Under
+  a storage-equivalent budget, distilling in the latent space of a frozen autoencoder reduces this cost and fits
+  more synthetic samples (prototypes) than in voxel space. However, class-level matching, such as distribution matching,
+  causes prototypes to concentrate in dense latent regions while underrepresenting sparser intra-class regions,
+  a consistent imbalance that we term prototype concentration. To address this, we propose MAPA (Mode-Aware Prototype
+  Allocation), a latent distillation method that spreads prototypes across intra-class modes while preserving class-level
+  matching. MAPA marks these modes with fixed anchors estimated by clustering the real latents and distributes prototypes
+  over them through a soft assignment, together with a lightweight anti-collapse regularizer and curriculum weighting
+  that stabilize the optimization. Across five 3D medical classification tasks, MAPA improves the aggregate balanced
+  accuracy by +4.2 points over the strongest latent baseline while using the same number of prototypes. An exploratory
+  severity analysis on MosMedData suggests improved worst-stratum recall without loss of normal-case specificity.
+explained:
+  before: Dataset distillation for 3D medical classification was mostly direct voxel-space adaptation, such as progressive
+    trajectory matching on full volumes, which is costly in memory. Latent distillation in a frozen autoencoder's
+    space made the distillation stage cheaper and allowed more prototypes under the same storage budget.
+  problem: Latent methods that rely on class-level matching (gradients, features or trajectories) tend to over-populate
+    dense latent regions and leave sparser intra-class regions underrepresented. At low prototype counts, these
+    regions may receive no prototype at all. The paper calls this prototype concentration. It matters in medicine,
+    where sparse regions may hold rare disease patterns.
+  idea: Mark intra-class modes with fixed anchors, the K-means centroids of the real latents. Then spread the prototypes
+    over those anchors with a soft assignment while keeping class-level distribution matching.
+  method: A lightweight 3D autoencoder is trained only on each target training split and then frozen. The stored
+    distilled set is the latent prototypes, initialized from real latents of the same class and decoded only for
+    downstream training. Labels are integer class indices, and the optimization updates only the prototypes with
+    Adam for 100 steps, keeping the autoencoder and every sampled feature extractor frozen. The loss is class-level
+    distribution matching with a randomly initialized 3D feature extractor resampled each step, plus a soft prototype-to-anchor
+    allocation loss and an anti-collapse term. That term is the squared deviation of the aggregate soft assignment
+    mass per anchor from the uniform reference 1/K. A cosine curriculum introduces the allocation weight gradually.
+  evidence: IPC denotes the voxel-space reference budget, and latent methods store IPC × ρ prototypes per class.
+    Under the main byte-equivalent protocol with a 3D ConvNet, MAPA reaches 73.42 balanced accuracy on MosMedData
+    at IPC=10 (320 prototypes per class) against 69.64 for latent DM. On MRNet at IPC=10 (640 prototypes per class
+    for MAPA, 10 volumes per class for voxel 3D-DM) it reaches 80.63 against 62.91 for voxel-space 3D-DM. 3D-DC
+    and 3D-MTT run out of memory on the 96 GB GPU there. Over the 11 storage-equivalent task-budget settings, the
+    unweighted mean balanced accuracy is 74.06 against 69.91 for Latent-DM, and MAPA ranks first in all 11 in the
+    ranking computed within the latent methods only (voxel baselines are not in that ranking). In a MosMedData IPC=10
+    ablation with the same prototype count, random anchors give 69.86 in place of 73.42, so the gain in that comparison
+    depends on real anchors. During distillation on MosMedData at IPC=10, latent methods use one to two orders of
+    magnitude less peak memory than voxel methods.
+  limitations: The paper says the gains are not significant in every setting, and several seed-paired intervals
+    include zero. In the matched-count control, where latent methods get the same per-class count as voxel methods,
+    MAPA at IPC=1 is below several baselines because one prototype and one anchor per class leave multi-anchor allocation
+    inactive. Results depend on a separate frozen autoencoder for each dataset. Mode estimates are not validated
+    against clinical subtypes, the anchor count is set a priori from dataset documentation, and regression tasks
+    are left for future work. Total time including autoencoder training can exceed voxel distillation. The severity
+    analysis is exploratory and has very small strata.
+builds_on:
+- dm-2023
+affiliations:
+- Chiba University
+venue_checked_on: '2026-12-16'
+notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
+  (Codex CLI), approved by Claude opus.'

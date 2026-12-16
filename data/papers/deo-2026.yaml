@@ -1,0 +1,103 @@
+id: deo-2026
+type: paper
+title: Disentangled Embedding Optimization for Diffusion-Based Dataset Distillation
+short: DEO
+arxiv: '2611.16224'
+url: null
+date: '2026-11-12'
+venue:
+  name: MM 2026
+  status: conference
+authors:
+- Hongcheng Li
+- Yucan Zhou
+- Yibin Wang
+- Xiaoyan Gu
+- Bo Li
+- Weiping Wang
+kind: method
+settings:
+- image-classification
+families:
+- diffusion-guided-synthesis
+- generative-latent-optimization
+facets:
+  labels: mixed
+  regime: generator-fine-tuning
+  prior:
+  - text-to-image-diffusion
+  parameterization:
+  - generative-latent
+  scale:
+  - mnist-cifar
+  - imagenet-subsets
+  - imagenet-1k
+tier: catalogued
+links:
+  code: null
+  project: null
+  pdf: https://arxiv.org/pdf/2611.16224
+status:
+  verified: true
+  verified_on: '2026-12-16'
+  source: arxiv-api
+  depth: full-text
+summary: DEO replaces the class-wise clustering prototypes used by D4M (k-means) and VLCP with trainable per-class
+  latent embeddings. The embeddings are optimized to match the class-wise mean and covariance of VAE latents, with
+  a dispersion regularizer, and are then passed with a class prompt to a fine-tuned Stable Diffusion. The paper
+  reports 49.2% on ImageNet-1K at IPC=10 and 61.4% at IPC=50 under soft-label evaluation, ahead of VLCP.
+abstract: Dataset distillation aims to compress large-scale datasets into compact synthetic subsets that enable
+  efficient model training with comparable performance to the original data. Recent advances show that diffusion
+  models are highly effective for this task due to their strong generative capability. Existing diffusion-based
+  approaches typically perform class-wise clustering and use the obtained cluster prototypes as diffusion inputs
+  to generate distilled samples. However, the uniformly distributed original samples in a category inevitably lead
+  to entanglement near cluster boundaries, pulling the cluster prototypes closer and reducing the inter-cluster
+  separation. Consequently, the diffusion model receives overly similar latent inputs, resulting in synthetic data
+  with limited diversity. To address this issue, we propose Disentangled Embedding Optimization (DEO), a simple
+  yet effective framework that replaces static clustering with trainable embeddings. These embeddings are optimized
+  to match the Gaussian statistics (i.e., mean and covariance) of the original data distribution, while a diversity
+  regularizer is designed to encourage separation among these embeddings to improve the intra-class variability.
+  Extensive experiments demonstrate that our proposed DEO can generate more diversified and representative distilled
+  data than existing cluster-based diffusion methods, achieving state-of-the-art performance and superior generalization
+  across multiple datasets.
+explained:
+  before: Diffusion-based distillation such as D4M and VLCP performs class-wise clustering of VAE latents (D4M uses
+    k-means) and feeds the cluster prototypes, plus a class prompt or LLaVA-derived cluster text, to a latent diffusion
+    model.
+  problem: Latents within a class tend to be uniformly distributed in the VAE latent space. Samples near cluster
+    boundaries can be arbitrarily assigned, which pulls neighbouring prototypes together, so the diffusion model
+    may receive similar inputs and produce synthetic images with limited intra-class diversity.
+  idea: Drop the clustering and treat the diffusion inputs as trainable embeddings. Optimize them to match the Gaussian
+    statistics of the real class latents, and add a regularizer that pushes the embeddings apart.
+  method: For each class, IPC learnable latent embeddings are optimized with Adam (learning rate 1e-3, 10,000 steps).
+    The loss is a mean alignment term, a covariance alignment term weighted by 0.5, and a softplus-of-cosine-similarity
+    diversity term weighted by 0.004. The VAE and the fine-tuned Stable Diffusion v1.5 are not trained in this step.
+    The optimized embeddings are noised and combined with the prompt 'An image of [class]' to generate the images,
+    and the distilled set is the generated images. In downstream evaluation, direct training with the images' labels
+    is used for ImageWoof, ImageNette and ImageIDC, and teacher soft labels are used for ImageNet-1K and CIFAR-10/100.
+  evidence: On ImageWoof with ResNetAP-10 and direct training, DEO reaches 40.9%, 46.7% and 59.9% at IPC=10, 20
+    and 50, against VLCP's 39.5%, 44.5% and 57.3%. On ImageNet-1K with soft-label supervision, DEO reaches 49.2%
+    at IPC=10 and 61.4% at IPC=50, against VLCP's 46.7% and 60.5%. With soft labels, DEO reaches 41.8% at IPC=10
+    and 64.1% at IPC=50 on CIFAR-10, and 52.4% at IPC=10 and 66.8% at IPC=50 on CIFAR-100. Top-1 accuracies are
+    averaged over three seeds. In the ImageWoof ablation at IPC=10, 20 and 50, the full objective scores highest
+    at all three budgets (40.9, 46.7, 59.9). In cross-architecture tests on ImageWoof with ConvNet and ResNet-18
+    at IPC=10, 20 and 50, DEO beats D4M by 5.4 to 9.2 percentage points depending on backbone and budget. The average
+    cosine distance between samples and class prototypes, measured on the first ten classes, is 0.143 for DEO against
+    0.131 for D4M on CIFAR-100, and 0.132 against 0.121 on ImageNet-1K. Table 6 times per-class cost at IPC=10 on
+    a single NVIDIA A100 (80GB) GPU for the clustering, LLaVA inference, embedding statistics and optimization stages.
+    DEO totals 7.4 minutes against 9.5 for VLCP on CIFAR-100, and 13.4 against 25.2 on ImageNet-1K.
+  limitations: The paper does not state limitations in a dedicated section. It notes that on ImageWoof the marginal
+    gain of raising IPC for DEO diminishes. It also notes that a large covariance weight can overfit noisy covariance
+    estimates at low IPC, and that an excessively large diversity weight over-disperses the embeddings and lowers
+    performance. The default setup fine-tunes Stable Diffusion v1.5 on each dataset.
+builds_on:
+- d4m-2024
+- vlcp-2025
+affiliations:
+- Chinese Academy of Sciences
+- Institute of Information Engineering
+- Tianjin University
+- University of Chinese Academy of Sciences
+venue_checked_on: '2026-12-16'
+notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
+  (Codex CLI), approved by Claude opus.'

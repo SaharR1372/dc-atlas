@@ -1,0 +1,96 @@
+id: mda-dd-2026
+type: paper
+title: Model Distribution-Aware Multimodal Dataset Distillation
+short: MDA-DD
+arxiv: '2611.16418'
+url: null
+date: '2026-11-12'
+venue:
+  name: NeurIPS 2026
+  status: conference
+authors:
+- Jiajun Shen
+- Yonglin Wu
+- Ruonan Yu
+- Xinchao Wang
+kind: method
+settings:
+- vision-language
+families:
+- distribution-matching
+facets:
+  scale:
+  - flickr30k-coco
+tier: catalogued
+links:
+  code: null
+  project: null
+  pdf: https://arxiv.org/pdf/2611.16418
+status:
+  verified: true
+  verified_on: '2026-12-16'
+  source: arxiv-api
+  depth: full-text
+summary: MDA-DD distills image-text pairs by matching second-order cross-modal feature moments between real and
+  synthetic data, supervised by a queue of online encoder models at staggered training ages rather than one model
+  at a time. It replaces CovMatch's shared projection with two asymmetric cross-dimensional projections and matches
+  the uncentered raw moment instead of the centered covariance. With 100 synthetic pairs (0.3% of Flickr30K, NFNet+BERT)
+  it reports 24.4 IR@1 and 34.4 TR@1, and on both Flickr30K and MS-COCO this 100-pair set surpasses all compared
+  baselines at 500 pairs, which the paper describes as a 5x reduction in synthetic data.
+abstract: Multimodal dataset distillation (MDD) aims to reduce the cost of vision-language pre-training by synthesizing
+  compact image-text datasets. Although recent feature-matching methods have improved distillation efficiency, synthetic
+  data may become specialized to the model representations encountered during optimization, limiting generalization
+  to unseen model states. We propose Model Distribution-Aware Multimodal Dataset Distillation (MDA-DD), which leverages
+  supervision from a dynamic staggered queue of models at different training stages. We further introduce asymmetric
+  dual projection for complementary alignment in visual and linguistic spaces and an uncentered second-order moment
+  objective that retains mean-related cross-modal information. Experiments on Flickr30K and MS-COCO demonstrate
+  consistent retrieval improvements over existing methods across synthetic-data budgets. With only 100 synthetic
+  pairs, MDA-DD improves IR@1 and TR@1 on Flickr30K by 12.9 and 18.2 percentage points, respectively, over the strongest
+  baseline at the same budget, outperforming all compared methods using 500 pairs on both datasets across all six
+  retrieval metrics.
+explained:
+  before: Trajectory-based multimodal methods such as MTT-VL, LoRS and RepBlend needed expert trajectories trained
+    on the full dataset, with stored checkpoints. CovMatch avoided this by updating both encoders online and matching
+    cross-covariance between real and synthetic features, but it periodically reset its encoders to the same pretrained
+    weights and used one active model at a time.
+  problem: Feature-matching synthetic data can specialize to the model states met during distillation and generalize
+    poorly to other states, such as a different initialization. CovMatch also aligns both modalities only in the
+    visual space, and its centered covariance discards mean-related cross-modal information.
+  idea: Supervise the synthetic data with several online models at different training stages that coexist in a queue.
+    Each model takes turns updating the synthetic pairs within every iteration, so the matching loss covers a spread
+    of model states. Add a second projection direction so alignment happens in both visual and linguistic spaces,
+    and match the raw uncentered second-order cross-modal moment.
+  method: A queue of at most K online models shares the pretrained encoder initialization but has independently
+    initialized projection heads, and each lives at most Tmax real-data steps. The default settings are K=8 and
+    Tmax=200. During an initial warm-up the queue is gradually populated, with a new model introduced every Tmax/K
+    steps; once a model reaches its maximum lifetime the oldest is retired. In each iteration every model in turn
+    is held fixed while the matching loss (raw moment difference plus projected feature-mean difference) is backpropagated
+    only through the synthetic branch to update the synthetic image-text pairs, then that model takes one contrastive
+    step on real data. Asymmetric dual projection maps images to the text dimension and text to the image dimension,
+    and the two resulting similarity matrices each get a symmetric InfoNCE loss. The synthetic set is initialized
+    from real pairs and stores the optimized pairs.
+  evidence: All results in this paragraph use NFNet+BERT unless stated. On Flickr30K with 100 pairs (0.3% of training
+    data), MDA-DD gives 24.4 IR@1 and 34.4 TR@1, against 11.5 and 16.2 for RepBlend, the strongest baseline at that
+    budget. On MS-COCO with 100 pairs (0.8 per mille), it gives 7.3 IR@1 and 10.5 TR@1. At 5,000 pairs, Flickr30K
+    mean recall is 60.9 for MDA-DD against 54.8 for equally sized real subsets and 51.7 for CovMatch. In the cross-architecture
+    test on Flickr30K with 100 pairs, all methods are distilled with NFNet+BERT and evaluated on an unseen NF-ResNet50
+    image encoder with the BERT text encoder held fixed; MDA-DD reaches 13.3 IR@1 against 4.7 for CovMatch. On MS-COCO
+    with 100 pairs (RTX 5090), distillation takes 1.3 h against 2.8 h for CovMatch, and neither stores expert checkpoints,
+    whereas RepBlend needs 16.6 GB of expert storage. In the ablation on Flickr30K with the dynamic queue enabled
+    and asymmetric dual projection disabled, replacing covariance with SOCM changes mean recall by +0.10, -0.23
+    and -0.13 points at 100, 200 and 500 pairs. The paper states that the queue provides the largest retrieval gains
+    among the components.
+  limitations: The paper concedes that current multimodal distillation, including MDA-DD, depends on CLIP-style
+    dual-encoder architectures, which limits use with native multimodal LLMs and transfer to unified autoregressive
+    generation. Its queue analysis holds for a fixed synthetic set with independent model trajectories and assumed
+    bounded losses, and it does not show convergence of the joint optimization. The stage-averaged distribution
+    it approximates can also differ from the broader target distribution of model states. In a controlled timing
+    comparison with the queue and dual projection fixed, SOCM cuts moment-matching computation by 1.8% and iteration
+    time by 0.3% at 500 pairs, with comparable retrieval rather than clear accuracy gains.
+builds_on:
+- covmatch-2025
+affiliations:
+- National University of Singapore
+venue_checked_on: '2026-12-16'
+notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
+  (Codex CLI), approved by Claude opus.'

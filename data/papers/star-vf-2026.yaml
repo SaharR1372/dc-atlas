@@ -1,0 +1,107 @@
+id: star-vf-2026
+type: paper
+title: 'STAR-VF: Spatio-Temporal Aware Representation Condensation for Data-Efficient Video Fusion'
+short: STAR-VF
+arxiv: '2611.10811'
+url: null
+date: '2026-11-07'
+venue:
+  name: MM 2026
+  status: conference
+authors:
+- Yuchen Xian
+- Yunqiu Xu
+- Guosheng Lin
+- Yang He
+kind: method
+settings:
+- video
+families:
+- distribution-matching
+- parameterization
+facets:
+  labels: none
+  regime: single-level
+  parameterization:
+  - other
+applications:
+- video-fusion
+- infrared-visible-fusion
+- medical
+- multi-exposure-fusion
+- multi-focus-fusion
+tier: catalogued
+links:
+  code: null
+  project: null
+  pdf: https://arxiv.org/pdf/2611.10811
+status:
+  verified: true
+  verified_on: '2026-12-16'
+  source: arxiv-api
+  depth: full-text
+summary: STAR-VF condenses a video-fusion training set into learnable paired spatio-temporal canvases plus a shared
+  decoder. The canvases and decoder are optimized so that the pooled multi-level feature statistics of a frozen
+  proxy (UniVF) on decoded clips match those on real clips, with no ground-truth fused videos. A fusion model with
+  flow-free temporal attention is then trained on the decoded clips. It reports fusion quality comparable to full-data
+  baselines using about 1/16 of the temporal training units on VTMOT (infrared-visible), YouTube-HDR (multi-exposure)
+  and DAVIS (multi-focus), and 1/13.6 on Harvard (medical).
+abstract: 'Video fusion aims to integrate complementary cues from heterogeneous sources, producing visually informative
+  videos with coherent spatio-temporal structures. Jointly learning cross-modal complementarity and temporal dependencies
+  typically relies on large-scale, high-quality video datasets, whose storage and repeated use during optimization
+  incur substantial costs, making data-efficient learning highly desirable. To address this challenge, we rethink
+  video fusion from the perspective of dataset condensation and propose STAR-VF, the first framework that condenses
+  spatio-temporal representations for data-efficient video fusion. STAR-VF condenses the original training set into
+  a compact set of learnable spatio-temporal representations, which are decoded into synthetic video clips and optimized
+  using feature-level supervision provided by a frozen proxy model. The resulting condensed data preserves fusion-relevant
+  spatial and temporal cues without requiring ground-truth fused videos as supervision. To adapt fusion learning
+  to condensed representations, we equip the final fusion model with flow-free inter-frame temporal modeling and
+  query-driven intra-frame aggregation, enabling direct temporal interaction and adaptive selection of fusion-relevant
+  information in representation space. Extensive experiments on infrared-visible, multi-exposure, multi-focus, and
+  medical video fusion benchmarks demonstrate that STAR-VF, trained with only approximately 1/16 of the original
+  temporal training set, achieves fusion quality comparable to methods trained on the full data. Further analyses
+  validate the contributions of learned condensation and flow-free temporal modeling, and demonstrate the robustness
+  of the condensed supervision across different proxy encoders and downstream fusion models. Project page: https://zju-xyc.github.io/STAR-VF-Project-Page/.'
+explained:
+  before: Video fusion methods such as UniVF, VideoFusion and TemCoCo are trained on the full dataset of aligned
+    video pairs. Existing dataset condensation methods are developed and evaluated mainly on image classification.
+  problem: Video fusion needs both cross-modal complementarity within frames and temporal coherence across frames,
+    and compressing the training set can weaken both. Optical-flow alignment is also a poor match for decoded condensed
+    clips. The central question is whether fusion-relevant spatio-temporal supervision survives substantial data
+    reduction.
+  idea: Learn a small set of compact spatio-temporal canvases and a decoder that turns them into synthetic clips.
+    Optimize them so their proxy-feature statistics match the pooled statistics of real clips. Then train a fusion
+    model with flow-free inter-frame attention and query-driven aggregation on the decoded clips.
+  method: Stage I optimizes the learnable canvases and a modality-conditioned decoder against a frozen UniVF proxy,
+    whose parameters are not updated. The loss matches 16x16 mean proxy feature maps, channel mean and standard
+    deviation, and spatial mean and standard deviation on 4x4 and 8x8 grids. A pixel-space colour moment term is
+    added. Matching is over pooled statistics across sampled clips and frames, not one-to-one, and the multi-level
+    feature matching follows CAFE. The paper states that no ground-truth fused videos are needed as supervision.
+    Each canvas is a 4x4 grid of 64x64 cells that decodes to 16 ordered full-resolution frames per modality. Stage
+    II is a separate stage. It freezes the condensed branch and trains a fresh fusion model with channel width C=32
+    and four Transformer blocks for 20,000 iterations, using M-RoPE temporal attention over a 3-frame window and
+    8 learned aggregation queries per modality. Its loss combines intensity, gradient, SSIM and temporal-consistency
+    terms. Only the fusion model is kept at inference.
+  evidence: In Table 1 on VTMOT infrared-visible fusion, STAR-VF is trained on a source condensed with the default
+    frozen UniVF proxy at about 1/16 of the temporal units, using the C=32, four-block fusion model. It reports
+    CC 0.64, EN 6.73, SSIM 0.65, BiSWE 3.91 and MS2R 0.35. The separate full-data UniVF baseline, a different role
+    for UniVF from the Stage I proxy, reports 0.65, 6.81, 0.65, 3.95 and 0.35. The paper does not assert an overall
+    ranking between the two. Budgets are 1/16.0 on VTMOT, 1/15.9 on YouTube-HDR and 1/16.0 on DAVIS, and 1/13.6
+    on Harvard. On VTMOT, five random compact sources with the same fusion architecture, the same 1/16 budget and
+    the same Stage II protocol average EN 5.64, CC 0.48 and SSIM 0.51. The learned source gives EN 6.73, CC 0.64
+    and SSIM 0.65. In Table 6 on VTMOT at 1/16, sources built with ResNet-18 and VGG-16 proxies remain usable for
+    both STAR-VF and UniVF as downstream models.
+  limitations: The paper concedes that performance is bounded by the capacity of the condensed source. It also says
+    a fixed budget may become insufficient as the diversity of the original data grows. The short local window does
+    not enlarge the observed interval, so large displacements or long occlusions may leave no reliable local evidence.
+    The source is learned for a fixed task, modality pair and proxy, and cross-dataset transfer is not evaluated.
+builds_on:
+- cafe-2022
+affiliations:
+- Agency for Science, Technology and Research
+- Nanyang Technological University
+- National University of Singapore
+- Zhejiang University
+venue_checked_on: '2026-12-16'
+notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
+  (Codex CLI), approved by Claude opus.'

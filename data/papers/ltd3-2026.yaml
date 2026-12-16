@@ -1,0 +1,99 @@
+id: ltd3-2026
+type: paper
+title: 'LTD3: Long-Tailed Dataset Distillation with Diverse Experts'
+short: LTD3
+arxiv: '2612.16219'
+url: null
+date: '2026-12-10'
+venue:
+  name: AAAI 2027
+  status: conference
+authors:
+- Junseok Kim
+- Chanyoung Ko
+- Jae Won Cho
+kind: method
+settings:
+- image-classification
+families:
+- decoupled-synthesis
+- label-distillation
+facets:
+  labels: mixed
+  regime: decoupled
+  prior:
+  - trained-experts
+  scale:
+  - mnist-cifar
+  - imagenet-1k
+applications:
+- long-tail
+tier: catalogued
+links:
+  code: null
+  project: null
+  pdf: https://arxiv.org/pdf/2612.16219
+status:
+  verified: true
+  verified_on: '2026-12-16'
+  source: arxiv-api
+  depth: full-text
+summary: LTD3 distills long-tailed datasets into a class-balanced synthetic image set with a partially shared multi-expert
+  teacher whose experts are trained under different class-prior adjustments and diversity losses. Synthetic images,
+  initialized from real patches, are optimized by matching feature statistics of the shared layers and every expert
+  branch, and soft labels come from averaged expert logits, with the student trained on soft plus hard labels. At
+  IF=10 and IPC=10 it reports top-1 accuracy of 68.7% on CIFAR-10-LT versus 63.6% for RLDD (depth-3 ConvNet student).
+  On ImageNet-LT (depth-4 ConvNet student, IPC=10) it reports 31.8% versus 24.7% at IF=5 and 31.5% versus 23.5%
+  at IF=10.
+abstract: The task of dataset distillation (DD) compresses a large training set into a small synthetic set while
+  retaining the essential information needed to train models. Most DD methods, however, are developed for balanced
+  class distributions and struggle on long-tailed datasets. Recent long-tailed DD methods attempt to address this
+  issue within a decoupled DD framework by using a single debiased teacher. However, a single teacher suffers from
+  a head--tail distillation trade-off where improving tail-class supervision can weaken the information transferred
+  from head classes. In this work, we propose Long-Tailed Dataset Distillation with Diverse Experts (LTD3), a long-tailed
+  DD framework that uses multiple experts to provide complementary supervision for head, medium, and tail classes.
+  Our multi-expert teacher shares its early layers and branches into specialized expert pathways at later depths.
+  Distinct class-prior adjustments specialize the experts for different portions of the class distribution, while
+  dedicated objectives encourage diversity in both their representations and predictions. During distillation, the
+  feature statistics from the shared layers and all expert branches are matched, and the expert logits are aggregated
+  to generate soft labels. Extensive experiments on long-tailed benchmarks show improvements over long-tailed DD
+  baselines across a range of imbalance factors and synthetic-data budgets. At IF=10, our method improves top-1
+  accuracy over RLDD by 5.1\% on CIFAR-10-LT with IPC=10 and by 9.7\% on ImageNet-LT with IPC=20.
+explained:
+  before: 'Prior long-tailed distillation methods mitigated head-class bias at different stages: DAMED on training
+    trajectories, ADSA on soft-label calibration, and RLDD within a decoupled framework. RLDD uses a single debiased
+    expert both to guide synthetic-image construction through feature-statistic matching and to assign soft labels.'
+  problem: In student accuracy by class-frequency group, a debiased single expert improves middle and tail classes
+    but lowers head-class accuracy. The authors conjecture that this happens because the one expert is the sole
+    source of information for both the synthetic images and their soft labels.
+  idea: Use several experts that specialize in different portions of the class-frequency spectrum, and use them
+    jointly for both image recovery and soft labels. Class-prior adjustments and diversity losses keep the experts
+    complementary, and early layers are shared among them.
+  method: The teacher splits a ConvNet backbone at a shared depth into K=3 experts with their own heads. The experts
+    are trained with logit-adjustment strengths tau=(0,1,2), a feature cosine-similarity penalty and a prediction-divergence
+    reward. In Recover the teacher is frozen. Images initialized from real patches selected by teacher loss, as
+    in RDED, are optimized with classification guidance and mean/variance matching on shared and per-expert layers.
+    In Relabel, averaged expert logits for each augmented image are stored with the augmentation parameters as soft
+    labels, and the student is trained with MSE on logits plus cross-entropy on hard labels.
+  evidence: Table 1 covers CIFAR-10-LT at IF 10, 50 and 100 with IPC 10 and 50, CIFAR-100-LT at IF 10 and 50 with
+    IPC 10 and 50, and ImageNet-LT at IF 5 and 10 with IPC 10 and 20. LTD3 is best in 13 of these 14 settings, using
+    depth-3 ConvNet students on CIFAR and depth-4 on ImageNet-LT. Its top-1 gains over RLDD are 3.2 to 5.1 points
+    on CIFAR-10-LT and 7.1 to 9.7 points on ImageNet-LT. On CIFAR-10-LT (IF=100, IPC=10) it reaches 65.9, 65.7 and
+    67.0% with ConvNet-3, VGG-11 and ResNet-18 students. In the CIFAR-10-LT ablation (IF=50, IPC=10), multi-expert
+    recovery alone raises overall accuracy from 64.0 to 66.4, ensemble relabeling alone lowers it to 61.6, and the
+    two together give 67.3, the best overall and Few-group result. Removing diverse prior strengths drops overall
+    accuracy from 67.3 to 58.7. K=3 gives the best Few-group accuracy and is chosen as the accuracy-efficiency trade-off,
+    while K=4 has the highest overall accuracy (67.8).
+  limitations: On CIFAR-10-LT, compared with the authors' rerun EDC* in Table 2, the method does not fully recover
+    Many-group accuracy in every setting. In Table 1 it loses to RLDD at CIFAR-100-LT with IF=50 and IPC=50 (43.7
+    versus 44.2). The authors list adaptive expert selection and aggregation, and extension beyond image classification,
+    as future work.
+builds_on:
+- rethinking-long-tailed-dataset-2026
+- rded-2024
+- sre2l-2023
+affiliations:
+- Konkuk University
+venue_checked_on: '2026-12-16'
+notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
+  (Codex CLI), approved by Claude opus. Held by the reviewers, then resolved by hand.'
