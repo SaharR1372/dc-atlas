@@ -33,7 +33,7 @@ const baselines = papers().filter((p) => p.kind === "baseline");
   <section style="margin-bottom:2.6rem;">
     <h2 style="font-size:1.35rem; margin:0 0 0.3rem;">Surveys <span class="muted mono" style="font-size:0.9rem;">{surveys.length}</span></h2>
     <p class="muted measure" style="margin:0 0 0.6rem; font-size:0.92rem;">
-      The 2023 surveys organize the field by optimization objective and predate decoupled, soft-label,
+      The 2023 surveys organize the field by objective or learning framework and predate decoupled, soft-label,
       generative and multimodal methods. See <a href="/taxonomy">the taxonomy page</a> for how they differ from each other and from this atlas.
     </p>
     {surveys.map((p) => <PaperRow p={p} />)}

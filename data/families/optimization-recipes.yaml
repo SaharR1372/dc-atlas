@@ -7,7 +7,7 @@ one_line: Improvements to how any condensation objective is optimized — initia
 core_bet: >-
   Much of the gap between a condensation objective and its potential lies in optimization details
   that transfer across families.
-since: 2023
+since: 2022
 status: active
 strengths:
   - Often plug-in improvements that apply to several families at once.
@@ -15,3 +15,86 @@ weaknesses:
   - Gains are reported against different baselines and budgets and are hard to attribute.
 competes_with: []
 explanation: null
+branches:
+- id: model-augmentation
+  name: Model pools and model augmentation
+  description: Replace one fixed network or thousands of random initializations with early-stage, perturbed, weak
+    or heterogeneous models, for speed and cross-architecture transfer.
+  papers:
+  - acc-dd-2023
+  - towards-model-agnostic-dataset-2024
+  - teddy-2024
+- id: inner-loop
+  name: Inner-loop approximations
+  description: Make differentiating through training affordable or less biased — random or automatic truncation
+    windows, Taylor approximations, influence estimates.
+  papers:
+  - rat-bptt-2024
+  - beyond-random-automatic-inner-2025
+  - teddy-2024
+  - infmatch-2026
+- id: target-data
+  name: Choosing and weighting the real data that drives synthesis
+  description: Which real samples, regions or parameters the objective matches against, and with what weight — representative
+    sampling, pruning, optimal-transport allocation, discriminative regions, bias and subgroup reweighting.
+  papers:
+  - dream-2023
+  - gold-from-ores-2024
+  - optical-2025
+  - edf-2025
+  - ccfs-2025
+  - importance-aware-adaptive-dataset-2024
+  - dd-bias-2024
+  - group-distributionally-robust-dataset-2025
+- id: curricula
+  name: Curricula and staged synthesis
+  description: Synthesize in stages — augmentation curricula, easy-to-hard schedules, sequential or progressive
+    subsets, staggered optimization lengths.
+  papers:
+  - cda-2024
+  - cudd-2025
+  - delt-2025
+  - seqmatch-2023
+  - progressive-dd-2024
+  - accelerating-large-scale-dataset-2026
+  - mind-your-margin-and-2026
+- id: multi-size
+  name: Multi-size and prunable sets
+  description: One condensed set that serves several budgets — pruning rules, nested subsets, post-hoc resampling.
+  papers:
+  - yoco-2023
+  - mdc-2024
+  - difficulty-guided-sampling-bridging-2026
+- id: regularizers
+  name: Plug-in regularizers
+  description: Terms added to any objective — mutual information, conditional mutual information, diversity, flip
+    invariance, calibration, task-specific value terms.
+  papers:
+  - mim4dd-2023
+  - cmi-2025
+  - dire-2026
+  - fyi-2024
+  - rethinking-data-distillation-do-2023
+  - condtsf-2024
+  - fd-2-a-dedicated-2026
+arc:
+- paper: acc-dd-2023
+  role: improvement
+  note: Samples early-stage and perturbed models instead of the many randomly initialized models gradient matching
+    otherwise needs, reporting up to 20 times faster synthesis with comparable accuracy (per its abstract).
+- paper: rat-bptt-2024
+  role: improvement
+  note: Stabilizes backpropagation through time with randomly placed truncation windows, and finds that subsets
+    of a distilled set do much worse than a set distilled directly at the smaller size.
+- paper: cda-2024
+  role: improvement
+  note: Schedules augmentation from global to local during decoupled recovery, because the first update steps fix
+    each image's outline.
+- paper: condtsf-2024
+  role: extension
+  note: A one-line plugin for time-series forecasting, where classification-style objectives miss the value term
+    that forecasting needs.
+- paper: delt-2025
+  role: improvement
+  note: Splits each class's budget into subtasks optimized for different numbers of iterations, so images under
+    the same global supervision stop converging to the same thing.

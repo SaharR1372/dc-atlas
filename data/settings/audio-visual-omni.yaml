@@ -10,7 +10,7 @@ one_line: >-
 sample: A labeled (visual frame, audio) pair, or a tuple of modality embeddings in a shared bound space.
 evaluation: Train an audio–visual classifier or retrieval model on the synthetic set and evaluate on the real test split.
 budget_unit: samples per class
-benchmarks: [VGGSound subsets, AVE, Music-21, AudioSet subsets]
+benchmarks: [VGGSound subsets, AVE, MUSIC-21, NYU-v2 (depth + text), MSR-VTT / DiDeMo (video + audio + text)]
 what_is_different:
   - >-
     Matching each modality's distribution separately can destroy the alignment between them, so
@@ -22,5 +22,5 @@ pitfalls:
   - >-
     The literature is small; baselines are often unimodal methods applied per modality, which sets a
     low bar for a joint method.
-key_papers: [avdd-2024, davdd-2025, imagebinddc-2026]
+key_papers: [avdd-2024, davdd-2025, imagebinddc-2026, hopa-2026]
 explanation: null

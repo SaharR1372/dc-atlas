@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { papers, settings, families, paradigms, paradigmsOf, setting, family, authorsShort, primaryUrl, shortName, KIND_LABEL, TIER_ORDER, VENUE_TIER_LABEL } from "../../lib/atlas";
+import { papers, settings, families, paradigms, rowsOf, setting, family, authorsShort, primaryUrl, shortName, titleAfterShort, KIND_LABEL, TIER_ORDER, VENUE_TIER_LABEL } from "../../lib/atlas";
 
 const all = papers();
 const years = [...new Set(all.map((p) => p.date.slice(0, 4)))].sort().reverse();
@@ -78,7 +78,7 @@ const pds = paradigms();
           <tr
             data-q={`${p.title} ${p.short ?? ""} ${p.authors.join(" ")}`.toLowerCase()}
             data-setting={p.settings.join(" ")}
-            data-paradigm={paradigmsOf(p).join(" ")}
+            data-paradigm={rowsOf(p).join(" ")}
             data-family={p.families.join(" ")}
             data-kind={p.kind}
             data-tier={p.tier}
@@ -88,7 +88,7 @@ const pds = paradigms();
             <td class="mono muted" style="font-size:0.8rem;">{p.date.slice(0, 7)}</td>
             <td>
               <a href={`/papers/${p.id}`} style="font-weight:600; color:var(--text);">{shortName(p)}</a>
-              {p.short && <span style="font-size:0.9rem;"> — {p.title}</span>}
+              {p.short && <span style="font-size:0.9rem;"> — {titleAfterShort(p)}</span>}
               <div class="muted" style="font-size:0.8rem;">
                 {authorsShort(p)}
                 {p.settings.filter((s) => s !== "image-classification").map((s) => <span class="badge" style="margin-left:0.3rem;">{setting(s)?.short}</span>)}
@@ -97,7 +97,7 @@ const pds = paradigms();
               </div>
             </td>
             <td style="font-size:0.82rem;">{p.families.map((f) => <div><a href={`/families/${f}`}>{family(f)?.name}</a></div>)}</td>
-            <td style="font-size:0.82rem;">{p.venue.name} <span class={`vt-badge vt-${p.venue_tier ?? "C"}`} title={VENUE_TIER_LABEL[p.venue_tier ?? "C"]}>{p.venue_tier ?? "C"}</span>{primaryUrl(p) && <> · <a href={primaryUrl(p)!}>↗</a></>}</td>
+            <td style="font-size:0.82rem;">{p.venue.name} <span class={`vt-badge vt-${p.venue_tier ?? "C"}`} title={VENUE_TIER_LABEL[p.venue_tier ?? "C"]} data-pagefind-ignore>{p.venue_tier ?? "C"}</span>{primaryUrl(p) && <> · <a href={primaryUrl(p)!}>↗</a></>}</td>
           </tr>
         ))}
       </tbody>

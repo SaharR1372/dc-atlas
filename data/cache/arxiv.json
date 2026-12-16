@@ -5317,6 +5317,28 @@
   "fetched_on": "2026-09-13",
   "fetched_from": "arxiv-abs"
  },
+ "2602.05391": {
+  "arxiv": "2602.05391",
+  "latest_version": "v3",
+  "title": "Efficient Dataset Distillation for Pre-Trained Self-Supervised Models via Statistical Flow Matching",
+  "authors": [
+   "Qianxin Xia",
+   "Jiawei Du",
+   "Yuhan Zhang",
+   "Xin Zhang",
+   "Xuewan He",
+   "Wenbo Jiang",
+   "Jielei Wang",
+   "Tao Luo",
+   "Guoming Lu"
+  ],
+  "published": "2026-02-05",
+  "abstract": "Dataset distillation seeks to synthesize a compact surrogate dataset that enables performance comparable to training on the original dataset for downstream tasks. For the scenario where pre-trained self-supervised models serve as priors, traditional Linear Gradient Matching optimizes synthetic images by encouraging them to mimic the gradient updates induced by real images on the linear probe. However, this batch-level formulation requires loading thousands of real images and applying multiple differentiable augmentations to synthetic images at each distillation step, leading to substantial computational and memory overheads. In this paper, we revisit the linear gradient and theoretically derive that it is essentially a local relative distribution directed from target class centers toward non-target class centers, which we term flow. This property causes suboptimality and instability, often necessitating expensive multiple augmentations to compensate. To address this, we introduce Statistical Flow Matching, an optimal, stable, and efficient supervised learning framework that optimizes synthetic images by aligning global statistical flows in the original data. Our approach loads raw statistics only once and performs a single augmentation pass on the synthetic data, achieving performance comparable to or better than the state-of-the-art method with 10x less GPU memory usage and 4x faster distillation time. Moreover, increasing the number of augmentations for our method yields further performance gains while incurring lower additional cost. Our code is publicly available at https://github.com/einsteinxia/SFM.",
+  "comment": "Accepted by NeurIPS 2026",
+  "journal_ref": "",
+  "fetched_on": "2026-12-15",
+  "fetched_from": "arxiv-api"
+ },
  "2602.05616": {
   "arxiv": "2602.05616",
   "latest_version": "v1",
@@ -6171,5 +6193,24 @@
   "journal_ref": "",
   "fetched_on": "2026-09-13",
   "fetched_from": "arxiv-abs"
+ },
+ "2610.35491": {
+  "arxiv": "2610.35491",
+  "latest_version": "v1",
+  "title": "S$^2$-RL: Sample-Set Dual Reinforcement Learning for Generative Semantic Segmentation Dataset Distillation",
+  "authors": [
+   "Haoyu Wang",
+   "Fei Zhou",
+   "Qingqing Qiu",
+   "Lei Zhang",
+   "Wei Wei",
+   "Chen Ding"
+  ],
+  "published": "2026-10-26",
+  "abstract": "While dataset distillation has witnessed significant advances in image classification, its extension to dense prediction tasks such as semantic segmentation is plagued by two core bottlenecks: bi-level optimization-based approaches suffer from prohibitive computational costs stemming from pixel-wise gradient unrolling, whereas proxy-based generative methods merely infuse visual textures into fixed semantic masks derived from real data, thus failing to condense rich semantic knowledge into a compact set of informative, novel scene generations. To address both bottlenecks simultaneously, we propose a novel Sample-Set Reinforcement Learning (S$^2$-RL) framework for generative semantic segmentation dataset distillation (SSDD). Specifically, S$^2$-RL formulates SSDD as a diffusion model based text-to-image generation paradigm, enabling flexible generation of images with informative, novel semantic distributions via a concise text prompt. Furthermore, we fine-tune a diffusion policy via Group Relative Policy Optimization (GRPO), leveraging a sample-set dual reward paradigm: for individual samples, it enforces semantic alignment with input text prompts and intra-class feature diversity; for sample sets, it maximizes inter-sample semantic distribution diversity by solving a contextual multi-armed bandit problem. These design choices enable S$^2$-RL to distill large-scale semantic segmentation datasets into a compact set of generated samples that encapsulate diverse, informative semantic knowledge without the need of pixel-wise gradient unrolling. Extensive experiments on the ADE20K and COCO datasets demonstrate that S$^2$-RL achieves substantial and consistent improvements over state-of-the-art baselines, establishing a new benchmark for SSDD.",
+  "comment": "Accepted at NeurIPS 2026. Project Page: https://00why00.github.io/S2RL/",
+  "journal_ref": "",
+  "fetched_on": "2026-12-15",
+  "fetched_from": "arxiv-api"
  }
 }

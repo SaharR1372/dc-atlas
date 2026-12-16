@@ -57,6 +57,15 @@ export const familiesIn = (paradigmId: string) => A.families.filter((f) => f.par
 export const papersInFamily = (fid: string) => A.papers.filter((p) => p.families.includes(fid));
 export const papersInSetting = (sid: string) => A.papers.filter((p) => p.settings.includes(sid));
 export const paradigmsOf = (p: Paper) => [...new Set(p.families.map((f) => F.get(f)?.paradigm).filter(Boolean) as string[])];
+/**
+ * The paradigm rows a paper is shown in (sky map, explorer filter): the paradigms of its families,
+ * or the "understanding & trust" lens when it has no family. Not used by matrixCell, which has no lens row.
+ */
+export const LENS = "lens";
+export const rowsOf = (p: Paper) => {
+  const ps = paradigmsOf(p);
+  return ps.length ? ps : [LENS];
+};
 export const papersCiting = (pid: string) => A.papers.filter((p) => (p.builds_on ?? []).includes(pid));
 
 export function matrixCell(settingId: string, paradigmId: string): Paper[] {
@@ -68,6 +77,29 @@ export const label = (p?: Paper) => (p ? p.short ?? p.title : "");
 export const shortName = (p: Paper) =>
   p.short ? (p.short_disambiguation ? `${p.short} (${p.short_disambiguation})` : p.short) : p.title;
 export const year = (p: Paper) => p.date.slice(0, 4);
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** A date at the precision the data has: "2025", "March 2025" or "2025-03-14". */
+export const dateLabel = (d: string) => {
+  const [y, m, day] = d.split("-");
+  if (!m) return y;
+  if (!day) return `${MONTHS[Number(m) - 1] ?? m} ${y}`;
+  return d;
+};
+/** The title without a leading "SHORT:" when the short name already precedes it. */
+export const titleAfterShort = (p: Paper) => {
+  if (!p.short) return p.title;
+  const esc = p.short.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const rest = p.title.replace(new RegExp(`^${esc}\\s*:\\s*`), "");
+  return rest && rest !== p.title ? rest : p.title;
+};
+/** Cut text at a word boundary for meta descriptions. */
+export const truncate = (s: string, n = 155) => {
+  const t = s.replace(/\s+/g, " ").trim();
+  if (t.length <= n) return t;
+  const cut = t.slice(0, n - 1);
+  const sp = cut.lastIndexOf(" ");
+  return `${(sp > n * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,;:.–—-]+$/, "")}…`;
+};
 export const paperHref = (p: Paper | string) => `/papers/${typeof p === "string" ? p : p.id}`;
 export const primaryUrl = (p: Paper) => (p.arxiv ? `https://arxiv.org/abs/${p.arxiv}` : p.url ?? p.links?.openreview ?? null);
 export const authorsShort = (p: Paper) =>
@@ -83,6 +115,40 @@ export const KIND_LABEL: Record<string, string> = {
   method: "Method", "analysis-theory": "Analysis & theory", "evaluation-benchmark": "Evaluation & benchmark",
   trustworthy: "Trustworthy DD", application: "Application", survey: "Survey", baseline: "Selection baseline",
 };
+/** Readable names for design-choice facet values (schema/paper.schema.json `facets`). */
+export const FACET_VALUE_LABEL: Record<string, Record<string, string>> = {
+  parameterization: {
+    pixels: "Pixels", "downsampled-multiformation": "Down-sampled / multi-formation images",
+    "factorized-bases": "Factorized bases", "addressable-memory": "Addressable memory",
+    frequency: "Frequency coefficients", "sparse-dictionary": "Sparse dictionary codes", "neural-field": "Neural field",
+    gaussian: "Gaussians", "color-quantized": "Color-quantized images", "generative-latent": "Generative latents",
+    "generator-weights": "Generator weights", "embedding-features": "Embeddings / features",
+    "similarity-matrix": "Similarity matrix", "graph-structure": "Graph structure", other: "Other",
+  },
+  labels: {
+    hard: "Hard labels", learned: "Learned labels", "soft-static": "Soft labels, fixed",
+    "soft-relabel": "Soft labels, relabeled per crop", "similarity-matrix": "Similarity matrix",
+    none: "None", mixed: "Mixed",
+  },
+  prior: {
+    none: "None", "random-networks": "Randomly initialized networks", "trained-experts": "Trained expert networks",
+    "pretrained-classifier": "Pre-trained classifier", gan: "GAN", vae: "VAE", diffusion: "Diffusion model",
+    "text-to-image-diffusion": "Text-to-image diffusion model", autoregressive: "Autoregressive generator",
+    flow: "Flow-matching generator", "vision-language-model": "Vision–language model", llm: "Large language model",
+    "ntk-kernel": "NTK kernel",
+  },
+  regime: {
+    bilevel: "Bi-level", "single-level": "Single-level surrogate", decoupled: "Decoupled (frozen teacher)",
+    "training-free": "Training-free", "generator-fine-tuning": "Generator training / fine-tuning",
+    selection: "Selection of real data",
+  },
+  scale: {
+    "mnist-cifar": "MNIST / CIFAR", "tiny-imagenet": "Tiny ImageNet", "imagenet-subsets": "ImageNet subsets",
+    "imagenet-1k": "ImageNet-1K", "imagenet-21k": "ImageNet-21K", "flickr30k-coco": "Flickr30K / COCO",
+    "large-scale-other": "Other large-scale data",
+  },
+};
+export const facetValue = (k: string, v: string) => FACET_VALUE_LABEL[k]?.[v] ?? v;
 export const ROLE_LABEL: Record<string, string> = {
   precursor: "Before", origin: "Origin", evidence: "Evidence", improvement: "Improvement",
   scaling: "Scaling up", extension: "Extension", challenge: "Challenge",

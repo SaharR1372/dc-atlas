@@ -3,7 +3,7 @@ type: paper
 title: Fair Graph Distillation
 arxiv: null
 url: https://openreview.net/forum?id=xW0ayZxPWs
-date: '2023-01-01'
+date: '2023-12-10'
 venue:
   name: NeurIPS 2023
   status: conference
@@ -38,6 +38,6 @@ summary: >-
 abstract: null
 awesome_sections:
 - Applications / Fairness
-notes: ''
+notes: Date is the conference start (no preprint found); the earlier placeholder 01-01 was removed 2026-12-16.
 tier_reason: 'A notable trustworthiness step in graph condensation: per its abstract, shows GNNs trained on condensed
   graphs can be less fair than on the original and proposes fair graph distillation.'

@@ -9,17 +9,30 @@ core_bet: >-
   more useful training signal per byte.
 formulation: '\mathcal{S}=\bigl\{g_{\phi}(z_i)\bigr\}_{i=1}^{n},\qquad \text{bits}(\phi)+\sum_{i}\text{bits}(z_i)\;\le\;B'
 formulation_note: g is a decoder (identity, upsampling, a factorized combination, an inverse frequency transform, a neural field); it is used with any matching objective.
-since: 2022
+since: 2021
 status: active
 branches:
-  - id: factorization
-    name: Factorization and sharing
-    description: Bases combined by hallucinator networks, addressable memories, and hierarchical or shared features.
-    papers: [rtp-2022, haba-2022]
-  - id: compressed-domains
-    name: Compressed domains
-    description: Down-sampled multi-formation images, frequency coefficients, color palettes, sparse dictionaries, Gaussians, neural fields.
-    papers: [idc-2022, fred-2023, ddif-2025]
+- id: factorization
+  name: Factorization and sharing
+  description: Bases combined by hallucinator networks, addressable memories, and hierarchical or shared features.
+  papers:
+  - rtp-2022
+  - haba-2022
+- id: compressed-domains
+  name: Compressed domains
+  description: Down-sampled multi-formation images, frequency coefficients, color palettes, sparse dictionaries,
+    Gaussians, neural fields.
+  papers:
+  - idc-2022
+  - fred-2023
+  - ddif-2025
+- id: other-modalities
+  name: Modality-specific representations
+  description: Static and dynamic video memories, rotation-invariant point clouds, neural fields across modalities.
+  papers:
+  - video-sdd-2024
+  - dd3d-2025
+  - ddif-2025
 strengths:
   - Substantially more decoded samples per storage unit, with gains that combine with any objective.
 weaknesses:

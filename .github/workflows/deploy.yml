@@ -48,6 +48,9 @@ jobs:
           npm ci
           npm run build
 
+      - name: Check the built pages for words glued to links
+        run: python scripts/check_html_spaces.py site/dist
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist

@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Page not found" description="This page does not exist in the Dataset Condensation Atlas." noindex>
+  <p class="eyebrow">404</p>
+  <h1 style="font-size:2.2rem; margin:0 0 0.8rem;">Page not found</h1>
+  <p class="measure muted" style="margin:0 0 1.4rem;">
+    There is no page at this address. A paper may have been renamed, or it may be on the watchlist and not
+    shown yet (<a href="/about#admission">how papers are admitted</a>).
+  </p>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+    <a class="badge" href="/search">Search the atlas</a>
+    <a class="badge" href="/papers">Open the paper explorer</a>
+    <a class="badge" href="/">Home</a>
+  </div>
+</Base>

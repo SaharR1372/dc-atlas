@@ -17,14 +17,16 @@ weaknesses:
 competes_with: [diffusion-guided-synthesis]
 explanation: null
 arc:
-  - paper: path-guided-fm-2026
-    role: origin
-    note: >-
-      Presented as the first flow-matching framework for generative distillation: class-conditional
-      transport in a frozen VAE's latent space, with ODE-consistent guidance that lands trajectories on
-      assigned prototypes in few steps.
-  - paper: hieramp-2026
-    role: origin
-    note: >-
-      Uses a visual autoregressive model's coarse-to-fine scales, injecting class tokens at each scale to
-      amplify discriminative structure rather than optimizing global proximity.
+- paper: protovar-2026
+  role: improvement
+  note: Guides a visual autoregressive model with multi-scale class prototypes and filters generated samples, reported
+    up to 70× faster than diffusion-based distillation.
+- paper: path-guided-fm-2026
+  role: origin
+  note: 'Presented as the first flow-matching framework for generative distillation: class-conditional transport
+    in a frozen VAE''s latent space, with ODE-consistent guidance that lands trajectories on assigned prototypes
+    in few steps.'
+- paper: hieramp-2026
+  role: origin
+  note: Uses a visual autoregressive model's coarse-to-fine scales, injecting class tokens at each scale to amplify
+    discriminative structure rather than optimizing global proximity.

@@ -13,9 +13,7 @@ title: Where dataset condensation stands
 > condensation is younger and has a different bottleneck. It has not scaled past about a thousand image–text pairs,
 > and its papers do not share an evaluation protocol.
 
-This essay is the atlas's point of view, argued from papers read in full. Claims link to the papers they rest on.
-Numbers carry the protocol that produced them and are never ranked across protocols. Where a statement is
-judgment rather than a reported finding, it says so.
+Where a statement is judgment rather than a reported finding, it says so.
 
 ## 1. How to think about the field
 
@@ -78,6 +76,9 @@ accuracy is 84.8% (each paper's own table):
 | learned | [RCIG](/papers/rcig-2023) | 53.9 | 69.1 | 73.5 |
 | learned soft | [DATM](/papers/datm-2024) | 46.9 | 66.8 | 76.1 |
 | learned soft | [PAD](/papers/pad-2024) | 47.2 | 67.4 | 77.0 |
+
+RCIG reports its results with a wider evaluation ConvNet than the other rows; re-evaluated on the narrow ConvNet
+([RaT-BPTT](/papers/rat-bptt-2024)) it scores lower, so its row is not directly comparable.
 
 With hard labels, the strongest result belongs not to a surrogate but to [RaT-BPTT](/papers/rat-bptt-2024). It returns to
 the original bi-level objective and stabilizes it with randomly placed truncation windows, which suggests the faithful
@@ -180,8 +181,8 @@ RDED's own images score 42.0% with soft labels and 16.3% with one-hot labels ([N
 
 **Recipe.** SRe2L at ImageNet-1K, 10 IPC and ResNet-18 is reported as 21.3%, 31.1%, 41.9% and 43.1% by four
 papers. Unifying batch size and learning-rate schedule shrinks the published spread across eight methods from 27.3
-to 6.7 points ([RD³](/papers/rd3-2026)). Changing only the optimizer and loss moves the same images and labels from 1.9% to
-53.4% ([GIFT](/papers/gift-2025)).
+to 6.7 points ([RD³](/papers/rd3-2026)). Changing only the loss used with soft labels moves the same images and labels from 1.9% to
+53.4% (RDED, 10 IPC, SGD; [GIFT](/papers/gift-2025)).
 
 **Baselines.** Under each method's own recipe, several soft-label methods score *below* random real images
 ([DD-Ranking](/papers/dd-ranking-2025)). On ImageNet-1K with hard labels, a diversity-aware coreset beats all seven recent
@@ -299,8 +300,10 @@ The same ideas were carried to other data, and the transfers were informative.
   was overtaken by training-free copy-paste-and-filter ([OD3](/papers/od3-2026)).
 
 Across these settings, gradient and trajectory matching transferred cleanly, and the label and evaluation confounds
-reappeared independently in video, graphs and text. No generative-prior method yet exists for graphs, video, time
-series or detection.
+reappeared independently in video, graphs and text. No generative-prior method yet exists for graphs or time series.
+For video and dense prediction the first ones are recent ([UniDD](/papers/unidd-2025) for detection and segmentation,
+[GSDD](/papers/gsdd-2024) for super-resolution, [latent trajectory anchoring](/papers/adaptive-latent-trajectory-anchoring-2026)
+for action segmentation) and have so far been catalogued from their abstracts, not read in full.
 
 ## 5. Cross-cutting lessons
 
@@ -331,7 +334,7 @@ series or detection.
 - **Hard-label, compute-matched evaluation becomes standard, and reorders the leaderboard.** The tools exist
   ([DD-Ranking](/papers/dd-ranking-2025), [RD³](/papers/rd3-2026)); real-anchored methods and strong coresets are best placed.
 - **Condensation and selection become one design space:** a well-chosen real subset plus a small synthetic or refined
-  residual, as in [CIM](/papers/cim-2026), [NRR-DD](/papers/nrr-dd-2025) and pushforward quantization.
+  residual, as in [CIM](/papers/cim-2026), [NRR-DD](/papers/nrr-dd-2025) and [pushforward quantization](/papers/ddoq-2026).
 - **Generative condensation moves to set-level objectives** and starts pricing in the pre-training of its generators.
 - **Labels become explicit, compact and audited artifacts,** counted in the budget and checked for leakage.
 - **Multimodal condensation gets a shared benchmark before it gets a leaderboard,** and a decoupled or generative method
@@ -342,4 +345,4 @@ series or detection.
 The essay rests on full-text reading of the landmark, core and most-cited notable papers in every family and setting.
 Each paper was recorded in a structured digest (problem, mechanism, protocol, numbers, limitations) before this essay was written. Seven surveys and three 2025–2026 position
 papers and reports were also read. Papers whose full text could not be obtained (a few OpenReview-only 2026 papers) are
-not used as evidence. Corrections are welcome through the repository's issue tracker.
+not used as evidence; a paper read only at abstract level is cited only for its stated position or headline claim. Corrections are welcome through the repository's issue tracker.

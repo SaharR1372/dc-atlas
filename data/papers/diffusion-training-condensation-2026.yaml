@@ -54,9 +54,8 @@ abstract: 'Diffusion models have achieved remarkable performance on a wide range
   while preserving high generative quality. On ImageNet 256x256 with SiT-XL/2, D2C attains an FID of 4.3 in just
   40k steps using only 0.8% of the training images, corresponding to about 233x and 100x faster training than vanilla
   SiT-XL/2 and SiT-XL/2 + REPA, respectively.'
-notes: The learner trained on the condensed data is a diffusion generator, not a classifier; mapped to the self-supervised
-  setting (pretraining-style condensation) as the closest fit — no taxonomy setting currently covers condensation
-  for generative-model training.
+notes: The learner trained on the condensed data is a diffusion generator, not a classifier; placed in the generative-model-training
+  setting.
 facets:
   regime: selection
   labels: hard

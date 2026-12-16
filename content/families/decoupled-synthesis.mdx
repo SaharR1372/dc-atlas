@@ -63,7 +63,8 @@ Realism is therefore not cosmetic in this family. It decides whether the teacher
 ## The label bill
 
 The relabel stage has a cost that images-per-class does not count. Soft labels exceed the images by more than 30×
-([LPLD](/papers/lpld-2024)), up to roughly 30 GB at 50 IPC. The bill is compressible:
+on ImageNet-1K ([LPLD](/papers/lpld-2024)); [HALD](/papers/hald-2026) puts per-crop labels at 28.33 GB against
+750 MB of images. The bill is compressible:
 
 - Batching synthesis within classes raises diversity enough that labels can be pruned at random by 40× ([LPLD](/papers/lpld-2024)).
 - Static labels on real images plus a learned compensator cut label storage by up to 99% ([INFER](/papers/infer-2025)).

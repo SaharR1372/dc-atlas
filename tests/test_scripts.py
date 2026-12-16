@@ -85,3 +85,16 @@ def test_yaml_style_keeps_unchanged_keys_verbatim():
     assert "  scale: [a]\n" in out and "tier: core\n" in out  # changed keys re-emitted in house style
     import yaml
     assert yaml.safe_load(out) == new
+
+
+def test_html_spaces_flags_glued_inline_elements_only_in_prose():
+    c = load("check_html_spaces")
+    assert c.scan('<p>curated by<a href="/x">Name</a>, PhD</p>')
+    assert c.scan('<p>the <a href="/x">Awesome list</a>list</p>')
+    assert c.scan("<p>plain YAML in<code>data/</code>; more</p>")
+    assert not c.scan('<p>curated by <a href="/x">Name</a> and <strong>more</strong>.</p>')
+    assert not c.scan('<p>(<a href="/x">link</a>)</p>')
+    # Not prose: svg, script, style, pre, and the inside of code.
+    assert not c.scan('<svg><text>a<a href="#">b</a>c</text></svg><script>x="a<a>b"</script>')
+    assert not c.scan("<pre>x<code>y</code>z</pre><p>see <code>a<em>b</em>c</code> here</p>")
+    assert not c.scan('<p><a title="a.<a>b" href="/x">ok</a></p>')

@@ -13,17 +13,37 @@ formulation_note: θ* are checkpoints of experts trained on real data; N synthet
 since: 2022
 status: mature
 branches:
-  - id: accuracy
-    name: Accumulated error and difficulty alignment
-    description: Flatter or error-corrected trajectories, and matching early versus late expert segments according to the budget.
-    papers: [ftd-2023, datm-2024, selmatch-2024, pad-2024]
-  - id: memory
-    name: Memory and scale
-    description: Constant-memory gradient computation and other approximations that make the unroll affordable at ImageNet scale.
-    papers: [tesla-2023]
+- id: accuracy
+  name: Accumulated error and difficulty alignment
+  description: Flatter or error-corrected trajectories, and matching early versus late expert segments according
+    to the budget.
+  papers:
+  - ftd-2023
+  - datm-2024
+  - selmatch-2024
+  - pad-2024
+  - att-2024
+- id: memory
+  name: Memory and scale
+  description: Constant-memory gradient computation and other approximations that make the unroll affordable at
+    ImageNet scale.
+  papers:
+  - tesla-2023
+- id: other-settings
+  name: Other data types
+  description: Trajectory matching carried to vision–language, graphs, time series and self-supervised targets.
+  papers:
+  - mtt-vl-2024
+  - lors-2024
+  - repblend-2025
+  - ptm-st-2026
+  - hopa-2026
+  - sfgc-2023
+  - geom-2024
+  - mkdt-2025
 strengths:
-  - Among the strongest results on CIFAR- and Tiny-ImageNet-scale benchmarks, and the only family to reach full-data
-    accuracy (with learned soft labels, at large budgets).
+  - Among the strongest results on CIFAR- and Tiny-ImageNet-scale benchmarks, and the first family to report reaching
+    full-data accuracy (DATM, with learned soft labels, at large budgets).
   - Expert trajectories are computed once and shared across distillation runs.
 weaknesses:
   - Training and storing many expert trajectories is a large up-front cost.
@@ -34,36 +54,35 @@ weaknesses:
 competes_with: [gradient-matching, distribution-matching, kernel-closed-form, decoupled-synthesis]
 explanation: null
 arc:
-  - paper: mtt-2022
-    role: origin
-    note: >-
-      Trains a network for several steps on the distilled data and minimizes its distance to the
-      parameters that experts trained on real data reached, using expert trajectories precomputed
-      once and stored. Also extends distillation to higher-resolution images.
-  - paper: ftd-2023
-    role: improvement
-    note: >-
-      Attributes part of the gap between distillation and evaluation to accumulated trajectory error,
-      and regularizes the distillation toward flat trajectories.
-  - paper: tesla-2023
-    role: scaling
-    note: >-
-      Computes the unrolled gradient exactly with constant memory and adds a soft-label assignment for
-      datasets with many classes, reaching 50 images per class on ImageNet-1K on a single GPU.
-  - paper: datm-2024
-    role: improvement
-    note: >-
-      Early expert trajectories suit small synthetic sets and late ones suit large sets; aligning
-      trajectory difficulty with the set size keeps the method effective as the budget grows, and the
-      paper reports lossless distillation for the first time.
-  - paper: selmatch-2024
-    role: improvement
-    note: >-
-      Shows that trajectory-matching methods can fall below random selection as images per class grow,
-      because rare, hard features are not captured; initializes from selected real images and updates
-      only part of the set.
-  - paper: pad-2024
-    role: improvement
-    note: >-
-      Filters misaligned information: prunes the target data according to the compression ratio and
-      distills through deep layers only.
+- paper: mtt-2022
+  role: origin
+  note: Trains a network for several steps on the distilled data and minimizes its distance to the parameters that
+    experts trained on real data reached, using expert trajectories precomputed once and stored. Also extends distillation
+    to higher-resolution images.
+- paper: tesla-2023
+  role: scaling
+  note: Computes the unrolled gradient exactly with constant memory and adds a soft-label assignment for datasets
+    with many classes, reaching 50 images per class on ImageNet-1K on a single GPU.
+- paper: ftd-2023
+  role: improvement
+  note: Attributes part of the gap between distillation and evaluation to accumulated trajectory error, and regularizes
+    the distillation toward flat trajectories.
+- paper: mtt-vl-2024
+  role: extension
+  note: Matches image- and text-encoder expert trajectories jointly, originating vision–language dataset distillation.
+- paper: datm-2024
+  role: improvement
+  note: Early expert trajectories suit small synthetic sets and late ones suit large sets; aligning trajectory difficulty
+    with the set size keeps the method effective as the budget grows, and the paper reports lossless distillation
+    for the first time.
+- paper: selmatch-2024
+  role: improvement
+  note: Shows that trajectory-matching methods can fall below random selection as images per class grow, because
+    rare, hard features are not captured; initializes from selected real images and updates only part of the set.
+- paper: att-2024
+  role: improvement
+  note: Adapts the synthetic trajectory length automatically to counter accumulated mismatching (per its abstract).
+- paper: pad-2024
+  role: improvement
+  note: 'Filters misaligned information: prunes the target data according to the compression ratio and distills
+    through deep layers only.'

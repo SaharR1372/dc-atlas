@@ -9,7 +9,7 @@ core_bet: >-
   A model that can produce many informative samples is a more compact and more flexible store of a
   dataset than any fixed set of images.
 formulation: '\min_{\phi}\;\mathbb{E}_{z,\,y}\;\mathcal{L}_{\text{match}}\bigl(G_{\phi}(z,y),\,\mathcal{T}_y\bigr),\qquad \text{store }G_{\phi}\text{ instead of }\mathcal{S}'
-since: 2023
+since: 2019
 status: active
 strengths:
   - Any number of samples can be drawn, so one artifact serves many budgets and training lengths.
@@ -20,8 +20,15 @@ weaknesses:
 competes_with: [parameterization, generative-latent-optimization]
 explanation: null
 arc:
-  - paper: dim-2023
-    role: origin
-    note: >-
-      Stores the dataset in a generator trained so that a pool of models gives matching logits on real and
-      generated images; one generator then serves any distillation ratio and larger architectures.
+- paper: dim-2023
+  role: origin
+  note: Stores the dataset in a generator trained so that a pool of models gives matching logits on real and generated
+    images; one generator then serves any distillation ratio and larger architectures.
+- paper: d2m-2024
+  role: scaling
+  note: Distills into a pretrained generator by matching real and synthetic representations, so one generator serves
+    any ratio; reaches ImageNet-1K at 128×128.
+- paper: dilm-2024
+  role: extension
+  note: Distills a text dataset into a language model that generates readable examples, so the distilled data is
+    not tied to one model's embedding table.

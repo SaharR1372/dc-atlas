@@ -17,7 +17,7 @@ It inherits from two earlier generative ideas, each of which fixed one problem a
   generator manifold at all; generators trained on unrelated data, or even randomly initialized, keep most of it.
   But it still paid the full cost of a matching objective through the generator.
 - **Storing a generator** ([DiM](/papers/dim-2023), [D2M](/papers/d2m-2024)) made redeploying at a new budget nearly
-  free, but stayed at 128×128 and trained its generator on the target data.
+  free, but stayed at or below 128×128 and trained its generator on the target data.
 
 Diffusion sampling removed the scale ceiling. It gave up optimizing each sample for training utility, and much of
 the family's later history is about recovering that without paying for it.

@@ -2,9 +2,9 @@ id: graph-condensation-evaluation-is-misleading
 type: problem
 statement: Graph condensation needs full-graph training to produce a small graph, and its standard metrics hide the true cost.
 why: >-
-  The dominant gradient- and trajectory-matching graph methods train on the full graph to build the condensed
-  one, so the efficiency they report excludes the most expensive step. Node compression ratios ignore storage of
-  features and structure and the cost of condensation itself, and benchmark protocols vary. This mirrors the
+  The dominant gradient-matching approach trains on the full graph to build the condensed one, so the efficiency
+  it reports excludes the most expensive step. Node compression ratios do not reflect true resource savings or
+  the cost of condensation itself, and there has been no unified framework for comparing methods. This mirrors the
   evaluation reckoning in image condensation.
 status: open
 settings: [graph]
@@ -12,7 +12,7 @@ evidence:
   - paper: graph-condensation-reset-2026
     note: Argues gradient-matching condensation requires full-dataset training, generalizes poorly across GNN architectures, and relies on misleading metrics such as node compression ratio.
   - paper: gc4nc-2024
-    note: A 12-method benchmark that documents inconsistent evaluation practices across graph condensation papers.
+    note: A unified evaluation framework for graph condensation on node classification (performance, efficiency, privacy, denoising, NAS, transferability), built because no such framework existed to compare methods.
   - paper: gcond-2022
     note: The founding method imitates GNN training on the original graph via gradient matching, the design the position paper critiques.
 attacked_by: []

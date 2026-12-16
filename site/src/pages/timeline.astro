@@ -7,15 +7,16 @@ const shown = papers().filter((p) => p.tier !== "catalogued").sort((a, b) => a.d
 const years = [...new Set(shown.map((p) => p.date.slice(0, 4)))];
 const ERAS: Record<string, string> = {
   "2018": "The task is posed: distill a dataset by differentiating through training.",
-  "2021": "Surrogates arrive: gradient matching, kernel ridge regression, distribution matching.",
-  "2022": "Trajectory matching sets the accuracy bar; parameterizations and generative priors appear.",
-  "2023": "ImageNet-1K becomes reachable: constant-memory trajectories and decoupled recover-and-relabel.",
-  "2024": "Diffusion models enter; soft labels are recognized as a confound; image–text distillation begins.",
+  "2020": "Surrogates arrive: gradient matching and kernel ridge regression.",
+  "2021": "Augmentation and distribution matching make surrogates cheaper.",
+  "2022": "Trajectory matching sets the accuracy bar and is made constant-memory; parameterizations and generative priors appear.",
+  "2023": "ImageNet-1K becomes reachable with decoupled recover-and-relabel; image–text distillation and diffusion-based synthesis begin.",
+  "2024": "Soft labels are recognized as a confound; diffusion-based methods multiply.",
   "2025": "Generative and decoupled methods dominate large scale; multimodal methods multiply.",
   "2026": "Training-free generative guidance, VAR and flow priors, and joint multimodal modes.",
 };
 ---
-<Base title="Timeline" description="The history of dataset condensation, year by year, through its landmark and core papers.">
+<Base title="Timeline" description="The history of dataset condensation, year by year, through its landmark, core and notable papers.">
   <p class="eyebrow">History</p>
   <h1 style="font-size:2.2rem; margin:0 0 0.6rem;">Timeline</h1>
   <p class="measure muted" style="margin:0 0 2.2rem;">

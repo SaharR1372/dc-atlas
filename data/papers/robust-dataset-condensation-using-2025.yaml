@@ -4,12 +4,13 @@ title: Robust Dataset Condensation using Supervised Contrastive Learning
 short: RDC
 arxiv: null
 url: https://openaccess.thecvf.com/content/ICCV2025/html/Kim_Robust_Dataset_Condensation_using_Supervised_Contrastive_Learning_ICCV_2025_paper.html
-date: '2025-01-01'
+date: '2025-10-19'
 venue:
   name: ICCV 2025
   status: conference
 authors:
 - Nicole Hee-Yeon Kim
+- Hwanjun Song
 kind: trustworthy
 settings:
 - image-classification
@@ -37,7 +38,10 @@ summary: >-
 abstract: null
 awesome_sections:
 - Applications / Learning with Noisy Labels
-notes: 'Full author list not confirmed beyond the first author.'
+notes: 'Full author list not confirmed beyond the first author.
+
+  Authors corrected from the CVF open-access page metadata. Date is the conference start (no preprint found); the
+  earlier placeholder 01-01 was removed 2026-12-16.'
 facets:
   regime: single-level
 builds_on:

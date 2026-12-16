@@ -52,10 +52,9 @@ abstract: 'Dataset condensation aims to construct compact datasets from real dat
   training. Codes are available at https://github.com/2018cx/GADC.'
 awesome_sections:
 - Main / Generative Distillation / Diffusion
-notes: 'Reclassified from diffusion-guided-synthesis to coreset-selection: the method selects a real subset
-  (not diffusion-sampled synthetic data) to improve diffusion-model training. The downstream learner is
-  a generative model, not a classifier -- no setting in docs/taxonomy.md fits exactly; kept as image-classification
-  with an applications tag. Flagged as a taxonomy gap.'
+notes: 'Reclassified from diffusion-guided-synthesis to coreset-selection: the method selects a real subset (not
+  diffusion-sampled synthetic data) to improve diffusion-model training. Placed in the generative-model-training
+  setting.'
 builds_on:
 - diffusion-training-condensation-2026
 facets:

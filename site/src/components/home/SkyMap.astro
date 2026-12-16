@@ -3,8 +3,9 @@
 //
 // Every admitted paper is a star. x is its date: 2009–2017 share the first tenth of the axis,
 // 2018–2021 the next fifth, 2022 to half a year past the newest paper the rest. y is its row: one row per entry of
-// data/paradigms.yaml, in order. A paper's rows are the paradigms of its families; a paper with
-// no family sits in the "understanding & trust" (lens) row; a paper in several paradigms has a
+// data/paradigms.yaml, in order. A paper's rows are rowsOf() in lib/atlas.ts (also used by the
+// paper explorer's paradigm filter): the paradigms of its families, or the "understanding & trust"
+// (lens) row when it has no family; a paper in several paradigms has a
 // star in each row, joined by a faint tie. Star size is the atlas tier; colour is the row.
 //
 // Threads: each family's `arc`, in date order. Arcs are short for some families today, so when a
@@ -18,7 +19,7 @@
 //
 // Built from atlas.json at build time, so a newly admitted paper is a new star on the next deploy.
 import {
-  papers as allPapers, paradigms, families, settings, paradigmsOf, papersInFamily, label, shortName,
+  papers as allPapers, paradigms, families, settings, rowsOf, papersInFamily, label, shortName,
   TIER_ORDER, BASE,
 } from "../../lib/atlas";
 import "../../styles/sky.css";
@@ -36,16 +37,8 @@ const ROWS = pds.map((p) => ({
 const rowOf = (id: string) => ROWS.findIndex((r) => r.id === id);
 const LENS = Math.max(0, rowOf("lens"));
 
-// Setting chips. Each chip is one or more setting ids; "all" clears the filter.
-const CHIPS = [
-  { id: "image-classification", name: "Images" },
-  { id: "vision-language", name: "Image–text" },
-  { id: "audio-visual-omni", name: "Audio–visual" },
-  { id: "video", name: "Video" },
-  { id: "graph", name: "Graphs" },
-  { id: "text", name: "Text" },
-  { id: "time-series", name: "Time series" },
-].filter((c) => settings().some((s) => s.id === c.id));
+// Setting chips: one per setting, in the settings' order, named by each setting's short name.
+const CHIPS = settings().slice().sort((a, b) => a.order - b.order).map((s) => ({ id: s.id, name: s.short ?? s.name }));
 
 const papers = allPapers().slice().sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 const index = new Map(papers.map((p, i) => [p.id, i]));
@@ -83,7 +76,7 @@ for (const f of families()) for (const p of papersInFamily(f.id)) famNames.set(p
 
 const settingIdx = new Map(CHIPS.map((c, i) => [c.id, i]));
 const PAPERS = papers.map((p) => {
-  const rows = [...new Set(paradigmsOf(p).map(rowOf).filter((r) => r >= 0))];
+  const rows = [...new Set(rowsOf(p).map(rowOf).filter((r) => r >= 0))];
   const rs = rows.length ? rows : [LENS];
   const name = p.short ?? p.title;
   const tag = name.length > 18 ? `${name.slice(0, 16).trimEnd()}…` : name;

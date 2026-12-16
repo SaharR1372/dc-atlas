@@ -15,12 +15,24 @@ formulation_note: >-
 since: 2009
 status: mature
 branches:
-  - id: geometric
-    name: Geometric criteria
-    description: Herding (mean matching) and k-center (covering radius) in a feature space.
-  - id: training-dynamics
-    name: Training-dynamics criteria
-    description: Forgetting events, early-training error or gradient norms, and similar difficulty scores.
+- id: geometric
+  name: Geometric criteria
+  description: Herding (mean matching) and k-center (covering radius) in a feature space.
+  papers:
+  - herding-2009
+  - kcenter-coreset-2018
+- id: training-dynamics
+  name: Training-dynamics criteria
+  description: Forgetting events, early-training error or gradient norms, and similar difficulty scores.
+  papers:
+  - forgetting-2019
+  - data-diet-2021
+- id: generative-training
+  name: Selection for generative-model training
+  description: Choose compact subsets of real data to train diffusion or flow models.
+  papers:
+  - diffusion-training-condensation-2026
+  - gadc-2026
 strengths:
   - Produces real, interpretable samples that any architecture can train on.
   - Cheap, and needs no optimization over pixels.

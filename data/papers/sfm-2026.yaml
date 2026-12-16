@@ -1,0 +1,109 @@
+id: sfm-2026
+type: paper
+title: Efficient Dataset Distillation for Pre-Trained Self-Supervised Models via Statistical Flow Matching
+short: SFM
+arxiv: '2602.05391'
+url: null
+date: '2026-02-05'
+venue:
+  name: NeurIPS 2026
+  status: conference
+authors:
+- Qianxin Xia
+- Jiawei Du
+- Yuhan Zhang
+- Xin Zhang
+- Xuewan He
+- Wenbo Jiang
+- Jielei Wang
+- Tao Luo
+- Guoming Lu
+kind: method
+settings:
+- self-supervised
+families:
+- distribution-matching
+facets:
+  labels: hard
+  regime: single-level
+  prior:
+  - pretrained-classifier
+  scale:
+  - imagenet-1k
+tier: notable
+tier_reason: Replacing repeated real-batch gradient matching with a fixed global class-center statistic is a specific
+  advance over LGM. The text shows it with higher accuracy at one augmentation and lower distillation time at matched
+  augmentation counts (Table 13).
+links:
+  code: https://github.com/einsteinxia/SFM
+  project: null
+  pdf: https://arxiv.org/pdf/2602.05391
+status:
+  verified: true
+  verified_on: '2026-12-16'
+  source: arxiv-api
+  depth: full-text
+summary: SFM synthesizes one image per class (with extended runs at 2, 5 and 10 images per class) for linear probes
+  on frozen self-supervised backbones such as CLIP, DINO-v2, EVA-02 and MoCo-v3. It shows that the expected linear-head
+  gradient in Linear Gradient Matching is a scaled difference between non-target and target class feature means,
+  called flow. It then replaces batch matching with a cosine loss against a class-center flow computed once on the
+  full data. With one augmentation and hard-label linear probes, it reports 67.1% on ImageNet-1k at 1 image per
+  class with CLIP (same backbone for distillation and evaluation), against 55.5% for LGM at one augmentation. On
+  ImageNet-100 at 1 image per class with EVA-02 as the distillation model, it reports 16 GB and 18 min with one
+  augmentation against 165 GB and 80 min for LGM with ten.
+abstract: Dataset distillation seeks to synthesize a compact surrogate dataset that enables performance comparable
+  to training on the original dataset for downstream tasks. For the scenario where pre-trained self-supervised models
+  serve as priors, traditional Linear Gradient Matching optimizes synthetic images by encouraging them to mimic
+  the gradient updates induced by real images on the linear probe. However, this batch-level formulation requires
+  loading thousands of real images and applying multiple differentiable augmentations to synthetic images at each
+  distillation step, leading to substantial computational and memory overheads. In this paper, we revisit the linear
+  gradient and theoretically derive that it is essentially a local relative distribution directed from target class
+  centers toward non-target class centers, which we term flow. This property causes suboptimality and instability,
+  often necessitating expensive multiple augmentations to compensate. To address this, we introduce Statistical
+  Flow Matching, an optimal, stable, and efficient supervised learning framework that optimizes synthetic images
+  by aligning global statistical flows in the original data. Our approach loads raw statistics only once and performs
+  a single augmentation pass on the synthetic data, achieving performance comparable to or better than the state-of-the-art
+  method with 10x less GPU memory usage and 4x faster distillation time. Moreover, increasing the number of augmentations
+  for our method yields further performance gains while incurring lower additional cost. Our code is publicly available
+  at https://github.com/einsteinxia/SFM.
+explained:
+  before: By the authors' account, Linear Gradient Matching (LGM) was the first method to bring pre-trained model
+    priors into dataset distillation. It matches the gradients that real and synthetic batches induce on a randomly
+    initialized linear head over a frozen backbone. It relies on large real batches and, to compensate for local
+    matching, on multiple differentiable augmentations of the synthetic images per step, at a high cost in memory
+    and time.
+  problem: Batch-level matching is suboptimal and unstable, because the class centers inside a batch represent the
+    full data poorly. It is also costly in GPU memory and time. LGM reports poor results in some configurations
+    on fine-grained data, for example 15.0% on Stanford Dogs and 16.4% on CUB-200 in this paper's runs of LGM (1
+    image per class, one augmentation, hard-label linear probe, CLIP for distillation and evaluation), below real-image
+    baselines.
+  idea: Averaged over random linear heads, the linear gradient reduces, up to a factor (C-1)/C^2, to the difference
+    between non-target and target class feature means, which the paper calls flow. Instead of estimating this flow
+    from batches at every step, compute the global class-center flow of the real data once and make the synthetic
+    images reproduce it.
+  method: The backbone is frozen. Class-wise feature centers from the full real data build a constant statistical
+    flow. The synthetic images are stored as pyramid representations, following LGM, and optimized with a cosine
+    distance between their own flow and the statistical flow. By default one differentiable augmentation is used,
+    and the multi-augmentation runs use 5 (CUB-200), 8 (Stanford Dogs) or 10 (ImageNet-100). The paper also proposes
+    an optional Classifier Inheritance step used only at evaluation. A linear projector aligns the evaluation model's
+    features with the distillation model's features, and a classifier trained on the full data is reused.
+  evidence: 'All numbers are 1 image per class with hard-label linear probes, using the same backbone for distillation
+    and evaluation, unless stated. On ImageNet-1k with CLIP, SFM with one augmentation reaches 67.1%, against 55.5%
+    for LGM with one augmentation and 63.0% for LGM with three augmentations, which is cited from the original LGM
+    paper. On CUB-200 with EVA-02, SFM with one augmentation reaches 72.5% against 51.5% for LGM. On ImageNet-100
+    at 1 image per class with EVA-02 as the distillation model, SFM with one augmentation uses 16 GB and 18 min,
+    while LGM with ten augmentations uses about 165 GB and 80 min. At matched augmentation counts the gap is smaller:
+    at one augmentation, 16.3 versus 16.6 GB and 18 versus 21 min. On ImageNet-100 with DINO-v2 distillation and
+    EVA-02 evaluation, SFM reaches 86.2%, 86.5%, 87.5% and 88.4% at 1, 2, 5 and 10 images per class. LGM reaches
+    82.4%, 84.9%, 85.5% and 85.5%, so it plateaus at 5 and 10 images per class. Classifier Inheritance raises accuracy
+    when added to SFM, LGM and MGD3.'
+  limitations: Memory still grows with the number of augmentations because all classes are processed at once. Optimizing
+    1000 images on ImageNet-1k remains memory-heavy. The CLIP and MoCo-v3 pair generalizes poorly. The paper uses
+    an earlier LGM version with a Gaussian noise mean of 0.5. Changing the mean to 0 improves performance in its
+    Table 7, so the LGM comparison may understate LGM. Using only the target-class term beats SFM on the 10-class
+    ImageFruits.
+builds_on:
+- linear-gradient-matching-2025
+venue_checked_on: '2026-12-16'
+notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
+  (Codex CLI), approved by Claude opus. Held by the reviewers, then resolved by hand.'

@@ -17,14 +17,40 @@ formulation_note: >-
 since: 2023
 status: ascendant
 branches:
-  - id: inversion
-    name: Inversion from teacher statistics
-    description: Synthesize images by matching batch-norm statistics and class logits of one or several pretrained backbones, with curricula and diversity terms.
-    papers: [sre2l-2023, cda-2024, g-vbsm-2024, edc-2024, dwa-2024, delt-2025, fadrm-2025]
-  - id: realistic-selection
-    name: Realistic patch selection
-    description: Score and select the most representative real crops with the teacher and stitch them into synthetic images, trading optimization for realism and speed.
-    papers: [rded-2024]
+- id: inversion
+  name: Inversion from teacher statistics
+  description: Synthesize images by matching batch-norm statistics and class logits of one or several pretrained
+    backbones, with curricula and diversity terms.
+  papers:
+  - sre2l-2023
+  - cda-2024
+  - g-vbsm-2024
+  - edc-2024
+  - dwa-2024
+  - delt-2025
+  - fadrm-2025
+  - cv-dd-2025
+  - prism-2026
+- id: realistic-selection
+  name: Realistic patch selection
+  description: Score and select the most representative real crops with the teacher and stitch them into synthetic
+    images, trading optimization for realism and speed.
+  papers:
+  - rded-2024
+- id: real-anchored
+  name: Real-image-anchored optimization
+  description: Start from or anchor on real images and optimize only part of them or a feature gap, without batch-norm
+    inversion.
+  papers:
+  - nrr-dd-2025
+  - cim-2026
+  - fadrm-2025
+- id: dense-prediction
+  name: Detection
+  description: Decoupled synthesis for object detection datasets.
+  papers:
+  - dcod-2024
+  - od3-2026
 strengths:
   - Made ImageNet-1K and ImageNet-21K condensation practical; synthesis cost does not depend on a student network.
   - Distilled sets transfer across student architectures, helped by the teacher's soft labels.
@@ -35,46 +61,43 @@ weaknesses:
 competes_with: [trajectory-matching, diffusion-guided-synthesis, distribution-matching]
 explanation: null
 arc:
-  - paper: sre2l-2023
-    role: origin
-    note: >-
-      Squeeze, recover, relabel: decouples model training from synthetic-data optimization, so
-      resolution and evaluation architecture are free. Reports 60.8% on ImageNet-1K at 50 images per
-      class, with synthesis about 52 times faster than trajectory matching on ConvNet-4.
-  - paper: cda-2024
-    role: improvement
-    note: >-
-      Observes that the first recovery iterations fix each image's outline, and schedules augmentation
-      from global to local. Reports 63.2% on ImageNet-1K at 50 IPC and the first distillation of
-      ImageNet-21K at 224×224.
-  - paper: g-vbsm-2024
-    role: improvement
-    note: >-
-      Replaces one backbone, one layer set and one statistic with matching across several of each, and
-      reports strong results on small and large datasets with the same method.
-  - paper: rded-2024
-    role: extension
-    note: >-
-      Names realism, diversity and efficiency as the requirements at scale and builds synthetic images
-      from selected real content instead of inversion: ImageNet-1K at 10 IPC in 7 minutes on one
-      RTX 4090, reported at 42% top-1 with ResNet-18.
-  - paper: edc-2024
-    role: improvement
-    note: >-
-      Maps the design space (soft category-aware matching, learning-rate schedule and other choices) and
-      reports 48.6% on ImageNet-1K with ResNet-18 at 10 IPC.
-  - paper: dwa-2024
-    role: improvement
-    note: >-
-      Analyzes diversity among independently synthesized batches and perturbs teacher weights in directed
-      ways so that each batch reflects a different large subset of the data.
-  - paper: delt-2025
-    role: improvement
-    note: >-
-      Splits each class's budget into subtasks optimized for different numbers of iterations, breaking the
-      uniformity that shared global supervision imposes on all images of a class.
-  - paper: fadrm-2025
-    role: improvement
-    note: >-
-      Adds data-level residual connections that keep local information from real images during pixel
-      optimization, and reports halving training time and peak GPU memory.
+- paper: sre2l-2023
+  role: origin
+  note: 'Squeeze, recover, relabel: decouples model training from synthetic-data optimization, so resolution and
+    evaluation architecture are free. Reports 46.8% on ImageNet-1K at 50 images per class with a ResNet-18 student
+    and 60.8% with ResNet-101 (teacher soft labels), with synthesis about 52 times faster than trajectory matching
+    on ConvNet-4.'
+- paper: g-vbsm-2024
+  role: improvement
+  note: Replaces one backbone, one layer set and one statistic with matching across several of each, and reports
+    strong results on small and large datasets with the same method.
+- paper: cda-2024
+  role: improvement
+  note: Observes that the first recovery iterations fix each image's outline, and schedules augmentation from global
+    to local. Reports 53.5% on ImageNet-1K at 50 IPC with ResNet-18 (63.2% with its best evaluation architecture)
+    and the first distillation of ImageNet-21K at 224×224.
+- paper: rded-2024
+  role: extension
+  note: 'Names realism, diversity and efficiency as the requirements at scale and builds synthetic images from selected
+    real content instead of inversion: ImageNet-1K at 10 IPC in 7 minutes on one RTX 4090, reported at 42% top-1
+    with ResNet-18.'
+- paper: edc-2024
+  role: improvement
+  note: Maps the design space (soft category-aware matching, learning-rate schedule and other choices) and reports
+    48.6% on ImageNet-1K with ResNet-18 at 10 IPC.
+- paper: dwa-2024
+  role: improvement
+  note: Analyzes diversity among independently synthesized batches and perturbs teacher weights in directed ways
+    so that each batch reflects a different large subset of the data.
+- paper: delt-2025
+  role: improvement
+  note: Splits each class's budget into subtasks optimized for different numbers of iterations, breaking the uniformity
+    that shared global supervision imposes on all images of a class.
+- paper: fadrm-2025
+  role: improvement
+  note: Adds data-level residual connections that keep local information from real images during pixel optimization,
+    and reports halving training time and peak GPU memory.
+- paper: cim-2026
+  role: challenge
+  note: Its no-relabeling ablation shows inversion methods collapse without the teacher's labels (SRe2L 1.1%, G-VBSM
+    0.8% at ImageNet-1K, 10 IPC), and argues that relabeling is valid only for images close to the real distribution.
