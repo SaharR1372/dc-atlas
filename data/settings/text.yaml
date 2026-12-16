@@ -1,0 +1,23 @@
+id: text
+type: setting
+name: Text and language models
+short: Text
+group: other-modalities
+order: 6
+one_line: >-
+  Condense text datasets for classifiers or language-model fine-tuning, where the discreteness of
+  tokens breaks the gradient-based synthesis that works for pixels.
+sample: A token sequence, a sequence of embeddings, or soft token distributions.
+evaluation: Fine-tune a text classifier or language model on the synthetic set and evaluate on the real test set.
+budget_unit: examples per class
+benchmarks: [SST-2, AG News, other GLUE-style classification tasks, instruction / fine-tuning corpora]
+what_is_different:
+  - >-
+    Tokens are discrete, so methods either distill in embedding space (efficient but not human
+    readable), attach distilled attention labels, or distill into a generator language model that
+    emits readable text.
+  - In the LLM era, condensation meets synthetic-data generation for fine-tuning.
+pitfalls:
+  - Embedding-space synthetic sets only work with the embedding table they were distilled for.
+key_papers: [sldd-2021, dilm-2024, grad-mm-2025]
+explanation: null

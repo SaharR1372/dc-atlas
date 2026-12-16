@@ -1,0 +1,60 @@
+id: bacon-2024
+type: paper
+title: 'BACON: Bayesian Optimal Condensation Framework for Dataset Distillation'
+short: BACON
+arxiv: '2406.01112'
+url: null
+date: '2024-06-03'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Zheng Zhou
+- Hongbo Zhao
+- Guangliang Cheng
+- Xiangtai Li
+- Shuchang Lyu
+- Wenquan Feng
+- Qi Zhao
+kind: method
+settings:
+- image-classification
+families:
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/zhouzhengqd/BACON
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Casts dataset distillation as minimizing an expected risk functional over the joint data distribution under
+  a Bayesian framework and derives a numerically tractable lower bound as an approximate solution, reporting a 3.46-point
+  accuracy gain over IDM at IPC-10 on CIFAR-10 and 3.10 points on Tiny-ImageNet when combined with existing methods.
+abstract: Dataset Distillation (DD) aims to distill knowledge from extensive datasets into more compact ones while
+  preserving performance on the test set, thereby reducing storage costs and training expenses. However, existing
+  methods often suffer from computational intensity, particularly exhibiting suboptimal performance with large dataset
+  sizes due to the lack of a robust theoretical framework for analyzing the DD problem. To address these challenges,
+  we propose the BAyesian optimal CONdensation framework (BACON), which is the first work to introduce the Bayesian
+  theoretical framework to the literature of DD. This framework provides theoretical support for enhancing the performance
+  of DD. Furthermore, BACON formulates the DD problem as the minimization of the expected risk function in joint
+  probability distributions using the Bayesian framework. Additionally, by analyzing the expected risk function
+  for optimal condensation, we derive a numerically feasible lower bound based on specific assumptions, providing
+  an approximate solution for BACON. We validate BACON across several datasets, demonstrating its superior performance
+  compared to existing state-of-the-art methods. For instance, under the IPC-10 setting, BACON achieves a 3.46%
+  accuracy gain over the IDM method on the CIFAR-10 dataset and a 3.10% gain on the TinyImageNet dataset. Our extensive
+  experiments confirm the effectiveness of BACON and its seamless integration with existing methods, thereby enhancing
+  their performance for the DD task. Code and distilled datasets are available at BACON.
+awesome_sections:
+- Main / Better Optimization
+builds_on:
+- idm-2023
+affiliations:
+- Beihang University
+- Nanyang Technological University
+- University of Liverpool
+venue_checked_on: '2026-12-15'
+facets:
+  scale: [mnist-cifar, tiny-imagenet]

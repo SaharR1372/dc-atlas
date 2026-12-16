@@ -1,0 +1,51 @@
+id: condensing-action-segmentation-datasets-2025
+type: paper
+title: Condensing Action Segmentation Datasets via Generative Network Inversion
+arxiv: '2503.14112'
+url: null
+date: '2025-03-18'
+venue:
+  name: CVPR 2025
+  status: conference
+authors:
+- Guodong Ding
+- Rongyu Chen
+- Angela Yao
+kind: method
+settings:
+- video
+families:
+- coreset-selection
+facets:
+  parameterization: [generative-latent]
+  prior: [vae]
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Condenses procedural video datasets for temporal action segmentation into compact latent codes
+  using a generative prior learned from the dataset and network inversion, reducing storage across both
+  the temporal and channel dimensions, plus a diversity-driven sampling step that selects representative
+  action sequences to cut video-wise redundancy; on the Breakfast dataset it reports over 500x storage
+  reduction while retaining 83% of full-dataset segmentation performance, and improves downstream incremental-learning
+  performance.
+abstract: This work presents the first condensation approach for procedural video datasets used in temporal
+  action segmentation. We propose a condensation framework that leverages generative prior learned from
+  the dataset and network inversion to condense data into compact latent codes with significant storage
+  reduced across temporal and channel aspects. Orthogonally, we propose sampling diverse and representative
+  action sequences to minimize video-wise redundancy. Our evaluation on standard benchmarks demonstrates
+  consistent effectiveness in condensing TAS datasets and achieving competitive performances. Specifically,
+  on the Breakfast dataset, our approach reduces storage by over 500$\times$ while retaining 83% of the
+  performance compared to training with the full dataset. Furthermore, when applied to a downstream incremental
+  learning task, it yields superior performance compared to the state-of-the-art.
+awesome_sections:
+- Applications / Video
+notes: ''
+affiliations:
+- National University of Singapore
+venue_checked_on: '2026-12-15'

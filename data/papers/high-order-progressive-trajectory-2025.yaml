@@ -1,0 +1,56 @@
+id: high-order-progressive-trajectory-2025
+type: paper
+title: High-Order Progressive Trajectory Matching for Medical Image Dataset Distillation
+short: HoP-TM
+arxiv: '2509.24177'
+url: null
+date: '2025-09-29'
+venue:
+  name: MICCAI 2025
+  status: conference
+authors:
+- Le Dong
+- Jinghao Bian
+- Jingyang Hou
+- Jingliang Hu
+- Yilei Shi
+- Weisheng Dong
+- Xiao Xiang Zhu
+- Lichao Mou
+kind: application
+settings:
+- image-classification
+families:
+- trajectory-matching
+applications:
+- medical
+tier: catalogued
+links:
+  code: https://github.com/Bian-jh/HoP-TM
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Extends trajectory matching for medical image distillation by matching a shape-wise potential
+  that captures the geometry of intermediate points along expert parameter trajectories, not just terminal
+  states, and by an easy-to-complex strategy that progressively matches parameters in order of complexity.
+  Reports improved distillation performance on medical image classification while preserving privacy and
+  keeping accuracy comparable to training on the original datasets.
+abstract: Medical image analysis faces significant challenges in data sharing due to privacy regulations
+  and complex institutional protocols. Dataset distillation offers a solution to address these challenges
+  by synthesizing compact datasets that capture essential information from real, large medical datasets.
+  Trajectory matching has emerged as a promising methodology for dataset distillation; however, existing
+  methods primarily focus on terminal states, overlooking crucial information in intermediate optimization
+  states. We address this limitation by proposing a shape-wise potential that captures the geometric structure
+  of parameter trajectories, and an easy-to-complex matching strategy that progressively addresses parameters
+  based on their complexity. Experiments on medical image classification tasks demonstrate that our method
+  improves distillation performance while preserving privacy and maintaining model accuracy comparable
+  to training on the original datasets. Our code is available at https://github.com/Bian-jh/HoP-TM.
+awesome_sections:
+- Applications / Medical
+notes: ''
+facets:
+  regime: single-level
+  prior: [trained-experts]

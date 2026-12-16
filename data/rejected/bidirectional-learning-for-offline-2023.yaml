@@ -1,0 +1,56 @@
+id: bidirectional-learning-for-offline-2023
+type: paper
+title: Bidirectional Learning for Offline Model-based Biological Sequence Design
+short: BIB
+arxiv: '2301.02931'
+url: null
+date: '2023-01-07'
+venue:
+  name: ICML 2023
+  status: conference
+authors: [Can Chen, Yingxue Zhang, Xue Liu, Mark Coates]
+kind: application
+settings: [other-data]
+families: [kernel-closed-form]
+facets:
+  regime: single-level
+  prior: [llm]
+applications: [black-box-optimization]
+tier: catalogued
+links:
+  code: https://github.com/GGchen1997/BIB-ICML2023-Submission
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Extends the bidirectional (forward/backward) offline model-based optimization idea to biological sequence
+  design by replacing the NTK proxy with a linearized pretrained language model, giving a closed-form loss
+  that keeps the biophysical information the NTK could not represent. A bi-level auxiliary model learns how
+  to weight the forward and backward mappings, and a derived learning-rate-adaptation module is reported to
+  improve DNA/protein sequence design over the NTK-only predecessor.
+abstract: >-
+  Offline model-based optimization aims to maximize a black-box objective function with a static dataset of
+  designs and their scores. In this paper, we focus on biological sequence design to maximize some sequence
+  score. A recent approach employs bidirectional learning, combining a forward mapping for exploitation and
+  a backward mapping for constraint, and it relies on the neural tangent kernel (NTK) of an infinitely wide
+  network to build a proxy model. Though effective, the NTK cannot learn features because of its parametrization,
+  and its use prevents the incorporation of powerful pre-trained Language Models (LMs) that can capture the
+  rich biophysical information in millions of biological sequences. We adopt an alternative proxy model, adding
+  a linear head to a pre-trained LM, and propose a linearization scheme. This yields a closed-form loss and
+  also takes into account the biophysical information in the pre-trained LM. In addition, the forward mapping
+  and the backward mapping play different roles and thus deserve different weights during sequence optimization.
+  To achieve this, we train an auxiliary model and leverage its weak supervision signal via a bi-level optimization
+  framework to effectively learn how to balance the two mappings. Further, by extending the framework, we develop
+  the first learning rate adaptation module \textit{Adaptive}-$\eta$, which is compatible with all gradient-based
+  algorithms for offline model-based optimization. Experimental results on DNA/protein sequence design tasks
+  verify the effectiveness of our algorithm. Our code is available~\href{https://anonymous.4open.science/r/BIB-ICLR2023-Submission/README.md}{here.}
+awesome_sections: [Applications / Blackbox Optimization]
+builds_on: [bidirectional-learning-for-offline-2022]
+notes: >-
+  Rejected 2026-12-15 (placement audit): offline model-based optimization of biological sequences, not dataset
+  condensation.
+affiliations: [McGill University, Mila - Quebec Artificial Intelligence Institute]
+venue_checked_on: '2026-12-15'

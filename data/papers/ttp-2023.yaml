@@ -1,0 +1,41 @@
+id: ttp-2023
+type: paper
+title: Few-Shot Dataset Distillation via Translative Pre-Training
+short: Translative pre-training
+arxiv: null
+url: https://openaccess.thecvf.com/content/ICCV2023/html/Liu_Few-Shot_Dataset_Distillation_via_Translative_Pre-Training_ICCV_2023_paper.html
+date: 2023-01
+venue:
+  name: ICCV 2023
+  status: conference
+authors:
+- Songhua Liu
+- Xinchao Wang
+kind: method
+settings:
+- image-classification
+families:
+- parameterization
+- optimization-recipes
+facets:
+  parameterization:
+  - other
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: cvf
+  depth: abstract
+summary: Learns a 'distillation space' via a translator network, pretrained on large datasets with image-to-image
+  translation, that maps synthetic images optimized cheaply in an arbitrary fixed network's space into
+  the space of the target few-shot distillation network, needing only a few adaptation steps per new target
+  dataset; reports about 15x faster distillation with performance comparable to iterative bi-level baselines,
+  and satisfactory generalization across datasets, budgets and class counts.
+abstract: null
+awesome_sections:
+- Main / Distilled Dataset Parametrization
+builds_on:
+- frepo-2022

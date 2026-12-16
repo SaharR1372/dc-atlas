@@ -1,0 +1,51 @@
+id: a-survey-on-graph-2024
+type: paper
+title: A Survey on Graph Condensation
+arxiv: '2402.02000'
+url: null
+date: '2024-02-03'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Hongjia Xu
+- Liangliang Zhang
+- Yao Ma
+- Sheng Zhou
+- Zhuonan Zheng
+- Bu Jiajun
+kind: survey
+settings:
+- graph
+families: []
+tier: catalogued
+links:
+  code: https://github.com/Frostland12138/Awesome-Graph-Condensation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Surveys graph condensation, giving a formal problem definition and a taxonomy that splits methods
+  by optimization objective into three types and by output into graph-modifying versus fully synthetic
+  approaches, and reviews the datasets and evaluation metrics used in the field.
+abstract: Analytics on large-scale graphs have posed significant challenges to computational efficiency
+  and resource requirements. Recently, Graph condensation (GC) has emerged as a solution to address challenges
+  arising from the escalating volume of graph data. The motivation of GC is to reduce the scale of large
+  graphs to smaller ones while preserving essential information for downstream tasks. For a better understanding
+  of GC and to distinguish it from other related topics, we present a formal definition of GC and establish
+  a taxonomy that systematically categorizes existing methods into three types based on its objective,
+  and classify the formulations to generate the condensed graphs into two categories as modifying the
+  original graphs or synthetic completely new ones. Moreover, our survey includes a comprehensive analysis
+  of datasets and evaluation metrics in this field. Finally, we conclude by addressing challenges and
+  limitations, outlining future directions, and offering concise guidelines to inspire future research
+  in this field.
+awesome_sections:
+- Applications / Graph Neural Network / Survey
+notes: ''
+venue_checked_on: '2026-12-15'
+studies:
+- gradient-matching
+- distribution-matching
+- trajectory-matching

@@ -1,0 +1,60 @@
+id: towards-realistic-remote-sensing-2026
+type: paper
+title: Towards Realistic Remote Sensing Dataset Distillation with Discriminative Prototype-guided Diffusion
+short: DPD
+arxiv: '2601.15829'
+url: null
+date: '2026-01-22'
+venue:
+  name: arXiv 2026
+  status: preprint
+authors:
+- Yonghao Xu
+- Pedram Ghamisi
+- Qihao Weng
+kind: application
+settings:
+- image-classification
+families:
+- diffusion-guided-synthesis
+facets:
+  prior:
+  - diffusion
+applications:
+- remote-sensing
+tier: catalogued
+links:
+  code: https://github.com/YonghaoXu/DPD
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Introduces dataset distillation to remote sensing image interpretation for the first time with discriminative
+  prototype-guided diffusion (DPD): per-category prototypes in latent space anchor hyperspherical semantic
+  regions that guide the reverse denoising trajectory, and multiple candidates per prototype are ranked
+  by a latent classifier's logit margin so only the most discriminative generated samples form the distilled
+  set. Reports realistic, diverse and discriminative distilled samples across three high-resolution remote
+  sensing scene-classification benchmarks.
+abstract: >-
+  Recent years have witnessed the remarkable success of deep learning in remote sensing image
+  interpretation, driven by the availability of large-scale benchmark datasets. However, this reliance
+  on massive training data also brings substantial storage and computational costs. To address this challenge,
+  this study introduces the concept of dataset distillation into the field of remote sensing image interpretation
+  for the first time. Specifically, we propose discriminative prototype-guided diffusion (DPD), a diffusion-based
+  generative distillation framework that condenses a large-scale remote sensing dataset into a compact
+  and representative distilled dataset. To improve the semantic fidelity and diversity of the synthesized
+  samples, we extract representative prototypes for each category in the latent space. We then construct
+  hyperspherical semantic anchors around the prototypes to guide the reverse denoising trajectory. Furthermore,
+  to enhance the discriminative quality of the generated samples, multiple candidates are generated for
+  each prototype and ranked by a latent classifier using a logit-margin criterion, with the most discriminative
+  candidates selected to form the final distilled dataset. Experiments on three high-resolution remote
+  sensing scene classification benchmarks show that the proposed method can distill realistic, diverse,
+  and discriminative samples for downstream model training. Code and pre-trained models are available
+  online (https://github.com/YonghaoXu/DPD).
+awesome_sections:
+- Applications / Remote Sensing
+notes: ''
+venue_checked_on: '2026-12-15'

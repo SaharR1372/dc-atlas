@@ -1,0 +1,20 @@
+id: multimodal-protocols-are-incompatible
+type: problem
+statement: Vision–language condensation results are reported under incompatible evaluation protocols.
+why: >-
+  Image–text methods differ in which encoders are trained during distillation and evaluation, and in which text
+  encoder is used at all. At least three recipes are in use (frozen BERT, trainable BERT, CLIP text tower), and
+  re-runs of the same baseline at the same budget disagree between papers. Without a shared, versioned
+  benchmark, state-of-the-art claims cannot accumulate across papers as they do for image classification.
+status: open
+settings: [vision-language]
+evidence:
+  - paper: covmatch-2025
+    note: Makes the BERT text encoder trainable; its ablation shows freezing BERT alone drops Flickr30K mean recall at 500 pairs from 38.4 to 29.4, so the protocol choice is worth more than many method differences.
+  - paper: pds-2026
+    note: Evaluates with a frozen CLIP text encoder and non-CLIP image backbones, re-implementing LoRS and TESLA-VL with a CLIP text tower; its numbers cannot be pooled with BERT-based tables.
+  - paper: ptm-st-2026
+    note: Its re-run of LoRS at 500 pairs (text→image R@1 12.7) differs from LoRS's published 10.0, which RepBlend's re-run reproduces exactly; no paper documents the cause.
+  - paper: edge-2025
+    note: Evaluates with a pretrained NFNet and a frozen BERT-base, the protocol shared with LoRS and RepBlend but not with CovMatch or RAHA.
+attacked_by: []

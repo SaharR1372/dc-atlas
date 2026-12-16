@@ -1,0 +1,63 @@
+id: from-compression-to-accountability-2026
+type: paper
+title: 'From Compression to Accountability: Harmless Copyright Protection for Dataset Distillation'
+short: SubPopMark
+arxiv: '2605.12942'
+url: null
+date: '2026-05-13'
+venue:
+  name: arXiv 2026
+  status: preprint
+authors:
+- Yan Liang
+- Ziyuan Yang
+- Mengyu Sun
+- Joey Tianyi Zhou
+- Yi Zhang
+kind: trustworthy
+settings:
+- image-classification
+families: []
+applications:
+- copyright-protection
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: 'Observes that networks trained on distilled data still memorize subpopulation-level prediction biases,
+  and uses this to build SubPopMark, a harmless (non-backdoor) copyright and provenance marker for distilled datasets:
+  a Copyright Verification Marker stage injects a class-consistent subpopulation bias while preserving the original
+  distillation trajectory, and a User-Specific Tracing Marker stage adds user-distinguishable perturbations on top.
+  Provenance is verified black-box by comparing a suspicious model''s output-behavior signature against a reference
+  bank built from standard and subpopulation-shifted test sets.'
+abstract: Large-scale datasets have been a key driving force behind the rapid progress of deep learning, but their
+  storage, computational, and energy costs have become increasingly prohibitive. Dataset distillation (DD) mitigates
+  this problem by synthesizing compact yet informative datasets, thereby enabling efficient model training and storage.
+  However, the ease of copying and distributing distilled datasets introduces serious risks of copyright infringement
+  and data leakage. Existing protection methods are primarily designed for raw datasets rather than distilled datasets,
+  and typically rely on backdoor-triggered malicious behaviors, which may raise security concerns. In this paper,
+  we observe that deep neural networks tend to memorize subpopulation distributions during training, resulting in
+  a systematic prediction bias, where models perform better on samples aligned with memorized subpopulations. Motivated
+  by this observation, we propose SubPopMark, a harmless subpopulation-driven protection framework for distilled
+  datasets. SubPopMark consists of two stages. First, the Copyright Verification Marker(CVM) optimization stage
+  injects a class-consistent subpopulation bias while preserving the original optimization trajectory. Second, the
+  User-Specific Tracing Marker (USTM) optimization stage further introduces user-distinguishable perturbations into
+  the CVM-augmented data. To enable black-box verification and tracing, we construct a reference behavior bank by
+  collecting model outputs over carefully designed test sets that cover both standard and subpopulation-shifted
+  data distributions. The provenance of a suspicious model is then inferred by comparing its output behavior signature
+  with the bank and identifying the most consistent reference behavior pattern.
+notes: Marking layer added atop an unspecified underlying condensation method; families left empty.
+affiliations:
+- Agency for Science, Technology and Research
+- Nanyang Technological University
+- Sichuan University
+venue_checked_on: '2026-12-15'
+studies:
+- gradient-matching
+- distribution-matching
+- trajectory-matching

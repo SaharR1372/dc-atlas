@@ -1,0 +1,56 @@
+id: distilling-long-tailed-datasets-2025
+type: paper
+title: Distilling Long-tailed Datasets
+short: LTDD
+arxiv: '2408.14506'
+url: null
+date: '2024-08-24'
+venue:
+  name: CVPR 2025
+  status: conference
+authors:
+- Zhenghao Zhao
+- Haoxuan Wang
+- Yuzhang Shang
+- Kai Wang
+- Yan Yan
+kind: method
+settings:
+- image-classification
+families:
+- trajectory-matching
+facets:
+  labels: soft-static
+applications:
+- long-tail
+tier: catalogued
+links:
+  code: https://github.com/ichbill/LTDD
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Identifies why trajectory-matching distillation fails on long-tailed data — biased expert trajectories
+  from imbalanced training propagate into biased synthetic sets, and experts trained on tail classes give
+  poor guidance and soft labels — then proposes Distribution-agnostic Matching, which keeps the student
+  trajectory away from the biased expert path, and Expert Decoupling, which matches backbone and classifier
+  separately to improve tail-class guidance and soft-label quality. Reported as the first effective method
+  for long-tailed dataset distillation.
+abstract: 'Dataset distillation aims to synthesize a small, information-rich dataset from a large one
+  for efficient model training. However, existing dataset distillation methods struggle with long-tailed
+  datasets, which are prevalent in real-world scenarios. By investigating the reasons behind this unexpected
+  result, we identified two main causes: 1) The distillation process on imbalanced datasets develops biased
+  gradients, leading to the synthesis of similarly imbalanced distilled datasets. 2) The experts trained
+  on such datasets perform suboptimally on tail classes, resulting in misguided distillation supervision
+  and poor-quality soft-label initialization. To address these issues, we first propose Distribution-agnostic
+  Matching to avoid directly matching the biased expert trajectories. It reduces the distance between
+  the student and the biased expert trajectories and prevents the tail class bias from being distilled
+  to the synthetic dataset. Moreover, we improve the distillation guidance with Expert Decoupling, which
+  jointly matches the decoupled backbone and classifier to improve the tail class performance and initialize
+  reliable soft labels. This work pioneers the field of long-tailed dataset distillation, marking the
+  first effective effort to distill long-tailed datasets.'
+awesome_sections:
+- Applications / Long-Tail
+notes: ''

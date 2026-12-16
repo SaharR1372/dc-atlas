@@ -1,0 +1,43 @@
+id: parameter-pruning-dd-2023
+type: paper
+title: Dataset Distillation Using Parameter Pruning
+short: Parameter pruning DD
+arxiv: '2209.14609'
+url: null
+date: '2022-09-29'
+venue:
+  name: IEICE Transactions on Fundamentals 2023
+  status: journal
+authors:
+- Guang Li
+- Ren Togo
+- Takahiro Ogawa
+- Miki Haseyama
+kind: method
+settings:
+- image-classification
+families:
+- trajectory-matching
+- optimization-recipes
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Prunes parameters that are difficult to match during the distillation process, on the premise that this
+  yields synthetic datasets that are more robust to which parameters are matched. Reports improved distillation
+  performance over baselines on two benchmark datasets.
+abstract: In this study, we propose a novel dataset distillation method based on parameter pruning. The proposed
+  method can synthesize more robust distilled datasets and improve distillation performance by pruning difficult-to-match
+  parameters during the distillation process. Experimental results on two benchmark datasets show the superiority
+  of the proposed method.
+notes: ''
+facets:
+  regime: single-level
+  scale: [mnist-cifar]
+builds_on:
+- mtt-2022

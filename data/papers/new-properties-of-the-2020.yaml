@@ -1,0 +1,39 @@
+id: new-properties-of-the-2020
+type: paper
+title: New Properties of the Data Distillation Method When Working With Tabular Data
+arxiv: '2010.09839'
+url: null
+date: '2020-10-19'
+venue:
+  name: AIST 2020
+  status: conference
+authors:
+- Dmitry Medvedev
+- Alexander D'yakonov
+kind: analysis-theory
+settings:
+- other-data
+families: []
+tier: catalogued
+links:
+  code: https://github.com/dm-medvedev/dataset-distillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: This paper applies the original backpropagation-through-time dataset distillation method to
+  tabular data and finds that a model trained on the distilled samples can outperform one trained on the
+  original dataset, but that the distilled data generalizes poorly to models with different hyperparameters
+  than the one used during distillation. It shows that distilling with multiple architectures simultaneously
+  mitigates this poor cross-hyperparameter generalization.
+abstract: Data distillation is the problem of reducing the volume oftraining data while keeping only the
+  necessary information. With thispaper, we deeper explore the new data distillation algorithm, previouslydesigned
+  for image data. Our experiments with tabular data show thatthe model trained on distilled samples can
+  outperform the model trainedon the original dataset. One of the problems of the considered algorithmis
+  that produced data has poor generalization on models with differenthyperparameters. We show that using
+  multiple architectures during distillation can help overcome this problem.
+notes: ''
+studies:
+- meta-learning-bptt

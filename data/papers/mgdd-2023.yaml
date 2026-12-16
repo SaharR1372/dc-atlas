@@ -1,0 +1,42 @@
+id: mgdd-2023
+type: paper
+title: 'MGDD: A Meta Generator for Fast Dataset Distillation'
+short: MGDD
+arxiv: null
+url: https://openreview.net/forum?id=D9CMRR5Lof
+date: 2023-01
+venue:
+  name: NeurIPS 2023
+  status: conference
+authors:
+- Songhua Liu
+- Xinchao Wang
+kind: method
+settings:
+- image-classification
+families:
+- generator-as-dataset
+facets:
+  parameterization: [generator-weights]
+  regime: generator-fine-tuning
+  labels: learned
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: full-text
+summary: Produces synthetic images from a generator network conditioned on a dataset-distillation initialization,
+  with synthetic labels solved in closed form via least squares in feature space, and meta-trains the
+  generator across many datasets so that adapting to a new target needs only a few steps; reports parity
+  with state-of-the-art distillation baselines at 22x less computation and strong generalization to synthetic-set
+  sizes unseen during adaptation.
+abstract: null
+awesome_sections:
+- Main / Distilled Dataset Parametrization
+notes: Reclassified from parameterization to generator-as-dataset per docs/taxonomy.md, which explicitly
+  names MGDD as a generator-as-dataset example. Abstract could not be fetched from OpenReview directly
+  (browser-verification block); content sourced from the official NeurIPS proceedings abstract page.

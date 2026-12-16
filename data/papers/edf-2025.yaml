@@ -1,0 +1,57 @@
+id: edf-2025
+type: paper
+title: Emphasizing Discriminative Features for Dataset Distillation in Complex Scenarios
+short: EDF
+arxiv: '2410.17193'
+url: null
+date: '2024-10-22'
+venue:
+  name: CVPR 2025
+  status: conference
+authors:
+- Kai Wang
+- Zekai Li
+- Zhi-Qi Cheng
+- Samir Khaki
+- Ahmad Sajedi
+- Ramakrishna Vedantam
+- Konstantinos N Plataniotis
+- Alexander Hauptmann
+- Yang You
+kind: method
+settings:
+- image-classification
+families:
+- trajectory-matching
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/NUS-HPC-AI-Lab/EDF
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Uses Grad-CAM activation maps to up-weight discriminative image regions and down-weights low-loss (easy,
+  redundant) supervision signals during synthesis, targeting the small, high-activation regions typical of complex
+  datasets, and introduces the Comp-DD benchmark of sixteen ImageNet-1K subsets (eight easy, eight hard) to measure
+  this, reporting consistent gains over prior methods on the hard subsets.
+abstract: 'Dataset distillation has demonstrated strong performance on simple datasets like CIFAR, MNIST, and TinyImageNet
+  but struggles to achieve similar results in more complex scenarios. In this paper, we propose EDF (emphasizes
+  the discriminative features), a dataset distillation method that enhances key discriminative regions in synthetic
+  images using Grad-CAM activation maps. Our approach is inspired by a key observation: in simple datasets, high-activation
+  areas typically occupy most of the image, whereas in complex scenarios, the size of these areas is much smaller.
+  Unlike previous methods that treat all pixels equally when synthesizing images, EDF uses Grad-CAM activation maps
+  to enhance high-activation areas. From a supervision perspective, we downplay supervision signals that have lower
+  losses, as they contain common patterns. Additionally, to help the DD community better explore complex scenarios,
+  we build the Complex Dataset Distillation (Comp-DD) benchmark by meticulously selecting sixteen subsets, eight
+  easy and eight hard, from ImageNet-1K. In particular, EDF consistently outperforms SOTA results in complex scenarios,
+  such as ImageNet-1K subsets. Hopefully, more researchers will be inspired and encouraged to improve the practicality
+  and efficacy of DD. Our code and benchmark will be made public at https://github.com/NUS-HPC-AI-Lab/EDF.'
+awesome_sections:
+- Main / Gradient/Trajectory Matching Surrogate Objective
+notes: 'Family left as a generic optimization-recipe: the abstract does not name the matching family EDF is built
+  on (NUS-HPC-AI-Lab has also published trajectory-matching work) — flagged for review.'
+facets:
+  regime: single-level

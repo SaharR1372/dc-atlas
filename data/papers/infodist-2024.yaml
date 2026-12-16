@@ -1,0 +1,53 @@
+id: infodist-2024
+type: paper
+title: Image Distillation for Safe Data Sharing in Histopathology
+short: InfoDist
+arxiv: '2406.13536'
+url: null
+date: '2024-06-19'
+venue:
+  name: MICCAI 2024
+  status: conference
+authors:
+- Zhe Li
+- Bernhard Kainz
+kind: application
+settings:
+- image-classification
+families:
+- diffusion-guided-synthesis
+facets:
+  prior: [diffusion]
+  regime: generator-fine-tuning
+tier: catalogued
+applications:
+- medical
+links:
+  code: https://github.com/ZheLi2020/InfoDist
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Trains a latent diffusion model on histopathology data and builds a distilled, human-readable
+  synthetic dataset by selecting the most informative generated images through graph community analysis
+  of the representation space, addressing prior distillation methods' unreadable outputs and weak downstream
+  performance. Reports downstream classifiers trained on the synthetic set reaching performance suitable
+  for practical application, comparable to models trained on real data.
+abstract: Histopathology can help clinicians make accurate diagnoses, determine disease prognosis, and
+  plan appropriate treatment strategies. As deep learning techniques prove successful in the medical domain,
+  the primary challenges become limited data availability and concerns about data sharing and privacy.
+  Federated learning has addressed this challenge by training models locally and updating parameters on
+  a server. However, issues, such as domain shift and bias, persist and impact overall performance. Dataset
+  distillation presents an alternative approach to overcoming these challenges. It involves creating a
+  small synthetic dataset that encapsulates essential information, which can be shared without constraints.
+  At present, this paradigm is not practicable as current distillation approaches only generate non human
+  readable representations and exhibit insufficient performance for downstream learning tasks. We train
+  a latent diffusion model and construct a new distilled synthetic dataset with a small number of human
+  readable synthetic images. Selection of maximally informative synthetic images is done via graph community
+  analysis of the representation space. We compare downstream classification models trained on our synthetic
+  distillation data to models trained on real data and reach performances suitable for practical application.
+awesome_sections:
+- Applications / Medical
+notes: ''

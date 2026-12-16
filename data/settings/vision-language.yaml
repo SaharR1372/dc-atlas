@@ -1,0 +1,44 @@
+id: vision-language
+type: setting
+name: Image–text pairs (vision–language)
+short: Vision–language
+group: multimodal
+order: 2
+one_line: >-
+  Condense a paired image–caption corpus so that a dual encoder trained on the synthetic pairs
+  retrieves nearly as well as one trained on the full corpus.
+sample: >-
+  An image paired with one or more captions (often stored as text embeddings), sometimes accompanied
+  by a learned image–text similarity structure instead of strict one-to-one pairing.
+evaluation: >-
+  Train or fine-tune an image encoder and a text encoder or projection contrastively on the synthetic
+  pairs, then report image→text and text→image Recall@K on the Flickr30K or MS-COCO test split.
+budget_unit: number of image–text pairs (typically 100–1000)
+benchmarks: [Flickr30K, MS-COCO]
+what_is_different:
+  - >-
+    There are no classes. The target is the joint image–text distribution, so class-wise matching has
+    no direct analogue, and the correspondence between the two modalities is itself something the
+    distilled set has to preserve.
+  - >-
+    The downstream learner is contrastive, so the value of one pair depends on the pairs it is
+    contrasted against. Distilling pairwise similarity structure rather than assuming one caption per
+    image is one response to this.
+  - >-
+    Methods split into optimization-based ones (trajectory, distribution, covariance or analytic
+    parameter matching through the encoders) and generative ones (a pretrained diffusion prior
+    synthesizes the images, conditioned on real, prototypical or generated text).
+  - >-
+    Text is usually distilled in embedding space, so the released artifact is not always a readable
+    dataset.
+pitfalls:
+  - >-
+    Evaluation protocols are not shared across papers: pretrained versus frozen image backbones,
+    frozen BERT versus CLIP text encoders, trainable versus fixed text towers. Numbers from different
+    protocols are not comparable, and the difference for a single method can be large.
+  - Extra stored structure (similarity matrices, soft labels) is rarely counted against the pair budget.
+  - >-
+    Recall at 100–1000 pairs remains far below full-data recall; gains over weak coreset baselines can
+    overstate practical usefulness.
+key_papers: [mtt-vl-2024, lors-2024, repblend-2025, covmatch-2025, edge-2025, pds-2026, mdm-2026, raha-2026]
+explanation: null

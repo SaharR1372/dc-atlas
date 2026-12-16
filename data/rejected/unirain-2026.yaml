@@ -1,0 +1,50 @@
+id: unirain-2026
+type: paper
+title: >-
+  UniRain: Unified Image Deraining with RAG-based Dataset Distillation and Multi-objective Reweighted Optimization
+short: UniRain
+arxiv: '2603.03967'
+url: null
+date: '2026-03-04'
+venue:
+  name: CVPR 2026
+  status: conference
+authors: [Qianfeng Yang, Qiyuan Guan, Xiang Chen, Jiyu Jin, Guiyue Jin, Jiangxin Dong]
+kind: application
+settings: [dense-prediction]
+families: [coreset-selection]
+applications: [restoration]
+tier: catalogued
+links:
+  code: https://github.com/QianfengY/UniRain
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  UniRain is a unified image-deraining framework that trains one asymmetric mixture-of-experts model across
+  rain streak/raindrop and day/night conditions; to build its mixed training set it uses a retrieval-augmented-generation-based
+  dataset distillation pipeline that selects high-quality samples from all public deraining datasets, alongside
+  a multi-objective reweighted optimization strategy. The paper reports favorable performance against state-of-the-art
+  deraining models on its proposed benchmarks and multiple public datasets.
+abstract: >-
+  Despite significant progress has been made in image deraining, we note that most existing methods are often
+  developed for only specific types of rain degradation and fail to generalize across diverse real-world rainy
+  scenes. How to effectively model different rain degradations within a universal framework is important for
+  real-world image deraining. In this paper, we propose UniRain, an effective unified image deraining framework
+  capable of restoring images degraded by rain streak and raindrop under both daytime and nighttime conditions.
+  To better enhance unified model generalization, we construct an intelligent retrieval augmented generation
+  (RAG)-based dataset distillation pipeline that selects high-quality training samples from all public deraining
+  datasets for better mixed training. Furthermore, we incorporate a simple yet effective multi-objective reweighted
+  optimization strategy into the asymmetric mixture-of-experts (MoE) architecture to facilitate consistent
+  performance and improve robustness across diverse scenes. Extensive experiments show that our framework performs
+  favorably against the state-of-the-art models on our proposed benchmarks and multiple public datasets.
+notes: 'Borderline scope: "dataset distillation" here names a RAG-based sample-selection step inside a larger
+  unified deraining system, not a standalone condensation method; classified as application + coreset-selection
+  (selection-based, not synthesis) rather than rejected, since the atlas does include selection baselines.
+  Flagged in the handoff for a second opinion.
+
+  Rejected 2026-12-15 (placement audit): a VLM quality filter for a deraining training set; no condensation
+  objective.'

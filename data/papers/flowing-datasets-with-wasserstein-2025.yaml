@@ -1,0 +1,46 @@
+id: flowing-datasets-with-wasserstein-2025
+type: paper
+title: Flowing Datasets with Wasserstein over Wasserstein Gradient Flows
+arxiv: '2506.07534'
+url: null
+date: '2025-06-09'
+venue:
+  name: ICML 2025
+  status: conference
+authors:
+- Clément Bonet
+- Christophe Vauthier
+- Anna Korba
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: https://github.com/clbonet/Flowing_Datasets_with_WoW_Gradient_Flows
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Represents a labeled dataset as a mixture distribution over per-class feature distributions and defines
+  gradient flows on this space of distributions-over-distributions using a Wasserstein-over-Wasserstein metric,
+  applying the resulting dynamics with a sliced-Wasserstein-kernel maximum-mean-discrepancy objective to transfer-learning
+  and dataset-distillation tasks.
+abstract: Many applications in machine learning involve data represented as probability distributions. The emergence
+  of such data requires radically novel techniques to design tractable gradient flows on probability distributions
+  over this type of (infinite-dimensional) objects. For instance, being able to flow labeled datasets is a core
+  task for applications ranging from domain adaptation to transfer learning or dataset distillation. In this setting,
+  we propose to represent each class by the associated conditional distribution of features, and to model the dataset
+  as a mixture distribution supported on these classes (which are themselves probability distributions), meaning
+  that labeled datasets can be seen as probability distributions over probability distributions. We endow this space
+  with a metric structure from optimal transport, namely the Wasserstein over Wasserstein (WoW) distance, derive
+  a differential structure on this space, and define WoW gradient flows. The latter enables to design dynamics over
+  this space that decrease a given objective functional. We apply our framework to transfer learning and dataset
+  distillation tasks, leveraging our gradient flow construction as well as novel tractable functionals that take
+  the form of Maximum Mean Discrepancies with Sliced-Wasserstein based kernels between probability distributions.
+awesome_sections:
+- Main / Better Understanding
+studies:
+- distribution-matching

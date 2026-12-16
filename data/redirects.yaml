@@ -1,0 +1,30 @@
+# Old paper ids -> current ids. Written by scripts/rename_id.py; the site serves a redirect
+# page at /papers/<old>/ for each entry.
+adaptive-dataset-quantization-2025: adq-2025
+can-we-achieve-robustness-2022: adv-kip-2022
+curriculum-dataset-distillation-2025: cudd-2025
+dataset-color-quantization-a-2026: dcq-2026
+dataset-condensation-with-color-2025: dc3-2025
+dataset-distillation-in-latent-2023: latentdd-2023
+dataset-quantization-with-active-2024: dqas-2024
+differentially-private-kernel-inducing-2023: dp-kip-scatternet-2023
+efficient-analysis-of-the-2026: dntk-2026
+enhancing-diffusion-based-dataset-2025: acs-2025
+fixed-anchors-are-not-2026: reta-2026
+geometric-characterisation-and-structured-2026: btm-2026
+graph-condensation-via-receptive-2022: gcdm-2022
+graph-data-condensation-via-2024: gcsr-2024
+grounding-and-enhancing-informativeness-2026: infoutil-2026
+harmonic-dataset-distillation-for-2026: hdt-2026
+image-distillation-for-safe-2024: infodist-2024
+information-guided-diffusion-sampling-2025: igds-2025
+less-is-more-efficient-2025: timedc-2025
+meta-knowledge-condensation-for-2023: fedmk-2023
+mmdd-2026: apm-2026
+multimodal-graph-gm-2025: sr-gm-2025
+point-cloud-dd-2025: dd3d-2025
+pushforward-quantization-2026: ddoq-2026
+timedc-2024: condtsc-2024
+towards-efficient-deep-hashing-2023: iem-2023
+towards-universal-dataset-distillation-2025: unidd-2025
+unlocking-the-potential-of-2024: feddgm-2024

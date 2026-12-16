@@ -1,0 +1,56 @@
+id: fyi-2024
+type: paper
+title: 'FYI: Flip Your Images for Dataset Distillation'
+short: FYI
+arxiv: '2407.08113'
+url: null
+date: '2024-07-11'
+venue:
+  name: ECCV 2024
+  status: conference
+authors:
+- Byunggwan Son
+- Youngmin Oh
+- Donghyeon Baek
+- Bumsub Ham
+kind: method
+settings:
+- image-classification
+families:
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/cvlab-yonsei/FYI
+  project: https://cvlab.yonsei.ac.kr/projects/FYI/
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Identifies bilateral equivalence -- object parts appearing on one side of a real image tend to
+  recur, mirrored, on other images in the dataset -- which pushes synthesis to duplicate discriminative
+  parts on both sides of synthetic images and limits fine-grained discrimination; FYI embeds horizontal
+  flipping into the distillation process to counter this without changing training objectives or architectures,
+  and integrates into several state-of-the-art methods for consistent gains on CIFAR-10/100, Tiny-ImageNet
+  and ImageNet.
+abstract: Dataset distillation synthesizes a small set of images from a large-scale real dataset such
+  that synthetic and real images share similar behavioral properties (e.g, distributions of gradients
+  or features) during a training process. Through extensive analyses on current methods and real datasets,
+  together with empirical observations, we provide in this paper two important things to share for dataset
+  distillation. First, object parts that appear on one side of a real image are highly likely to appear
+  on the opposite side of another image within a dataset, which we call the bilateral equivalence. Second,
+  the bilateral equivalence enforces synthetic images to duplicate discriminative parts of objects on
+  both the left and right sides of the images, limiting the recognition of subtle differences between
+  objects. To address this problem, we introduce a surprisingly simple yet effective technique for dataset
+  distillation, dubbed FYI, that enables distilling rich semantics of real images into synthetic ones.
+  To this end, FYI embeds a horizontal flipping technique into distillation processes, mitigating the
+  influence of the bilateral equivalence, while capturing more details of objects. Experiments on CIFAR-10/100,
+  Tiny-ImageNet, and ImageNet demonstrate that FYI can be seamlessly integrated into several state-of-the-art
+  methods, without modifying training objectives and network architectures, and it improves the performance
+  remarkably.
+awesome_sections:
+- Main / Distilled Dataset Parametrization
+notes: 'Reclassified from parameterization to optimization-recipes: the contribution is an augmentation/training
+  trick during synthesis, not a change to what is stored.'
+facets:
+  scale: [mnist-cifar, tiny-imagenet, imagenet-subsets]

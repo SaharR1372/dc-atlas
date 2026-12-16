@@ -1,0 +1,53 @@
+id: lcmat-2023
+type: paper
+title: Loss-Curvature Matching for Dataset Selection and Condensation
+short: LCMat
+arxiv: '2303.04449'
+url: null
+date: '2023-03-08'
+venue:
+  name: AISTATS 2023
+  status: conference
+authors:
+- Seungjae Shin
+- Heesun Bae
+- Donghyeok Shin
+- Weonyoung Joo
+- Il-Chul Moon
+kind: method
+settings:
+- image-classification
+families:
+- gradient-matching
+- coreset-selection
+tier: catalogued
+links:
+  code: https://github.com/SJShin-AI/LCMat
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Matches the loss curvature — not just the loss value or a first-order gradient — of the original and reduced
+  datasets over a neighborhood of the model-parameter space, deriving an implementable upper bound on the worst-case
+  curvature gap, and applies the same objective to both coreset selection and dataset condensation, improving generalization
+  over existing baselines in both settings.
+abstract: Training neural networks on a large dataset requires substantial computational costs. Dataset reduction
+  selects or synthesizes data instances based on the large dataset, while minimizing the degradation in generalization
+  performance from the full dataset. Existing methods utilize the neural network during the dataset reduction procedure,
+  so the model parameter becomes important factor in preserving the performance after reduction. By depending upon
+  the importance of parameters, this paper introduces a new reduction objective, coined LCMat, which Matches the
+  Loss Curvatures of the original dataset and reduced dataset over the model parameter space, more than the parameter
+  point. This new objective induces a better adaptation of the reduced dataset on the perturbed parameter region
+  than the exact point matching. Particularly, we identify the worst case of the loss curvature gap from the local
+  parameter region, and we derive the implementable upper bound of such worst-case with theoretical analyses. Our
+  experiments on both coreset selection and condensation benchmarks illustrate that LCMat shows better generalization
+  performances than existing baselines.
+awesome_sections:
+- Main / Gradient/Trajectory Matching Surrogate Objective
+notes: Family corrected from the draft's trajectory-matching guess to gradient-matching (curvature is a second-order
+  generalization of a single-point gradient match, not a multi-step trajectory match); also touches coreset-selection
+  since the method targets both paradigms — flagged for review.
+facets:
+  regime: single-level

@@ -1,0 +1,43 @@
+id: hypergrad-2015
+type: paper
+title: Gradient-based Hyperparameter Optimization through Reversible Learning
+short: Hypergradient
+arxiv: '1502.03492'
+url: null
+date: '2015-02-11'
+venue:
+  name: ICML 2015
+  status: conference
+authors:
+- Dougal Maclaurin
+- David Duvenaud
+- Ryan P. Adams
+kind: method
+settings:
+- image-classification
+families:
+- meta-learning-bptt
+tier: catalogued
+links:
+  code: https://github.com/HIPS/hypergrad
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Computes exact gradients of validation performance with respect to thousands of hyperparameters — including
+  a data-augmentation network whose weights are treated as hyperparameters — by exactly reversing SGD-with-momentum
+  dynamics, a hypergradient technique later reused to differentiate through the training procedure in bi-level dataset
+  distillation.
+abstract: Tuning hyperparameters of learning algorithms is hard because gradients are usually unavailable. We compute
+  exact gradients of cross-validation performance with respect to all hyperparameters by chaining derivatives backwards
+  through the entire training procedure. These gradients allow us to optimize thousands of hyperparameters, including
+  step-size and momentum schedules, weight initialization distributions, richly parameterized regularization schemes,
+  and neural network architectures. We compute hyperparameter gradients by exactly reversing the dynamics of stochastic
+  gradient descent with momentum.
+awesome_sections:
+- Main / Early Work
+facets:
+  regime: bilevel
+  labels: hard

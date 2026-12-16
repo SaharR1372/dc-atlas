@@ -1,0 +1,119 @@
+id: od3-2026
+type: paper
+title: 'OD3: Optimization-free Dataset Distillation for Object Detection'
+short: OD3
+arxiv: '2506.01942'
+url: null
+date: '2025-06-02'
+venue:
+  name: ICLR 2026
+  status: conference
+authors:
+- Salwa K. Al Khatib
+- Ahmed ElHagry
+- Shitong Shao
+- Zhiqiang Shen
+kind: method
+settings:
+- dense-prediction
+families:
+- decoupled-synthesis
+builds_on:
+- dcod-2024
+- rded-2024
+- sre2l-2023
+tier: notable
+links:
+  code: https://github.com/VILA-Lab/OD3
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: full-text
+summary: OD3 distills an object-detection dataset without any bi-level optimization, in two stages
+  it iteratively places real object instances at suitable locations in synthesized images (candidate
+  selection), then screens out low-confidence placements with a pretrained observer model (candidate
+  screening). On MS COCO and PASCAL VOC at compression ratios from 0.25% to 5%, the paper reports new
+  state-of-the-art results, surpassing the prior detection-distillation method by more than 14 points of
+  mAP50 at a 1.0% compression ratio.
+abstract: 'Training large neural networks on large-scale datasets requires substantial computational resources,
+  particularly for dense prediction tasks such as object detection. Although dataset distillation (DD)
+  has been proposed to alleviate these demands by synthesizing compact datasets from larger ones, most
+  existing work focuses solely on image classification, leaving the more complex detection setting largely
+  unexplored. In this paper, we introduce OD3, a novel optimization-free data distillation framework specifically
+  designed for object detection. Our approach involves two stages: first, a candidate selection process
+  in which object instances are iteratively placed in synthesized images based on their suitable locations,
+  and second, a candidate screening process using a pre-trained observer model to remove low-confidence
+  objects. We perform our data synthesis framework on MS COCO and PASCAL VOC, two popular detection datasets,
+  with compression ratios ranging from 0.25% to 5%. Compared to the prior solely existing dataset distillation
+  method on detection and conventional core set selection methods, OD3 delivers superior accuracy, establishes
+  new state-of-the-art results, surpassing prior best method by more than 14% on COCO mAP50 at a compression
+  ratio of 1.0%. Code is available at: https://github.com/VILA-Lab/OD3.'
+notes: ''
+explained:
+  before: >-
+    The only prior detection-specific method, DCOD, still relies on uni-level optimization (model
+    inversion of a trained detector, using pixel/feature regularization) to synthesize images, following
+    SRe2L's inversion paradigm; coreset-selection methods for detection (CSOD, training-free instance-
+    segmentation pruning) select whole real images or patches but typically only reach compression ratios
+    above 20%, far coarser than what classification-style distillation achieves.
+  problem: >-
+    Any optimization-based synthesis (bi-level as in classification DD, or DCOD's uni-level inversion) is
+    costly and, in DCOD's case specifically, is tied to fixed gradients and pixel-specific updates that
+    cannot flexibly add or remove context around objects of different sizes; small objects in particular
+    lack sufficient contextual information once inverted, and no detection-condensation method reaches
+    the very low compression ratios (sub-1%) that classification-style decoupled-synthesis methods do.
+  idea: >-
+    Skip optimization entirely: build each synthetic "canvas" by iteratively copy-pasting real object crops
+    (with their real bounding boxes and classes) onto a blank image at random non-overlapping positions
+    (candidate selection), then run a pretrained "observer" detector on the assembled canvas and discard
+    objects it does not confidently recognize (candidate screening) — an add-then-remove loop that a
+    theorem shows strictly increases an "information density x diversity" objective over an add-only
+    baseline.
+  method: >-
+    For each of IPD (images-per-dataset) synthetic canvases, repeatedly sample bounding-box crops
+    $\langle b_{ir}, c_{ir}\rangle$ from the real dataset, extend each crop's box by a Scale-Aware Dynamic
+    Context Extension (SA-DCE) amount $\ell_{extension}=(1-\frac{a(o_{ir})-\bar a_{min}}{\bar a_{max}-\bar
+    a_{min}})\times\bar r$ (smaller objects get proportionally more added context), and place the crop at a
+    random position if its IoU with existing canvas content is below overlap threshold $\tau{=}0.6$ (up to
+    $M{=}40$ placement attempts). Once a canvas is assembled, a pretrained observer detector $\theta_{obs}$
+    (Faster R-CNN-101 for COCO) scores every placed object; objects below confidence threshold $\eta{=}0.2$
+    are removed. This add-then-remove cycle (Eq. 9, $f_{remove}\circ f_{add}$) is proven (Theorem 1,
+    Appendix E) to reach an information-density-plus-diversity objective $G_2\geq G_1$, i.e. at least as
+    high as never removing anything. At post-evaluation time, a target detector is trained on the final
+    canvases using feature-level soft labels: rather than logit-based KD (found ineffective for detection),
+    a PKD-style (Pearson-correlation-based) channel-normalized FPN feature target is distilled from the
+    observer into the target model's backbone+FPN (Eq. 5-6). Stored artifact: assembled canvas images with
+    real bounding boxes/classes; the observer model's FPN features are used only as a training-time soft
+    label, not stored as part of the compressed dataset itself.
+  evidence: >-
+    Table 1 (MS COCO, Faster R-CNN-101 observer, Faster R-CNN-50 target/evaluator, 4 seeds ± SEM): at IPD
+    1.0%, OD3 reaches 22.40% mAP / 39.50% mAP50 / 22.90% mAP75 vs. DCOD 12.10% / 24.70% / 10.40% (full
+    dataset 39.80% / 60.10% / 43.30%) — a +10.3 mAP / +14.8 mAP50 / +12.5 mAP75 gain over the prior detection-
+    distillation SOTA, and roughly 5-6x the best coreset baseline (Random 8.30% mAP). At the lowest ratio
+    tested, 0.25%: OD3 12.90% mAP vs. DCOD 7.20% (+5.7). Table 2 (Pascal VOC, Faster R-CNN-50
+    observer=target, mAP50): at IPD 2.0%, OD3 58.70% vs. DCOD 50.70% (+8.0) vs. full dataset 80.35%; the
+    margin over DCOD grows with compression ratio (+0.6 at 0.5%, +4.7 at 1.0%, +8.0 at 2.0%). Table 3
+    (ablation, label type, COCO 0.25-1.0%): SA-DCE extended boxes (Ex-BBox) consistently beat plain
+    ground-truth boxes (Bbox) and segmentation-mask labels (Mask) across nearly every metric (e.g. 0.5% IPD:
+    17.20% vs. 16.60% vs. 15.10% mAP), isolating the context-extension mechanism as a positive contributor
+    though a modest one (+0.4-0.6 mAP over Bbox) relative to the overall gain over DCOD.
+  limitations: >-
+    Relies on ground-truth bounding boxes during synthesis (the paper's own stated limitation), restricting
+    applicability to fully unsupervised or label-scarce settings — the method redistributes real annotated
+    crops rather than synthesizing genuinely novel appearance; the two overlap/confidence thresholds
+    ($\tau{=}0.6$, $\eta{=}0.2$) and placement-attempt budget ($M{=}40$) are fixed hyperparameters set once
+    rather than tuned per dataset; the observer model used for screening and soft-label generation must
+    itself be a detector already trained on (or near) the target distribution, so the method is not fully
+    label-free even though it needs no bi-level optimization; the theoretical guarantee (Theorem 1) only
+    shows the add-then-remove objective dominates add-only, not that the chosen objective itself correlates
+    tightly with downstream detector accuracy.
+facets:
+  regime: selection
+  labels: soft-relabel
+  prior: [pretrained-classifier]
+  parameterization: [pixels]
+  scale: [large-scale-other]
+tier_reason: 'A notable step in detection condensation: replaces inversion with training-free copy-paste-and-filter
+  for object detection.'

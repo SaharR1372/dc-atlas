@@ -1,0 +1,66 @@
+id: btm-2026
+type: paper
+title: Geometric Characterisation and Structured Trajectory Surrogates for Clinical Dataset Condensation
+short: BTM
+arxiv: '2604.21638'
+url: null
+date: '2026-04-23'
+venue:
+  name: TMLR 2026
+  status: journal
+authors:
+- Pafue Christy Nganjimi
+- Andrew Soltan
+- Danielle Belgrave
+- Lei Clifton
+- David Clifton
+- Anshul Thakur
+kind: application
+settings:
+- other-data
+- time-series
+families:
+- trajectory-matching
+applications:
+- medical
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: full-text
+summary: 'Gives a geometric account of why trajectory matching is hard to supervise with a small fixed synthetic
+  set: such a set can only reproduce a limited, low-rank span of the parameter changes real SGD training induces,
+  so a spectrally broad supervision signal creates a representability bottleneck. Proposes Bezier Trajectory Matching
+  (BTM), which replaces SGD expert trajectories with quadratic Bezier surrogates between initial and final model
+  states, reducing trajectory storage and better matching what a fixed synthetic set can represent. Reports BTM
+  matching or improving on standard trajectory matching across five clinical tabular-EHR and time-series datasets
+  (three NHS emergency-department cohorts, eICU and MIMIC-III), with the largest gains at low prevalence and low
+  synthetic-data budgets.'
+abstract: Dataset condensation constructs compact synthetic datasets that retain the training utility of large real-world
+  datasets, enabling efficient model development and potentially supporting downstream research in governed domains
+  such as healthcare. Trajectory matching (TM) is a widely used condensation approach that supervises synthetic
+  data using changes in model parameters observed during training on real data, yet the structure of this supervision
+  signal remains poorly understood. In this paper, we provide a geometric characterisation of trajectory matching,
+  showing that a fixed synthetic dataset can only reproduce a limited span of such training-induced parameter changes.
+  When the resulting supervision signal is spectrally broad, this creates a conditional representability bottleneck.
+  Motivated by this mismatch, we propose Bezier Trajectory Matching (BTM), which replaces SGD trajectories with
+  quadratic Bezier trajectory surrogates between initial and final model states. These surrogates are optimised
+  to reduce average loss along the path while replacing broad SGD-derived supervision with a more structured, lower-rank
+  signal that is better aligned with the optimisation constraints of a fixed synthetic dataset, and they substantially
+  reduce trajectory storage. Experiments on five clinical datasets demonstrate that BTM consistently matches or
+  improves upon standard trajectory matching, with the largest gains in low-prevalence and low-synthetic-budget
+  settings. These results indicate that effective trajectory matching depends on structuring the supervision signal
+  rather than reproducing stochastic optimisation paths.
+notes: 'Data is tabular clinical/EHR and time-series (confirmed from the paper''s full text: NHS Oxford/Portsmouth/Birmingham,
+  eICU, MIMIC-III), not images; mapped to the other-data setting.
+
+  Venue updated 2026-12-15 from ''arXiv 2026'': OpenAlex source ''Transactions on machine learning research'' (2026)
+  and arXiv comment agree.'
+affiliations:
+- GlaxoSmithKline (United Kingdom)
+- University of Oxford
+venue_checked_on: '2026-12-15'

@@ -1,0 +1,40 @@
+id: optical-2025
+type: paper
+title: 'OPTICAL: Leveraging Optimal Transport for Contribution Allocation in Dataset Distillation'
+short: OPTICAL
+arxiv: null
+url: https://openaccess.thecvf.com/content/CVPR2025/html/Cui_OPTICAL_Leveraging_Optimal_Transport_for_Contribution_Allocation_in_Dataset_Distillation_CVPR_2025_paper.html
+date: 2025-06
+venue:
+  name: CVPR 2025
+  status: conference
+authors:
+- Xiao Cui
+- Yulei Qin
+- Wengang Zhou
+- Hongsheng Li
+- Houqiang Li
+kind: method
+settings:
+- image-classification
+families:
+- optimization-recipes
+- distribution-matching
+- gradient-matching
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: cvf
+  depth: abstract
+summary: Argues that sample-generation-based distillation methods give every real instance equal, uniform contribution
+  when shaping each synthetic sample and so ignore instance-level real-synthetic relationships, and reformulates
+  the matching objective as a bi-level matching-and-approximating problem where an optimal-transport matrix allocates
+  contributions from real instances before the synthetic samples are refined against that allocation; reports gains
+  across seven datasets and three architectures as a plug-in compatible with multiple distillation frameworks.
+abstract: null
+awesome_sections:
+- Main / Distribution/Feature Matching Surrogate Objective

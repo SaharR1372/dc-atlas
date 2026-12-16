@@ -1,0 +1,53 @@
+id: bidirectional-learning-for-offline-2022
+type: paper
+title: Bidirectional Learning for Offline Infinite-width Model-based Optimization
+short: BDI
+arxiv: '2209.07507'
+url: null
+date: '2022-09-15'
+venue:
+  name: NeurIPS 2022
+  status: conference
+authors: [Can Chen, Yingxue Zhang, Jie Fu, Xue Liu, Mark Coates]
+kind: application
+settings: [other-data]
+families: [kernel-closed-form]
+facets:
+  regime: single-level
+applications: [black-box-optimization]
+tier: catalogued
+links:
+  code: https://github.com/ggchen1997/bdi
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  BDI adds a backward mapping to offline model-based optimization that distills information from the static
+  design dataset into the high-scoring candidate designs it proposes, alongside the usual forward proxy. Using
+  an infinite-width network and its neural tangent kernel makes the backward loss closed-form, which the paper
+  reports mitigates the out-of-distribution failure of proxy-only gradient ascent across several design tasks.
+abstract: >-
+  In offline model-based optimization, we strive to maximize a black-box objective function by only leveraging
+  a static dataset of designs and their scores. This problem setting arises in numerous fields including the
+  design of materials, robots, DNA sequences, and proteins. Recent approaches train a deep neural network (DNN)
+  on the static dataset to act as a proxy function, and then perform gradient ascent on the existing designs
+  to obtain potentially high-scoring designs. This methodology frequently suffers from the out-of-distribution
+  problem where the proxy function often returns poor designs. To mitigate this problem, we propose BiDirectional
+  learning for offline Infinite-width model-based optimization (BDI). BDI consists of two mappings: the forward
+  mapping leverages the static dataset to predict the scores of the high-scoring designs, and the backward
+  mapping leverages the high-scoring designs to predict the scores of the static dataset. The backward mapping,
+  neglected in previous work, can distill more information from the static dataset into the high-scoring designs,
+  which effectively mitigates the out-of-distribution problem. For a finite-width DNN model, the loss function
+  of the backward mapping is intractable and only has an approximate form, which leads to a significant deterioration
+  of the design quality. We thus adopt an infinite-width DNN model, and propose to employ the corresponding
+  neural tangent kernel to yield a closed-form loss for more accurate design updates. Experiments on various
+  tasks verify the effectiveness of BDI. The code is available at https://github.com/GGchen1997/BDI.
+awesome_sections: [Applications / Blackbox Optimization]
+notes: >-
+  Rejected 2026-12-15 (placement audit): offline model-based optimization: the optimized object is a design,
+  not a training set.
+affiliations: [Beijing Academy of Artificial Intelligence, McGill University]
+venue_checked_on: '2026-12-15'

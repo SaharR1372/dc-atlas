@@ -1,0 +1,46 @@
+id: distilling-time-series-foundation-2026
+type: paper
+title: Distilling Time Series Foundation Models for Efficient Forecasting
+arxiv: '2601.12785'
+url: null
+date: '2026-01-19'
+venue:
+  name: ICASSP 2026
+  status: conference
+authors:
+- Yuqi Li
+- Kuiye Ding
+- Chuanguang Yang
+- Szu-Yu Chen
+- Yingli Tian
+kind: method
+settings:
+- time-series
+families: []
+tier: catalogued
+links:
+  code: https://github.com/itsnotacie/DistilTS-ICASSP2026
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: TODO
+abstract: 'Time Series foundation models (TSFMs) deliver strong forecasting performance through large-scale
+  pretraining, but their large parameter sizes make deployment costly. While knowledge distillation offers
+  a natural and effective approach for model compression, techniques developed for general machine learning
+  tasks are not directly applicable to time series forecasting due to the unique characteristics. To address
+  this, we present DistilTS, the first distillation framework specifically designed for TSFMs. DistilTS
+  addresses two key challenges: (1) task difficulty discrepancy, specific to forecasting, where uniform
+  weighting makes optimization dominated by easier short-term horizons, while long-term horizons receive
+  weaker supervision; and (2) architecture discrepancy, a general challenge in distillation, for which
+  we design an alignment mechanism in the time series forecasting. To overcome these issues, DistilTS
+  introduces horizon-weighted objectives to balance learning across horizons, and a temporal alignment
+  strategy that reduces architectural mismatch, enabling compact models. Experiments on multiple benchmarks
+  demonstrate that DistilTS achieves forecasting performance comparable to full-sized TSFMs, while reducing
+  parameters by up to 1/150 and accelerating inference by up to 6000x. Code is available at: https://github.com/itsnotacie/DistilTS-ICASSP2026.'
+awesome_sections:
+- Applications / Time Series
+notes: 'Off-topic: this is model (knowledge) distillation of a time-series foundation model into a smaller
+  model, not dataset distillation.'

@@ -1,0 +1,62 @@
+id: generative-dataset-distillation-based-2024
+type: paper
+title: Generative Dataset Distillation Based on Diffusion Model
+arxiv: '2408.08610'
+url: null
+date: '2024-08-16'
+venue:
+  name: ECCV 2024 Workshop
+  status: workshop
+authors:
+- Duo Su
+- Junjie Hou
+- Guang Li
+- Ren Togo
+- Rui Song
+- Takahiro Ogawa
+- Miki Haseyama
+kind: method
+settings:
+- image-classification
+families:
+- diffusion-guided-synthesis
+tier: catalogued
+links:
+  code: https://github.com/Guang000/Generative-Dataset-Distillation-Based-on-Diffusion-Model
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: 'Entry to the generative track of the ECCV 2024 Dataset Distillation Challenge: samples from
+  SDXL-Turbo conditioned on class-name text prompts with post-generation augmentation, exploiting its
+  speed to reach IPC=10 for Tiny-ImageNet and IPC=20 for CIFAR-100 within the challenge''s 10-minute generation
+  budget, versus IPC=1 for other diffusion entries; placed third in the track.'
+abstract: This paper presents our method for the generative track of The First Dataset Distillation Challenge
+  at ECCV 2024. Since the diffusion model has become the mainstay of generative models because of its
+  high-quality generative effects, we focus on distillation methods based on the diffusion model. Considering
+  that the track can only generate a fixed number of images in 10 minutes using a generative model for
+  CIFAR-100 and Tiny-ImageNet datasets, we need to use a generative model that can generate images at
+  high speed. In this study, we proposed a novel generative dataset distillation method based on Stable
+  Diffusion. Specifically, we use the SDXL-Turbo model which can generate images at high speed and quality.
+  Compared to other diffusion models that can only generate images per class (IPC) = 1, our method can
+  achieve an IPC = 10 for Tiny-ImageNet and an IPC = 20 for CIFAR-100, respectively. Additionally, to
+  generate high-quality distilled datasets for CIFAR-100 and Tiny-ImageNet, we use the class information
+  as text prompts and post data augmentation for the SDXL-Turbo model. Experimental results show the effectiveness
+  of the proposed method, and we achieved third place in the generative track of the ECCV 2024 DD Challenge.
+  Codes are available at https://github.com/Guang000/BANKO.
+awesome_sections:
+- Main / Generative Distillation / Diffusion
+affiliations:
+- Fraunhofer Institute for Transportation and Infrastructure Systems
+- Hokkaido University
+- Hong Kong University of Science and Technology
+- Technical University of Munich
+- Tsinghua University
+venue_checked_on: '2026-12-15'
+notes: 'Venue updated 2026-12-15 from ''ECCV 2024 Workshop'': arXiv comment: The Third Place Winner in Generative
+  Track of the ECCV 2024 DD Challenge.'
+facets:
+  prior: [text-to-image-diffusion]
+  regime: training-free

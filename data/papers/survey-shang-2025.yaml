@@ -1,0 +1,39 @@
+id: survey-shang-2025
+type: paper
+title: 'Dataset Distillation in the Era of Large-Scale Data: Methods, Analysis, and Future Directions'
+short: Shang et al. survey
+arxiv: null
+url: https://www.techrxiv.org/doi/full/10.36227/techrxiv.174785525.52679852/v1
+date: 2025-01
+venue:
+  name: arXiv 2025
+  status: preprint
+authors:
+- Xinyi Shang
+kind: survey
+settings:
+- image-classification
+- vision-language
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: abstract
+summary: >-
+  This survey identifies four shifts since 2023 that earlier surveys predate: scaling distillation to
+  large datasets, moving from optimizing distilled samples alone to improving the whole distillation
+  pipeline, developing theoretical and empirical understanding of core mechanisms, and expanding from
+  images to diverse modalities. It analyzes methods for each stage, benchmarks contemporary methods on
+  large-scale datasets, summarizes distillation across unimodal and multimodal data, and lays out open
+  challenges and directions.
+abstract: null
+notes: >-
+  Non-arXiv (TechRxiv preprint, blocked for direct fetch); title, authors and scope confirmed via
+  independent search excerpts of the preprint. Author list in the draft shows only "Xinyi Shang"; the
+  full author list was not independently verified.
+venue_checked_on: '2026-12-15'

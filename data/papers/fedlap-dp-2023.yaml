@@ -1,0 +1,60 @@
+id: fedlap-dp-2023
+type: paper
+title: 'FedLAP-DP: Federated Learning by Sharing Differentially Private Loss Approximations'
+short: FedLAP-DP
+arxiv: '2302.01068'
+url: null
+date: '2023-02-02'
+venue:
+  name: arXiv 2023
+  status: preprint
+authors:
+- Hui-Po Wang
+- Dingfan Chen
+- Raouf Kerkouche
+- Mario Fritz
+kind: application
+settings:
+- image-classification
+families:
+- gradient-matching
+applications:
+- federated-learning
+- privacy
+tier: catalogued
+links:
+  code: https://github.com/a514514772/fedlap-dp
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Clients synthesize a small set of samples that approximate their local loss landscape by simulating
+  the gradients of real images within a local region; these loss surrogates, rather than model updates,
+  are aggregated on the server to recover the global loss landscape, which the paper shows lets record-level
+  differential privacy be enforced at the same privacy cost as gradient-sharing FL but with a better privacy-utility
+  trade-off and faster convergence.
+abstract: >-
+  Conventional gradient-sharing approaches for federated learning (FL), such as FedAvg, rely on
+  aggregation of local models and often face performance degradation under differential privacy (DP) mechanisms
+  or data heterogeneity, which can be attributed to the inconsistency between the local and global objectives.
+  To address this issue, we propose FedLAP-DP, a novel privacy-preserving approach for FL. Our formulation
+  involves clients synthesizing a small set of samples that approximate local loss landscapes by simulating
+  the gradients of real images within a local region. Acting as loss surrogates, these synthetic samples
+  are aggregated on the server side to uncover the global loss landscape and enable global optimization.
+  Building upon these insights, we offer a new perspective to enforce record-level differential privacy
+  in FL. A formal privacy analysis demonstrates that FedLAP-DP incurs the same privacy costs as typical
+  gradient-sharing schemes while achieving an improved trade-off between privacy and utility. Extensive
+  experiments validate the superiority of our approach across various datasets with highly skewed distributions
+  in both DP and non-DP settings. Beyond the promising performance, our approach presents a faster convergence
+  speed compared to typical gradient-sharing methods and opens up the possibility of trading communication
+  costs for better performance by sending a larger set of synthetic images. The source is available at
+  \url{https://github.com/hui-po-wang/FedLAP-DP}.
+awesome_sections:
+- Applications / Federated Learning
+notes: ''
+affiliations:
+- Helmholtz Center for Information Security
+venue_checked_on: '2026-12-15'

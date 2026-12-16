@@ -1,0 +1,52 @@
+id: dynamic-aware-video-distillation-2025
+type: paper
+title: 'Dynamic-Aware Video Distillation: Optimizing Temporal Resolution Based on Video Semantics'
+short: DAViD
+arxiv: '2506.02021'
+url: null
+date: '2025-05-28'
+venue:
+  name: arXiv 2025
+  status: preprint
+authors:
+- Yinjie Zhao
+- Heng Zhao
+- Bihan Wen
+- Yew-Soon Ong
+- Joey Tianyi Zhou
+kind: method
+settings:
+- video
+families:
+- distribution-matching
+- parameterization
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Trains a reinforcement-learning agent, updated with a teacher-in-the-loop reward, to predict a per-class
+  temporal resolution for synthetic video clips instead of assuming uniform temporal redundancy across classes,
+  which the paper identifies as a limitation of prior video distillation methods. Reports substantial accuracy improvements
+  over existing video dataset distillation methods.
+abstract: With the rapid development of vision tasks and the scaling on datasets and models, redundancy reduction
+  in vision datasets has become a key area of research. To address this issue, dataset distillation (DD) has emerged
+  as a promising approach to generating highly compact synthetic datasets with significantly less redundancy while
+  preserving essential information. However, while DD has been extensively studied for image datasets, DD on video
+  datasets remains underexplored. Video datasets present unique challenges due to the presence of temporal information
+  and varying levels of redundancy across different classes. Existing DD approaches assume a uniform level of temporal
+  redundancy across all different video semantics, which limits their effectiveness on video datasets. In this work,
+  we propose Dynamic-Aware Video Distillation (DAViD), a Reinforcement Learning (RL) approach to predict the optimal
+  Temporal Resolution of the synthetic videos. A teacher-in-the-loop reward function is proposed to update the RL
+  agent policy. To the best of our knowledge, this is the first study to introduce adaptive temporal resolution
+  based on video semantics in video dataset distillation. Our approach significantly outperforms existing DD methods,
+  demonstrating substantial improvements in performance. This work paves the way for future research on more efficient
+  and semantic-adaptive video dataset distillation research.
+notes: ''
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level

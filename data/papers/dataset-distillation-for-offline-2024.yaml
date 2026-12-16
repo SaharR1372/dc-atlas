@@ -1,0 +1,48 @@
+id: dataset-distillation-for-offline-2024
+type: paper
+title: Dataset Distillation for Offline Reinforcement Learning
+arxiv: '2407.20299'
+url: null
+date: '2024-07-29'
+venue:
+  name: ICML 2024 Workshop
+  status: workshop
+authors:
+- Jonathan Light
+- Yuanzhe Liu
+- Ziniu Hu
+kind: application
+settings:
+- other-data
+families: []
+applications:
+- rl
+tier: catalogued
+links:
+  code: https://github.com/ggflow123/DDRL
+  project: https://datasetdistillation4rl.github.io/
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Applies dataset distillation to offline reinforcement learning, distilling a smaller synthetic
+  dataset (DDRL) from offline trajectories so that a policy trained on it matches one trained on the full
+  offline dataset or with percentile behavioral cloning.
+abstract: Offline reinforcement learning often requires a quality dataset that we can train a policy on.
+  However, in many situations, it is not possible to get such a dataset, nor is it easy to train a policy
+  to perform well in the actual environment given the offline data. We propose using data distillation
+  to train and distill a better dataset which can then be used for training a better policy model. We
+  show that our method is able to synthesize a dataset where a model trained on it achieves similar performance
+  to a model trained on the full dataset or a model trained using percentile behavioral cloning. Our project
+  site is available at https://datasetdistillation4rl.github.io . We also provide our implementation at
+  https://github.com/ggflow123/DDRL .
+awesome_sections:
+- Applications / Reinforcement Learning
+notes: Abstract does not specify the underlying matching mechanism; family left empty.
+affiliations:
+- California Institute of Technology
+- Rensselaer Polytechnic Institute
+venue_checked_on: '2026-12-15'
+studies:
+- gradient-matching

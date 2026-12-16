@@ -1,0 +1,63 @@
+id: dataset-condensation-via-generative-2023
+type: paper
+title: Dataset Condensation via Generative Model
+arxiv: '2309.07698'
+url: null
+date: '2023-09-14'
+venue:
+  name: arXiv 2023
+  status: preprint
+authors:
+- David Junhao Zhang
+- Heng Wang
+- Chuhui Xue
+- Rui Yan
+- Wenqing Zhang
+- Song Bai
+- Mike Zheng Shou
+kind: method
+settings:
+- image-classification
+families:
+- generator-as-dataset
+facets:
+  parameterization:
+  - generator-weights
+  regime: generator-fine-tuning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Condenses a dataset into a trained generative model rather than pixels, so storage stays roughly
+  constant as classes or resolution grow, with intra-class and inter-class losses that push same-class
+  samples apart and separate class centers to increase diversity and discriminability; reports the first
+  successful ImageNet-1K condensation using a generative-model artifact.
+abstract: Dataset condensation aims to condense a large dataset with a lot of training samples into a
+  small set. Previous methods usually condense the dataset into the pixels format. However, it suffers
+  from slow optimization speed and large number of parameters to be optimized. When increasing image resolutions
+  and classes, the number of learnable parameters grows accordingly, prohibiting condensation methods
+  from scaling up to large datasets with diverse classes. Moreover, the relations among condensed samples
+  have been neglected and hence the feature distribution of condensed samples is often not diverse. To
+  solve these problems, we propose to condense the dataset into another format, a generative model. Such
+  a novel format allows for the condensation of large datasets because the size of the generative model
+  remains relatively stable as the number of classes or image resolution increases. Furthermore, an intra-class
+  and an inter-class loss are proposed to model the relation of condensed samples. Intra-class loss aims
+  to create more diverse samples for each class by pushing each sample away from the others of the same
+  class. Meanwhile, inter-class loss increases the discriminability of samples by widening the gap between
+  the centers of different classes. Extensive comparisons with state-of-the-art methods and our ablation
+  studies confirm the effectiveness of our method and its individual component. To our best knowledge,
+  we are the first to successfully conduct condensation on ImageNet-1k.
+awesome_sections:
+- Main / Generative Distillation / GAN
+notes: 'Reclassified from generative-latent-optimization to generator-as-dataset: the abstract explicitly
+  stores/trains a generative model as the condensed artifact rather than optimizing latents of a frozen
+  generator; matches docs/taxonomy.md''s generator-as-dataset formulation.'
+affiliations:
+- ByteDance (China)
+- National University of Singapore
+venue_checked_on: '2026-12-15'

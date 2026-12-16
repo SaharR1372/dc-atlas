@@ -1,0 +1,52 @@
+id: private-set-generation-with-2022
+type: paper
+title: Private Set Generation with Discriminative Information
+arxiv: '2211.04446'
+url: null
+date: '2022-11-07'
+venue:
+  name: NeurIPS 2022
+  status: conference
+authors:
+- Dingfan Chen
+- Raouf Kerkouche
+- Mario Fritz
+kind: trustworthy
+settings:
+- image-classification
+families:
+- gradient-matching
+applications:
+- privacy
+tier: catalogued
+links:
+  code: https://github.com/DingfanChen/Private-Set
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Rather than fitting a full private generative model to the data distribution, directly optimizes a
+  small set of representative samples under differential privacy, supervised by discriminative information
+  from the downstream task, which the paper argues is an easier and more DP-training-friendly target than
+  full-distribution generative modeling. Reports greatly improved sample utility over prior state-of-the-art
+  differentially private generation approaches for high-dimensional data.
+abstract: >-
+  Differentially private data generation techniques have become a promising solution to the data
+  privacy challenge -- it enables sharing of data while complying with rigorous privacy guarantees, which
+  is essential for scientific progress in sensitive domains. Unfortunately, restricted by the inherent
+  complexity of modeling high-dimensional distributions, existing private generative models are struggling
+  with the utility of synthetic samples. In contrast to existing works that aim at fitting the complete
+  data distribution, we directly optimize for a small set of samples that are representative of the distribution
+  under the supervision of discriminative information from downstream tasks, which is generally an easier
+  task and more suitable for private training. Our work provides an alternative view for differentially
+  private generation of high-dimensional data and introduces a simple yet effective method that greatly
+  improves the sample utility of state-of-the-art approaches.
+awesome_sections:
+- Applications / Privacy
+notes: 'families left empty: abstract does not name a specific matching mechanism for the optimized
+  representative set.'
+facets:
+  regime: single-level

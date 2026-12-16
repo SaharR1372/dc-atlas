@@ -1,0 +1,45 @@
+id: dataset-distillation-with-attention-2023
+type: paper
+title: Dataset Distillation with Attention Labels for Fine-tuning BERT
+arxiv: null
+url: https://aclanthology.org/2023.acl-short.12/
+date: 2023-01
+venue:
+  name: ACL 2023
+  status: conference
+authors:
+- Aru Maekawa
+- Naoki Kobayashi
+- Kotaro Funakoshi
+- Manabu Okumura
+kind: method
+settings:
+- text
+families:
+- meta-learning-bptt
+- label-distillation
+tier: catalogued
+links:
+  code: https://github.com/arumaekawa/dataset-distillation-with-attention-labels
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: aclanthology
+  depth: abstract
+summary: Proposes an attention-label distillation method for fine-tuning BERT on condensed text data,
+  transferring attention-probability supervision from a teacher alongside a small number of learned synthetic
+  examples in a bi-level, few-gradient-step distillation setup; reports 98.5% of full-dataset performance
+  from a single example per class and a single gradient step, including 93.2% accuracy on AG News.
+abstract: null
+awesome_sections:
+- Applications / Text
+notes: Family assignment (meta-learning-bptt + label-distillation) inferred from a secondary summary of
+  the paper, not the primary PDF; flagged as a classification doubt for verification.
+venue_checked_on: '2026-12-15'
+facets:
+  regime: bilevel
+  labels: learned
+  parameterization: [embedding-features]
+builds_on:
+- sldd-2021

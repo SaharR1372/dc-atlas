@@ -1,0 +1,20 @@
+id: accuracy-does-not-isolate-data-quality
+type: problem
+statement: Reported accuracy does not isolate the quality of the synthetic data.
+why: >-
+  Modern evaluation pipelines add teacher soft labels, strong augmentation and long schedules.
+  Ablations and re-evaluations show that these additions explain much of the reported accuracy and
+  of the differences between methods, so a better number does not reliably mean a better condensed
+  dataset.
+status: partially-addressed
+settings: [image-classification]
+evidence:
+  - paper: label-worth-2024
+    note: Ablations indicate soft labels, not the image-generation technique, are the main factor behind state-of-the-art performance.
+  - paper: dd-ranking-2025
+    note: Improvements often stem from additional evaluation techniques; even randomly sampled images can do better under them.
+  - paper: rd3-2026
+    note: Much of the performance variation among decoupled methods is attributable to inconsistent post-evaluation protocols.
+  - paper: hard-truths-soft-labels-2026
+    note: With abundant soft labels and teacher distillation, performance saturates regardless of subset size or quality.
+attacked_by: [dc-bench-2022, dd-ranking-2025, rd3-2026]

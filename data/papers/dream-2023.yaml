@@ -1,0 +1,54 @@
+id: dream-2023
+type: paper
+title: 'DREAM: Efficient Dataset Distillation by Representative Matching'
+short: DREAM
+arxiv: '2302.14416'
+url: null
+date: '2023-02-28'
+venue:
+  name: ICCV 2023
+  status: conference
+authors:
+- Yanqing Liu
+- Jianyang Gu
+- Kai Wang
+- Zheng Zhu
+- Wei Jiang
+- Yang You
+kind: method
+settings:
+- image-classification
+families:
+- gradient-matching
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/lyq312318224/DREAM
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Replaces the random sampling of real images used as matching targets in gradient-, distribution- and trajectory-matching
+  distillation with a representative-sample selection strategy chosen for even coverage and diversity, reducing
+  the number of distillation iterations needed by more than 8x and improving final accuracy when trained longer.
+abstract: Dataset distillation aims to synthesize small datasets with little information loss from original large-scale
+  ones for reducing storage and training costs. Recent state-of-the-art methods mainly constrain the sample synthesis
+  process by matching synthetic images and the original ones regarding gradients, embedding distributions, or training
+  trajectories. Although there are various matching objectives, currently the strategy for selecting original images
+  is limited to naive random sampling. We argue that random sampling overlooks the evenness of the selected sample
+  distribution, which may result in noisy or biased matching targets. Besides, the sample diversity is also not
+  constrained by random sampling. These factors together lead to optimization instability in the distilling process
+  and degrade the training efficiency. Accordingly, we propose a novel matching strategy named as \textbf{D}ataset
+  distillation by \textbf{RE}present\textbf{A}tive \textbf{M}atching (DREAM), where only representative original
+  images are selected for matching. DREAM is able to be easily plugged into popular dataset distillation frameworks
+  and reduce the distilling iterations by more than 8 times without performance drop. Given sufficient training
+  time, DREAM further provides significant improvements and achieves state-of-the-art performances.
+awesome_sections:
+- Main / Better Optimization
+facets:
+  regime: single-level
+  scale: [mnist-cifar, tiny-imagenet]
+builds_on:
+- idc-2022

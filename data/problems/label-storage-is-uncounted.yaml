@@ -1,0 +1,15 @@
+id: label-storage-is-uncounted
+type: problem
+statement: The budget counts images, but not the labels and auxiliary structures that make them work.
+why: >-
+  Images-per-class ignores soft labels, decoders, bases and generators. At ImageNet scale the stored
+  soft labels can exceed the images many times over, so two methods with the same IPC can differ by
+  orders of magnitude in what they actually store.
+status: partially-addressed
+settings: [image-classification, vision-language]
+evidence:
+  - paper: lpld-2024
+    note: Soft-label storage in ImageNet condensation exceeds the condensed images by over 30×; compressed from 113 GB to 2.8 GB at 200 IPC.
+  - paper: helio-2025
+    note: State-of-the-art methods rely on soft labels whose storage can approach that of the original dataset; replaces them with an image-to-label projector.
+attacked_by: [lpld-2024, helio-2025]

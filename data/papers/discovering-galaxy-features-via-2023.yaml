@@ -1,0 +1,61 @@
+id: discovering-galaxy-features-via-2023
+type: paper
+title: Discovering Galaxy Features via Dataset Distillation
+arxiv: '2311.17967'
+url: null
+date: '2023-11-29'
+venue:
+  name: NeurIPS 2023 Workshop
+  status: workshop
+authors:
+- Haowen Guan
+- Xuan Zhao
+- Zishi Wang
+- Zhiyang Li
+- Julia Kempe
+kind: application
+settings:
+- image-classification
+families:
+- trajectory-matching
+applications:
+- scientific-discovery
+tier: catalogued
+links:
+  code: https://github.com/HaowenGuan/Galaxy-Dataset-Distillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Uses dataset distillation on a class-balanced Galaxy Zoo 2 subset to visualize what a galaxy-morphology
+  classifier relies on, treating the synthesized prototypical images as human-inspectable summaries of
+  the features a neural net uses to classify galaxy morphology. Introduces a self-adaptive variant of
+  trajectory matching to automate the distillation process, reporting enhanced performance on standard
+  computer-vision benchmarks as a byproduct.
+abstract: >-
+  In many applications, Neural Nets (NNs) have classification performance on par or even exceeding
+  human capacity. Moreover, it is likely that NNs leverage underlying features that might differ from
+  those humans perceive to classify. Can we "reverse-engineer" pertinent features to enhance our scientific
+  understanding? Here, we apply this idea to the notoriously difficult task of galaxy classification: NNs
+  have reached high performance for this task, but what does a neural net (NN) "see" when it classifies
+  galaxies? Are there morphological features that the human eye might overlook that could help with the
+  task and provide new insights? Can we visualize tracers of early evolution, or additionally incorporated
+  spectral data? We present a novel way to summarize and visualize galaxy morphology through the lens
+  of neural networks, leveraging Dataset Distillation, a recent deep-learning methodology with the primary
+  objective to distill knowledge from a large dataset and condense it into a compact synthetic dataset,
+  such that a model trained on this synthetic dataset achieves performance comparable to a model trained
+  on the full dataset. We curate a class-balanced, medium-size high-confidence version of the Galaxy Zoo
+  2 dataset, and proceed with dataset distillation from our accurate NN-classifier to create synthesized
+  prototypical images of galaxy morphological features, demonstrating its effectiveness. Of independent
+  interest, we introduce a self-adaptive version of the state-of-the-art Matching Trajectory algorithm
+  to automate the distillation process, and show enhanced performance on computer vision benchmarks.
+awesome_sections:
+- Applications / Fashion, Art, and Design
+notes: 'awesome_sections retained from the source list, though the application is scientific discovery
+  (astronomy) rather than fashion/art/design.'
+affiliations:
+- Courant Institute School of Mathematics, Computing, and Data Science
+- New York University
+venue_checked_on: '2026-12-15'

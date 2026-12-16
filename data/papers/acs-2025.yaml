@@ -1,0 +1,55 @@
+id: acs-2025
+type: paper
+title: Enhancing Diffusion-based Dataset Distillation via Adversary-Guided Curriculum Sampling
+arxiv: '2508.01264'
+url: null
+date: '2025-08-02'
+venue:
+  name: ICME 2025
+  status: conference
+authors:
+- Lexiao Zou
+- Gongwei Chen
+- Yanda Chen
+- Miao Zhang
+kind: method
+settings:
+- image-classification
+families:
+- diffusion-guided-synthesis
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: 'Argues that independently diffusion-sampled images lack diversity and create redundancy when
+  aggregated into a distilled set, and proposes Adversary-guided Curriculum Sampling: partitions the distilled
+  set into curricula, guiding each via an adversarial loss against a discriminator trained on already-sampled
+  images to reduce overlap, with the discriminator''s difficulty increasing across curricula for simple-to-complex
+  coverage; reports a 4.1% gain on ImageWoof and 2.1% on ImageNet-1K over prior diffusion-based state
+  of the art.'
+abstract: Dataset distillation aims to encapsulate the rich information contained in dataset into a compact
+  distilled dataset but it faces performance degradation as the image-per-class (IPC) setting or image
+  resolution grows larger. Recent advancements demonstrate that integrating diffusion generative models
+  can effectively facilitate the compression of large-scale datasets while maintaining efficiency due
+  to their superiority in matching data distribution and summarizing representative patterns. However,
+  images sampled from diffusion models are always blamed for lack of diversity which may lead to information
+  redundancy when multiple independent sampled images are aggregated as a distilled dataset. To address
+  this issue, we propose Adversary-guided Curriculum Sampling (ACS), which partitions the distilled dataset
+  into multiple curricula. For generating each curriculum, ACS guides diffusion sampling process by an
+  adversarial loss to challenge a discriminator trained on sampled images, thus mitigating information
+  overlap between curricula and fostering a more diverse distilled dataset. Additionally, as the discriminator
+  evolves with the progression of curricula, ACS generates images from simpler to more complex, ensuring
+  efficient and systematic coverage of target data informational spectrum. Extensive experiments demonstrate
+  the effectiveness of ACS, which achieves substantial improvements of 4.1\% on Imagewoof and 2.1\% on
+  ImageNet-1k over the state-of-the-art.
+awesome_sections:
+- Main / Generative Distillation / Diffusion
+short: ACS
+facets:
+  prior: [diffusion]
+  regime: training-free

@@ -1,0 +1,52 @@
+id: ddfad-2024
+type: paper
+title: 'DDFAD: Dataset Distillation Framework for Audio Data'
+short: DDFAD
+arxiv: '2407.10446'
+url: null
+date: '2024-07-15'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Wenbo Jiang
+- Rui Zhang
+- Hongwei Li
+- Xiaoyuan Liu
+- Haomiao Yang
+- Shui Yu
+kind: method
+settings:
+- other-data
+families:
+- trajectory-matching
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: 'Applies dataset distillation to audio for the first time: extracts a Fused Differential MFCC feature (FD-MFCC)
+  from each clip, distills it with the matching-training-trajectory method, and reconstructs playable audio from
+  the distilled features with a Griffin-Lim-based algorithm. Reports effectiveness across several audio datasets.'
+abstract: Deep neural networks (DNNs) have achieved significant success in numerous applications. The remarkable
+  performance of DNNs is largely attributed to the availability of massive, high-quality training datasets. However,
+  processing such massive training data requires huge computational and storage resources. Dataset distillation
+  is a promising solution to this problem, offering the capability to compress a large dataset into a smaller distilled
+  dataset. The model trained on the distilled dataset can achieve comparable performance to the model trained on
+  the whole dataset. While dataset distillation has been demonstrated in image data, none have explored dataset
+  distillation for audio data. In this work, for the first time, we propose a Dataset Distillation Framework for
+  Audio Data (DDFAD). Specifically, we first propose the Fused Differential MFCC (FD-MFCC) as extracted features
+  for audio data. After that, the FD-MFCC is distilled through the matching training trajectory distillation method.
+  Finally, we propose an audio signal reconstruction algorithm based on the Griffin-Lim Algorithm to reconstruct
+  the audio signal from the distilled FD-MFCC. Extensive experiments demonstrate the effectiveness of DDFAD on various
+  audio datasets. In addition, we show that DDFAD has promising application prospects in many applications, such
+  as continual learning and neural architecture search.
+notes: ''
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level
+  prior: [trained-experts]

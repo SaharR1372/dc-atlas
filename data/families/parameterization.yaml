@@ -1,0 +1,55 @@
+id: parameterization
+type: family
+name: Synthetic-set parameterization
+paradigm: orthogonal
+order: 13
+one_line: Change what is stored — codes and decoders, bases and hallucinators, frequency coefficients, sparse codes, neural fields — so that a fixed storage budget decodes into more or better training samples.
+core_bet: >-
+  Pixels are a wasteful storage format for a distilled dataset; a structured representation holds
+  more useful training signal per byte.
+formulation: '\mathcal{S}=\bigl\{g_{\phi}(z_i)\bigr\}_{i=1}^{n},\qquad \text{bits}(\phi)+\sum_{i}\text{bits}(z_i)\;\le\;B'
+formulation_note: g is a decoder (identity, upsampling, a factorized combination, an inverse frequency transform, a neural field); it is used with any matching objective.
+since: 2022
+status: active
+branches:
+  - id: factorization
+    name: Factorization and sharing
+    description: Bases combined by hallucinator networks, addressable memories, and hierarchical or shared features.
+    papers: [rtp-2022, haba-2022]
+  - id: compressed-domains
+    name: Compressed domains
+    description: Down-sampled multi-formation images, frequency coefficients, color palettes, sparse dictionaries, Gaussians, neural fields.
+    papers: [idc-2022, fred-2023, ddif-2025]
+strengths:
+  - Substantially more decoded samples per storage unit, with gains that combine with any objective.
+weaknesses:
+  - Budget accounting differs between papers (images, parameters, bits), which complicates comparison.
+  - Decoded samples from shared components can be correlated, limiting real diversity.
+competes_with: [generative-latent-optimization, generator-as-dataset]
+explanation: null
+arc:
+  - paper: idc-2022
+    role: origin
+    note: >-
+      Generates several synthetic images from a limited storage budget by exploiting data regularity, and
+      improves the gradient-matching optimization it is paired with.
+  - paper: rtp-2022
+    role: improvement
+    note: >-
+      Learns bases shared across classes and combined by learned addressing functions, so storage need not
+      grow linearly with the number of classes.
+  - paper: haba-2022
+    role: improvement
+    note: >-
+      Factorizes a dataset into bases and hallucination networks whose combinations reconstruct images;
+      plug-and-play with existing objectives, with higher cross-architecture accuracy reported.
+  - paper: fred-2023
+    role: improvement
+    note: >-
+      Optimizes a selected subset of frequency coefficients per image, chosen by explained variance, on top
+      of existing distillation methods.
+  - paper: ddif-2025
+    role: extension
+    note: >-
+      Stores each instance as a neural field over coordinates, which also extends the parameterization to
+      video, audio and 3D voxels.

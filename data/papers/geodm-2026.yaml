@@ -1,0 +1,50 @@
+id: geodm-2026
+type: paper
+title: 'GeoDM: Geometry-aware Distribution Matching for Dataset Distillation'
+short: GeoDM
+arxiv: '2512.08317'
+url: null
+date: '2025-12-09'
+venue:
+  name: ICML 2026
+  status: conference
+authors:
+- Xuhui Li
+- Zhengquan Luo
+- Zihui Cui
+- Zhiqiang Xu
+kind: method
+settings:
+- image-classification
+families:
+- distribution-matching
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Extends distribution matching to a product of Euclidean, hyperbolic and spherical manifolds with learnable
+  curvature per geometry, so the synthetic-data manifold can capture the flat, hierarchical and cyclical structure
+  of the real data rather than only Euclidean statistics, adding an optimal-transport loss; reports a smaller generalization-error
+  bound than Euclidean distribution matching and gains over state-of-the-art distillation methods on standard benchmarks.
+abstract: Dataset distillation aims to synthesize a compact subset of the original data, enabling models trained
+  on it to achieve performance comparable to those trained on the original large dataset. Existing distribution-matching
+  methods are confined to Euclidean spaces, making them only capture linear structures and overlook the intrinsic
+  geometry of real data, e.g., curvature. However, high-dimensional data often lie on low-dimensional manifolds,
+  suggesting that dataset distillation should have the distilled data manifold aligned with the original data manifold.
+  In this work, we propose a geometry-aware distribution-matching framework, called \textbf{GeoDM}, which operates
+  in the Cartesian product of Euclidean, hyperbolic, and spherical manifolds, with flat, hierarchical, and cyclical
+  structures all captured by a unified representation. To adapt to the underlying data geometry, we introduce learnable
+  curvature and weight parameters for three kinds of geometries. At the same time, we design an optimal transport
+  loss to enhance the distribution fidelity. Our theoretical analysis shows that the geometry-aware distribution
+  matching in a product space yields a smaller generalization error bound than the Euclidean counterparts. Extensive
+  experiments conducted on standard benchmarks demonstrate that our algorithm outperforms state-of-the-art data
+  distillation methods and remains effective across various distribution-matching strategies for the single geometries.
+awesome_sections:
+- Main / Distribution/Feature Matching Surrogate Objective
+builds_on:
+- dm-2023

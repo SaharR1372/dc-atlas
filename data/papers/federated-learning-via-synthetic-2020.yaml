@@ -1,0 +1,46 @@
+id: federated-learning-via-synthetic-2020
+type: paper
+title: Federated Learning via Synthetic Data
+arxiv: '2008.04489'
+url: null
+date: '2020-08-11'
+venue:
+  name: arXiv 2020
+  status: preprint
+authors:
+- Jack Goetz
+- Ambuj Tewari
+kind: application
+settings:
+- image-classification
+families:
+- meta-learning-bptt
+applications:
+- federated-learning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Proposes transmitting a small amount of synthetic data from client to server in place of a gradient
+  update, avoiding the multi-million-parameter cost of standard federated learning updates. Reports more
+  than an order-of-magnitude reduction in communication cost with minimal model degradation in early experiments.
+abstract: >-
+  Federated learning allows for the training of a model using data on multiple clients without
+  the clients transmitting that raw data. However the standard method is to transmit model parameters
+  (or updates), which for modern neural networks can be on the scale of millions of parameters, inflicting
+  significant computational costs on the clients. We propose a method for federated learning where instead
+  of transmitting a gradient update back to the server, we instead transmit a small amount of synthetic
+  `data'. We describe the procedure and show some experimental results suggesting this procedure has potential,
+  providing more than an order of magnitude reduction in communication costs with minimal model degradation.
+awesome_sections:
+- Applications / Federated Learning
+notes: ''
+affiliations:
+- University of Michigan
+venue_checked_on: '2026-12-15'

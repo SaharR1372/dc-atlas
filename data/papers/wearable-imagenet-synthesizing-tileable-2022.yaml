@@ -1,0 +1,41 @@
+id: wearable-imagenet-synthesizing-tileable-2022
+type: paper
+title: 'Wearable ImageNet: Synthesizing Tileable Textures via Dataset Distillation'
+arxiv: null
+url: https://openaccess.thecvf.com/content/CVPR2022W/CVFAD/html/Cazenavette_Wearable_ImageNet_Synthesizing_Tileable_Textures_via_Dataset_Distillation_CVPRW_2022_paper.html
+date: '2022-01-01'
+venue:
+  name: CVPR 2022 Workshop
+  status: workshop
+authors:
+- George Cazenavette
+- Tongzhou Wang
+- Antonio Torralba
+- Alexei A. Efros
+- Jun-Yan Zhu
+kind: application
+settings:
+- image-classification
+families:
+- trajectory-matching
+applications:
+- fashion
+tier: catalogued
+links:
+  code: https://github.com/georgecazenavette/mtt-distillation
+  project: https://georgecazenavette.github.io/mtt-distillation/
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: cvf
+  depth: abstract
+summary: >-
+  Generates tileable distilled "textures" by sampling random crops from a toroidal canvas of trajectory-matching-distilled
+  pixels while enforcing that every crop is itself effective distilled training data for its class, producing
+  infinite repeating patterns that visually summarize an ImageNet category and are suitable for printing
+  on fabric or clothing.
+abstract: null
+awesome_sections:
+- Applications / Fashion, Art, and Design
+notes: ''
+venue_checked_on: '2026-12-15'

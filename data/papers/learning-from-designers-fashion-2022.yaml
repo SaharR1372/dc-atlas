@@ -1,0 +1,38 @@
+id: learning-from-designers-fashion-2022
+type: paper
+title: 'Learning from Designers: Fashion Compatibility Analysis Via Dataset Distillation'
+short: ADD-GNN
+arxiv: null
+url: https://ieeexplore.ieee.org/document/9897234/
+date: '2022-01-01'
+venue:
+  name: ICIP 2022
+  status: conference
+authors:
+- Yulan Chen
+kind: application
+settings:
+- image-classification
+families: []
+applications:
+- fashion
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: ieee
+  depth: abstract
+summary: >-
+  Proposes an Attention-based Dataset Distillation Graph Neural Network (ADD-GNN) that distills knowledge
+  from designer-generated outfit data, rather than noisy user-generated social-media data, to guide feature
+  representation learning, and models overall outfit compatibility with an attention-based graph neural
+  network jointly optimized with the distillation component.
+abstract: null
+awesome_sections:
+- Applications / Fashion, Art, and Design
+notes: 'Full author list not confirmed beyond the first author; IEEE Xplore abstract page returned only
+  a partial description via search, not the full text (families left empty: the "distillation" here is
+  a designer-knowledge-transfer mechanism specific to this paper, not one of the atlas condensation families).'

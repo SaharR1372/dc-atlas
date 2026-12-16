@@ -1,0 +1,55 @@
+id: latent-video-dataset-distillation-2025
+type: paper
+title: Latent Video Dataset Distillation
+arxiv: '2504.17132'
+url: null
+date: '2025-04-23'
+venue:
+  name: CVPR 2025 Workshop
+  status: workshop
+authors:
+- Ning Li
+- Antai Andy Liu
+- Jingran Zhang
+- Justin Cui
+kind: method
+settings:
+- video
+families:
+- coreset-selection
+- parameterization
+facets:
+  parameterization: [generative-latent]
+  prior: [vae]
+  regime: selection
+tier: catalogued
+links:
+  code: https://github.com/liningresearch/Latent_Video_Dataset_Distillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: This method stores condensed video data as codes in the latent space of a state-of-the-art
+  variational encoder, rather than in pixel space, and picks which latents to keep with a diversity-aware
+  selection strategy plus a training-free compression step on top. The paper reports new state-of-the-art
+  results on all tested video-distillation benchmarks, including a 2.6-point gain on HMDB51 at IPC 1 and
+  a 7.8-point gain on MiniUCF at IPC 5.
+abstract: Dataset distillation has demonstrated remarkable effectiveness in high-compression scenarios
+  for image datasets. While video datasets inherently contain greater redundancy, existing video dataset
+  distillation methods primarily focus on compression in the pixel space, overlooking advances in the
+  latent space that have been widely adopted in modern text-to-image and text-to-video models. In this
+  work, we bridge this gap by introducing a novel video dataset distillation approach that operates in
+  the latent space using a state-of-the-art variational encoder. Furthermore, we employ a diversity-aware
+  data selection strategy to select both representative and diverse samples. Additionally, we introduce
+  a simple, training-free method to further compress the distilled latent dataset. By combining these
+  techniques, our approach achieves a new state-of-the-art performance in dataset distillation, outperforming
+  prior methods on all datasets, e.g. on HMDB51 IPC 1, we achieve a 2.6% performance increase; on MiniUCF
+  IPC 5, we achieve a 7.8% performance increase. Our code is available at https://github.com/liningresearch/Latent_Video_Dataset_Distillation.
+notes: Selection-plus-latent-storage method rather than a matching optimization; classified under
+  parameterization for the storage change, with the diversity-aware selection left unassigned to a
+  P0-P4 family.
+affiliations:
+- University of California, Los Angeles
+venue_checked_on: '2026-12-15'

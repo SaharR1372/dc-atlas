@@ -1,0 +1,29 @@
+{
+  "name": "dataset-condensation-atlas-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "python3 ../scripts/build_graph.py",
+    "dev": "astro dev",
+    "prebuild": "python3 ../scripts/build_graph.py",
+    "build": "astro build",
+    "postbuild": "pagefind --site dist",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.1",
+    "@astrojs/mdx": "^8.0.1",
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.3.2",
+    "katex": "^0.16.11",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "pagefind": "^1.5.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

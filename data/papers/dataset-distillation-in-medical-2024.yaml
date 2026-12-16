@@ -1,0 +1,67 @@
+id: dataset-distillation-in-medical-2024
+type: paper
+title: 'Dataset Distillation in Medical Imaging: A Feasibility Study'
+arxiv: '2407.14429'
+url: null
+date: '2024-07-19'
+venue:
+  name: SPIE Medical Imaging 2025
+  status: conference
+authors:
+- Muyang Li
+- Can Cui
+- Quan Liu
+- Ruining Deng
+- Tianyuan Yao
+- Marilyn Lionts
+- Yuankai Huo
+kind: evaluation-benchmark
+settings:
+- image-classification
+families: []
+applications:
+- medical
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Empirically tests whether existing dataset distillation methods, developed for natural images,
+  transfer to medical imaging, across datasets with minor and major domain variation, and asks whether
+  a small representative sample can predict distillation success. Reports that distillation can substantially
+  reduce medical dataset size while keeping performance comparable to full-data training, and that a small
+  representative image sample is a reliable indicator of how well distillation will work on a given dataset.
+abstract: 'Data sharing in the medical image analysis field has potential yet remains underappreciated.
+  The aim is often to share datasets efficiently with other sites to train models effectively. One possible
+  solution is to avoid transferring the entire dataset while still achieving similar model performance.
+  Recent progress in data distillation within computer science offers promising prospects for sharing
+  medical data efficiently without significantly compromising model effectiveness. However, it remains
+  uncertain whether these methods would be applicable to medical imaging, since medical and natural images
+  are distinct fields. Moreover, it is intriguing to consider what level of performance could be achieved
+  with these methods. To answer these questions, we conduct investigations on a variety of leading data
+  distillation methods, in different contexts of medical imaging. We evaluate the feasibility of these
+  methods with extensive experiments in two aspects: 1) Assess the impact of data distillation across
+  multiple datasets characterized by minor or great variations. 2) Explore the indicator to predict the
+  distillation performance. Our extensive experiments across multiple medical datasets reveal that data
+  distillation can significantly reduce dataset size while maintaining comparable model performance to
+  that achieved with the full dataset, suggesting that a small, representative sample of images can serve
+  as a reliable indicator of distillation success. This study demonstrates that data distillation is a
+  viable method for efficient and secure medical data sharing, with the potential to facilitate enhanced
+  collaborative research and clinical applications.'
+awesome_sections:
+- Applications / Medical
+notes: 'kind: evaluation-benchmark rather than application — the paper benchmarks existing DD methods on medical
+  imaging rather than proposing one; families left empty since no single mechanism is central.
+
+  Venue updated 2026-12-15 from arXiv: Medical Imaging 2025: Image Perception, Observer Performance, and Technology
+  Assessment (OpenAlex).'
+affiliations:
+- Vanderbilt University
+venue_checked_on: '2026-12-15'
+studies:
+- gradient-matching
+- trajectory-matching

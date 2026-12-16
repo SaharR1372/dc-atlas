@@ -1,0 +1,55 @@
+id: unidd-2025
+type: paper
+title: Towards Universal Dataset Distillation via Task-Driven Diffusion
+short: UniDD
+arxiv: null
+url: https://openaccess.thecvf.com/content/CVPR2025/html/Qi_Towards_Universal_Dataset_Distillation_via_Task-Driven_Diffusion_CVPR_2025_paper.html
+date: 2025-01
+venue:
+  name: CVPR 2025
+  status: conference
+authors:
+- Ding Qi
+- Jian Li
+- Junyao Gao
+- Shuguang Dou
+- Ying Tai
+- Jianlong Hu
+- Bo Zhao
+- Yabiao Wang
+- Chengjie Wang
+- Cairong Zhao
+kind: method
+settings:
+- image-classification
+- dense-prediction
+families:
+- diffusion-guided-synthesis
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: cvf
+  depth: abstract
+summary: >-
+  UniDD extends dataset distillation beyond classification to detection and segmentation with a
+  task-driven diffusion model, first mining task-relevant information by training task-specific proxy
+  models (Universal Task Knowledge Mining), then using those proxies to guide a diffusion process that
+  generates task-specific synthetic images with localized, region-level control rather than the
+  global, single-class updates of prior generation methods (Universal Task-Driven Diffusion). The paper
+  reports consistently outperforming state-of-the-art methods on ImageNet-1K, Pascal VOC and MS COCO
+  across classification, detection and segmentation.
+abstract: null
+notes: >-
+  Non-arXiv (CVF page blocked for direct fetch); title, authors, mechanism and benchmarks confirmed via
+  independent search excerpts of the paper. Settings expanded from the draft's image-classification-only
+  to include dense-prediction, since the paper's central claim is extending distillation to detection and
+  segmentation.
+short_disambiguation: task-driven diffusion
+facets:
+  prior: [diffusion, pretrained-classifier, vision-language-model]
+  regime: training-free
+  scale: [imagenet-1k, large-scale-other]

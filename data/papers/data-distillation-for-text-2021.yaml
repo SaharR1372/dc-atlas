@@ -1,0 +1,51 @@
+id: data-distillation-for-text-2021
+type: paper
+title: Data Distillation for Text Classification
+arxiv: '2104.08448'
+url: null
+date: '2021-04-17'
+venue:
+  name: arXiv 2021
+  status: preprint
+authors:
+- Yongqi Li
+- Wenjie Li
+kind: method
+settings:
+- text
+families:
+- meta-learning-bptt
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Proposes an early data-distillation method for text classification that learns a small set of
+  synthetic training examples; reports on eight benchmark datasets that a distilled set 0.1% the size
+  of the original text data recovers about 90% of full-data performance.
+abstract: Deep learning techniques have achieved great success in many fields, while at the same time
+  deep learning models are getting more complex and expensive to compute. It severely hinders the wide
+  applications of these models. In order to alleviate this problem, model distillation emerges as an effective
+  means to compress a large model into a smaller one without a significant drop in accuracy. In this paper,
+  we study a related but orthogonal issue, data distillation, which aims to distill the knowledge from
+  a large training dataset down to a smaller and synthetic one. It has the potential to address the large
+  and growing neural network training problem based on the small dataset. We develop a novel data distillation
+  method for text classification. We evaluate our method on eight benchmark datasets. The results that
+  the distilled data with the size of 0.1% of the original text data achieves approximately 90% performance
+  of the original is rather impressive.
+awesome_sections:
+- Applications / Text
+notes: Abstract does not name a specific matching mechanism; family left empty.
+affiliations:
+- Hong Kong Polytechnic University
+venue_checked_on: '2026-12-15'
+facets:
+  regime: bilevel
+  parameterization: [embedding-features]
+builds_on:
+- dd-2018
+- label-distillation-2020

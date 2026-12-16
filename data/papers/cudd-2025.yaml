@@ -1,0 +1,62 @@
+id: cudd-2025
+type: paper
+title: Curriculum Dataset Distillation
+arxiv: '2405.09150'
+url: null
+date: '2024-05-15'
+venue:
+  name: TIP 2025
+  status: journal
+authors:
+- Zhiheng Ma
+- Anjia Cao
+- Funing Yang
+- Yihong Gong
+- Xing Wei
+kind: method
+settings:
+- image-classification
+families:
+- decoupled-synthesis
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/MIV-XJTU/CUDD
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Synthesizes decoupled ImageNet-scale images along a simple-to-complex curriculum with curriculum
+  evaluation, plus an adversarial term against the distilling network, to counter the homogeneity and
+  simplicity of prior batch-to-global synthesis; reports gains of 11.1% on Tiny-ImageNet, 9.0% on ImageNet-1K
+  and 7.3% on ImageNet-21K over prior large-scale distillation, with improved cross-architecture generalization
+  and robustness to noise.
+abstract: Most dataset distillation methods struggle to accommodate large-scale datasets due to their
+  substantial computational and memory requirements. Recent research has begun to explore scalable disentanglement
+  methods. However, there are still performance bottlenecks and room for optimization in this direction.
+  In this paper, we present a curriculum-based dataset distillation framework aiming to harmonize performance
+  and scalability. This framework strategically distills synthetic images, adhering to a curriculum that
+  transitions from simple to complex. By incorporating curriculum evaluation, we address the issue of
+  previous methods generating images that tend to be homogeneous and simplistic, doing so at a manageable
+  computational cost. Furthermore, we introduce adversarial optimization towards synthetic images to further
+  improve their representativeness and safeguard against their overfitting to the neural network involved
+  in distilling. This enhances the generalization capability of the distilled images across various neural
+  network architectures and also increases their robustness to noise. Extensive experiments demonstrate
+  that our framework sets new benchmarks in large-scale dataset distillation, achieving substantial improvements
+  of 11.1\% on Tiny-ImageNet, 9.0\% on ImageNet-1K, and 7.3\% on ImageNet-21K. Our distilled datasets
+  and code are available at https://github.com/MIV-XJTU/CUDD.
+awesome_sections:
+- Main / Decoupled Distillation
+affiliations:
+- Chinese Academy of Sciences
+- Shenzhen Institutes of Advanced Technology
+- Shenzhen University of Advanced Technology
+- Xi'an Jiaotong University
+venue_checked_on: '2026-12-15'
+short: CUDD
+facets:
+  regime: decoupled
+  prior: [pretrained-classifier]
+  scale: [tiny-imagenet, imagenet-1k, imagenet-21k]

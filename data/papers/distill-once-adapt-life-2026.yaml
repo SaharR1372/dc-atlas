@@ -1,0 +1,55 @@
+id: distill-once-adapt-life-2026
+type: paper
+title: 'Distill Once, Adapt Life-Long: Exploring Dataset Distillation for Continual Test-Time Adaptation'
+short: DO-ALL
+arxiv: '2606.20196'
+url: null
+date: '2026-06-18'
+venue:
+  name: ECCV 2026
+  status: conference
+authors:
+- Hyun-Kurl Jang
+- Jihun Kim
+- Hyeokjun Kweon
+- Kuk-Jin Yoon
+kind: application
+settings:
+- image-classification
+families: []
+applications:
+- test-time-adaptation
+tier: catalogued
+links:
+  code: https://github.com/blue-531/DOALL
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Before deployment, DO-ALL distills the source data once into a small set of synthetic anchors;
+  during continual test-time adaptation, each target sample is matched to its closest anchor, which supplies
+  a stable reference for source replay, representation alignment and manifold-smoothing regularization
+  without retaining raw source data. As a plug-in, it is reported to consistently improve long-term robustness
+  of existing CTTA algorithms on CIFAR100-C, ImageNet-C and CCC.
+abstract: Continual Test-Time Adaptation (CTTA) aims to maintain model performance under evolving target
+  domains by adapting online without labeled data. However, practical deployments often cannot retain
+  the source dataset due to privacy or licensing constraints, and purely source-free CTTA methods tend
+  to become unstable under long-term distribution shift, suffering from compounding self-training errors
+  and catastrophic forgetting. We introduce DO-ALL (Distill Once, Adapt Life-Long), a plug-and-play framework
+  that revisits source information in a compact and privacy-conscious form via Dataset Distillation (DD).
+  Before deployment, DO-ALL performs DD to produce a small set of synthetic distilled anchors that summarize
+  the source distribution. During adaptation, each target sample is matched with its most semantically
+  aligned anchor, which provides a stable reference for various CTTA via source replay, representation
+  alignment, and manifold-smoothing regularization. DO-ALL can be seamlessly integrated into existing
+  CTTA algorithms, consistently improving long-term robustness across CIFAR100-C, ImageNet-C, and the
+  CCC benchmark. This demonstrates the potential of leveraging DD to enable stable and continuous adaptation
+  without retaining raw source data. The code is available at https://github.com/blue-531/DOALL.
+awesome_sections:
+- Applications / Test-Time Adaptation
+notes: 'families left empty: abstract does not name the underlying distillation mechanism used to build
+  the anchors.'
+studies:
+- distribution-matching
+- decoupled-synthesis

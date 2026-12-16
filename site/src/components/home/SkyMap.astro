@@ -1,0 +1,479 @@
+---
+// Home-page sky map, adapted from the sibling Generative Vision Atlas.
+//
+// Every admitted paper is a star. x is its date: 2009–2017 share the first tenth of the axis,
+// 2018–2021 the next fifth, 2022 to half a year past the newest paper the rest. y is its row: one row per entry of
+// data/paradigms.yaml, in order. A paper's rows are the paradigms of its families; a paper with
+// no family sits in the "understanding & trust" (lens) row; a paper in several paradigms has a
+// star in each row, joined by a faint tie. Star size is the atlas tier; colour is the row.
+//
+// Threads: each family's `arc`, in date order. Arcs are short for some families today, so when a
+// family's arc has fewer than four papers its landmark and core members are threaded in too (by
+// date), and a family with no arc is threaded through its landmark and core members alone.
+//
+// Named stars: in each family, the most-cited paper among its own arc members (not precursors or
+// challengers) and its landmarks; a landmark whose count is unknown is never demoted by a missing
+// count; with no counts and no landmark, the family's first own arc paper. Other landmarks are
+// named where there is room. Citation counts (data/citations.json, OpenAlex) only choose labels.
+//
+// Built from atlas.json at build time, so a newly admitted paper is a new star on the next deploy.
+import {
+  papers as allPapers, paradigms, families, settings, paradigmsOf, papersInFamily, label, shortName,
+  TIER_ORDER, BASE,
+} from "../../lib/atlas";
+import "../../styles/sky.css";
+
+const ROW_NAME: Record<string, string> = {
+  selection: "Selection", bilevel: "Bi-level", "surrogate-matching": "Surrogate matching",
+  decoupled: "Decoupled", generative: "Generative priors", orthogonal: "Design choices",
+  lens: "Understanding & trust",
+};
+const pds = paradigms();
+const ROWS = pds.map((p) => ({
+  id: p.id,
+  name: /^P\d$/.test(p.code) ? `${p.code} ${ROW_NAME[p.id] ?? p.name}` : ROW_NAME[p.id] ?? p.name,
+}));
+const rowOf = (id: string) => ROWS.findIndex((r) => r.id === id);
+const LENS = Math.max(0, rowOf("lens"));
+
+// Setting chips. Each chip is one or more setting ids; "all" clears the filter.
+const CHIPS = [
+  { id: "image-classification", name: "Images" },
+  { id: "vision-language", name: "Image–text" },
+  { id: "audio-visual-omni", name: "Audio–visual" },
+  { id: "video", name: "Video" },
+  { id: "graph", name: "Graphs" },
+  { id: "text", name: "Text" },
+  { id: "time-series", name: "Time series" },
+].filter((c) => settings().some((s) => s.id === c.id));
+
+const papers = allPapers().slice().sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+const index = new Map(papers.map((p, i) => [p.id, i]));
+const yearOf = (d: string) => {
+  const [y, m, day] = d.split("-").map(Number);
+  return y + ((m || 1) - 1) / 12 + ((day || 15) - 1) / 365;
+};
+const tierIdx = (t: string) => Math.max(0, TIER_ORDER.indexOf(t));
+const cites = (id: string) => papers[index.get(id)!]?.citations ?? null;
+
+const famNames = new Map<string, string[]>();
+const labelled = new Set<string>();
+const labelRow = new Map<string, number>();
+const THREADS = families().map((f) => {
+  const row = rowOf(f.paradigm);
+  const arc = (f.arc ?? []).filter((a) => index.has(a.paper));
+  const strong = papersInFamily(f.id).filter((p) => p.tier === "landmark" || p.tier === "core").map((p) => p.id);
+  const ids = arc.length >= 4 ? arc.map((a) => a.paper) : [...arc.map((a) => a.paper), ...strong];
+  const seq = [...new Set(ids)].map((id) => index.get(id)!).sort((a, b) => a - b);
+
+  const own = arc.filter((a) => a.role !== "precursor" && a.role !== "challenge").map((a) => a.paper);
+  const landmarks = papersInFamily(f.id).filter((p) => p.tier === "landmark").map((p) => p.id);
+  const cands = [...new Set([...own, ...landmarks])].filter((id) => !labelled.has(id));
+  const score = (id: string) => {
+    const c = cites(id), lm = landmarks.includes(id);
+    if (c == null) return lm ? Number.MAX_SAFE_INTEGER : -1;
+    return c * 10 + (lm ? 5 : 0);
+  };
+  // Stable sort keeps arc order (origin first) among equals.
+  const best = cands.slice().sort((a, b) => score(b) - score(a))[0];
+  if (best) { labelled.add(best); labelRow.set(best, row); }
+  return { row: row < 0 ? LENS : row, seq };
+}).filter((t) => t.seq.length > 1);
+for (const f of families()) for (const p of papersInFamily(f.id)) famNames.set(p.id, [...(famNames.get(p.id) ?? []), f.name]);
+
+const settingIdx = new Map(CHIPS.map((c, i) => [c.id, i]));
+const PAPERS = papers.map((p) => {
+  const rows = [...new Set(paradigmsOf(p).map(rowOf).filter((r) => r >= 0))];
+  const rs = rows.length ? rows : [LENS];
+  const name = p.short ?? p.title;
+  const tag = name.length > 18 ? `${name.slice(0, 16).trimEnd()}…` : name;
+  return {
+    id: p.id,
+    t: p.title,
+    s: tag,
+    d: p.short_disambiguation ?? "",
+    y: +yearOf(p.date).toFixed(3),
+    m: p.date.slice(0, 7),
+    v: p.venue.name,
+    r: rs,
+    k: tierIdx(p.tier),
+    c: p.citations ?? null,
+    l: labelled.has(p.id) ? 2 : p.tier === "landmark" ? 1 : 0,
+    lr: labelRow.get(p.id) ?? rs[0],
+    f: (famNames.get(p.id) ?? []).slice(0, 3),
+    g: p.settings.map((s) => settingIdx.get(s)).filter((i) => i != null),
+  };
+});
+const newest = papers.at(-1)?.date ?? "2026";
+const payload = JSON.stringify({
+  rows: ROWS, chips: CHIPS.map((c) => c.name), papers: PAPERS, threads: THREADS, base: BASE,
+  maxY: yearOf(newest) + 0.5,
+});
+const count = PAPERS.length;
+const chipCount = CHIPS.map((_, i) => PAPERS.filter((p) => p.g.includes(i)).length);
+
+// Text and keyboard fallbacks: named and landmark papers, grouped by row.
+const keyList = ROWS.map((r, ri) => ({
+  row: r.name,
+  items: papers.filter((p) => {
+    const pp = PAPERS[index.get(p.id)!];
+    return pp.l > 0 && (pp.l === 2 ? pp.lr === ri : pp.r[0] === ri);
+  }),
+})).filter((g) => g.items.length);
+const landmarksByRow = ROWS.map((r, ri) => ({
+  row: r.name,
+  items: papers.filter((p) => p.tier === "landmark" && PAPERS[index.get(p.id)!].r[0] === ri),
+})).filter((g) => g.items.length);
+---
+<section class="sky dark-band" aria-labelledby="sky-title">
+  <canvas class="sky-canvas" aria-hidden="true"></canvas>
+  <div class="sky-inner container">
+    <div class="sky-text">
+      <slot />
+    </div>
+    <div class="sky-plot">
+      <h2 id="sky-title" class="sr-only">Sky map of the {count} papers in the atlas</h2>
+      <div class="sky-chips" role="group" aria-label="Show papers in one setting">
+        <button type="button" class="sky-chip" aria-pressed="true" data-chip="-1">All <span>{count}</span></button>
+        {CHIPS.map((c, i) => (
+          <button type="button" class="sky-chip" aria-pressed="false" data-chip={i}>{c.name} <span>{chipCount[i]}</span></button>
+        ))}
+      </div>
+      <p class="sky-status" aria-live="polite"></p>
+      <div class="sky-field"></div>
+      <ul class="sky-legend" aria-label="Legend">
+        <li><i class="sky-dot t0"></i>landmark</li>
+        <li><i class="sky-dot t1"></i>core</li>
+        <li><i class="sky-dot t2"></i>notable</li>
+        <li><i class="sky-dot t3"></i>catalogued</li>
+        <li class="sky-legend-rows">
+          {ROWS.map((r) => <span style={`--c:var(--p-${r.id})`} title={r.name}><i></i>{r.name.replace(/^P\d /, "")}</span>)}
+        </li>
+      </ul>
+      <noscript>
+        <div class="sky-noscript">
+          <p>Landmark papers by paradigm:</p>
+          {landmarksByRow.map((g) => (
+            <p><strong>{g.row}:</strong> {g.items.map((p, i) => <>{i > 0 && ", "}<a href={`/papers/${p.id}`}>{label(p)}</a> ({p.date.slice(0, 4)})</>)}</p>
+          ))}
+        </div>
+      </noscript>
+    </div>
+  </div>
+  <p class="sky-caption container">
+    Each star is one of the {count} papers in the atlas, placed by date and paradigm; a paper in two paradigms has
+    a star in each, joined by a faint tie. Threads follow each family's line of papers in date order. The named
+    star in each family is its most-cited paper (OpenAlex); other landmarks are named where there is room.
+    Hover or tap a star to see it; click or tap again to open it.
+  </p>
+  <nav class="sky-index sr-only" aria-label="Named papers on the sky map">
+    {keyList.map((g) => (
+      <>
+        <p>{g.row}</p>
+        <ul>
+          {g.items.map((p) => <li><a href={`/papers/${p.id}`} data-id={p.id}>{shortName(p)} ({p.date.slice(0, 4)})</a></li>)}
+        </ul>
+      </>
+    ))}
+  </nav>
+  <div class="sky-tip" role="tooltip" hidden></div>
+  <script type="application/json" class="sky-data" set:html={payload}></script>
+</section>
+
+<script>
+  const TIER_R = [4.6, 3.3, 2.3, 1.7];
+  const TIER_NAME = ["landmark", "core", "notable", "catalogued"];
+
+  // Stable pseudo-random from a paper id, so a star never moves when other papers are added.
+  function hash(s: string, salt: number) {
+    let h = 2166136261 ^ salt;
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    return ((h >>> 0) % 10000) / 10000;
+  }
+
+  type Star = { p: any; i: number; row: number; x: number; y: number; ph: number };
+
+  for (const sky of document.querySelectorAll<HTMLElement>(".sky")) {
+    const data = JSON.parse(sky.querySelector(".sky-data")!.textContent!);
+    const cv = sky.querySelector<HTMLCanvasElement>(".sky-canvas")!;
+    const field = sky.querySelector<HTMLElement>(".sky-field")!;
+    const tip = sky.querySelector<HTMLElement>(".sky-tip")!;
+    const status = sky.querySelector<HTMLElement>(".sky-status")!;
+    const g = cv.getContext("2d")!;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let still = motion.matches;
+    const base: string = data.base;
+    const maxY: number = data.maxY;
+    const css = getComputedStyle(sky);
+    const COLS: string[] = data.rows.map((r: any) => css.getPropertyValue(`--p-${r.id}`).trim() || "#c9cdd8");
+    const nRows = data.rows.length;
+
+    let W = 0, H = 0, stars: Star[] = [], threads: any[] = [], ties: [Star, Star][] = [], dust: number[][] = [];
+    let narrow = false, box = { x: 0, y: 0, w: 0, h: 0 }, hover: Star | null = null, armed: any = null;
+    let raf = 0, visible = true, fontsReady = false, chip = -1, labels: { s: Star; x: number; y: number; text: string }[] = [];
+    const primary = new Map<string, Star>();
+
+    // 2009–2017 are few, so they share the first tenth of the axis; 2018–2021 (a dozen papers) get
+    // the next fifth, and the crowded years from 2022 on the rest.
+    const ux = (y: number) =>
+      y < 2018 ? 0.1 * Math.max(0, y - 2009) / 9
+      : y < 2022 ? 0.1 + 0.2 * (y - 2018) / 4
+      : 0.3 + 0.7 * (y - 2022) / (maxY - 2022);
+    const X = (y: number) => box.x + ux(y) * box.w;
+    const rowH = () => box.h / nRows;
+    // Narrow screens put each row's name at its top, so stars sit a little lower in the band.
+    const rowY = (r: number) => box.y + (r + 0.5) * rowH() + (narrow ? 5 : 0);
+    const on = (p: any) => chip < 0 || p.g.includes(chip);
+    const font = (px: number) => `500 ${px}px 'JetBrains Mono', ui-monospace, monospace`;
+
+    function layout() {
+      const r = sky.getBoundingClientRect(), fr = field.getBoundingClientRect();
+      W = r.width; H = r.height;
+      const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      narrow = W < 760;
+      const x0 = fr.left - r.left + (narrow ? 4 : 8);
+      const right = narrow ? fr.right - r.left - 8 : Math.min(W - 190, fr.right - r.left + 260);
+      box = { x: x0, y: fr.top - r.top + (narrow ? 16 : 4), w: Math.max(180, right - x0), h: fr.height - (narrow ? 44 : 32) };
+      const jit = rowH() * (narrow ? 0.3 : 0.34);
+      stars = []; ties = []; primary.clear();
+      const at: Star[][] = [];
+      data.papers.forEach((p: any, i: number) => {
+        const x = X(p.y) + (hash(p.id, 1) - 0.5) * 6;
+        const mine: Star[] = p.r.map((row: number, k: number) => ({
+          p, i, row, x, y: rowY(row) + (hash(p.id, 2 + k) - 0.5) * 2 * jit, ph: hash(p.id, 9) * 6.283,
+        }));
+        at[i] = mine; stars.push(...mine);
+        primary.set(p.id, mine.find((s) => s.row === p.lr) ?? mine[0]);
+        for (let k = 1; k < mine.length; k++) ties.push([mine[k - 1], mine[k]]);
+      });
+      // Draw small stars first so landmarks sit on top.
+      stars.sort((a, b) => b.p.k - a.p.k);
+      threads = [];
+      data.threads.forEach((l: any) => {
+        const pick = (i: number) => at[i].find((s) => s.row === l.row) ?? at[i][0];
+        for (let k = 1; k < l.seq.length; k++) {
+          const a = pick(l.seq[k - 1]), b = pick(l.seq[k]);
+          const lift = Math.min(34, Math.abs(b.x - a.x) * 0.22) + 5;
+          threads.push({ a, b, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 - lift, col: COLS[l.row], ph: hash(a.p.id + b.p.id, 3) });
+        }
+      });
+      dust = Array.from({ length: Math.round((W * H) / 3800) }, (_, i) => [
+        hash("d" + i, 4) * W, hash("d" + i, 5) * H, hash("d" + i, 6) * 1.1 + 0.3, hash("d" + i, 7) * 6.283, hash("d" + i, 8),
+      ]);
+      placeLabels();
+    }
+
+    // Greedy, collision-free labels: named stars first (by citations), then other landmarks; with
+    // a setting chosen, the strongest matching papers of that setting.
+    function placeLabels() {
+      labels = [];
+      if (!fontsReady) return;
+      const px = narrow ? 10 : 10.5;
+      g.font = font(px);
+      const boxes: number[][] = [];
+      if (narrow) data.rows.forEach((row: any, r: number) => boxes.push([box.x, rowY(r) - rowH() / 2 - 2, g.measureText(row.name).width + 4, 14]));
+      const cand = [...primary.values()].filter((s) => on(s.p) && (s.p.l > 0 || (chip >= 0 && s.p.k <= 2)));
+      cand.sort((a, b) => b.p.l - a.p.l || a.p.k - b.p.k || (b.p.c ?? -1) - (a.p.c ?? -1) || a.p.y - b.p.y);
+      for (const s of cand) {
+        const text = s.p.s;
+        const w = g.measureText(text).width, h = px + 3, gap = TIER_R[s.p.k] + 3;
+        const tries = [[s.x + gap, s.y - h - 1], [s.x - gap - w, s.y - h - 1], [s.x + gap, s.y + 2], [s.x - gap - w, s.y + 2]];
+        for (const [bx, by] of tries) {
+          if (bx < box.x - 4 || bx + w > (narrow ? W - 6 : box.x + box.w + 14) || by < box.y - 8 || by + h > box.y + box.h + 6) continue;
+          if (boxes.some((o) => bx < o[0] + o[2] + 3 && o[0] < bx + w + 3 && by < o[1] + o[3] && o[1] < by + h)) continue;
+          boxes.push([bx, by, w, h]);
+          labels.push({ s, x: bx, y: by + h - 3, text });
+          break;
+        }
+        if (labels.length >= (narrow ? 14 : 34)) break;
+      }
+    }
+
+    function curve(t: any, u: number) {
+      const v = 1 - u;
+      return [v * v * t.a.x + 2 * v * u * t.cx + u * u * t.b.x, v * v * t.a.y + 2 * v * u * t.cy + u * u * t.b.y];
+    }
+
+    function draw(ms: number) {
+      const t = still ? 0 : ms / 1000;
+      g.clearRect(0, 0, W, H);
+      g.globalAlpha = 1;
+      for (const [x, y, r, ph, b] of dust) {
+        g.globalAlpha = still ? 0.28 : 0.18 + 0.16 * Math.sin(t * (0.4 + b * 0.6) + ph);
+        g.fillStyle = b > 0.85 ? "#c9d3f0" : "#8f98b3";
+        g.fillRect(x, y, r, r);
+      }
+      // Row guides and names.
+      g.font = font(narrow ? 10 : 11);
+      for (let r = 0; r < nRows; r++) {
+        const y = rowY(r);
+        g.globalAlpha = 0.07; g.strokeStyle = COLS[r]; g.lineWidth = 1; g.setLineDash([2, 6]);
+        g.beginPath(); g.moveTo(box.x, y); g.lineTo(box.x + box.w, y); g.stroke();
+        g.setLineDash([]);
+        g.globalAlpha = 0.85; g.fillStyle = COLS[r]; g.textAlign = "left";
+        if (!narrow) g.fillText(data.rows[r].name, box.x + box.w + 26, y + 4);
+      }
+      // Year axis: 2009 at the start, then 2018 onwards, skipping crowded ticks.
+      g.font = font(10); g.textAlign = "center"; g.fillStyle = "#6a7189"; g.globalAlpha = 1;
+      const ay = box.y + box.h + 6;
+      g.globalAlpha = 0.35; g.fillRect(box.x, ay, box.w, 1); g.globalAlpha = 1;
+      let lastX = -1e9;
+      for (const yr of [2009, ...Array.from({ length: Math.ceil(maxY) - 2018 }, (_, i) => 2018 + i)]) {
+        const x = X(yr);
+        if (x - lastX < (narrow ? 30 : 38) || x > box.x + box.w) continue;
+        lastX = x;
+        g.fillRect(x, ay, 1, 4);
+        g.fillText(narrow && yr !== 2009 ? `'${String(yr).slice(2)}` : String(yr), x, ay + 16);
+      }
+      g.textAlign = "left";
+      // Ties between the stars of one paper in several paradigms.
+      g.lineWidth = 1; g.strokeStyle = "#c9cdd8";
+      for (const [a, b] of ties) {
+        g.globalAlpha = on(a.p) ? 0.045 : 0.015;
+        g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+      }
+      // Threads with light travelling forward in time.
+      for (const th of threads) {
+        const lit = on(th.a.p) && on(th.b.p);
+        g.globalAlpha = lit ? 0.26 : 0.06; g.strokeStyle = th.col; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(th.a.x, th.a.y); g.quadraticCurveTo(th.cx, th.cy, th.b.x, th.b.y); g.stroke();
+        if (!still && lit) {
+          const u = (t * 0.09 + th.ph) % 1;
+          for (let k = 0; k < 6; k++) {
+            const [x, y] = curve(th, Math.max(0, u - k * 0.025));
+            g.globalAlpha = 0.85 * (1 - k / 6) * Math.sin(Math.PI * u); g.fillStyle = th.col;
+            g.beginPath(); g.arc(x, y, 1.8 - k * 0.22, 0, 6.283); g.fill();
+          }
+        }
+      }
+      // Stars.
+      for (const s of stars) {
+        const lit = on(s.p);
+        const big = hover && hover.p === s.p;
+        const r = TIER_R[s.p.k] * (big ? 1.7 : 1);
+        const tw = still ? 1 : 0.78 + 0.22 * Math.sin(t * 1.3 + s.ph);
+        const dim = lit ? 1 : 0.13;
+        if (s.p.k <= 1 && lit) {
+          const halo = g.createRadialGradient(s.x, s.y, 0, s.x, s.y, r * (s.p.k === 0 ? 4.2 : 3));
+          halo.addColorStop(0, COLS[s.row]); halo.addColorStop(1, "transparent");
+          g.globalAlpha = (s.p.k === 0 ? 0.42 : 0.26) * tw; g.fillStyle = halo;
+          g.beginPath(); g.arc(s.x, s.y, r * (s.p.k === 0 ? 4.2 : 3), 0, 6.283); g.fill();
+        }
+        g.globalAlpha = dim * (s.p.k === 3 ? 0.62 : 1) * tw;
+        g.fillStyle = s.p.k === 0 ? "#ffffff" : COLS[s.row];
+        g.beginPath(); g.arc(s.x, s.y, r, 0, 6.283); g.fill();
+        if (big) {
+          g.globalAlpha = 0.9; g.strokeStyle = "#ffffff"; g.lineWidth = 1.2;
+          g.beginPath(); g.arc(s.x, s.y, r + 3.5, 0, 6.283); g.stroke();
+        }
+      }
+      // On narrow screens row names sit inside the plot, so they are drawn over the stars.
+      if (narrow) {
+        g.font = font(10); g.textAlign = "left"; g.lineJoin = "round";
+        for (let r = 0; r < nRows; r++) {
+          const y = rowY(r) - rowH() / 2 + 9;
+          g.globalAlpha = 0.9; g.lineWidth = 3; g.strokeStyle = "#0b0d14"; g.strokeText(data.rows[r].name, box.x, y);
+          g.fillStyle = COLS[r]; g.fillText(data.rows[r].name, box.x, y);
+        }
+      }
+      // Labels.
+      if (fontsReady) {
+        g.font = font(narrow ? 10 : 10.5); g.lineJoin = "round";
+        for (const lb of labels) {
+          g.globalAlpha = 0.95; g.lineWidth = 3; g.strokeStyle = "#0b0d14"; g.strokeText(lb.text, lb.x, lb.y);
+          g.fillStyle = lb.s.p.l === 2 ? "#eef0f6" : "#c3c8d6"; g.fillText(lb.text, lb.x, lb.y);
+        }
+      }
+      g.globalAlpha = 1;
+      if (!still && visible) raf = requestAnimationFrame(draw);
+    }
+
+    const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+    layout(); redraw();
+    const fontsLoaded = Promise.all([document.fonts.load(font(11)), document.fonts.ready]).catch(() => {});
+    fontsLoaded.then(() => { fontsReady = true; layout(); redraw(); });
+    new ResizeObserver(() => { layout(); redraw(); }).observe(sky);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; if (visible) redraw(); }).observe(sky);
+    document.addEventListener("visibilitychange", () => { visible = !document.hidden; if (visible) redraw(); });
+    motion.addEventListener("change", () => { still = motion.matches; redraw(); });
+
+    // Setting chips.
+    const chips = [...sky.querySelectorAll<HTMLButtonElement>(".sky-chip")];
+    function choose(i: number) {
+      chip = i;
+      chips.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.chip) === i)));
+      if (i < 0) status.textContent = "";
+      else {
+        const ps = data.papers.filter((p: any) => p.g.includes(i));
+        const first = ps.length ? Math.floor(Math.min(...ps.map((p: any) => p.y))) : null;
+        status.textContent = `${data.chips[i]}: ${ps.length} paper${ps.length === 1 ? "" : "s"}${first ? `, the first in ${first}` : ""}.`;
+      }
+      setHover(null);
+      placeLabels(); redraw();
+    }
+    chips.forEach((b) => b.addEventListener("click", () => choose(Number(b.dataset.chip) === chip ? -1 : Number(b.dataset.chip))));
+
+    function setHover(s: Star | null, hint = "") {
+      hover = s;
+      if (!s) { tip.hidden = true; sky.style.cursor = ""; if (still) redraw(); return; }
+      sky.style.cursor = "pointer";
+      tip.textContent = "";
+      const title = document.createElement("strong");
+      title.textContent = s.p.s && s.p.s !== s.p.t && !s.p.s.endsWith("…") ? `${s.p.s}${s.p.d ? ` (${s.p.d})` : ""} — ${s.p.t}` : s.p.t;
+      tip.append(title);
+      const meta = document.createElement("div");
+      meta.textContent = `${s.p.m} · ${s.p.v} · ${TIER_NAME[s.p.k]}${s.p.c == null ? "" : ` · cited ${s.p.c.toLocaleString("en")}× (OpenAlex)`}`;
+      tip.append(meta);
+      if (s.p.f.length) { const fl = document.createElement("div"); fl.textContent = s.p.f.join(" · "); tip.append(fl); }
+      if (hint) { const h = document.createElement("div"); h.className = "sky-tip-hint"; h.textContent = hint; tip.append(h); }
+      tip.hidden = false;
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let left = s.x + 14, top = s.y - 12;
+      if (left + tw > W - 8) left = s.x - 14 - tw;
+      if (top + th > H - 8) top = H - 8 - th;
+      tip.style.left = `${Math.max(8, left)}px`; tip.style.top = `${Math.max(8, top)}px`;
+      if (still) redraw();
+    }
+
+    function nearest(ev: { clientX: number; clientY: number }, radius: number) {
+      const r = sky.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+      let best: Star | null = null, d = radius * radius;
+      for (const s of stars) {
+        if (!on(s.p)) continue;
+        const e = (s.x - x) ** 2 + (s.y - y) ** 2;
+        if (e < d) { d = e; best = s; }
+      }
+      return best;
+    }
+    const open = (s: Star) => { location.href = `${base}papers/${s.p.id}/`; };
+    const isControl = (t: EventTarget | null) => !!(t as HTMLElement)?.closest?.("a, button, input, select, .sky-tip");
+
+    let pointer = "mouse";
+    sky.addEventListener("pointerdown", (ev) => { pointer = ev.pointerType || "mouse"; });
+    sky.addEventListener("pointermove", (ev) => {
+      if (ev.pointerType !== "mouse" || isControl(ev.target)) return;
+      const s = nearest(ev, 11);
+      if (s !== hover) setHover(s);
+    });
+    sky.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") setHover(null); });
+    // Mouse: click opens. Touch and pen: the first tap shows the star, a second tap on it opens it.
+    sky.addEventListener("click", (ev) => {
+      if (isControl(ev.target)) return;
+      const s = nearest(ev, pointer === "mouse" ? 11 : 22);
+      if (!s) { armed = null; setHover(null); return; }
+      if (pointer === "mouse" || armed === s.p) { open(s); return; }
+      armed = s.p; setHover(s, "Tap again to open");
+    });
+
+    // Keyboard: the visually hidden index of named papers drives the highlight.
+    for (const a of sky.querySelectorAll<HTMLAnchorElement>(".sky-index a")) {
+      a.addEventListener("focus", () => {
+        const s = primary.get(a.dataset.id!);
+        if (s) { if (chip >= 0 && !on(s.p)) choose(-1); setHover(s, "Press Enter to open"); }
+      });
+      a.addEventListener("blur", () => setHover(null));
+    }
+  }
+</script>

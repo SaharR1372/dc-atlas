@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import { stats } from "../lib/atlas";
+const entry = (await getCollection("pages")).find((e) => e.id === "state-of-the-field");
+const Content = entry ? (await render(entry)).Content : null;
+const st = stats();
+---
+<Base title="The field in 2026" description="Where dataset condensation stands in 2026: the competing directions in unimodal and multimodal condensation, how they compare, where they converged, and what remains unsolved.">
+  <p class="eyebrow">Synthesis · read from {st.full_text} full-text papers and the major surveys</p>
+  <h1 style="font-size:2.5rem; line-height:1.15; margin:0 0 0.8rem; max-width:24ch;">The field in 2026</h1>
+  <p class="measure muted" style="font-size:1.08rem; margin:0 0 2.2rem;">
+    This essay gives the atlas's point of view on dataset condensation: which directions competed, what each
+    one bet on and gave up, where they ended up, and what the evidence does and does not support. Every
+    claim links to the paper it rests on. Numbers are quoted only with the protocol that produced them.
+  </p>
+  {Content ? (
+    <article class="prose state">
+      <Content />
+    </article>
+  ) : (
+    <p class="muted">This synthesis is being written.</p>
+  )}
+</Base>
+
+<style is:global>
+  .state h2 { font-size: 1.7rem; margin: 3rem 0 0.8rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .state h3 { font-size: 1.2rem; margin: 1.8rem 0 0.5rem; }
+  .state table { font-size: 0.88rem; }
+  .state .table-wrap, .state table { display: block; overflow-x: auto; }
+  .state blockquote { border-left-color: var(--p-generative); color: var(--text); background: var(--bg-raised); padding: 0.6rem 1rem; border-radius: 0 8px 8px 0; }
+</style>

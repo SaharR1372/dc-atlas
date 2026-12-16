@@ -1,0 +1,47 @@
+id: a-discrepancy-based-perspective-2025
+type: paper
+title: A Discrepancy-Based Perspective on Dataset Condensation
+arxiv: '2509.10367'
+url: null
+date: '2025-09-12'
+venue:
+  name: TMLR 2026
+  status: journal
+authors:
+- Tong Chen
+- Raghavendra Selvan
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Recasts dataset condensation as minimizing a discrepancy between the real and synthetic data distributions,
+  showing that gradient-, distribution- and trajectory-matching objectives are instances of one framework and extending
+  the objective beyond test accuracy to robustness and privacy criteria.
+abstract: Given a dataset of finitely many elements $\mathcal{T} = \{\mathbf{x}_i\}_{i = 1}^N$, the goal of dataset
+  condensation (DC) is to construct a synthetic dataset $\mathcal{S} = \{\tilde{\mathbf{x}}_j\}_{j = 1}^M$ which
+  is significantly smaller ($M \ll N$) such that a model trained from scratch on $\mathcal{S}$ achieves comparable
+  or even superior generalization performance to a model trained on $\mathcal{T}$. Recent advances in DC reveal
+  a close connection to the problem of approximating the data distribution represented by $\mathcal{T}$ with a reduced
+  set of points. In this work, we present a unified framework that encompasses existing DC methods and extend the
+  task-specific notion of DC to a more general and formal definition using notions of discrepancy, which quantify
+  the distance between probability distribution in different regimes. Our framework broadens the objective of DC
+  beyond generalization, accommodating additional objectives such as robustness, privacy, and other desirable properties.
+awesome_sections:
+- Main / Better Understanding
+affiliations:
+- University of Copenhagen
+venue_checked_on: '2026-12-15'
+notes: 'Venue updated 2026-12-15 from ''arXiv 2025'': OpenAlex source ''Transactions on machine learning research''
+  (2026).'
+studies:
+- gradient-matching
+- distribution-matching

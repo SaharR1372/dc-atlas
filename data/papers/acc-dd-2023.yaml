@@ -1,0 +1,67 @@
+id: acc-dd-2023
+type: paper
+title: Accelerating Dataset Distillation via Model Augmentation
+short: Acc-DD
+arxiv: '2212.06152'
+url: null
+date: '2022-12-12'
+venue:
+  name: CVPR 2023
+  status: conference
+authors:
+- Lei Zhang
+- Jie Zhang
+- Bowen Lei
+- Subhabrata Mukherjee
+- Xiang Pan
+- Bo Zhao
+- Caiwen Ding
+- Yao Li
+- Dongkuan Xu
+kind: method
+settings:
+- image-classification
+families:
+- gradient-matching
+- optimization-recipes
+tier: notable
+links:
+  code: https://github.com/ncsu-dk-lab/Acc-DD
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Speeds up gradient-matching dataset distillation with two model-augmentation strategies — sampling early-stage
+  (partially trained) models and perturbing model parameters — instead of the thousands of randomly initialized
+  models gradient matching otherwise needs, reporting up to 20x faster synthesis with accuracy comparable to prior
+  gradient-matching methods.
+abstract: Dataset Distillation (DD), a newly emerging field, aims at generating much smaller but efficient synthetic
+  training datasets from large ones. Existing DD methods based on gradient matching achieve leading performance;
+  however, they are extremely computationally intensive as they require continuously optimizing a dataset among
+  thousands of randomly initialized models. In this paper, we assume that training the synthetic data with diverse
+  models leads to better generalization performance. Thus we propose two model augmentation techniques, i.e. using
+  early-stage models and parameter perturbation to learn an informative synthetic set with significantly reduced
+  training cost. Extensive experiments demonstrate that our method achieves up to 20x speedup and comparable performance
+  on par with state-of-the-art methods.
+awesome_sections:
+- Main / Better Optimization
+builds_on:
+- dc-2021
+- idc-2022
+affiliations:
+- Beijing Academy of Artificial Intelligence
+- Microsoft (United States)
+- New York University
+- North Carolina State University
+- Texas A&M University
+- University of Connecticut
+- University of North Carolina at Chapel Hill
+- Zhejiang University
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level
+  scale: [mnist-cifar, imagenet-subsets]
+tier_reason: 'A notable step in gradient matching efficiency: per its abstract, samples early-stage and perturbed
+  models instead of many random initializations, reporting up to 20x faster synthesis.'

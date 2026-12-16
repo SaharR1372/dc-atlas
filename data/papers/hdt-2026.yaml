@@ -1,0 +1,53 @@
+id: hdt-2026
+type: paper
+title: Harmonic Dataset Distillation for Time Series Forecasting
+arxiv: '2603.03760'
+url: null
+date: '2026-03-04'
+venue:
+  name: AAAI 2026
+  status: conference
+authors:
+- Seungha Hong
+- Sanghwan Jang
+- Wonbin Kweon
+- Suyeon Kim
+- Gyuseok Lee
+- Hwanjo Yu
+kind: method
+settings:
+- time-series
+families:
+- gradient-matching
+- parameterization
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: HDT (Harmonic Dataset Distillation) decomposes each time series into its sinusoidal basis via
+  the FFT and condenses by Harmonic Matching, aligning the core periodic structure of the synthetic and
+  real series in the frequency domain so that updates never disturb temporal dependencies. The paper
+  reports strong cross-architecture generalization and scalability for time series forecasting compared
+  to conventional, image-centric condensation methods adapted to time series.
+abstract: Time Series forecasting (TSF) in the modern era faces significant computational and storage
+  cost challenges due to the massive scale of real-world data. Dataset Distillation (DD), a paradigm that
+  synthesizes a small, compact dataset to achieve training performance comparable to that of the original
+  dataset, has emerged as a promising solution. However, conventional DD methods are not tailored for
+  time series and suffer from architectural overfitting and limited scalability. To address these issues,
+  we propose Harmonic Dataset Distillation for Time Series Forecasting (HDT). HDT decomposes the time
+  series into its sinusoidal basis through the FFT and aligns the core periodic structure by Harmonic
+  Matching. Since this process operates in the frequency domain, all updates during distillation are applied
+  globally without disrupting temporal dependencies of time series. Extensive experiments demonstrate
+  that HDT achieves strong cross-architecture generalization and scalability, validating its practicality
+  for large-scale, real-world applications.
+notes: Family assignment (distribution-matching) is a best fit for frequency-domain statistic alignment;
+  the abstract does not name gradient/trajectory/distribution matching explicitly.
+short: HDT
+facets:
+  parameterization: [frequency]
+  regime: single-level

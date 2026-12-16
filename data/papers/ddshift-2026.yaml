@@ -1,0 +1,41 @@
+id: ddshift-2026
+type: paper
+title: Mitigating the Distribution Shift of Diffusion-based Dataset Distillation
+short: Distribution shift in diffusion DD
+arxiv: null
+url: https://openaccess.thecvf.com/content/CVPR2026/html/Xu_Mitigating_The_Distribution_Shift_of_Diffusion-based_Dataset_Distillation_CVPR_2026_paper.html
+date: 2026-01
+venue:
+  name: CVPR 2026
+  status: conference
+authors:
+- Yue Xu
+- Chenyu Hu
+- Pengyu An
+- Yong-Lu Li
+kind: method
+settings:
+- image-classification
+families:
+- diffusion-guided-synthesis
+facets:
+  prior:
+  - diffusion
+  regime: generator-fine-tuning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: cvf
+  depth: abstract
+summary: 'Identifies two distribution shifts in diffusion-based distillation: an optimal synthetic distribution
+  should simplify, not replicate, the real data distribution given the synthetic set''s small capacity,
+  and the sampling process itself introduces a further deviation from the learned distribution; fixes
+  both with an L1 sparsity regularizer during diffusion training and, at sampling time, a synchronous
+  (non-sequential) denoising of the whole synthetic dataset with distribution regularizers.'
+abstract: null
+awesome_sections:
+- Main / Generative Distillation / Diffusion

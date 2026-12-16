@@ -1,0 +1,44 @@
+# The five paradigms of dataset condensation, ordered by how tightly the learner is coupled to
+# synthesis (DECISIONS D002), plus the two non-paradigm groups. See docs/taxonomy.md.
+- id: selection
+  code: P0
+  name: Selection
+  question: Which real samples should be kept?
+  one_line: The distilled set is a subset of the real data, chosen by a scoring or covering rule.
+  coupling: none — no synthesis
+- id: bilevel
+  code: P1
+  name: Bi-level performance matching
+  question: Does a model trained on the synthetic set perform like one trained on the real set?
+  one_line: Optimize the synthetic set through the training of a model on it, by unrolling or in closed form.
+  coupling: the full inner training loop is differentiated (or solved analytically)
+- id: surrogate-matching
+  code: P2
+  name: Surrogate matching
+  question: Does the synthetic set produce the same gradients, trajectories, or features?
+  one_line: Replace the bi-level objective with a single-level proxy computed through networks in the loop.
+  coupling: one network (or a short segment of its training) per update
+- id: decoupled
+  code: P3
+  name: Decoupled synthesis
+  question: Can a frozen teacher alone tell us what the synthetic set should contain?
+  one_line: Train a teacher once, synthesize or select from it without any bi-level coupling, then train students on its soft labels.
+  coupling: a frozen pretrained teacher; no student in the synthesis loop
+- id: generative
+  code: P4
+  name: Generative priors
+  question: Can a pretrained generator supply the space, the artifact, or the sampler?
+  one_line: Use a pretrained generative model to parameterize, store, or directly sample the synthetic set.
+  coupling: a frozen (or lightly fine-tuned) generator; often no learner in the loop at all
+- id: orthogonal
+  code: "+"
+  name: Orthogonal design choices
+  question: What is stored, what is the label, and how is it optimized?
+  one_line: Choices that attach to a method in any paradigm — parameterization, label handling, optimization recipes.
+  coupling: independent of paradigm
+- id: lens
+  code: "?"
+  name: Understanding and trust
+  question: What does condensation actually learn, and can we trust how it is measured?
+  one_line: Theory, evaluation, benchmarks, privacy, robustness and fairness of condensed data.
+  coupling: not a synthesis method

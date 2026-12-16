@@ -1,0 +1,58 @@
+id: fd-2-a-dedicated-2026
+type: paper
+title: 'FD$^2$: A Dedicated Framework for Fine-Grained Dataset Distillation'
+short: FD2
+arxiv: '2603.25144'
+url: null
+date: '2026-03-26'
+venue:
+  name: ECCV 2026
+  status: conference
+authors:
+- Hongxu Ma
+- Guang Li
+- Shijie Wang
+- Dongzhan Zhou
+- Baoli Sun
+- Takahiro Ogawa
+- Miki Haseyama
+- Zhihui Wang
+kind: method
+settings:
+- image-classification
+families:
+- decoupled-synthesis
+- optimization-recipes
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Improves decoupled dataset distillation for fine-grained image datasets, where coarse class-label
+  supervision otherwise yields distilled samples with large intra-class variation and limited inter-class
+  separation; FD2 uses counterfactual attention learning during pretraining to build discriminative class
+  prototypes, then applies a fine-grained characteristic constraint that aligns each sample with its prototype
+  while repelling others, plus a similarity constraint that diversifies attention across same-class samples;
+  reports improvements when combined with existing decoupled methods on fine-grained and general benchmarks.
+abstract: Dataset distillation (DD) compresses a large training set into a small synthetic set, reducing
+  storage and training cost, and has shown strong results on general benchmarks. Decoupled DD further
+  improves efficiency by splitting the pipeline into pretraining, sample distillation, and soft-label
+  generation. However, existing decoupled methods largely rely on coarse class-label supervision and optimize
+  samples within each class in a nearly identical manner. On fine-grained datasets, this often yields
+  distilled samples that (i) retain large intra-class variation with subtle inter-class differences and
+  (ii) become overly similar within the same class, limiting localized discriminative cues and hurting
+  recognition. To solve the above-mentioned problems, we propose FD$^{2}$, a dedicated framework for Fine-grained
+  Dataset Distillation. FD$^{2}$ localizes discriminative regions and constructs fine-grained representations
+  for distillation. During pretraining, counterfactual attention learning aggregates discriminative representations
+  to update class prototypes. During distillation, a fine-grained characteristic constraint aligns each
+  sample with its class prototype while repelling others, and a similarity constraint diversifies attention
+  across same-class samples. Experiments on multiple fine-grained and general datasets show that FD$^{2}$
+  integrates seamlessly with decoupled DD and improves performance in most settings, indicating strong
+  transferability. Code is available at https://github.com/Guang000/FD2.
+awesome_sections:
+- Applications / Fine-grained
+notes: ''

@@ -1,0 +1,59 @@
+id: effective-dataset-distillation-for-2026
+type: paper
+title: Effective Dataset Distillation for Spatio-Temporal Forecasting with Bi-dimensional Compression
+short: STemDist
+arxiv: '2603.10410'
+url: null
+date: '2026-03-11'
+venue:
+  name: ICDE 2026
+  status: conference
+authors:
+- Taehyung Kwon
+- Yeonje Choi
+- Yeongho Kim
+- Kijung Shin
+kind: method
+settings:
+- time-series
+families:
+- gradient-matching
+tier: catalogued
+links:
+  code: https://github.com/kbrother/STemDist
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Proposes STemDist, the first dataset-distillation method for spatio-temporal forecasting that
+  compresses both the temporal and spatial dimensions in a balanced way, performing coarse-grained distillation
+  at the level of location clusters and complementing it with a subset-based granular technique within
+  each cluster; reports up to 6x faster training, 8x lower memory use, and up to 12% lower prediction
+  error than prior general and time-series distillation methods across five real-world datasets.
+abstract: Spatio-temporal time series are widely used in real-world applications, including traffic prediction
+  and weather forecasting. They are sequences of observations over extensive periods and multiple locations,
+  naturally represented as multidimensional data. Forecasting is a central task in spatio-temporal analysis,
+  and numerous deep learning methods have been developed to address it. However, as dataset sizes and
+  model complexities continue to grow in practice, training deep learning models has become increasingly
+  time- and resource-intensive. A promising solution to this challenge is dataset distillation, which
+  synthesizes compact datasets that can effectively replace the original data for model training. Although
+  successful in various domains, including time series analysis, existing dataset distillation methods
+  compress only one dimension, making them less suitable for spatio-temporal datasets, where both spatial
+  and temporal dimensions jointly contribute to the large data volume. To address this limitation, we
+  propose STemDist, the first dataset distillation method specialized for spatio-temporal time series
+  forecasting. A key idea of our solution is to compress both temporal and spatial dimensions in a balanced
+  manner, reducing training time and memory. We further reduce the distillation cost by performing distillation
+  at the cluster level rather than the individual location level, and we complement this coarse-grained
+  approach with a subset-based granular distillation technique that enhances forecasting performance.
+  On five real-world datasets, we show empirically that, compared to both general and time-series dataset
+  distillation methods, datasets distilled by our STemDist method enable model training (1) faster (up
+  to 6X) (2) more memory-efficient (up to 8X), and (3) more effective (with up to 12% lower prediction
+  error).
+awesome_sections:
+- Applications / Time Series
+notes: Combines clustering and a granular selection step in a way that does not map cleanly onto one P1-P4
+  family; left empty.
+facets:
+  regime: single-level

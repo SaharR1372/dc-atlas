@@ -1,0 +1,35 @@
+id: a-theoretical-study-of-2023
+type: paper
+title: A Theoretical Study of Dataset Distillation
+arxiv: null
+url: https://openreview.net/forum?id=dq5QGXGxoJ
+date: 2023-12
+venue:
+  name: NeurIPS 2023 Workshop
+  status: workshop
+authors:
+- Zachary Izzo
+- James Zou
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: openreview
+  depth: abstract
+summary: 'Proves existence and impossibility results for exact dataset distillation of generalized linear models:
+  a single synthetic point can exactly reproduce a model trained on the full data for GLMs, and a size-independent
+  construction exists for linear regression with any data-independent regularizer, but no analogous construction
+  exists for logistic regression, and kernel regression cannot in general be distilled to recover even one model
+  exactly.'
+abstract: null
+awesome_sections:
+- Main / Better Understanding
+notes: Non-arXiv; abstract read via OpenReview/ML Anthology, not stored verbatim per policy.
+venue_checked_on: '2026-12-15'

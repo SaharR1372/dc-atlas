@@ -1,0 +1,44 @@
+id: ogm-2026
+type: paper
+title: 'Beyond Soft Label: Dataset Distillation via Orthogonal Gradient Matching'
+short: OGM
+arxiv: null
+url: https://openaccess.thecvf.com/content/CVPR2026/html/Bo_Beyond_Soft_Label_Dataset_Distillation_via_Orthogonal_Gradient_Matching_CVPR_2026_paper.html
+date: 2026-01
+venue:
+  name: CVPR 2026
+  status: conference
+authors:
+- Deyu Bo
+- Xinchao Wang
+kind: method
+settings:
+- image-classification
+families:
+- decoupled-synthesis
+facets:
+  labels: mixed
+  regime: decoupled
+  prior: [pretrained-classifier]
+  parameterization: [pixels]
+  scale: [imagenet-1k]
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: cvf
+  depth: full-text
+summary: Shows theoretically that batch-norm statistic matching in decoupled synthesis mainly aligns the
+  scale of real and synthetic gradients but overlooks their direction, though experiments show direction,
+  not scale, is what drives training; Orthogonal Gradient Matching (OGM) orthogonalizes real and synthetic
+  gradients by fixing all singular values to one and matches their singular vectors with a forward-pass-only
+  least-squares loss, reporting 47.0% top-1 with soft labels and 16.7% with hard labels at IPC=10 on ImageNet-1K,
+  ahead of RDED.
+abstract: null
+builds_on:
+- rded-2024
+awesome_sections:
+- Main / Decoupled Distillation

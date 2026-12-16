@@ -1,0 +1,48 @@
+id: improve-cross-architecture-generalization-2024
+type: paper
+title: Improve Cross-Architecture Generalization on Dataset Distillation
+short: Model Pool
+arxiv: '2402.13007'
+url: null
+date: '2024-02-20'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Binglin Zhou
+- Linhao Zhong
+- Wentao Chen
+kind: method
+settings:
+- image-classification
+families:
+- gradient-matching
+- optimization-recipes
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Selects distillation models from a diverse pool according to a probability distribution during synthesis,
+  rather than optimizing against one fixed network, so the distilled images are less biased toward a single architecture,
+  and applies knowledge distillation when evaluating the distilled set. Reports improved test accuracy across a
+  range of evaluation architectures compared to single-model distillation baselines.
+abstract: Dataset distillation, a pragmatic approach in machine learning, aims to create a smaller synthetic dataset
+  from a larger existing dataset. However, existing distillation methods primarily adopt a model-based paradigm,
+  where the synthetic dataset inherits model-specific biases, limiting its generalizability to alternative models.
+  In response to this constraint, we propose a novel methodology termed "model pool". This approach involves selecting
+  models from a diverse model pool based on a specific probability distribution during the data distillation process.
+  Additionally, we integrate our model pool with the established knowledge distillation approach and apply knowledge
+  distillation to the test process of the distilled dataset. Our experimental results validate the effectiveness
+  of the model pool approach across a range of existing models while testing, demonstrating superior performance
+  compared to existing methodologies.
+notes: ''
+affiliations:
+- Shanghai Jiao Tong University
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level

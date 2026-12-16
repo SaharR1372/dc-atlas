@@ -1,0 +1,51 @@
+id: sample-condensation-in-online-2022
+type: paper
+title: Sample Condensation in Online Continual Learning
+short: OLCGM
+arxiv: '2206.11849'
+url: null
+date: '2022-06-23'
+venue:
+  name: IJCNN 2022
+  status: conference
+authors:
+- Mattia Sangermano
+- Antonio Carta
+- Andrea Cossu
+- Davide Bacciu
+kind: application
+settings:
+- image-classification
+families:
+- gradient-matching
+applications:
+- continual-learning
+tier: catalogued
+links:
+  code: https://github.com/MattiaSangermano/OLCGM
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  OLCGM is a replay-based online continual learning strategy that continuously compresses its memory
+  buffer with knowledge-condensation techniques as new data streams in, rather than dropping old samples
+  outright when the buffer fills. Reports improved final accuracy over state-of-the-art replay strategies
+  when the memory budget is small relative to the data's complexity.
+abstract: >-
+  Online Continual learning is a challenging learning scenario where the model must learn from
+  a non-stationary stream of data where each sample is seen only once. The main challenge is to incrementally
+  learn while avoiding catastrophic forgetting, namely the problem of forgetting previously acquired knowledge
+  while learning from new data. A popular solution in these scenario is to use a small memory to retain
+  old data and rehearse them over time. Unfortunately, due to the limited memory size, the quality of
+  the memory will deteriorate over time. In this paper we propose OLCGM, a novel replay-based continual
+  learning strategy that uses knowledge condensation techniques to continuously compress the memory and
+  achieve a better use of its limited size. The sample condensation step compresses old samples, instead
+  of removing them like other replay strategies. As a result, the experiments show that, whenever the
+  memory budget is limited compared to the complexity of the data, OLCGM improves the final accuracy compared
+  to state-of-the-art replay strategies.
+awesome_sections:
+- Applications / Continual Learning
+notes: 'families left empty: abstract does not name the underlying condensation mechanism.'

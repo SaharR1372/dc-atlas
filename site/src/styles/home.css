@@ -1,0 +1,75 @@
+/* Home page sections below the sky (components/home/*). */
+
+.home-section { margin-bottom: 3.2rem; }
+.home-h2 { font-size: 1.55rem; margin: 0 0 0.35rem; }
+.home-h3 { font-size: 1.3rem; margin: 0 0 0.8rem; }
+.home-intro { margin: 0 0 1.2rem; }
+.home-note { font-size: 0.82rem; margin: 0.6rem 0 0; }
+
+/* Headline numbers. */
+.home-stats {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem 1.6rem;
+  padding: 1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.home-stat { display: flex; flex-direction: column; color: var(--text); text-decoration: none; }
+.home-stat:hover { text-decoration: none; }
+.home-stat:hover .home-stat-l { text-decoration: underline; }
+.home-stat-n { font-size: 1.6rem; font-weight: 500; line-height: 1.3; }
+.home-stat-l { font-size: 0.9rem; }
+.home-stat-s { font-size: 0.76rem; }
+.home-stats-note { font-size: 0.82rem; margin: 0.6rem 0 2.6rem; }
+
+/* "The field in 2026". */
+.field-card { border-left: 4px solid var(--p-generative); padding: 1.3rem 1.5rem; }
+.field-card .eyebrow { color: var(--p-generative); }
+.field-card h2 { font-size: 1.45rem; margin: 0 0 0.4rem; }
+.field-card p.measure { margin: 0; color: var(--text-muted); }
+
+/* Setting × paradigm matrix. */
+.matrix-wrap { padding: 0.6rem 0.4rem; }
+.matrix { font-size: 0.85rem; min-width: 860px; }
+.matrix-corner { min-width: 13rem; }
+.matrix-col { text-align: center; font-size: 0.74rem; }
+.matrix-col a { color: var(--text-muted); }
+.matrix-row { border-left: 3px solid var(--pc); }
+.matrix-row a { color: var(--text); font-weight: 600; }
+.matrix-code { color: var(--pc); font-size: 0.78rem; }
+.matrix-fams { font-size: 0.74rem; line-height: 1.35; }
+.matrix-cell { text-align: center; vertical-align: middle; background: rgba(var(--heat-rgb), var(--a, 0)); }
+.matrix-cell a { color: var(--text); font-weight: 500; }
+.matrix-cell.strong a { color: var(--bg); }
+
+/* Paradigm cards. */
+.paradigm-cards { --min: 200px; }
+.paradigm-card { border-top: 3px solid var(--pc); }
+.paradigm-code { margin: 0; font-size: 0.8rem; color: var(--pc); }
+.paradigm-card h3 { font-size: 1.05rem; margin: 0.15rem 0 0.4rem; }
+.paradigm-q { margin: 0 0 0.5rem; font-size: 0.9rem; }
+.paradigm-n { margin: 0; font-size: 0.8rem; }
+
+/* Start here + papers per year. */
+.home-pair { --min: 320px; margin-bottom: 3.2rem; }
+.start-here { display: flex; flex-direction: column; gap: 0.7rem; }
+.start-card { padding: 0.85rem 1.1rem; }
+.start-t { margin: 0; font-weight: 600; }
+.start-d { margin: 0.15rem 0 0; font-size: 0.88rem; }
+.year-bars-card { padding: 1rem 1rem 0.6rem; }
+.year-bars { display: flex; align-items: stretch; gap: 6px; height: 160px; }
+.year-bar {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  text-decoration: none; min-width: 0;
+}
+.year-bar:hover { text-decoration: none; }
+.year-bar:hover .year-fill { filter: brightness(1.15); }
+.year-fill { width: 100%; height: var(--h); min-height: 2px; background: var(--p-surrogate-matching); border-radius: 2px; }
+.year-n, .year-y { font-size: 0.66rem; }
+.year-y { margin-top: 2px; }
+
+/* Newest list. */
+.home-newest-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
+.home-newest-head h2 { font-size: 1.3rem; margin: 0; }
+.home-newest-head a { font-size: 0.9rem; }
+
+@media (max-width: 760px) {
+  .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

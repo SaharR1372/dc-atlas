@@ -1,0 +1,60 @@
+id: temporal-saliency-guided-distillation-2025
+type: paper
+title: 'Temporal Saliency-Guided Distillation: A Scalable Framework for Distilling Video Datasets'
+arxiv: '2505.20694'
+url: null
+date: '2025-05-27'
+venue:
+  name: arXiv 2025
+  status: preprint
+authors:
+- Xulin Gu
+- Xinhao Zhong
+- Zhixing Wei
+- Yimin Zhou
+- Shuoyang Sun
+- Bin Chen
+- Hongpeng Wang
+- Yuan Luo
+kind: method
+settings:
+- video
+families:
+- decoupled-synthesis
+- optimization-recipes
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Optimizes synthetic video clips directly against a single pretrained model rather than through a bi-level
+  inner training loop, and adds a temporal-saliency-guided filtering mechanism that uses inter-frame differences
+  to concentrate distillation on informative temporal cues while suppressing redundant frames. Reports state-of-the-art
+  results on standard video dataset-distillation benchmarks.
+abstract: Dataset distillation (DD) has emerged as a powerful paradigm for dataset compression, enabling the synthesis
+  of compact surrogate datasets that approximate the training utility of large-scale ones. While significant progress
+  has been achieved in distilling image datasets, extending DD to the video domain remains challenging due to the
+  high dimensionality and temporal complexity inherent in video data. Existing video distillation (VD) methods often
+  suffer from excessive computational costs and struggle to preserve temporal dynamics, as na\"ive extensions of
+  image-based approaches typically lead to degraded performance. In this paper, we propose a novel uni-level video
+  dataset distillation framework that directly optimizes synthetic videos with respect to a pre-trained model. To
+  address temporal redundancy and enhance motion preservation, we introduce a temporal saliency-guided filtering
+  mechanism that leverages inter-frame differences to guide the distillation process, encouraging the retention
+  of informative temporal cues while suppressing frame-level redundancy. Extensive experiments on standard video
+  benchmarks demonstrate that our method achieves state-of-the-art performance, bridging the gap between real and
+  distilled video data and offering a scalable solution for video dataset compression.
+notes: Uni-level optimization against a fixed pretrained model most resembles decoupled-synthesis; the abstract
+  does not fully specify the matching objective — worth a second look.
+affiliations:
+- Harbin Institute of Technology
+- Peng Cheng Laboratory
+- Shanghai Jiao Tong University
+- Tsinghua Shenzhen International Graduate School
+venue_checked_on: '2026-12-15'
+facets:
+  regime: decoupled
+  prior: [pretrained-classifier]

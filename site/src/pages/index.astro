@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import PaperRow from "../components/PaperRow.astro";
+import Hero from "../components/home/Hero.astro";
+import Stats from "../components/home/Stats.astro";
+import FieldCard from "../components/home/FieldCard.astro";
+import Matrix from "../components/home/Matrix.astro";
+import ParadigmCards from "../components/home/ParadigmCards.astro";
+import StartHere from "../components/home/StartHere.astro";
+import YearBars from "../components/home/YearBars.astro";
+import { papers } from "../lib/atlas";
+import "../styles/home.css";
+
+const recent = papers().filter((p) => p.kind === "method").slice(0, 8);
+---
+<Base title="Home" description="A living, citation-accurate research atlas of dataset condensation and dataset distillation, organized by setting, paradigm and method family.">
+  <Hero slot="hero" />
+
+  <Stats />
+  <FieldCard />
+  <Matrix />
+  <ParadigmCards />
+
+  <section class="grid home-pair">
+    <YearBars />
+    <StartHere />
+  </section>
+
+  <section>
+    <div class="home-newest-head">
+      <h2>Newest methods</h2>
+      <a href="/papers">All papers &rarr;</a>
+    </div>
+    {recent.map((p) => <PaperRow p={p} showFamilies={true} showSummary={false} />)}
+  </section>
+</Base>

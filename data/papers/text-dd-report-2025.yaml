@@ -1,0 +1,51 @@
+id: text-dd-report-2025
+type: paper
+title: Technical Report on Text Dataset Distillation
+short: Text dataset distillation report
+arxiv: '2512.03967'
+date: '2025-12-03'
+venue:
+  name: arXiv 2025
+  status: preprint
+authors:
+- Keith Ando Ogawa
+- Bruno Lopes Yamamoto
+- Lucas Lauton de Alcantara
+- Victor Zacarias
+- Edson Bollis
+- Lucas Pellicer
+- Rosimeire Pereira Costa
+- Anna Helena Reali Costa
+- Artur Jordao
+kind: survey
+settings:
+- text
+families: []
+tier: notable
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-14'
+  source: arxiv-api
+  depth: abstract
+summary: A review of dataset distillation for text, tracing its path from adaptations of vision methods
+  on embeddings, through transformer-based methods and the generation of discrete synthetic text, to distillation
+  for decoder-only models above one billion parameters, and naming benchmark standardization, the discreteness
+  of text, and complex tasks as the main open problems.
+abstract: In the vision domain, dataset distillation arises as a technique to condense a large dataset
+  into a smaller synthetic one that exhibits a similar result in the training process. While image data
+  presents an extensive literature of distillation methods, text dataset distillation has fewer works
+  in comparison. Text dataset distillation initially grew as an adaptation of efforts from the vision
+  universe, as the particularities of the modality became clear obstacles, it rose into a separate branch
+  of research. Several milestones mark the development of this area, such as the introduction of methods
+  that use transformer models, the generation of discrete synthetic text, and the scaling to decoder-only
+  models with over 1B parameters. Despite major advances in modern approaches, the field remains in a
+  maturing phase, with room for improvement on benchmarking standardization, approaches to overcome the
+  discrete nature of text, handling complex tasks, and providing explicit examples of real-world applications.
+  In this report, we review past and recent advances in dataset distillation for text, highlighting different
+  distillation strategies, key contributions, and general challenges.
+venue_checked_on: '2026-12-15'
+tier_reason: 'A notable report on text dataset distillation: per its abstract, traces the area from embedding-space
+  methods to discrete text generation and names benchmark standardization as the main gap.'

@@ -1,0 +1,49 @@
+id: survey-graph-reduction-2024
+type: paper
+title: 'A Comprehensive Survey on Graph Reduction: Sparsification, Coarsening, and Condensation'
+short: Graph reduction survey
+arxiv: '2402.03358'
+url: null
+date: '2024-01-29'
+venue:
+  name: IJCAI 2024
+  status: conference
+authors:
+- Mohammad Hashemi
+- Shengbo Gong
+- Juntong Ni
+- Wenqi Fan
+- B. Aditya Prakash
+- Wei Jin
+kind: survey
+settings:
+- graph
+families: []
+tier: catalogued
+links:
+  code: https://github.com/Emory-Melody/awesome-graph-reduction
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: This survey unifies graph sparsification, coarsening and condensation under one definition, introduces
+  a hierarchical taxonomy of the challenges each addresses, reviews the technical details and practical
+  applications of methods in all three families, and lays out research directions for keeping graph reduction
+  effective as graphs continue to grow.
+abstract: Many real-world datasets can be naturally represented as graphs, spanning a wide range of domains.
+  However, the increasing complexity and size of graph datasets present significant challenges for analysis
+  and computation. In response, graph reduction, or graph summarization, has gained prominence for simplifying
+  large graphs while preserving essential properties. In this survey, we aim to provide a comprehensive
+  understanding of graph reduction methods, including graph sparsification, graph coarsening, and graph
+  condensation. Specifically, we establish a unified definition for these methods and introduce a hierarchical
+  taxonomy to categorize the challenges they address. Our survey then systematically reviews the technical
+  details of these methods and emphasizes their practical applications across diverse scenarios. Furthermore,
+  we outline critical research directions to ensure the continued effectiveness of graph reduction techniques,
+  as well as provide a comprehensive paper list at \url{https://github.com/Emory-Melody/awesome-graph-reduction}.
+  We hope this survey will bridge literature gaps and propel the advancement of this promising field.
+notes: 'Setting corrected from the draft''s image-classification to graph: this survey covers graph sparsification/coarsening/condensation
+  exclusively.'
+studies:
+- gradient-matching

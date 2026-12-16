@@ -1,0 +1,58 @@
+id: pranc-2023
+type: paper
+title: 'PRANC: Pseudo RAndom Networks for Compacting deep models'
+short: PRANC
+arxiv: '2206.08464'
+url: null
+date: '2022-06-16'
+venue:
+  name: ICCV 2023
+  status: conference
+authors:
+- Parsa Nooralinejad
+- Ali Abbasi
+- Soroush Abbasi Koohpayegani
+- Kossar Pourahmadi Meibodi
+- Rana Muhammad Shahroz Khan
+- Soheil Kolouri
+- Hamed Pirsiavash
+kind: method
+settings: [image-classification]
+families: [parameterization]
+facets:
+  parameterization: [other]
+tier: catalogued
+links:
+  code: https://github.com/UCDvision/PRANC
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Reparametrizes a deep model as a linear combination of many frozen, pseudo-random 'basis' networks generated
+  from a single seed, so the model is stored as one scalar seed plus learned mixture coefficients; applied
+  to compress image-classification models nearly 100x and, in one experiment, to compact individual images
+  via their associated implicit neural representations, with memory-efficient on-the-fly weight generation
+  for inference.
+abstract: >-
+  We demonstrate that a deep model can be reparametrized as a linear combination of several randomly initialized
+  and frozen deep models in the weight space. During training, we seek local minima that reside within the
+  subspace spanned by these random models (i.e., `basis' networks). Our framework, PRANC, enables significant
+  compaction of a deep model. The model can be reconstructed using a single scalar `seed,' employed to generate
+  the pseudo-random `basis' networks, together with the learned linear mixture coefficients. In practical applications,
+  PRANC addresses the challenge of efficiently storing and communicating deep models, a common bottleneck in
+  several scenarios, including multi-agent learning, continual learners, federated systems, and edge devices,
+  among others. In this study, we employ PRANC to condense image classification models and compress images
+  by compacting their associated implicit neural networks. PRANC outperforms baselines with a large margin
+  on image classification when compressing a deep model almost $100$ times. Moreover, we show that PRANC enables
+  memory-efficient inference by generating layer-wise weights on the fly. The source code of PRANC is here:
+  \url{https://github.com/UCDvision/PRANC}
+awesome_sections: [Main / Distilled Dataset Parametrization]
+notes: 'Primarily a model-compression paper (PRANC compacts networks in general); its image-compaction experiment
+  is the only part relevant to dataset distillation. Flagged as a scope doubt -- borderline inclusion, kept
+  because the Awesome list places it under dataset parameterization.
+
+  Rejected 2026-12-15 (placement audit): compresses trained models (weight reparameterization), not a training
+  set.'

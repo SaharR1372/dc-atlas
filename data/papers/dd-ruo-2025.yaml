@@ -1,0 +1,56 @@
+id: dd-ruo-2025
+type: paper
+title: 'Dataset Distillation as Data Compression: A Rate-Utility Perspective'
+short: Rate-utility DD
+arxiv: '2507.17221'
+url: null
+date: '2025-07-23'
+venue:
+  name: ICCV 2025
+  status: conference
+authors:
+- Youneng Bao
+- Yiping Liu
+- Zhuo Chen
+- Yongsheng Liang
+- Mu Li
+- Kede Ma
+kind: method
+settings:
+- image-classification
+families:
+- trajectory-matching
+- parameterization
+tier: catalogued
+links:
+  code: https://github.com/nouise/DD-RUO
+  project: https://nouise.github.io/DD-RUO/
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: 'Frames dataset distillation as a joint rate-utility optimization: synthetic samples are optimizable
+  latent codes decoded by extremely lightweight networks, the Shannon entropy of the quantized latents
+  is the rate term, and any existing distillation loss serves as the utility term, traded off via a Lagrange
+  multiplier; introduces bits-per-class (bpc), a storage metric accounting for sample, label and decoder-parameter
+  costs, and reports up to 170x greater compression than standard distillation at comparable accuracy
+  on CIFAR-10, CIFAR-100 and ImageNet-128.'
+abstract: Driven by the ``scale-is-everything'' paradigm, modern machine learning increasingly demands
+  ever-larger datasets and models, yielding prohibitive computational and storage requirements. Dataset
+  distillation mitigates this by compressing an original dataset into a small set of synthetic samples,
+  while preserving its full utility. Yet, existing methods either maximize performance under fixed storage
+  budgets or pursue suitable synthetic data representations for redundancy removal, without jointly optimizing
+  both objectives. In this work, we propose a joint rate-utility optimization method for dataset distillation.
+  We parameterize synthetic samples as optimizable latent codes decoded by extremely lightweight networks.
+  We estimate the Shannon entropy of quantized latents as the rate measure and plug any existing distillation
+  loss as the utility measure, trading them off via a Lagrange multiplier. To enable fair, cross-method
+  comparisons, we introduce bits per class (bpc), a precise storage metric that accounts for sample, label,
+  and decoder parameter costs. On CIFAR-10, CIFAR-100, and ImageNet-128, our method achieves up to $170\times$
+  greater compression than standard distillation at comparable accuracy. Across diverse bpc budgets, distillation
+  losses, and backbone architectures, our approach consistently establishes better rate-utility trade-offs.
+awesome_sections:
+- Main / Distilled Dataset Parametrization
+facets:
+  regime: single-level
+  scale: [mnist-cifar, imagenet-subsets]

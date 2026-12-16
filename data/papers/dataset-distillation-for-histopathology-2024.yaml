@@ -1,0 +1,65 @@
+id: dataset-distillation-for-histopathology-2024
+type: paper
+title: Dataset Distillation for Histopathology Image Classification
+short: Histo-DD
+arxiv: '2408.09709'
+url: null
+date: '2024-08-19'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Cong Cong
+- Shiyu Xuan
+- Sidong Liu
+- Maurice Pagnucco
+- Shiliang Zhang
+- Yang Song
+kind: application
+settings:
+- image-classification
+families:
+- gradient-matching
+- optimization-recipes
+applications:
+- medical
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Adapts dataset distillation to histopathology whole-slide images by adding stain normalization
+  and model augmentation to the distillation process, addressing the high color heterogeneity of histopathology
+  patches. Reports more informative synthetic patches than coreset-selection and patch-sampling baselines
+  on Camelyon16, TCGA-IDH and UniToPath at both patch- and slide-level classification, with architecture-agnostic
+  synthetic samples.
+abstract: Deep neural networks (DNNs) have exhibited remarkable success in the field of histopathology
+  image analysis. On the other hand, the contemporary trend of employing large models and extensive datasets
+  has underscored the significance of dataset distillation, which involves compressing large-scale datasets
+  into a condensed set of synthetic samples, offering distinct advantages in improving training efficiency
+  and streamlining downstream applications. In this work, we introduce a novel dataset distillation algorithm
+  tailored for histopathology image datasets (Histo-DD), which integrates stain normalisation and model
+  augmentation into the distillation progress. Such integration can substantially enhance the compatibility
+  with histopathology images that are often characterised by high colour heterogeneity. We conduct a comprehensive
+  evaluation of the effectiveness of the proposed algorithm and the generated histopathology samples in
+  both patch-level and slide-level classification tasks. The experimental results, carried out on three
+  publicly available WSI datasets, including Camelyon16, TCGA-IDH, and UniToPath, demonstrate that the
+  proposed Histo-DD can generate more informative synthetic patches than previous coreset selection and
+  patch sampling methods. Moreover, the synthetic samples can preserve discriminative information, substantially
+  reduce training efforts, and exhibit architecture-agnostic properties. These advantages indicate that
+  synthetic samples can serve as an alternative to large-scale datasets.
+awesome_sections:
+- Applications / Medical
+notes: ''
+affiliations:
+- Macquarie University
+- Nanjing University of Science and Technology
+- Peking University
+- UNSW Sydney
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level

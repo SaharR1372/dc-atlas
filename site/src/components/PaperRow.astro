@@ -1,0 +1,33 @@
+---
+import { type Paper, setting, family, authorsShort, primaryUrl, shortName, VENUE_TIER_LABEL } from "../lib/atlas";
+interface Props { p: Paper; showFamilies?: boolean; showSummary?: boolean }
+const { p, showFamilies = false, showSummary = true } = Astro.props;
+const url = primaryUrl(p);
+---
+<div style="display:grid; grid-template-columns:4.2rem 1fr; gap:0.9rem; padding:0.75rem 0; border-bottom:1px solid var(--border);">
+  <div class="mono muted" style="font-size:0.8rem; padding-top:0.15rem;">{p.date.slice(0, 7)}</div>
+  <div>
+    <p style="margin:0; line-height:1.4;">
+      <a href={`/papers/${p.id}`} style="font-weight:600; color:var(--text);">{shortName(p)}</a>
+      {p.short && <span style="color:var(--text);"> — {p.title}</span>}
+    </p>
+    <p class="muted" style="margin:0.15rem 0 0; font-size:0.84rem;">
+      {authorsShort(p)} · {p.venue.name}
+      {p.venue_tier && <span class={`vt-badge vt-${p.venue_tier}`} title={VENUE_TIER_LABEL[p.venue_tier]}>{p.venue_tier}</span>}
+      {p.tier !== "catalogued" && (
+        <span class="badge" style={`margin-left:0.35rem; border-color:var(--tier-${p.tier}); color:var(--tier-${p.tier});`}>{p.tier}</span>
+      )}
+      {showFamilies && p.families.map((f) => (
+        <a class="badge" href={`/families/${f}`} style="margin-left:0.3rem;">{family(f)?.name ?? f}</a>
+      ))}
+      {p.settings.filter((s) => s !== "image-classification").map((s) => (
+        <a class="badge" href={`/settings/${s}`} style="margin-left:0.3rem;">{setting(s)?.short ?? s}</a>
+      ))}
+      {url && <a href={url} style="margin-left:0.4rem; font-size:0.8rem;">paper ↗</a>}
+      {p.links?.code && <a href={p.links.code} style="margin-left:0.4rem; font-size:0.8rem;">code ↗</a>}
+    </p>
+    {showSummary && p.summary && p.summary !== "TODO" && (
+      <p style="margin:0.3rem 0 0; font-size:0.92rem;">{p.summary}</p>
+    )}
+  </div>
+</div>

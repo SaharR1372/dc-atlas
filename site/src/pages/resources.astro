@@ -1,0 +1,59 @@
+---
+import Base from "../layouts/Base.astro";
+import PaperRow from "../components/PaperRow.astro";
+import { papers } from "../lib/atlas";
+const surveys = papers().filter((p) => p.kind === "survey").sort((a, b) => b.date.localeCompare(a.date));
+const trust = papers().filter((p) => p.kind === "trustworthy");
+const apps = papers().filter((p) => p.kind === "application");
+const baselines = papers().filter((p) => p.kind === "baseline");
+---
+<Base title="Resources" description="Surveys, community lists, workshops, challenges, and papers on trust and applications of dataset condensation.">
+  <p class="eyebrow">Beyond this atlas</p>
+  <h1 style="font-size:2.2rem; margin:0 0 0.6rem;">Resources</h1>
+  <p class="measure muted" style="margin:0 0 2rem;">Surveys, community-maintained lists and venues, followed by the trust and application literature.</p>
+
+  <section class="grid" style="--min:300px; margin-bottom:2.6rem;">
+    <a class="card" href="https://github.com/Guang000/Awesome-Dataset-Distillation">
+      <p class="eyebrow">Community list</p>
+      <h2 style="font-size:1.1rem; margin:0 0 0.35rem;">Awesome Dataset Distillation ↗</h2>
+      <p class="muted" style="margin:0; font-size:0.9rem;">Maintained by Guang Li, Bo Zhao and Tongzhou Wang. The most complete index of the field, and the atlas's discovery source.</p>
+    </a>
+    <a class="card" href="https://sites.google.com/view/dd-cvpr2024/home">
+      <p class="eyebrow">Workshop</p>
+      <h2 style="font-size:1.1rem; margin:0 0 0.35rem;">1st CVPR Workshop on Dataset Distillation (2024) ↗</h2>
+      <p class="muted" style="margin:0; font-size:0.9rem;">The first dedicated workshop venue for the topic.</p>
+    </a>
+    <a class="card" href="https://www.dd-challenge.com/">
+      <p class="eyebrow">Challenge</p>
+      <h2 style="font-size:1.1rem; margin:0 0 0.35rem;">The First Dataset Distillation Challenge (ECCV 2024) ↗</h2>
+      <p class="muted" style="margin:0; font-size:0.9rem;">A common-protocol competition, useful as a reference for fixed evaluation settings.</p>
+    </a>
+  </section>
+
+  <section style="margin-bottom:2.6rem;">
+    <h2 style="font-size:1.35rem; margin:0 0 0.3rem;">Surveys <span class="muted mono" style="font-size:0.9rem;">{surveys.length}</span></h2>
+    <p class="muted measure" style="margin:0 0 0.6rem; font-size:0.92rem;">
+      The 2023 surveys organize the field by optimization objective and predate decoupled, soft-label,
+      generative and multimodal methods. See <a href="/taxonomy">the taxonomy page</a> for how they differ from each other and from this atlas.
+    </p>
+    {surveys.map((p) => <PaperRow p={p} />)}
+  </section>
+
+  {baselines.length > 0 && (
+    <section style="margin-bottom:2.6rem;">
+      <h2 style="font-size:1.35rem; margin:0 0 0.5rem;">Selection baselines used in condensation papers</h2>
+      {baselines.map((p) => <PaperRow p={p} />)}
+    </section>
+  )}
+
+  <section style="margin-bottom:2.6rem;">
+    <h2 style="font-size:1.35rem; margin:0 0 0.5rem;">Privacy, security, robustness and fairness <span class="muted mono" style="font-size:0.9rem;">{trust.length}</span></h2>
+    {trust.map((p) => <PaperRow p={p} />)}
+  </section>
+
+  <section>
+    <h2 style="font-size:1.35rem; margin:0 0 0.5rem;">Applications <span class="muted mono" style="font-size:0.9rem;">{apps.length}</span></h2>
+    <p class="muted" style="margin:0 0 0.6rem; font-size:0.92rem;">Continual and federated learning, architecture search, medical imaging, unlearning and more.</p>
+    {apps.map((p) => <PaperRow p={p} />)}
+  </section>
+</Base>

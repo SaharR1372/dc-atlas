@@ -1,0 +1,63 @@
+name: Deploy site to GitHub Pages
+
+on:
+  # Every push to main redeploys; path filters caused a missed deploy after Pages was enabled.
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate the data before building anything from it
+        run: |
+          python -m pip install --quiet .
+          python scripts/validate.py --quiet
+          python scripts/build_graph.py
+
+      - uses: actions/setup-node@v4
+        with:
+          # Astro 7 requires Node >= 22.12.
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      # Pages must be enabled once by a repo admin:
+      # Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+      - uses: actions/configure-pages@v5
+
+      - name: Build
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

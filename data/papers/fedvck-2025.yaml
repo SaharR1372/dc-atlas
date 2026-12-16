@@ -1,0 +1,60 @@
+id: fedvck-2025
+type: paper
+title: 'FedVCK: Non-IID Robust and Communication-Efficient Federated Learning via Valuable Condensed Knowledge
+  for Medical Image Analysis'
+short: FedVCK
+arxiv: '2412.18557'
+url: null
+date: '2024-12-24'
+venue:
+  name: AAAI 2025
+  status: conference
+authors:
+- Guochen Yan
+- Luyuan Xie
+- Xinyi Gao
+- Wentao Zhang
+- Qingni Shen
+- Yuejian Fang
+- Zhonghai Wu
+kind: application
+settings:
+- image-classification
+families:
+- distribution-matching
+applications:
+- federated-learning
+- medical
+tier: catalogued
+links:
+  code: https://github.com/Youth-49/FedVCK_2024
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: FedVCK condenses each client's data with latent distribution constraints to improve knowledge
+  quality, and each round selectively condenses only knowledge the current global model has not yet assimilated,
+  cutting redundant communication; on the server, relational supervised contrastive learning gives extra
+  supervision for the global update. Reports outperforming state-of-the-art federated learning methods
+  on medical tasks under non-IID data and limited communication budgets.
+abstract: 'Federated learning has become a promising solution for collaboration among medical institutions.
+  However, data owned by each institution would be highly heterogeneous and the distribution is always
+  non-independent and identical distribution (non-IID), resulting in client drift and unsatisfactory performance.
+  Despite existing federated learning methods attempting to solve the non-IID problems, they still show
+  marginal advantages but rely on frequent communication which would incur high costs and privacy concerns.
+  In this paper, we propose a novel federated learning method: \textbf{Fed}erated learning via \textbf{V}aluable
+  \textbf{C}ondensed \textbf{K}nowledge (FedVCK). We enhance the quality of condensed knowledge and select
+  the most necessary knowledge guided by models, to tackle the non-IID problem within limited communication
+  budgets effectively. Specifically, on the client side, we condense the knowledge of each client into
+  a small dataset and further enhance the condensation procedure with latent distribution constraints,
+  facilitating the effective capture of high-quality knowledge. During each round, we specifically target
+  and condense knowledge that has not been assimilated by the current model, thereby preventing unnecessary
+  repetition of homogeneous knowledge and minimizing the frequency of communications required. On the
+  server side, we propose relational supervised contrastive learning to provide more supervision signals
+  to aid the global model updating. Comprehensive experiments across various medical tasks show that FedVCK
+  can outperform state-of-the-art methods, demonstrating that it''s non-IID robust and communication-efficient.'
+awesome_sections:
+- Applications / Federated Learning
+notes: ''

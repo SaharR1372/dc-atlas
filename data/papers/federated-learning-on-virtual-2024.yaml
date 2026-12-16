@@ -1,0 +1,56 @@
+id: federated-learning-on-virtual-2024
+type: paper
+title: Federated Learning on Virtual Heterogeneous Data with Local-global Distillation
+short: FedLGD
+arxiv: '2303.02278'
+url: null
+date: '2023-03-04'
+venue:
+  name: TMLR 2024
+  status: journal
+authors:
+- Chun-Yin Huang
+- Ruinan Jin
+- Can Zhao
+- Daguang Xu
+- Xiaoxiao Li
+kind: application
+settings:
+- image-classification
+families:
+- distribution-matching
+- gradient-matching
+applications:
+- federated-learning
+tier: catalogued
+links:
+  code: https://github.com/ubc-tea/FedLGD
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Observes that distilling each client's local data independently can worsen federated heterogeneity,
+  so FedLGD instead uses iterative distribution matching to inpaint global information into local synthetic
+  ("virtual") data and federated gradient matching to distill global virtual anchor points that rectify
+  heterogeneous local training. Reports outperforming prior heterogeneous-FL methods on benchmark and
+  real-world datasets, including at large numbers of class-imbalanced clients.
+abstract: While Federated Learning (FL) is gaining popularity for training machine learning models in
+  a decentralized fashion, numerous challenges persist, such as asynchronization, computational expenses,
+  data heterogeneity, and gradient and membership privacy attacks. Lately, dataset distillation has emerged
+  as a promising solution for addressing the aforementioned challenges by generating a compact synthetic
+  dataset that preserves a model's training efficacy. However, we discover that using distilled local
+  datasets can amplify the heterogeneity issue in FL. To address this, we propose Federated Learning on
+  Virtual Heterogeneous Data with Local-Global Dataset Distillation (FedLGD), where we seamlessly integrate
+  dataset distillation algorithms into FL pipeline and train FL using a smaller synthetic dataset (referred
+  as virtual data). Specifically, to harmonize the domain shifts, we propose iterative distribution matching
+  to inpaint global information to local virtual data and use federated gradient matching to distill global
+  virtual data that serve as anchor points to rectify heterogeneous local training, without compromising
+  data privacy. We experiment on both benchmark and real-world datasets that contain heterogeneous data
+  from different sources, and further scale up to an FL scenario that contains a large number of clients
+  with heterogeneous and class-imbalanced data. Our method outperforms state-of-the-art heterogeneous
+  FL algorithms under various settings. Our code is available at https://github.com/ubc-tea/FedLGD.
+awesome_sections:
+- Applications / Federated Learning
+notes: ''

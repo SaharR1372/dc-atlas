@@ -1,0 +1,26 @@
+name: Report a mistake
+description: A wrong fact, summary, number or placement on an atlas page.
+labels: [correction]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The atlas page with the mistake.
+      placeholder: https://saharr1372.github.io/dc-atlas/papers/...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Quote the sentence or name the field, and say what it should be.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Where the correct information comes from (paper section, table, page, or link).
+    validations:
+      required: true

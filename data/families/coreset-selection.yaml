@@ -1,0 +1,62 @@
+id: coreset-selection
+type: family
+name: Coreset selection
+paradigm: selection
+regimes: [selection]
+order: 1
+one_line: Keep a subset of real samples chosen by a scoring or covering rule; no pixels are synthesized.
+core_bet: >-
+  A well-chosen subset of real data captures enough of what training needs, and staying on the data
+  manifold is worth more than the flexibility of synthesis.
+formulation: '\mathcal{S}^{\star}=\arg\min_{\mathcal{S}\subseteq\mathcal{T},\;|\mathcal{S}|=m}\;\max_{x\in\mathcal{T}}\;\min_{s\in\mathcal{S}}\;\bigl\|\phi(x)-\phi(s)\bigr\|_2'
+formulation_note: >-
+  The k-center (covering) criterion, one of several. Herding instead greedily matches the class mean of
+  features; forgetting and error/gradient-norm scores rank samples by training dynamics.
+since: 2009
+status: mature
+branches:
+  - id: geometric
+    name: Geometric criteria
+    description: Herding (mean matching) and k-center (covering radius) in a feature space.
+  - id: training-dynamics
+    name: Training-dynamics criteria
+    description: Forgetting events, early-training error or gradient norms, and similar difficulty scores.
+strengths:
+  - Produces real, interpretable samples that any architecture can train on.
+  - Cheap, and needs no optimization over pixels.
+  - The honest baseline for every condensation paper; random selection is the floor any method must clear.
+weaknesses:
+  - A subset cannot interpolate between examples or pack more information into one sample than one real image carries.
+  - At very small budgets the gap to synthesized sets is large on standard benchmarks.
+competes_with: [distribution-matching, decoupled-synthesis, dataset-quantization]
+explanation: null
+arc:
+  - paper: herding-2009
+    role: origin
+    note: >-
+      Herding greedily picks samples so that the running mean of selected features tracks the class mean, a
+      first-moment criterion. It later became the standard selection baseline in condensation papers because it
+      optimizes the same statistic distribution matching does, restricted to real images.
+  - paper: kcenter-coreset-2018
+    role: origin
+    note: >-
+      Casts selection as covering the data in feature space and chooses points that minimize the largest distance
+      from any sample to its nearest selected one, derived from a generalization bound. The geometric baseline that
+      recurs throughout condensation benchmarks.
+  - paper: forgetting-2019
+    role: origin
+    note: >-
+      Ranks samples by training dynamics: examples that are learned and never forgotten are redundant. On CIFAR-10,
+      30% of the training set can be removed this way with accuracy comparable to full-data training, far better than
+      removing a random 30%.
+  - paper: data-diet-2021
+    role: improvement
+    note: >-
+      Scores sample importance early in training (gradient and error norms), making training-dynamics selection much
+      cheaper than tracking forgetting over a full run.
+  - paper: selmatch-2024
+    role: extension
+    note: >-
+      Brings selection into synthesis: initializes a trajectory-matched set from selected real images and updates only
+      part of it, because pure synthesis falls below random selection as images per class grow.
+

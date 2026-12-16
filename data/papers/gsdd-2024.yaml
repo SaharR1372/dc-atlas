@@ -1,0 +1,43 @@
+id: gsdd-2024
+type: paper
+title: 'GSDD: Generative Space Dataset Distillation for Image Super-resolution'
+short: GSDD
+short_disambiguation: super-resolution
+arxiv: null
+url: https://ojs.aaai.org/index.php/AAAI/article/view/28534
+date: 2024-01
+venue:
+  name: AAAI 2024
+  status: conference
+authors:
+- Haiyu Zhang
+- Shaolin Su
+- Yu Zhu
+- Jinqiu Sun
+- Yanning Zhang
+kind: method
+settings:
+- dense-prediction
+families:
+- generative-latent-optimization
+facets:
+  prior:
+  - gan
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: abstract
+summary: GSDD distills a low-resolution/high-resolution image-pair dataset for super-resolution by
+  optimizing codes in the latent space of a pretrained GAN via GAN-inversion, rather than selecting or
+  synthesizing pixels directly, so the stored artifact is a small set of latent codes plus the frozen
+  generator. The paper reports super-resolution performance comparable to prior state-of-the-art distillation
+  methods with about an 8x increase in training efficiency and roughly 93.2% less storage, and shows
+  generalization to real-world degraded images.
+abstract: null
+notes: Non-arXiv (AAAI OJS); author list and abstract content read from the landing page, abstract left
+  null per policy.

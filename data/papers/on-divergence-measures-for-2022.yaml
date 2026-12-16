@@ -1,0 +1,55 @@
+id: on-divergence-measures-for-2022
+type: paper
+title: On Divergence Measures for Bayesian Pseudocoresets
+arxiv: '2210.06205'
+url: null
+date: '2022-10-12'
+venue:
+  name: NeurIPS 2022
+  status: conference
+authors:
+- Balhae Kim
+- Jungwon Choi
+- Seanie Lee
+- Yoonho Lee
+- Jung-Woo Ha
+- Juho Lee
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: https://github.com/balhaekim/bpc-divergences
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Casts two representative dataset-distillation algorithms as approximations to Bayesian-pseudocoreset
+  construction that minimize reverse KL divergence and Wasserstein distance respectively, giving a unifying
+  view of divergence measures for pseudocoreset construction, and proposes a new pseudocoreset algorithm
+  that instead minimizes forward KL divergence; shows empirically that pseudocoresets built this way better
+  reflect the true posterior even in high-dimensional Bayesian inference problems.
+abstract: 'A Bayesian pseudocoreset is a small synthetic dataset for which the posterior over parameters
+  approximates that of the original dataset. While promising, the scalability of Bayesian pseudocoresets
+  is not yet validated in realistic problems such as image classification with deep neural networks. On
+  the other hand, dataset distillation methods similarly construct a small dataset such that the optimization
+  using the synthetic dataset converges to a solution with performance competitive with optimization using
+  full data. Although dataset distillation has been empirically verified in large-scale settings, the
+  framework is restricted to point estimates, and their adaptation to Bayesian inference has not been
+  explored. This paper casts two representative dataset distillation algorithms as approximations to methods
+  for constructing pseudocoresets by minimizing specific divergence measures: reverse KL divergence and
+  Wasserstein distance. Furthermore, we provide a unifying view of such divergence measures in Bayesian
+  pseudocoreset construction. Finally, we propose a novel Bayesian pseudocoreset algorithm based on minimizing
+  forward KL divergence. Our empirical results demonstrate that the pseudocoresets constructed from these
+  methods reflect the true posterior even in high-dimensional Bayesian inference problems.'
+awesome_sections:
+- Main / Distilled Dataset Parametrization
+notes: Bayesian-pseudocoreset paper, not a mainstream image-classification DD method; classified under
+  distribution-matching because it casts DC/DM-style methods as divergence-minimizing pseudocoreset construction.
+  Flagged as a classification doubt for senior review.
+studies:
+- gradient-matching
+- trajectory-matching

@@ -1,0 +1,59 @@
+id: fair-dataset-distillation-via-2026
+type: paper
+title: Fair Dataset Distillation via Cross-Group Barycenter Alignment
+short: COBRA
+arxiv: '2605.00185'
+url: null
+date: '2026-04-30'
+venue:
+  name: ICML 2026
+  status: conference
+authors:
+- Mohammad Hossein Moslemi
+- Nima Hosseini Dashtbayaz
+- Zhimin Mei
+- Bissan Ghaddar
+- Boyu Wang
+kind: trustworthy
+settings:
+- image-classification
+families:
+- distribution-matching
+- gradient-matching
+- trajectory-matching
+applications:
+- fairness
+tier: notable
+links:
+  code: https://github.com/mhmoslemi/COBRA
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Argues that fairness gaps in distilled data come from mismatches between demographic subgroups'
+  predictive patterns, not just group-size imbalance, and so persist even after correcting for imbalance;
+  proposes distilling toward a group-imbalance-agnostic barycenter of the predictive information so subgroups
+  induce similar representations. The plug-in is compatible with existing distillation methods and reported
+  to substantially reduce the bias dataset distillation introduces.
+abstract: Dataset Distillation aims to compress a large dataset into a small synthetic one while maintaining
+  predictive performance. We show that as different demographic groups exhibit distinct predictive patterns,
+  the distillation process struggles to simultaneously preserve informative signals for all subgroups,
+  regardless of whether group sizes are mildly or severely imbalanced. Consequently, models trained on
+  distilled data can experience substantial performance drops for certain subgroups, leading to fairness
+  gaps. Crucially, these gaps do not disappear by merely correcting group imbalance, since they stem from
+  fundamental mismatches in subgroup predictive patterns rather than from sample-size disparities alone.
+  We therefore formally analyze the interaction between these two sources of bias and cast the solution
+  as identifying a group-imbalance-agnostic barycenter of the predictive information that induces similar
+  representations across all subgroups. By distilling toward this shared aggregate representation, we
+  show that group fairness concerns can be reduced. Our approach is compatible with existing distillation
+  methods, and empirical results show that it substantially reduces bias introduced by dataset distillation.
+  Code is available at https://github.com/mhmoslemi/COBRA.
+awesome_sections:
+- Applications / Fairness
+notes: ''
+facets:
+  regime: single-level
+tier_reason: 'A notable trustworthiness step: per its abstract, attributes fairness gaps in distilled data to subgroup
+  predictive-pattern mismatch and distills toward a group-agnostic barycenter.'

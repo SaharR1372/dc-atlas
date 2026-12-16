@@ -1,0 +1,53 @@
+id: dataset-distillation-efficiently-encodes-2026
+type: paper
+title: Dataset Distillation Efficiently Encodes Low-Dimensional Representations from Gradient-Based Learning of
+  Non-Linear Tasks
+arxiv: '2603.14830'
+url: null
+date: '2026-03-16'
+venue:
+  name: ICML 2026
+  status: conference
+authors:
+- Yuri Kinoshita
+- Naoki Nishikawa
+- Taro Toyoizumi
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Proves for gradient-based training of two-layer networks on a multi-index-model task that dataset distillation
+  encodes the task's low-dimensional structure into the synthetic data, achieving a required memory complexity of
+  order r^2 d + L (r = intrinsic dimension, d = input dimension, L = network width) — one of the first theoretical
+  analyses tying the compression rate to a specific task structure for a gradient-based distillation algorithm.
+abstract: Dataset distillation, a training-aware data compression technique, has recently attracted increasing attention
+  as an effective tool for mitigating costs of optimization and data storage. However, progress remains largely
+  empirical. Mechanisms underlying the extraction of task-relevant information from the training process and the
+  efficient encoding of such information into synthetic data points remain elusive. In this paper, we theoretically
+  analyze practical algorithms of dataset distillation applied to the gradient-based training of two-layer neural
+  networks with width $L$. By focusing on a non-linear task structure called multi-index model, we prove that the
+  low-dimensional structure of the problem is efficiently encoded into the resulting distilled data. This dataset
+  reproduces a model with high generalization ability for a required memory complexity of $\tilde{\Theta}$$(r^2d+L)$,
+  where $d$ and $r$ are the input and intrinsic dimensions of the task. To the best of our knowledge, this is one
+  of the first theoretical works that include a specific task structure, leverage its intrinsic dimensionality to
+  quantify the compression rate and study dataset distillation implemented solely via gradient-based algorithms.
+awesome_sections:
+- Main / Better Understanding
+affiliations:
+- RIKEN
+- RIKEN Center for Advanced Intelligence Project
+- RIKEN Center for Brain Science
+- The University of Tokyo
+venue_checked_on: '2026-12-15'
+studies:
+- meta-learning-bptt
+- gradient-matching

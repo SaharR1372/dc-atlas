@@ -1,0 +1,66 @@
+id: diffusion-training-condensation-2026
+type: paper
+title: 'Accelerating Diffusion Model Training under Minimal Budgets: A Condensation-Based Perspective'
+short: D2C
+arxiv: '2507.05914'
+url: null
+date: '2025-07-08'
+venue:
+  name: CVPR 2026
+  status: conference
+authors:
+- Rui Huang
+- Shitong Shao
+- Zikai Zhou
+- Pukun Zhao
+- Hangyu Guo
+- Tian Ye
+- Lichen Bai
+- Shuo Yang
+- Zeke Xie
+kind: method
+settings:
+- generative-model-training
+families:
+- coreset-selection
+applications:
+- diffusion-model-training
+tier: notable
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: 'Applies a condensation-based perspective to training diffusion models efficiently rather than to classification:
+  a Select phase scores real images with a diffusion difficulty score combined with interval sampling to pick a
+  compact, informative subset, and an Attach phase enriches each selected image with additional semantic and visual
+  conditioning signals. Reports an FID of 4.3 after 40k steps on ImageNet 256x256 with SiT-XL/2 using only 0.8%
+  of the training images, about 233x and 100x faster than training vanilla SiT-XL/2 and SiT-XL/2 + REPA respectively.'
+abstract: 'Diffusion models have achieved remarkable performance on a wide range of generative tasks, yet training
+  them from scratch is notoriously resource-intensive, typically requiring millions of training images and many
+  GPU days. Motivated by a data-centric view of this bottleneck, we adopt a condensation-based perspective: given
+  a large training set, the goal is to construct a much smaller condensed dataset that still supports training strong
+  diffusion models under minimal data and compute budgets. To operationalize this perspective, we introduce Diffusion
+  Dataset Condensation (D2C), a two-phase framework comprising Select and Attach. In the Select phase, a diffusion
+  difficulty score combined with interval sampling is used to identify a compact, informative training subset from
+  the original data. Building on this subset, the Attach phase further strengthens the conditional signals by augmenting
+  each selected image with rich semantic and visual representations. To our knowledge, D2C is the first framework
+  that systematically investigates dataset condensation for diffusion models, whereas prior condensation methods
+  have mainly targeted discriminative architectures. Extensive experiments across data budgets (0.8%-8% of ImageNet),
+  model architectures, and image resolutions demonstrate that D2C dramatically accelerates diffusion model training
+  while preserving high generative quality. On ImageNet 256x256 with SiT-XL/2, D2C attains an FID of 4.3 in just
+  40k steps using only 0.8% of the training images, corresponding to about 233x and 100x faster training than vanilla
+  SiT-XL/2 and SiT-XL/2 + REPA, respectively.'
+notes: The learner trained on the condensed data is a diffusion generator, not a classifier; mapped to the self-supervised
+  setting (pretraining-style condensation) as the closest fit — no taxonomy setting currently covers condensation
+  for generative-model training.
+facets:
+  regime: selection
+  labels: hard
+  prior: [diffusion]
+  scale: [imagenet-1k]
+tier_reason: 'A notable step in condensation for generative-model training: per its abstract, selects and enriches
+  a compact real subset to train diffusion models under small budgets.'

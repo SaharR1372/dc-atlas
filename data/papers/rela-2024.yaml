@@ -1,0 +1,54 @@
+id: rela-2024
+type: paper
+title: 'Efficiency for Free: Ideal Data Are Transportable Representations'
+short: ReLA
+arxiv: '2405.14669'
+url: null
+date: '2024-05-23'
+venue:
+  name: NeurIPS 2024
+  status: conference
+authors:
+- Peng Sun
+- Yi Jiang
+- Tao Lin
+kind: method
+settings:
+- self-supervised
+families:
+- label-distillation
+facets:
+  labels: learned
+  prior: [pretrained-classifier]
+tier: notable
+links:
+  code: https://github.com/LINs-lab/ReLA
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: ReLA (Representation Learning Accelerator) argues that a publicly available, task- and architecture-agnostic
+  "prior model" can be used to produce efficient training signal that is transportable across tasks and
+  architectures, substituting learned representation targets for the labels/pipeline a representation-learning
+  method would otherwise need. The paper reports that using a CIFAR-10-pretrained ResNet-18 as the prior
+  model to inform ResNet-50 training on ImageNet-1K cuts computational cost by 50% while matching the
+  accuracy of the original BYOL recipe trained at full cost.
+abstract: 'Data, the seminal opportunity and challenge in modern machine learning, currently constrains
+  the scalability of representation learning and impedes the pace of model evolution. In this work, we
+  investigate the efficiency properties of data from both optimization and generalization perspectives.
+  Our theoretical and empirical analysis reveals an unexpected finding: for a given task, utilizing a
+  publicly available, task- and architecture-agnostic model (referred to as the `prior model'' in this
+  paper) can effectively produce efficient data. Building on this insight, we propose the Representation
+  Learning Accelerator (\algopt), which promotes the formation and utilization of efficient data, thereby
+  accelerating representation learning. Utilizing a ResNet-18 pre-trained on CIFAR-10 as a prior model
+  to inform ResNet-50 training on ImageNet-1K reduces computational costs by 50% while maintaining the
+  same accuracy as the model trained with the original BYOL, which requires 100% cost. Our code is available
+  at: \url{https://github.com/LINs-lab/ReLA}.'
+notes: Mechanism is unusual for this atlas's four families (it accelerates representation learning via
+  a prior model's targets rather than synthesizing a smaller image set); classified under label-distillation
+  as the closest fit, with real doubt about whether it belongs to any P1-P4 family at all (see handoff
+  doubts).
+tier_reason: 'A notable step in self-supervised condensation: per its abstract, uses a public prior model to produce
+  transportable representation targets that accelerate representation learning.'

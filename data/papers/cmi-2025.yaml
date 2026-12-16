@@ -1,0 +1,62 @@
+id: cmi-2025
+type: paper
+title: 'Going Beyond Feature Similarity: Effective Dataset Distillation based on Class-Aware Conditional Mutual
+  Information'
+short: CMI
+arxiv: '2412.09945'
+url: null
+date: '2024-12-13'
+venue:
+  name: ICLR 2025
+  status: conference
+authors:
+- Xinhao Zhong
+- Bin Chen
+- Hao Fang
+- Xulin Gu
+- Shu-Tao Xia
+- En-Hui Yang
+kind: method
+settings:
+- image-classification
+families:
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/ndhg1213/CMIDD
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Introduces conditional mutual information, estimated in the feature space of pretrained networks, as a
+  class-aware complexity regularizer added to an existing dataset-distillation loss to counter synthetic sets that
+  are needlessly hard to learn from, reporting improved accuracy and training efficiency as a general add-on to
+  distribution-matching-based methods.
+abstract: Dataset distillation (DD) aims to minimize the time and memory consumption needed for training deep neural
+  networks on large datasets, by creating a smaller synthetic dataset that has similar performance to that of the
+  full real dataset. However, current dataset distillation methods often result in synthetic datasets that are excessively
+  difficult for networks to learn from, due to the compression of a substantial amount of information from the original
+  data through metrics measuring feature similarity, e,g., distribution matching (DM). In this work, we introduce
+  conditional mutual information (CMI) to assess the class-aware complexity of a dataset and propose a novel method
+  by minimizing CMI. Specifically, we minimize the distillation loss while constraining the class-aware complexity
+  of the synthetic dataset by minimizing its empirical CMI from the feature space of pre-trained networks, simultaneously.
+  Conducting on a thorough set of experiments, we show that our method can serve as a general regularization method
+  to existing DD methods and improve the performance and training efficiency.
+awesome_sections:
+- Main / Better Optimization
+builds_on:
+- dm-2023
+- idc-2022
+- idm-2023
+- mtt-2022
+affiliations:
+- Harbin Institute of Technology
+- Peng Cheng Laboratory
+- Tsinghua Shenzhen International Graduate School
+- Tsinghua University
+- University of Waterloo
+venue_checked_on: '2026-12-15'
+facets:
+  scale: [mnist-cifar, tiny-imagenet, imagenet-1k]

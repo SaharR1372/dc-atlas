@@ -1,0 +1,36 @@
+id: on-implicit-bias-in-2022
+type: paper
+title: On Implicit Bias in Overparameterized Bilevel Optimization
+arxiv: '2212.14032'
+url: https://proceedings.mlr.press/v162/vicol22a.html
+date: 2022-07
+venue:
+  name: ICML 2022
+  status: conference
+authors:
+- Paul Vicol
+- Jonathan P. Lorraine
+- Fabian Pedregosa
+- David Duvenaud
+- Roger B. Grosse
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: pmlr
+  depth: abstract
+summary: Studies how the algorithmic choices of bi-level optimization — cold-start versus warm-start inner-loop
+  initialization, and the hypergradient approximation used — implicitly bias which solution gradient-based bi-level
+  methods converge to, in settings including hyperparameter optimization, meta-learning and dataset distillation,
+  and shows warm-start solutions can retain substantial information about the outer objective even in low-dimensional
+  problems.
+abstract: null
+awesome_sections:
+- Main / Better Understanding

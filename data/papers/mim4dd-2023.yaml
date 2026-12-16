@@ -1,0 +1,50 @@
+id: mim4dd-2023
+type: paper
+title: 'MIM4DD: Mutual Information Maximization for Dataset Distillation'
+short: MIM4DD
+arxiv: '2312.16627'
+url: null
+date: '2023-12-27'
+venue:
+  name: NeurIPS 2023
+  status: conference
+authors:
+- Yuzhang Shang
+- Zhihang Yuan
+- Yan Yan
+kind: method
+settings:
+- image-classification
+families:
+- optimization-recipes
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Adds a mutual-information objective, estimated via an InfoNCE-style contrastive loss between same-label
+  (positive) and different-label (negative) real/synthetic sample pairs, as a plug-in regularizer for existing gradient-
+  and trajectory-matching distillation methods, on the argument that maximizing shared information is a more principled
+  compression criterion than the heuristic indicators these methods already match.
+abstract: 'Dataset distillation (DD) aims to synthesize a small dataset whose test performance is comparable to
+  a full dataset using the same model. State-of-the-art (SoTA) methods optimize synthetic datasets primarily by
+  matching heuristic indicators extracted from two networks: one from real data and one from synthetic data (see
+  Fig.1, Left), such as gradients and training trajectories. DD is essentially a compression problem that emphasizes
+  maximizing the preservation of information contained in the data. We argue that well-defined metrics which measure
+  the amount of shared information between variables in information theory are necessary for success measurement
+  but are never considered by previous works. Thus, we introduce mutual information (MI) as the metric to quantify
+  the shared information between the synthetic and the real datasets, and devise MIM4DD numerically maximizing the
+  MI via a newly designed optimizable objective within a contrastive learning framework to update the synthetic
+  dataset. Specifically, we designate the samples in different datasets that share the same labels as positive pairs
+  and vice versa negative pairs. Then we respectively pull and push those samples in positive and negative pairs
+  into contrastive space via minimizing NCE loss. As a result, the targeted MI can be transformed into a lower bound
+  represented by feature maps of samples, which is numerically feasible. Experiment results show that MIM4DD can
+  be implemented as an add-on module to existing SoTA DD methods.'
+awesome_sections:
+- Main / Better Optimization
+builds_on:
+- mtt-2022

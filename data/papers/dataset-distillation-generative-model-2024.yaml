@@ -1,0 +1,61 @@
+id: dataset-distillation-generative-model-2024
+type: paper
+title: Dataset-Distillation Generative Model for Speech Emotion Recognition
+arxiv: '2406.02963'
+url: null
+date: '2024-06-05'
+venue:
+  name: Interspeech 2024
+  status: conference
+authors:
+- Fabian Ritter-Gutierrez
+- Kuan-Po Huang
+- Jeremy H. M Wong
+- Dianwen Ng
+- Hung-yi Lee
+- Nancy F. Chen
+- Eng Siong Chng
+kind: method
+settings:
+- other-data
+families:
+- generator-as-dataset
+facets:
+  prior: [gan]
+  parameterization: [generator-weights]
+  regime: generator-fine-tuning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: 'Introduces the first dataset-distillation approach for speech, applied to Speech Emotion Recognition
+  on IEMOCAP: a GAN is trained not to reconstruct real utterances but to distill discriminative information
+  useful for downstream training, then replaces the dataset as a sampler of any desired synthetic size;
+  reports comparable performance under the original class imbalance and a 0.3-point absolute UAR gain
+  under balanced classes, with about 95% less storage and faster downstream training.'
+abstract: Deep learning models for speech rely on large datasets, presenting computational challenges.
+  Yet, performance hinges on training data size. Dataset Distillation (DD) aims to learn a smaller dataset
+  without much performance degradation when training with it. DD has been investigated in computer vision
+  but not yet in speech. This paper presents the first approach for DD to speech targeting Speech Emotion
+  Recognition on IEMOCAP. We employ Generative Adversarial Networks (GANs) not to mimic real data but
+  to distil key discriminative information of IEMOCAP that is useful for downstream training. The GAN
+  then replaces the original dataset and can sample custom synthetic dataset sizes. It performs comparably
+  when following the original class imbalance but improves performance by 0.3% absolute UAR with balanced
+  classes. It also reduces dataset storage and accelerates downstream training by 95% in both cases and
+  reduces speaker information which could help for a privacy application.
+awesome_sections:
+- Applications / Speech
+notes: ''
+affiliations:
+- Alibaba DAMO Academy (China)
+- Alibaba Group (China)
+- Asus (Taiwan)
+- Institute for Infocomm Research
+- Nanyang Technological University
+- National Taiwan University
+venue_checked_on: '2026-12-15'

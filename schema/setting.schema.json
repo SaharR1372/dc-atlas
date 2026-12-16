@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "setting.schema.json",
+  "title": "Setting",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "name", "order", "one_line", "sample", "evaluation", "budget_unit"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/setting" },
+    "type": { "const": "setting" },
+    "name": { "type": "string" },
+    "short": { "type": "string" },
+    "group": { "enum": ["unimodal", "multimodal", "other-modalities", "beyond-classification"] },
+    "order": { "type": "integer" },
+    "one_line": { "type": "string" },
+    "sample": { "type": "string", "description": "What one element of the distilled set is." },
+    "evaluation": { "type": "string", "description": "The standard evaluation protocol." },
+    "budget_unit": { "type": "string" },
+    "benchmarks": { "type": "array", "items": { "type": "string" } },
+    "what_is_different": { "type": "array", "items": { "type": "string" } },
+    "pitfalls": { "type": "array", "items": { "type": "string" } },
+    "key_papers": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" } },
+    "explanation": { "type": ["string", "null"] }
+  }
+}

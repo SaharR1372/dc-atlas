@@ -1,0 +1,48 @@
+id: survey-geng-2023
+type: paper
+title: 'A Survey on Dataset Distillation: Approaches, Applications and Future Directions'
+short: Geng et al. survey
+arxiv: '2305.01975'
+url: null
+date: '2023-05-03'
+venue:
+  name: IJCAI 2023
+  status: conference
+authors:
+- Jiahui Geng
+- Zongxiong Chen
+- Yuandou Wang
+- Herbert Woisetschlaeger
+- Sonja Schimmler
+- Ruben Mayer
+- Zhiming Zhao
+- Chunming Rong
+kind: survey
+settings:
+- image-classification
+families: []
+tier: core
+links:
+  code: https://github.com/Guang000/Awesome-Dataset-Distillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  This survey proposes a taxonomy of dataset distillation approaches and systematically reviews the
+  methods, data modalities, and applications (continual learning, neural architecture search, privacy
+  protection) covered by the field to date, and summarizes open challenges and future directions.
+abstract: >-
+  Dataset distillation is attracting more attention in machine learning as training sets continue
+  to grow and the cost of training state-of-the-art models becomes increasingly high. By synthesizing
+  datasets with high information density, dataset distillation offers a range of potential applications,
+  including support for continual learning, neural architecture search, and privacy protection. Despite
+  recent advances, we lack a holistic understanding of the approaches and applications. Our survey aims
+  to bridge this gap by first proposing a taxonomy of dataset distillation, characterizing existing approaches,
+  and then systematically reviewing the data modalities, and related applications. In addition, we summarize
+  the challenges and discuss future directions for this field of research.
+notes: ''
+tier_reason: 'Core as one of the main 2023 field surveys: proposes a taxonomy of dataset-distillation approaches
+  and reviews methods, modalities and applications.'

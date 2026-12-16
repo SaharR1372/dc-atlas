@@ -1,0 +1,60 @@
+id: dataset-distillation-based-hybrid-2024
+type: paper
+title: Dataset Distillation-based Hybrid Federated Learning on Non-IID Data
+short: HFLDD
+arxiv: '2409.17517'
+url: null
+date: '2024-09-26'
+venue:
+  name: IEEE TNSE 2026
+  status: journal
+authors:
+- Xiufang Shi
+- Wei Zhang
+- Yuheng Li
+- Mincheng Wu
+- Zhenyu Wen
+- Shibo He
+- Tejal Shah
+- Rajiv Ranjan
+kind: application
+settings:
+- image-classification
+families: []
+applications:
+- federated-learning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: For federated learning with skewed label distributions, groups clients into heterogeneous clusters whose
+  combined labels are balanced, has cluster heads collect data distilled by their members, and trains with the server
+  as if the pooled, distilled data were IID. Reports higher test accuracy and lower communication cost than baseline
+  federated learning methods under severe label imbalance.
+abstract: In federated learning, the heterogeneity of client data has a great impact on the performance of model
+  training. Many heterogeneity issues in this process are raised by non-independently and identically distributed
+  (non-IID) data. To address the issue of label distribution skew, we propose a hybrid federated learning framework
+  called HFLDD, which integrates dataset distillation to generate approximately independent and equally distributed
+  (IID) data, thereby improving the performance of model training. In particular, we partition the clients into
+  heterogeneous clusters, where the data labels among different clients within a cluster are unbalanced while the
+  data labels among different clusters are balanced. The cluster heads collect distilled data from the corresponding
+  cluster members, and conduct model training in collaboration with the server. This training process is like traditional
+  federated learning on IID data, and hence effectively alleviates the impact of non-IID data on model training.
+  We perform a comprehensive analysis of the convergence behavior, communication overhead, and computational complexity
+  of the proposed HFLDD. Extensive experimental results based on multiple public datasets demonstrate that when
+  data labels are severely imbalanced, the proposed HFLDD outperforms the baseline methods in terms of both test
+  accuracy and communication cost.
+notes: Abstract does not name the underlying condensation mechanism used to distill each client's data; families
+  left empty.
+affiliations:
+- Newcastle University
+- Zhejiang University
+- Zhejiang University of Technology
+venue_checked_on: '2026-12-15'
+studies:
+- kernel-closed-form

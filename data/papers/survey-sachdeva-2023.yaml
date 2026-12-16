@@ -1,0 +1,48 @@
+id: survey-sachdeva-2023
+type: paper
+title: 'Data Distillation: A Survey'
+short: Sachdeva & McAuley survey
+arxiv: '2301.04272'
+url: null
+date: '2023-01-11'
+venue:
+  name: TMLR 2023
+  status: journal
+authors:
+- Noveen Sachdeva
+- Julian McAuley
+kind: survey
+settings:
+- image-classification
+- graph
+- other-data
+families: []
+tier: core
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  This survey presents a formal framework for data distillation with a detailed taxonomy of existing
+  approaches, and covers the method across three data modalities: images, graphs, and user-item
+  interactions (recommender systems), identifying current challenges and future research directions
+  for each.
+abstract: >-
+  The popularity of deep learning has led to the curation of a vast number of massive and multifarious
+  datasets. Despite having close-to-human performance on individual tasks, training parameter-hungry models
+  on large datasets poses multi-faceted problems such as (a) high model-training time; (b) slow research
+  iteration; and (c) poor eco-sustainability. As an alternative, data distillation approaches aim to synthesize
+  terse data summaries, which can serve as effective drop-in replacements of the original dataset for
+  scenarios like model training, inference, architecture search, etc. In this survey, we present a formal
+  framework for data distillation, along with providing a detailed taxonomy of existing approaches. Additionally,
+  we cover data distillation approaches for different data modalities, namely images, graphs, and user-item
+  interactions (recommender systems), while also identifying current challenges and future research directions.
+notes: >-
+  Settings expanded from the draft's image-classification-only to include graph and other-data (recommender
+  systems), matching the abstract's explicit modality coverage.
+tier_reason: 'Core as one of the main field surveys: a formal framework and taxonomy covering images, graphs and
+  recommender data.'

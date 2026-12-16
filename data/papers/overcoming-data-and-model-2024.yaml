@@ -1,0 +1,56 @@
+id: overcoming-data-and-model-2024
+type: paper
+title: Overcoming Data and Model Heterogeneities in Decentralized Federated Learning via Synthetic Anchors
+short: DeSA
+arxiv: '2405.11525'
+url: null
+date: '2024-05-19'
+venue:
+  name: ICML 2024
+  status: conference
+authors:
+- Chun-Yin Huang
+- Kartik Srinivas
+- Xin Zhang
+- Xiaoxiao Li
+kind: application
+settings:
+- image-classification
+families:
+- distribution-matching
+applications:
+- federated-learning
+tier: catalogued
+links:
+  code: https://github.com/ubc-tea/DESA
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  In serverless decentralized federated learning, DeSA synthesizes global anchor data from each client's
+  raw data distribution and uses it for two local regularizers: aligning each client's latent embeddings
+  to the anchors, and a knowledge-distillation loss that lets clients learn from one another, grounded
+  in domain-adaptation and KD theory. Reports improved inter- and intra-domain accuracy across clients
+  with diverse data and model heterogeneity.
+abstract: >-
+  Conventional Federated Learning (FL) involves collaborative training of a global model while
+  maintaining user data privacy. One of its branches, decentralized FL, is a serverless network that allows
+  clients to own and optimize different local models separately, which results in saving management and
+  communication resources. Despite the promising advancements in decentralized FL, it may reduce model
+  generalizability due to lacking a global model. In this scenario, managing data and model heterogeneity
+  among clients becomes a crucial problem, which poses a unique challenge that must be overcome: How can
+  every client's local model learn generalizable representation in a decentralized manner? To address
+  this challenge, we propose a novel Decentralized FL technique by introducing Synthetic Anchors, dubbed
+  as DeSA. Based on the theory of domain adaptation and Knowledge Distillation (KD), we theoretically
+  and empirically show that synthesizing global anchors based on raw data distribution facilitates mutual
+  knowledge transfer. We further design two effective regularization terms for local training: 1) REG
+  loss that regularizes the distribution of the client's latent embedding with the anchors and 2) KD
+  loss that enables clients to learn from others. Through extensive experiments on diverse client data
+  distributions, we showcase the effectiveness of DeSA in enhancing both inter- and intra-domain accuracy
+  of each client.
+awesome_sections:
+- Applications / Federated Learning
+notes: ''

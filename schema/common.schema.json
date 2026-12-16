@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Shared definitions",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "isoDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^https?://"
+    },
+    "setting": {
+      "type": "string",
+      "enum": [
+        "image-classification",
+        "vision-language",
+        "audio-visual-omni",
+        "video",
+        "graph",
+        "text",
+        "time-series",
+        "self-supervised",
+        "dense-prediction",
+        "generative-model-training",
+        "other-data"
+      ]
+    },
+    "paradigm": {
+      "type": "string",
+      "enum": [
+        "selection",
+        "bilevel",
+        "surrogate-matching",
+        "decoupled",
+        "generative",
+        "orthogonal",
+        "lens"
+      ]
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "landmark",
+        "core",
+        "notable",
+        "catalogued"
+      ],
+      "description": "landmark = originated a family or changed its direction; core = needed to understand a family today; notable = a meaningful step inside a family; catalogued = listed, metadata-verified, not narrated."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "method",
+        "analysis-theory",
+        "evaluation-benchmark",
+        "trustworthy",
+        "application",
+        "survey",
+        "baseline"
+      ]
+    }
+  }
+}

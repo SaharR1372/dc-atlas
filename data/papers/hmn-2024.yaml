@@ -1,0 +1,59 @@
+id: hmn-2024
+type: paper
+title: Leveraging Hierarchical Feature Sharing for Efficient Dataset Condensation
+short: HMN
+arxiv: '2310.07506'
+url: null
+date: '2023-10-11'
+venue:
+  name: ECCV 2024
+  status: conference
+authors:
+- Haizhong Zheng
+- Jiachen Sun
+- Shutong Wu
+- Bhavya Kailkhura
+- Zhuoqing Mao
+- Chaowei Xiao
+- Atul Prakash
+kind: method
+settings:
+- image-classification
+families:
+- gradient-matching
+- parameterization
+facets:
+  parameterization: [factorized-bases]
+  regime: single-level
+  scale: [mnist-cifar, tiny-imagenet, imagenet-subsets]
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Stores condensed data in a three-tier Hierarchical Memory Network representing dataset-, class-
+  and instance-level features, matching the hierarchical way real images share features within a classification
+  system; the hierarchy also keeps images independent enough to allow instance-level pruning of redundant
+  information, and it outperforms prior parameterization baselines on five public datasets.
+abstract: Given a real-world dataset, data condensation (DC) aims to synthesize a small synthetic dataset
+  that captures the knowledge of a natural dataset while being usable for training models with comparable
+  accuracy. Recent works propose to enhance DC with data parameterization, which condenses data into very
+  compact parameterized data containers instead of images. The intuition behind data parameterization
+  is to encode shared features of images to avoid additional storage costs. In this paper, we recognize
+  that images share common features in a hierarchical way due to the inherent hierarchical structure of
+  the classification system, which is overlooked by current data parameterization methods. To better align
+  DC with this hierarchical nature and encourage more efficient information sharing inside data containers,
+  we propose a novel data parameterization architecture, Hierarchical Memory Network (HMN). HMN stores
+  condensed data in a three-tier structure, representing the dataset-level, class-level, and instance-level
+  features. Another helpful property of the hierarchical architecture is that HMN naturally ensures good
+  independence among images despite achieving information sharing. This enables instance-level pruning
+  for HMN to reduce redundant information, thereby further minimizing redundancy and enhancing performance.
+  We evaluate HMN on five public datasets and show that our proposed method outperforms all baselines.
+awesome_sections:
+- Main / Distilled Dataset Parametrization
+builds_on:
+- idc-2022

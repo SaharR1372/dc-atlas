@@ -1,0 +1,42 @@
+id: adaptive-backdoor-attacks-against-2024
+type: paper
+title: Adaptive Backdoor Attacks Against Dataset Distillation for Federated Learning
+arxiv: null
+url: https://ieeexplore.ieee.org/document/10622462/
+date: '2024-06-01'
+venue:
+  name: ICC 2024
+  status: conference
+authors:
+- Ze Chai
+- Zhipeng Gao
+- Yijing Lin
+- Chen Zhao
+- Xinlei Yu
+- Zhiqiang Xie
+kind: trustworthy
+settings:
+- image-classification
+families: []
+applications:
+- federated-learning
+- backdoor
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: ieee
+  depth: abstract
+summary: >-
+  Proposes three adaptive dataset-condensation-based backdoor attacks against dataset distillation
+  used in federated learning, in which the trigger is dynamically modified during the distillation
+  process rather than fixed in advance.
+abstract: null
+awesome_sections:
+- Applications / Privacy
+notes: 'Verified via IEEE Xplore listing and a search summary of the paper (full text behind paywall);
+  authors and page range (4614-4619) taken from the search result, not read directly.'
+venue_checked_on: '2026-12-15'

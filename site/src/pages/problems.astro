@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import { problems, paper, families, setting, label } from "../lib/atlas";
+const ORDER = ["open", "contested", "partially-addressed"];
+const list = problems().slice().sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
+const famsFor = (pid: string) => families().filter((f) => (f.open_problems ?? []).includes(pid));
+---
+<Base title="Open problems" description="What dataset condensation has not solved, with the evidence for each problem and who is working on it.">
+  <p class="eyebrow">Where the field is going</p>
+  <h1 style="font-size:2.2rem; margin:0 0 0.6rem;">Open problems</h1>
+  <p class="measure muted" style="margin:0 0 2.2rem;">
+    Each problem is stated as a claim, backed by the papers that show it is a problem and linked to the
+    families that carry it as a weakness. "Partially addressed" means there is published progress that
+    does not yet close the gap.
+  </p>
+  {list.map((pr) => (
+    <section id={pr.id} class="card" style="margin-bottom:1.2rem;">
+      <p class="eyebrow">{pr.status.replace("-", " ")}{pr.settings && pr.settings.length > 0 && ` · ${pr.settings.map((s) => setting(s)?.short).join(", ")}`}</p>
+      <h2 style="font-size:1.2rem; margin:0 0 0.5rem;">{pr.statement}</h2>
+      <p class="measure" style="margin:0 0 0.8rem;">{pr.why}</p>
+      {pr.evidence && pr.evidence.length > 0 && (
+        <div style="margin-bottom:0.7rem;">
+          <p class="eyebrow">Evidence</p>
+          <ul style="margin:0; padding-left:1.1rem; font-size:0.92rem;">
+            {pr.evidence.map((e) => <li><a href={`/papers/${e.paper}`}>{label(paper(e.paper))}</a>: {e.note}</li>)}
+          </ul>
+        </div>
+      )}
+      <p style="margin:0; font-size:0.88rem;">
+        {pr.attacked_by && pr.attacked_by.length > 0 && (<><span class="muted">Attacked by </span>{pr.attacked_by.map((a, i) => (<>{i > 0 && ", "}<a href={`/papers/${a}`}>{label(paper(a))}</a></>))}. </>)}
+        {famsFor(pr.id).length > 0 && (<><span class="muted">Weakness of </span>{famsFor(pr.id).map((f, i) => (<>{i > 0 && ", "}<a href={`/families/${f.id}`}>{f.name}</a></>))}.</>)}
+      </p>
+    </section>
+  ))}
+</Base>

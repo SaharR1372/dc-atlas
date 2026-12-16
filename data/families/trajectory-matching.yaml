@@ -1,0 +1,69 @@
+id: trajectory-matching
+type: family
+name: Trajectory matching
+paradigm: surrogate-matching
+regimes: [single-level]
+order: 6
+one_line: Train a student for several steps on synthetic data from a point on a precomputed expert trajectory, and make it land where the expert landed after many more real-data steps.
+core_bet: >-
+  Matching long-range parameter movement is a better proxy for "trains like the real data" than
+  matching single-step gradients, and expert trajectories can be computed once and reused.
+formulation: '\min_{\mathcal{S}}\;\frac{\bigl\|\hat{\theta}_{t+N}-\theta^{*}_{t+M}\bigr\|_2^2}{\bigl\|\theta^{*}_{t}-\theta^{*}_{t+M}\bigr\|_2^2},\qquad \hat{\theta}_{t+N}=\text{$N$ SGD steps on }\mathcal{S}\text{ starting from }\theta^{*}_{t}'
+formulation_note: θ* are checkpoints of experts trained on real data; N synthetic steps are matched against M expert steps, and the learning rate can itself be learned.
+since: 2022
+status: mature
+branches:
+  - id: accuracy
+    name: Accumulated error and difficulty alignment
+    description: Flatter or error-corrected trajectories, and matching early versus late expert segments according to the budget.
+    papers: [ftd-2023, datm-2024, selmatch-2024, pad-2024]
+  - id: memory
+    name: Memory and scale
+    description: Constant-memory gradient computation and other approximations that make the unroll affordable at ImageNet scale.
+    papers: [tesla-2023]
+strengths:
+  - Among the strongest results on CIFAR- and Tiny-ImageNet-scale benchmarks, and the only family to reach full-data
+    accuracy (with learned soft labels, at large budgets).
+  - Expert trajectories are computed once and shared across distillation runs.
+weaknesses:
+  - Training and storing many expert trajectories is a large up-front cost.
+  - Backpropagating through N student steps is memory-hungry, and the method is sensitive to N, M and the start-epoch range.
+  - Distilled sets are tied to the expert architecture more strongly than distribution-matched ones.
+  - Its most refined variants still lose to decoupled synthesis at low budgets on harder datasets, and its best numbers
+    rely on learned soft labels, so gains are not purely from the images.
+competes_with: [gradient-matching, distribution-matching, kernel-closed-form, decoupled-synthesis]
+explanation: null
+arc:
+  - paper: mtt-2022
+    role: origin
+    note: >-
+      Trains a network for several steps on the distilled data and minimizes its distance to the
+      parameters that experts trained on real data reached, using expert trajectories precomputed
+      once and stored. Also extends distillation to higher-resolution images.
+  - paper: ftd-2023
+    role: improvement
+    note: >-
+      Attributes part of the gap between distillation and evaluation to accumulated trajectory error,
+      and regularizes the distillation toward flat trajectories.
+  - paper: tesla-2023
+    role: scaling
+    note: >-
+      Computes the unrolled gradient exactly with constant memory and adds a soft-label assignment for
+      datasets with many classes, reaching 50 images per class on ImageNet-1K on a single GPU.
+  - paper: datm-2024
+    role: improvement
+    note: >-
+      Early expert trajectories suit small synthetic sets and late ones suit large sets; aligning
+      trajectory difficulty with the set size keeps the method effective as the budget grows, and the
+      paper reports lossless distillation for the first time.
+  - paper: selmatch-2024
+    role: improvement
+    note: >-
+      Shows that trajectory-matching methods can fall below random selection as images per class grow,
+      because rare, hard features are not captured; initializes from selected real images and updates
+      only part of the set.
+  - paper: pad-2024
+    role: improvement
+    note: >-
+      Filters misaligned information: prunes the target data according to the compression ratio and
+      distills through deep layers only.

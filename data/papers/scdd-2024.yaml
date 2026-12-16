@@ -1,0 +1,66 @@
+id: scdd-2024
+type: paper
+title: 'Self-supervised Dataset Distillation: A Good Compression Is All You Need'
+short: SC-DD
+arxiv: '2404.07976'
+url: null
+date: '2024-04-11'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Muxin Zhou
+- Zeyuan Yin
+- Shitong Shao
+- Zhiqiang Shen
+kind: method
+settings:
+- image-classification
+families:
+- decoupled-synthesis
+tier: catalogued
+links:
+  code: https://github.com/VILA-Lab/SRe2L/tree/main/SCDD/
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  SC-DD observes that as the pretrained model used for SRe2L-style inversion grows, supervised
+  pretraining's batch-norm statistics flatten and become less informative for recovering data, whereas
+  self-supervised pretrained models keep larger BN-statistic variance that yields stronger gradient
+  signal during synthesis; it therefore performs decoupled inversion from self-supervised pretrained
+  models instead of supervised ones. On CIFAR-100, Tiny-ImageNet and ImageNet-1K, the paper reports
+  outperforming prior supervised decoupled-distillation methods (SRe2L, MTT, TESLA, DC, CAFE and others)
+  by large margins when larger backbones are used, under the same recovery and post-training budgets.
+abstract: >-
+  Dataset distillation aims to compress information from a large-scale original dataset to a new
+  compact dataset while striving to preserve the utmost degree of the original data informational essence.
+  Previous studies have predominantly concentrated on aligning the intermediate statistics between the
+  original and distilled data, such as weight trajectory, features, gradient, BatchNorm, etc. In this
+  work, we consider addressing this task through the new lens of model informativeness in the compression
+  stage on the original dataset pretraining. We observe that with the prior state-of-the-art SRe$^2$L,
+  as model sizes increase, it becomes increasingly challenging for supervised pretrained models to recover
+  learned information during data synthesis, as the channel-wise mean and variance inside the model are
+  flatting and less informative. We further notice that larger variances in BN statistics from self-supervised
+  models enable larger loss signals to update the recovered data by gradients, enjoying more informativeness
+  during synthesis. Building on this observation, we introduce SC-DD, a simple yet effective Self-supervised
+  Compression framework for Dataset Distillation that facilitates diverse information compression and
+  recovery compared to traditional supervised learning schemes, further reaps the potential of large pretrained
+  models with enhanced capabilities. Extensive experiments are conducted on CIFAR-100, Tiny-ImageNet and
+  ImageNet-1K datasets to demonstrate the superiority of our proposed approach. The proposed SC-DD outperforms
+  all previous state-of-the-art supervised dataset distillation methods when employing larger models,
+  such as SRe$^2$L, MTT, TESLA, DC, CAFE, etc., by large margins under the same recovery and post-training
+  budgets. Code is available at https://github.com/VILA-Lab/SRe2L/tree/main/SCDD/.
+builds_on:
+- sre2l-2023
+notes: ''
+venue_checked_on: '2026-12-15'
+facets:
+  regime: decoupled
+  labels: soft-relabel
+  prior: [pretrained-classifier]
+  parameterization: [pixels]
+  scale: [mnist-cifar, tiny-imagenet, imagenet-1k]

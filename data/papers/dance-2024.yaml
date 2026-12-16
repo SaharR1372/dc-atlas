@@ -1,0 +1,111 @@
+id: dance-2024
+type: paper
+title: 'DANCE: Dual-View Distribution Alignment for Dataset Condensation'
+short: DANCE
+arxiv: '2406.01063'
+url: null
+date: '2024-06-03'
+venue:
+  name: IJCAI 2024
+  status: conference
+authors:
+- Hansong Zhang
+- Shikun Li
+- Fanzhao Lin
+- Weiping Wang
+- Zhenxing Qian
+- Shiming Ge
+kind: method
+settings:
+- image-classification
+families:
+- distribution-matching
+tier: notable
+links:
+  code: https://github.com/Hansong-Zhang/DANCE
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: full-text
+facets:
+  parameterization:
+  - pixels
+  labels: hard
+  prior:
+  - random-networks
+  - pretrained-classifier
+  regime: single-level
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-subsets
+explained:
+  before: >-
+    dm-2023 and its refinements idm-2023 and cafe-2022 rely on random or lightly-trained embeddings that
+    the paper argues fail in two ways: "Persistent Training" (a single random/briefly-trained snapshot
+    cannot proxy the long trajectory a real classifier goes through) and "Distribution Shift" (unconstrained
+    synthetic features can drift outside the real class region).
+  problem: >-
+    Fixes like IDM's model queue or CAFE's feature alignment require training multiple models from scratch
+    during condensation -- expensive and hyperparameter-heavy -- and still do not correct for synthetic
+    features leaving their class region, which changes the decision boundary a downstream classifier learns.
+  idea: >-
+    Use a handful of pretrained, reusable "expert" encoders at intermediate stages of training to give
+    distribution matching both a pseudo long-term view of feature evolution (inner-class) and a
+    classification-based calibration that keeps synthetic features inside the correct class region
+    (inter-class), while keeping distribution matching's single-level optimization.
+  method: >-
+    Expert models are pretrained once, offline (60 epochs for low-resolution datasets and TinyImageNet, 80
+    epochs for ImageNet-1K subsets), and reused across all IPC settings. The inner-class Pseudo Long-Term
+    Distribution Alignment (PLTDA) loss interpolates between a random encoder and an expert encoder with a
+    random mixing coefficient (lambda ~ U(0,1)) and matches class-wise mean features under this "middle"
+    encoder. The inter-class Distribution Calibration loss is a cross-entropy loss from a fully trained
+    expert classifier evaluated on the synthetic images, pulling them back toward the correct decision
+    region. No bi-level loop -- only the synthetic images are updated.
+  evidence: >-
+    CIFAR-10, IPC=10, ConvNet-3: DANCE 70.8% vs. DM 48.9%. CIFAR-100, IPC=50: 52.8% vs. DM 43.6%.
+    TinyImageNet, IPC=10: 26.4% vs. IDM 21.9%. ImageSquawk (128x128), IPC=10: 77.2% vs. DM 50.4%. Cost:
+    per-iteration 0.12s / 3045MB vs. DM's 0.08s / 3455MB on CIFAR-10 -- about 50% slower per step but
+    slightly lower peak memory, since expert pretraining is amortized offline and reused across IPC settings
+    rather than counted against each run. Ablation (CIFAR-10, IPC=10): PLTDA alone 64.8%, calibration alone
+    65.6%, both 70.8% -- the inner- and inter-class views are complementary. A single expert already gives
+    69.2%, with only marginal gains up to 15+ experts.
+  limitations: >-
+    Requires dataset-specific pretrained expert models before condensation can even start -- an offline but
+    real cost that is conceptually close to trajectory matching's expert-trajectory precomputation, though
+    cheaper since only a few checkpoints (not full trajectories) are needed. The paper does not quantify or
+    directly compare this offline pretraining cost against MTT-style expert-trajectory generation. New
+    datasets or domains require re-pretraining the experts before DANCE can be applied.
+summary: Improves distribution matching with an inner-class 'pseudo long-term' alignment through several intermediate
+  pretrained encoders and an inter-class distribution-calibration term from expert models, addressing the persistent-training
+  and distribution-shift weaknesses of plain distribution matching while keeping its efficiency.
+abstract: Dataset condensation addresses the problem of data burden by learning a small synthetic training set that
+  preserves essential knowledge from the larger real training set. To date, the state-of-the-art (SOTA) results
+  are often yielded by optimization-oriented methods, but their inefficiency hinders their application to realistic
+  datasets. On the other hand, the Distribution-Matching (DM) methods show remarkable efficiency but sub-optimal
+  results compared to optimization-oriented methods. In this paper, we reveal the limitations of current DM-based
+  methods from the inner-class and inter-class views, i.e., Persistent Training and Distribution Shift. To address
+  these problems, we propose a new DM-based method named Dual-view distribution AligNment for dataset CondEnsation
+  (DANCE), which exploits a few pre-trained models to improve DM from both inner-class and inter-class views. Specifically,
+  from the inner-class view, we construct multiple "middle encoders" to perform pseudo long-term distribution alignment,
+  making the condensed set a good proxy of the real one during the whole training process; while from the inter-class
+  view, we use the expert models to perform distribution calibration, ensuring the synthetic data remains in the
+  real class region during condensing. Experiments demonstrate the proposed method achieves a SOTA performance while
+  maintaining comparable efficiency with the original DM across various scenarios. Source codes are available at
+  https://github.com/Hansong-Zhang/DANCE.
+awesome_sections:
+- Main / Distribution/Feature Matching Surrogate Objective
+builds_on:
+- dm-2023
+- idm-2023
+- cafe-2022
+affiliations:
+- Chinese Academy of Sciences
+- Fudan University
+- Institute of Information Engineering
+- University of Chinese Academy of Sciences
+venue_checked_on: '2026-12-15'
+tier_reason: 'A notable step in distribution matching: uses a few pretrained models to address the family''s intra-class
+  and inter-class limits.'

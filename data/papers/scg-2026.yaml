@@ -1,0 +1,49 @@
+id: scg-2026
+type: paper
+title: 'Set-Coupled Guidance: Set-Level Coordination in Diffusion-Based Dataset Distillation'
+short: SCG
+arxiv: null
+url: https://openreview.net/forum?id=onosLtwoiK
+date: 2026-01
+venue:
+  name: ICML 2026
+  status: conference
+authors:
+- Ziang Gan
+- Qi Zhu
+- Libao Zhang
+kind: method
+settings:
+- image-classification
+families:
+- diffusion-guided-synthesis
+tier: catalogued
+links:
+  code: https://github.com/tade1s/SCG
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: metadata
+summary: Proposes a plug-and-play auxiliary controller that coordinates diffusion sampling across an entire
+  per-class image budget at once ('IPC-at-once') rather than image by image, injecting set-symmetric feedback
+  at each denoising step so the generated set is coordinated as a group instead of independently sampled.
+abstract: null
+awesome_sections:
+- Main / Generative Distillation / Diffusion
+notes: >-
+  OpenReview PDF (both /pdf?id= and /attachment?id= forms) returned only a browser-verification challenge
+  (403/CAPTCHA) on repeated attempts; no arXiv id found by title search; ICML 2026 (July 2026) proceedings
+  are not yet posted to proceedings.mlr.press as of 2026-09. Per the digest task's instruction, full-text
+  reading was skipped rather than proceeding on secondary sources. The GitHub code repo
+  (github.com/tade1s/SCG, built on the MGD3 codebase) is publicly readable and its source (sample_scg.py,
+  argument.py) shows the mechanism operates on a DiT backbone with classifier-free guidance and exposes
+  hyperparameters named 'alpha' (collision-avoidance control strength, a repulsive force between jointly
+  generated samples to maintain diversity) and 'beta' (spectral matching strength, default 0.15, aligning
+  the generated set's PCA-projected feature spectrum to a 'spectral bank' prepared from real data via
+  choices of ecf / rbf_mmd / gaussian_moment / exact_fid distribution objectives) -- consistent with the
+  summary's "set-symmetric feedback" description, but no results tables, baselines, or ablation numbers
+  were recoverable from the code alone. Title, authors and method description otherwise sourced from
+  indexed search snippets, not a directly fetched primary abstract. Flag for re-verification once the
+  paper PDF or proceedings volume is accessible.

@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import { paradigms, familiesIn, papersInFamily, settings, paradigmColor, KIND_LABEL, papers } from "../lib/atlas";
+const entry = (await getCollection("pages")).find((e) => e.id === "taxonomy");
+const Content = entry ? (await render(entry)).Content : null;
+const kinds = Object.entries(KIND_LABEL).map(([k, v]) => [k, v, papers().filter((p) => p.kind === k).length] as const);
+---
+<Base title="Taxonomy" description="How the atlas organizes dataset condensation: four independent questions every paper answers.">
+  <p class="eyebrow">How this atlas is organized</p>
+  <h1 style="font-size:2.3rem; margin:0 0 0.6rem;">Four questions, not one tree</h1>
+  <p class="measure" style="font-size:1.1rem; margin:0 0 2rem;">
+    A paper on trajectory matching for image–text pairs with a factorized representation belongs under
+    three headings in a conventional list, and loses two of them. The atlas instead places every paper by
+    answering four questions separately. Each answer is a facet you can filter on.
+  </p>
+
+  <section class="grid" style="--min:240px; margin-bottom:3rem;">
+    {[
+      ["Q1", "Setting", "What is being condensed, for which learner?", "/settings", `${settings().length} settings`],
+      ["Q2", "Paradigm & family", "How is the synthetic set obtained?", "/families", "5 paradigms"],
+      ["Q3", "Design choices", "What is stored, what is the label, how is it optimized?", "/families#orthogonal", "3 orthogonal groups"],
+      ["Q4", "Lens", "What kind of contribution is it?", "/papers", `${kinds.length} kinds`],
+    ].map(([q, t, d, href, n]) => (
+      <a class="card" href={href}>
+        <p class="mono muted" style="margin:0; font-size:0.8rem;">{q}</p>
+        <h2 style="font-size:1.15rem; margin:0.1rem 0 0.35rem;">{t}</h2>
+        <p style="margin:0 0 0.5rem; font-size:0.92rem;">{d}</p>
+        <p class="muted mono" style="margin:0; font-size:0.75rem;">{n}</p>
+      </a>
+    ))}
+  </section>
+
+  <section style="margin-bottom:3rem;">
+    <h2 style="font-size:1.5rem; margin:0 0 0.4rem;">Q2 in one picture: paradigms ordered by coupling</h2>
+    <p class="measure muted" style="margin:0 0 1.2rem;">
+      Moving down the ladder, less of the learner sits inside the synthesis loop. Cost fell and scale rose
+      in the same order, so the ladder doubles as a history of the field.
+    </p>
+    <div style="display:flex; flex-direction:column; gap:0.7rem;">
+      {paradigms().filter((p) => p.id !== "lens").map((pd, i) => (
+        <div id={pd.id} class="card" style={`border-left:4px solid ${paradigmColor(pd.id)}; display:grid; grid-template-columns:minmax(200px, 1fr) 2fr; gap:1rem; ${pd.id === "orthogonal" ? "margin-top:0.8rem; border-style:dashed;" : ""}`}>
+          <div>
+            <p class="mono" style={`margin:0; color:${paradigmColor(pd.id)}; font-size:0.85rem;`}>{pd.code}</p>
+            <h3 style="font-size:1.1rem; margin:0.1rem 0 0.3rem;">{pd.name}</h3>
+            <p class="muted" style="margin:0; font-size:0.82rem;">Coupling: {pd.coupling}</p>
+          </div>
+          <div>
+            <p style="margin:0 0 0.5rem; font-size:0.95rem;"><em>{pd.question}</em> {pd.one_line}</p>
+            <p style="margin:0; font-size:0.9rem;">
+              {familiesIn(pd.id).map((f, j) => (<>{j > 0 && " · "}<a href={`/families/${f.id}`}>{f.name}</a> <span class="muted mono" style="font-size:0.75rem;">{papersInFamily(f.id).length}</span></>))}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {Content && <article class="prose"><Content /></article>}
+</Base>

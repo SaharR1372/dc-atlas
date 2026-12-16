@@ -1,0 +1,58 @@
+id: igds-2025
+type: paper
+title: Information-Guided Diffusion Sampling for Dataset Distillation
+arxiv: '2507.04619'
+url: null
+date: '2025-07-07'
+venue:
+  name: NeurIPS 2025 Workshop
+  status: workshop
+authors:
+- Linfeng Ye
+- Shayan Mohajer Hamidi
+- Guang Li
+- Takahiro Ogawa
+- Miki Haseyama
+- Konstantinos N. Plataniotis
+kind: method
+settings:
+- image-classification
+families:
+- diffusion-guided-synthesis
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Steers diffusion-model sampling for dataset distillation by maximizing a combination of prototype information
+  I(X;Y) and IPC-scaled contextual information H(X|Y), estimated with tractable variational lower bounds, to counter
+  the low intra-class diversity of diffusion-sampled synthetic sets at small images-per-class; reports gains over
+  existing diffusion-based distillation methods on Tiny-ImageNet and ImageNet subsets, especially at low IPC.
+abstract: 'Dataset distillation aims to create a compact dataset that retains essential information while maintaining
+  model performance. Diffusion models (DMs) have shown promise for this task but struggle in low images-per-class
+  (IPC) settings, where generated samples lack diversity. In this paper, we address this issue from an information-theoretic
+  perspective by identifying two key types of information that a distilled dataset must preserve: ($i$) prototype
+  information $\mathrm{I}(X;Y)$, which captures label-relevant features; and ($ii$) contextual information $\mathrm{H}(X
+  | Y)$, which preserves intra-class variability. Here, $(X,Y)$ represents the pair of random variables corresponding
+  to the input data and its ground truth label, respectively. Observing that the required contextual information
+  scales with IPC, we propose maximizing $\mathrm{I}(X;Y) + \beta \mathrm{H}(X | Y)$ during the DM sampling process,
+  where $\beta$ is IPC-dependent. Since directly computing $\mathrm{I}(X;Y)$ and $\mathrm{H}(X | Y)$ is intractable,
+  we develop variational estimations to tightly lower-bound these quantities via a data-driven approach. Our approach,
+  information-guided diffusion sampling (IGDS), seamlessly integrates with diffusion models and improves dataset
+  distillation across all IPC settings. Experiments on Tiny ImageNet and ImageNet subsets show that IGDS significantly
+  outperforms existing methods, particularly in low-IPC regimes. The code will be released upon acceptance.'
+awesome_sections:
+- Main / Better Understanding
+facets:
+  prior: [diffusion]
+  regime: training-free
+affiliations:
+- Hokkaido University
+- Stanford University
+- University of Toronto
+venue_checked_on: '2026-12-15'
+short: IGDS

@@ -1,0 +1,55 @@
+id: udd-2024
+type: paper
+title: 'UDD: Dataset Distillation via Mining Underutilized Regions'
+short: UDD
+arxiv: '2408.16268'
+url: null
+date: '2024-08-29'
+venue:
+  name: PRCV 2024
+  status: conference
+authors:
+- Shiguang Wang
+- Zhongyu Zhang
+- Jian Cheng
+kind: method
+settings:
+- image-classification
+families:
+- gradient-matching
+- parameterization
+- optimization-recipes
+facets:
+  parameterization: [downsampled-multiformation]
+  regime: single-level
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Identifies underutilized regions inside synthetic images as wasted capacity in multi-formation-style distillation,
+  and introduces two utilization-sensitive search policies (response-based and data-jittering-based) that dynamically
+  locate and fill these regions during optimization, together with a category-wise feature contrastive loss for
+  inter-class separability. Reports 4.0% and 3.7% accuracy gains over the next-best method on CIFAR-10 and CIFAR-100
+  at IPC=1.
+abstract: Dataset distillation synthesizes a small dataset such that a model trained on this set approximates the
+  performance of the original dataset. Recent studies on dataset distillation focused primarily on the design of
+  the optimization process, with methods such as gradient matching, feature alignment, and training trajectory matching.
+  However, little attention has been given to the issue of underutilized regions in synthetic images. In this paper,
+  we propose UDD, a novel approach to identify and exploit the underutilized regions to make them informative and
+  discriminate, and thus improve the utilization of the synthetic dataset. Technically, UDD involves two underutilized
+  regions searching policies for different conditions, i.e., response-based policy and data jittering-based policy.
+  Compared with previous works, such two policies are utilization-sensitive, equipping with the ability to dynamically
+  adjust the underutilized regions during the training process. Additionally, we analyze the current model optimization
+  problem and design a category-wise feature contrastive loss, which can enhance the distinguishability of different
+  categories and alleviate the shortcomings of the existing multi-formation methods. Experimentally, our method
+  improves the utilization of the synthetic dataset and outperforms the state-of-the-art methods on various datasets,
+  such as MNIST, FashionMNIST, SVHN, CIFAR-10, and CIFAR-100. For example, the improvements on CIFAR-10 and CIFAR-100
+  are 4.0\% and 3.7\% over the next best method with IPC=1, by mining the underutilized regions.
+notes: ''
+builds_on:
+- idc-2022

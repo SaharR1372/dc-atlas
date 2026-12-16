@@ -1,0 +1,72 @@
+id: ddtime-2025
+type: paper
+title: 'DDTime: Dataset Distillation with Spectral Alignment and Information Bottleneck for Time-Series
+  Forecasting'
+short: DDTime
+arxiv: '2511.16715'
+url: null
+date: '2025-11-20'
+venue:
+  name: arXiv 2025
+  status: preprint
+authors:
+- Yuqi Li
+- Kuiye Ding
+- Chuanguang Yang
+- Hao Wang
+- Haoxuan Wang
+- Huiran Duan
+- Junming Liu
+- Yingli Tian
+kind: method
+settings:
+- time-series
+families:
+- trajectory-matching
+- optimization-recipes
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Proposes DDTime, a lightweight plug-in for time-series-forecasting dataset distillation that
+  corrects autocorrelation-induced value-alignment bias with a frequency-domain alignment mechanism and
+  increases synthetic-sample diversity with an information-bottleneck-inspired inter-sample regularizer;
+  reports about 30% relative accuracy gains over prior distillation methods across 20 benchmark datasets
+  and several forecasting architectures, at roughly 2.49% computational overhead.
+abstract: 'Time-series forecasting is fundamental across many domains, yet training accurate models often
+  requires large-scale datasets and substantial computational resources. Dataset distillation offers a
+  promising alternative by synthesizing compact datasets that preserve the learning behavior of full data.
+  However, extending dataset distillation to time-series forecasting is non-trivial due to two fundamental
+  challenges: 1.temporal bias from strong autocorrelation, which leads to distorted value-term alignment
+  between teacher and student models; and 2.insufficient diversity among synthetic samples, arising from
+  the absence of explicit categorical priors to regularize trajectory variety. In this work, we propose
+  DDTime, a lightweight and plug-in distillation framework built upon first-order condensation decomposition.
+  To tackle Challenge 1, it revisits value-term alignment through temporal statistics and introduces a
+  frequency-domain alignment mechanism to mitigate autocorrelation-induced bias, ensuring spectral consistency
+  and temporal fidelity. To address Challenge 2, we further design an inter-sample regularization inspired
+  by the information bottleneck principle, which enhances diversity and maximizes information density
+  across synthetic trajectories. The combined objective is theoretically compatible with a wide range
+  of condensation paradigms and supports stable first-order optimization. Extensive experiments on 20
+  benchmark datasets and diverse forecasting architectures demonstrate that DDTime consistently outperforms
+  existing distillation methods, achieving about 30% relative accuracy gains while introducing about 2.49%
+  computational overhead. All code and distilled datasets will be released.'
+awesome_sections:
+- Applications / Time Series
+notes: ''
+affiliations:
+- Chinese Academy of Sciences
+- City University of New York
+- Institute of Computing Technology
+- Tongji University
+- University of Illinois Chicago
+- Zhejiang University
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level
+builds_on:
+- condtsf-2024

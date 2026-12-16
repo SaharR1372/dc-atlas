@@ -1,0 +1,20 @@
+---
+// Entry points for different readers.
+const LINKS = [
+  ["/taxonomy", "New to the field", "The four questions every paper answers, and why the atlas is organized around them."],
+  ["/settings/vision-language", "Multimodal condensation", "Image–text pairs: what changes when there are no classes and the learner is contrastive."],
+  ["/families/diffusion-guided-synthesis", "Generative condensation", "Why pretrained diffusion models became the fastest-growing family after 2024."],
+  ["/evaluation", "Reading the numbers", "Soft labels, evaluation protocols and budgets: why most leaderboards compare different things."],
+];
+---
+<div>
+  <h2 class="home-h3">Start here</h2>
+  <div class="start-here">
+    {LINKS.map(([href, t, d]) => (
+      <a class="card start-card" href={href}>
+        <p class="start-t">{t} &rarr;</p>
+        <p class="muted start-d">{d}</p>
+      </a>
+    ))}
+  </div>
+</div>

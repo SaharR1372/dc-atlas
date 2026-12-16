@@ -1,0 +1,41 @@
+id: lqm-2024
+type: paper
+title: Dataset Condensation with Latent Quantile Matching
+short: LQM
+arxiv: null
+url: https://openaccess.thecvf.com/content/CVPR2024W/DDCV/html/Wei_Dataset_Condensation_with_Latent_Quantile_Matching_CVPRW_2024_paper.html
+date: 2024-06
+venue:
+  name: CVPR 2024 Workshop
+  status: workshop
+authors:
+- Wei Wei
+- Tom De Schepper
+- Kevin Mets
+kind: method
+settings:
+- image-classification
+- graph
+families:
+- distribution-matching
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: cvf
+  depth: abstract
+summary: Shows that matching only the mean of latent feature embeddings, as in standard distribution matching, lets
+  very different distributions appear identical, and proposes Latent Quantile Matching, which instead matches the
+  quantiles of the embedding distributions to minimize a goodness-of-fit statistic; matches or beats prior distribution-matching
+  methods on image and graph-structured datasets and improves continual graph learning.
+abstract: null
+awesome_sections:
+- Main / Distribution/Feature Matching Surrogate Objective
+builds_on:
+- dm-2023
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level

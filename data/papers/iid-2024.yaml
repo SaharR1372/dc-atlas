@@ -1,0 +1,56 @@
+id: iid-2024
+type: paper
+title: Exploiting Inter-sample and Inter-feature Relations in Dataset Distillation
+short: IID
+arxiv: '2404.00563'
+url: null
+date: '2024-03-31'
+venue:
+  name: CVPR 2024
+  status: conference
+authors:
+- Wenxiao Deng
+- Wenbin Li
+- Tianyu Ding
+- Lei Wang
+- Hongguang Zhang
+- Kuihua Huang
+- Jing Huo
+- Yang Gao
+kind: method
+settings:
+- image-classification
+families:
+- distribution-matching
+tier: catalogued
+links:
+  code: https://github.com/VincenDen/IID
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Adds a class-centralization constraint that pulls same-class synthetic features together and a covariance-matching
+  constraint that aligns local feature covariance matrices, addressing dispersed within-class features and mean-only
+  matching in prior distribution-matching methods, reporting up to 6.6 points on CIFAR-10 and 2.5-2.9 points on
+  SVHN/CIFAR-100/Tiny-ImageNet over prior distribution-matching baselines.
+abstract: 'Dataset distillation has emerged as a promising approach in deep learning, enabling efficient training
+  with small synthetic datasets derived from larger real ones. Particularly, distribution matching-based distillation
+  methods attract attention thanks to its effectiveness and low computational cost. However, these methods face
+  two primary limitations: the dispersed feature distribution within the same class in synthetic datasets, reducing
+  class discrimination, and an exclusive focus on mean feature consistency, lacking precision and comprehensiveness.
+  To address these challenges, we introduce two novel constraints: a class centralization constraint and a covariance
+  matching constraint. The class centralization constraint aims to enhance class discrimination by more closely
+  clustering samples within classes. The covariance matching constraint seeks to achieve more accurate feature distribution
+  matching between real and synthetic datasets through local feature covariance matrices, particularly beneficial
+  when sample sizes are much smaller than the number of features. Experiments demonstrate notable improvements with
+  these constraints, yielding performance boosts of up to 6.6% on CIFAR10, 2.9% on SVHN, 2.5% on CIFAR100, and 2.5%
+  on TinyImageNet, compared to the state-of-the-art relevant methods. In addition, our method maintains robust performance
+  in cross-architecture settings, with a maximum performance drop of 1.7% on four architectures. Code is available
+  at https://github.com/VincenDen/IID.'
+awesome_sections:
+- Main / Distribution/Feature Matching Surrogate Objective
+builds_on:
+- dm-2023
+- idm-2023

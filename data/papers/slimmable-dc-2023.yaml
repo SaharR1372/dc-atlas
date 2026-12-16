@@ -1,0 +1,42 @@
+id: slimmable-dc-2023
+type: paper
+title: Slimmable Dataset Condensation
+short: Slimmable DC
+arxiv: null
+url: https://openaccess.thecvf.com/content/CVPR2023/html/Liu_Slimmable_Dataset_Condensation_CVPR_2023_paper.html
+date: 2023-01
+venue:
+  name: CVPR 2023
+  status: conference
+authors:
+- Songhua Liu
+- Jingwen Ye
+- Runpeng Yu
+- Xinchao Wang
+kind: method
+settings:
+- image-classification
+families:
+- parameterization
+facets:
+  parameterization:
+  - other
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: cvf
+  depth: abstract
+summary: 'Introduces slimmable dataset condensation: a significance-aware parameterization whose components
+  can be truncated to shrink an already-condensed dataset to a smaller storage budget without re-accessing
+  the original data, addressing the inconsistency of matching networks over time and the underdetermined
+  solution space that make naive successive compression fail; a theoretical bound shows discarding minor
+  components is safe, and using them as initialization for further training gives fast convergence.'
+abstract: null
+awesome_sections:
+- Main / Distilled Dataset Parametrization
+builds_on:
+- frepo-2022

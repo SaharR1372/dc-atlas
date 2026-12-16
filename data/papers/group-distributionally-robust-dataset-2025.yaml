@@ -1,0 +1,62 @@
+id: group-distributionally-robust-dataset-2025
+type: paper
+title: Group Distributionally Robust Dataset Distillation with Risk Minimization
+arxiv: '2402.04676'
+url: null
+date: '2024-02-07'
+venue:
+  name: ICLR 2025
+  status: conference
+authors:
+- Saeed Vahidian
+- Mingyu Wang
+- Jianyang Gu
+- Vyacheslav Kungurtsev
+- Wei Jiang
+- Yiran Chen
+kind: trustworthy
+settings:
+- image-classification
+families:
+- gradient-matching
+- generative-latent-optimization
+- optimization-recipes
+applications:
+- robustness
+- fairness
+tier: catalogued
+links:
+  code: https://github.com/Mming11/RobustDatasetDistillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Argues that matching training-set convergence, the usual DD criterion, does not guarantee that
+  a model trained on the synthetic set generalizes to under-represented subgroups, since coverage of low-density
+  regions matters more than training error there; proposes combining clustering with minimization of a
+  distributionally-robust risk measure on the loss during distillation. Reports a theoretical rationale
+  and improved generalization and robustness across subgroups compared to standard DD.
+abstract: Dataset distillation (DD) has emerged as a widely adopted technique for crafting a synthetic
+  dataset that captures the essential information of a training dataset, facilitating the training of
+  accurate neural models. Its applications span various domains, including transfer learning, federated
+  learning, and neural architecture search. The most popular methods for constructing the synthetic data
+  rely on matching the convergence properties of training the model with the synthetic dataset and the
+  training dataset. However, using the empirical loss as the criterion must be thought of as auxiliary
+  in the same sense that the training set is an approximate substitute for the population distribution,
+  and the latter is the data of interest. Yet despite its popularity, an aspect that remains unexplored
+  is the relationship of DD to its generalization, particularly across uncommon subgroups. That is, how
+  can we ensure that a model trained on the synthetic dataset performs well when faced with samples from
+  regions with low population density? Here, the representativeness and coverage of the dataset become
+  salient over the guaranteed training error at inference. Drawing inspiration from distributionally robust
+  optimization, we introduce an algorithm that combines clustering with the minimization of a risk measure
+  on the loss to conduct DD. We provide a theoretical rationale for our approach and demonstrate its effective
+  generalization and robustness across subgroups through numerical experiments. The source code is available
+  at https://github.com/Mming11/RobustDatasetDistillation.
+awesome_sections:
+- Applications / Robustness
+notes: ''
+builds_on:
+- glad-2023
+- idc-2022

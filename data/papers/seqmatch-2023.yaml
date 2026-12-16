@@ -1,0 +1,50 @@
+id: seqmatch-2023
+type: paper
+title: Sequential Subset Matching for Dataset Distillation
+short: SeqMatch
+arxiv: '2311.01570'
+url: null
+date: '2023-11-02'
+venue:
+  name: NeurIPS 2023
+  status: conference
+authors:
+- Jiawei Du
+- Qin Shi
+- Joey Tianyi Zhou
+kind: method
+settings:
+- image-classification
+families:
+- trajectory-matching
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/shqii1j/seqmatch
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Argues that optimizing an entire synthetic dataset as one static, uniformly-updated entity couples its
+  instances together and prevents later-training-epoch high-level features from being captured, and instead generates
+  the synthetic instances sequentially so each new subset acquires knowledge the earlier subsets have not, improving
+  over prior matching-based methods on SVHN, CIFAR-10/100 and Tiny-ImageNet.
+abstract: Dataset distillation is a newly emerging task that synthesizes a small-size dataset used in training deep
+  neural networks (DNNs) for reducing data storage and model training costs. The synthetic datasets are expected
+  to capture the essence of the knowledge contained in real-world datasets such that the former yields a similar
+  performance as the latter. Recent advancements in distillation methods have produced notable improvements in generating
+  synthetic datasets. However, current state-of-the-art methods treat the entire synthetic dataset as a unified
+  entity and optimize each synthetic instance equally. This static optimization approach may lead to performance
+  degradation in dataset distillation. Specifically, we argue that static optimization can give rise to a coupling
+  issue within the synthetic data, particularly when a larger amount of synthetic data is being optimized. This
+  coupling issue, in turn, leads to the failure of the distilled dataset to extract the high-level features learned
+  by the deep neural network (DNN) in the latter epochs. In this study, we propose a new dataset distillation strategy
+  called Sequential Subset Matching (SeqMatch), which tackles this problem by adaptively optimizing the synthetic
+  data to encourage sequential acquisition of knowledge during dataset distillation. Our analysis indicates that
+  SeqMatch effectively addresses the coupling issue by sequentially generating the synthetic instances, thereby
+  enhancing its performance significantly. Our proposed SeqMatch outperforms state-of-the-art methods in various
+  datasets, including SVNH, CIFAR-10, CIFAR-100, and Tiny ImageNet. Our code is available at https://github.com/shqii1j/seqmatch.
+awesome_sections:
+- Main / Gradient/Trajectory Matching Surrogate Objective

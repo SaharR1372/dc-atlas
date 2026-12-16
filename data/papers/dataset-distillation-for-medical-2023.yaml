@@ -1,0 +1,42 @@
+id: dataset-distillation-for-medical-2023
+type: paper
+title: Dataset Distillation for Medical Dataset Sharing
+arxiv: '2209.14603'
+url: https://r2hcai.github.io/AAAI-23/pages/accepted-papers.html
+date: '2023-01-01'
+venue:
+  name: AAAI 2023 Workshop
+  status: workshop
+authors:
+- Guang Li
+- Ren Togo
+- Takahiro Ogawa
+- Miki Haseyama
+kind: application
+settings:
+- image-classification
+families: []
+applications:
+- medical
+- privacy
+tier: catalogued
+links:
+  code: https://github.com/Guang000/mtt-distillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: metadata
+summary: >-
+  Applies trajectory-matching dataset distillation (the linked code builds on MTT) to a medical imaging
+  dataset to produce a small, shareable synthetic set for cross-institution medical data sharing, following
+  the same authors' prior soft-label distillation work on gastric X-ray images.
+abstract: null
+awesome_sections:
+- Applications / Medical
+notes: 'Landing page (workshop accepted-papers listing) gives only title, authors and affiliation, no
+  abstract; family inferred from the linked code repository (a fork of mtt-distillation).'
+venue_checked_on: '2026-12-15'
+studies:
+- trajectory-matching

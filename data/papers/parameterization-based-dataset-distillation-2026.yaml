@@ -1,0 +1,39 @@
+id: parameterization-based-dataset-distillation-2026
+type: paper
+title: Parameterization-Based Dataset Distillation of 3D Point Clouds through Learnable Shape Morphing
+short: 3DDP
+arxiv: null
+url: https://openreview.net/forum?id=Qe7dKZOtWM
+date: 2026-01
+venue:
+  name: ICLR 2026
+  status: conference
+authors:
+- Dongwook Kim
+- Jae-Young Yim
+kind: method
+settings:
+- other-data
+families:
+- parameterization
+facets:
+  parameterization:
+  - factorized-bases
+tier: catalogued
+links:
+  code: https://github.com/donguk071/3DDP
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: openreview
+  depth: abstract
+summary: This method extends parameterization-based dataset distillation to 3D point clouds by storing
+  a small set of coarser-resolution anchor point clouds plus learnable per-sample morphing weights, so
+  that morphing the anchors' shapes generates a more diverse synthetic set than the same memory budget
+  would allow if samples were stored directly; a uniformity-aware matching loss keeps the morphed samples
+  structurally consistent with the originals. The paper reports outperforming existing dataset distillation
+  methods on ModelNet10, ModelNet40, ShapeNet, ScanObjectNN and OmniObject3D.
+abstract: null
+notes: Non-arXiv (OpenReview access was blocked for direct fetch); title, mechanism and benchmarks confirmed
+  via independent search excerpts of the paper.

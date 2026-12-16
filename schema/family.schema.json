@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "family.schema.json",
+  "title": "Method family",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "name",
+    "paradigm",
+    "order",
+    "one_line",
+    "core_bet",
+    "since",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "type": {
+      "const": "family"
+    },
+    "name": {
+      "type": "string"
+    },
+    "paradigm": {
+      "$ref": "common.schema.json#/$defs/paradigm"
+    },
+    "order": {
+      "type": "integer"
+    },
+    "one_line": {
+      "type": "string"
+    },
+    "core_bet": {
+      "type": "string",
+      "description": "The claim every member shares; what defines membership."
+    },
+    "formulation": {
+      "type": "string",
+      "description": "The defining objective in LaTeX (display math, no delimiters)."
+    },
+    "formulation_note": {
+      "type": "string"
+    },
+    "since": {
+      "type": "integer"
+    },
+    "status": {
+      "enum": [
+        "foundational",
+        "mature",
+        "active",
+        "ascendant",
+        "contested",
+        "declining"
+      ]
+    },
+    "branches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            }
+          }
+        }
+      }
+    },
+    "arc": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "paper",
+          "role",
+          "note"
+        ],
+        "properties": {
+          "paper": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "role": {
+            "enum": [
+              "precursor",
+              "origin",
+              "evidence",
+              "improvement",
+              "scaling",
+              "extension",
+              "challenge"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "weaknesses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "competes_with": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "open_problems": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "explanation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "regimes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "bilevel",
+          "single-level",
+          "decoupled",
+          "training-free",
+          "generator-fine-tuning",
+          "selection"
+        ]
+      },
+      "description": "Values of facets.regime a member method may carry (validator rule)."
+    }
+  }
+}

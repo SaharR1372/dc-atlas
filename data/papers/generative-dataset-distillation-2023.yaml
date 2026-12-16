@@ -1,0 +1,37 @@
+id: generative-dataset-distillation-2023
+type: paper
+title: Generative Dataset Distillation
+arxiv: null
+url: https://jcicvaric.com/assets/Cicvaric2023.pdf
+date: 2023-01
+venue:
+  name: University of Tübingen 2023
+  status: preprint
+authors:
+- Jovan Cicvarić
+kind: method
+settings:
+- image-classification
+families:
+- generative-latent-optimization
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: metadata
+summary: Master's thesis on generative dataset distillation by optimizing latent codes of pretrained GANs (StyleGAN2
+  and StyleGAN-XL) instead of pixels directly, evaluated on ImageNet-1K, CIFAR-10/100 and an imitation-learning
+  driving task; the resulting approach placed second and won a best-paper award in the Generative Track of the 2024
+  Dataset Distillation Challenge.
+abstract: null
+awesome_sections:
+- Main / Thesis
+notes: Non-arXiv master's thesis; exact abstract text not accessible (PDF unreadable), summary based on the author's
+  published CV/challenge record.
+applications:
+- rl
+venue_checked_on: '2026-12-15'

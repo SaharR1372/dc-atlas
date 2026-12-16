@@ -1,0 +1,65 @@
+id: dp-kip-scatternet-2023
+type: paper
+title: Differentially Private Kernel Inducing Points using features from ScatterNets (DP-KIP-ScatterNet)
+  for Privacy Preserving Data Distillation
+short: DP-KIP-ScatterNet
+arxiv: '2301.13389'
+url: null
+date: '2023-01-31'
+venue:
+  name: TMLR 2024
+  status: journal
+authors:
+- Margarita Vinaroz
+- Mi Jung Park
+kind: trustworthy
+settings:
+- image-classification
+families:
+- kernel-closed-form
+applications:
+- privacy
+tier: catalogued
+links:
+  code: https://github.com/dpclip/dpclip
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Applies DP-SGD to KIP (kernel inducing points), but finds that the convolutional NTK features
+  KIP needs for good accuracy are too expensive to compute privately at scale; DP-KIP-ScatterNet substitutes
+  fixed wavelet ScatterNet features, which need no pretraining (avoiding an extra privacy cost) and run
+  on a single GPU. Reports superior performance to prior differentially-private data-distillation methods
+  across several image datasets under formal DP guarantees.
+abstract: Data distillation aims to generate a small data set that closely mimics the performance of a
+  given learning algorithm on the original data set. The distilled dataset is hence useful to simplify
+  the training process thanks to its small data size. However, distilled data samples are not necessarily
+  privacy-preserving, even if they are generally humanly indiscernible. To address this limitation, we
+  introduce differentially private kernel inducing points (DP-KIP) for privacy-preserving data distillation.
+  Unlike our original intention to simply apply DP-SGD to the framework of KIP, we find that KIP using
+  infinitely-wide convolutional neural tangent kernels (conv-NTKs) performs better compared to KIP using
+  fully-connected NTKs. However, KIP with conv-NTKs, due to its convolutional and pooling operations,
+  introduces an unbearable computational complexity, requiring hundreds of V100 GPUs in parallel to train,
+  which is impractical and more importantly, such computational resources are inaccessible to many. To
+  overcome this issue, we propose an alternative that does not require pre-training (to avoid a privacy
+  loss) and can well capture complex information on images, as those features from conv-NKTs do, while
+  the computational cost is manageable by a single V100 GPU. To this end, we propose DP-KIP-ScatterNet,
+  which uses the wavelet features from Scattering networks (ScatterNet) instead of those from conv-NTKs,
+  to perform DP-KIP at a reasonable computational cost. We implement DP-KIP-ScatterNet in -- computationally
+  efficient -- JAX and test on several popular image datasets to show its efficacy and its superior performance
+  compared to state-of-the art methods in image data distillation with differential privacy guarantees.
+awesome_sections:
+- Applications / Privacy
+notes: 'Venue updated 2026-12-15 from ''arXiv 2023'': OpenAlex source ''Transactions on machine learning research''
+  (2024).'
+affiliations:
+- Technical University of Denmark
+- University of Tübingen
+venue_checked_on: '2026-12-15'
+builds_on:
+- kip-2021
+facets:
+  regime: bilevel
+  prior: [none]

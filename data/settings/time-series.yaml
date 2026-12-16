@@ -1,0 +1,22 @@
+id: time-series
+type: setting
+name: Time series and spatio-temporal data
+short: Time series
+group: other-modalities
+order: 7
+one_line: >-
+  Condense sequential datasets for forecasting or classification, where the target is often a
+  regression output rather than a class label.
+sample: A synthetic multivariate sequence or window.
+evaluation: Train a forecasting model on the synthetic set and report MSE/MAE on real test windows, or accuracy for classification.
+budget_unit: number of synthetic sequences or windows
+benchmarks: [ETT, Weather, Electricity, Traffic, UCR/UEA classification archives]
+what_is_different:
+  - Forecasting is regression, so class-conditional matching does not apply directly.
+  - Frequency-domain and shape-level structure (periodicity, shapelets) are natural things to match.
+pitfalls:
+  - Forecasting benchmarks are small and saturated; gains over a random subset can be within run-to-run variance.
+key_papers:
+- condtsc-2024
+- condtsf-2024
+explanation: null

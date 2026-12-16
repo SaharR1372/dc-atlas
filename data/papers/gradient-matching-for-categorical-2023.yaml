@@ -1,0 +1,39 @@
+id: gradient-matching-for-categorical-2023
+type: paper
+title: Gradient Matching for Categorical Data Distillation in CTR Prediction
+short: CGM
+arxiv: null
+url: https://dl.acm.org/doi/10.1145/3604915.3608769
+date: 2023-01
+venue:
+  name: RecSys 2023
+  status: conference
+authors:
+- Cheng Wang
+- Jiacheng Sun
+- Zhenhua Dong
+- Ruixuan Li
+- Rui Zhang
+kind: method
+settings:
+- other-data
+families:
+- gradient-matching
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: acm
+  depth: abstract
+summary: Proposes CGM (Categorical data distillation with Gradient Matching), which extends gradient-matching
+  dataset distillation to the high-dimensional, sparse categorical features of click-through-rate prediction
+  data, addressing the blocked gradient flow through categorical embeddings and the cost of the resulting
+  bi-level optimization; distills a small synthetic dataset that trains CTR models from scratch toward
+  performance close to training on the full data.
+abstract: null
+awesome_sections:
+- Applications / Recommender Systems
+notes: ''

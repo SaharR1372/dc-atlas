@@ -1,0 +1,20 @@
+id: multimodal-condensation-has-not-scaled
+type: problem
+statement: Multimodal condensation has not scaled beyond about a thousand image–text pairs, and recall stays far below full-data training.
+why: >-
+  Image classification reached ImageNet-1K and 21K once synthesis was decoupled from the learner. Image–text
+  condensation is still evaluated on Flickr30K and COCO at 100–1,000 pairs, where retrieval recall remains a
+  fraction of what full-data training achieves, and the one attempt at a larger corpus sits near the random floor.
+  The setting has not had its scale-breaking moment.
+status: open
+settings: [vision-language, audio-visual-omni]
+evidence:
+  - paper: lors-2024
+    note: Text→image R@1 of 10.0 on Flickr30K at 500 pairs, under a protocol whose full-data retrieval is several times higher.
+  - paper: mtt-vl-2024
+    note: Reports a full-data NFNet+BERT ceiling of image→text R@1 33.9 and text→image R@1 27.3 on Flickr30K, against 13.3 and 7.9 for its distilled set at 1,000 pairs.
+  - paper: edge-2025
+    note: On CC3M at 1,000 pairs its retrieval R@1 is 0.1–0.2, near the random floor.
+  - paper: hopa-2026
+    note: The omnimodal extension is demonstrated for exactly three modalities; scaling with modality count is argued, not shown.
+attacked_by: [covmatch-2025, mdm-2026, edge-2025, pds-2026]

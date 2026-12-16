@@ -1,0 +1,62 @@
+id: progressive-trajectory-matching-for-2024
+type: paper
+title: Progressive trajectory matching for medical dataset distillation
+arxiv: '2403.13469'
+url: null
+date: '2024-03-20'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Zhen Yu
+- Yang Liu
+- Qingchao Chen
+kind: application
+settings:
+- image-classification
+families:
+- trajectory-matching
+applications:
+- medical
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Finds that plain trajectory matching (randomly matching parts of real training trajectories) is unstable
+  and gives inferior results on medical images, so proposes a progressive trajectory-matching strategy
+  for stability plus a dynamic overlap mitigation module that eliminates overlap across synthetic images
+  and retrains parts of them to recover the diversity lost to the more stable matching. Reports 8.33%
+  average improvement over prior state-of-the-art methods, and 11.7% at 2 images per class, on a new medical
+  dataset distillation benchmark across multiple modalities.
+abstract: >-
+  It is essential but challenging to share medical image datasets due to privacy issues, which
+  prohibit building foundation models and knowledge transfer. In this paper, we propose a novel dataset
+  distillation method to condense the original medical image datasets into a synthetic one that preserves
+  useful information for building an analysis model without accessing the original datasets. Existing
+  methods tackle only natural images by randomly matching parts of the training trajectories of the model
+  parameters trained by the whole real datasets. However, through extensive experiments on medical image
+  datasets, the training process is extremely unstable and achieves inferior distillation results. To
+  solve these barriers, we propose to design a novel progressive trajectory matching strategy to improve
+  the training stability for medical image dataset distillation. Additionally, it is observed that improved
+  stability prevents the synthetic dataset diversity and final performance improvements. Therefore, we
+  propose a dynamic overlap mitigation module that improves the synthetic dataset diversity by dynamically
+  eliminating the overlap across different images and retraining parts of the synthetic images for better
+  convergence. Finally, we propose a new medical image dataset distillation benchmark of various modalities
+  and configurations to promote fair evaluations. It is validated that our proposed method achieves 8.33%
+  improvement over previous state-of-the-art methods on average, and 11.7% improvement when ipc=2 (i.e.,
+  image per class is 2). Codes and benchmarks will be released.
+awesome_sections:
+- Applications / Medical
+notes: ''
+affiliations:
+- Peking University
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level
+  prior: [trained-experts]

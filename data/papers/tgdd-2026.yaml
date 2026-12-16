@@ -1,0 +1,51 @@
+id: tgdd-2026
+type: paper
+title: 'TGDD: Trajectory Guided Dataset Distillation with Balanced Distribution'
+short: TGDD
+arxiv: '2512.02469'
+url: null
+date: '2025-12-02'
+venue:
+  name: AAAI 2026
+  status: conference
+authors:
+- Fengli Ran
+- Xiao Pu
+- Bo Liu
+- Xiuli Bi
+- Bin Xiao
+kind: method
+settings:
+- image-classification
+families:
+- distribution-matching
+tier: catalogued
+links:
+  code: https://github.com/FlyFinley/TGDD
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Reformulates distribution matching as dynamic alignment along the model's training trajectory rather than
+  a single static feature space, capturing how feature representations evolve during training and adding a distribution-constraint
+  regularizer to reduce class overlap, reporting a 5.0-point accuracy gain on high-resolution benchmarks with no
+  added optimization overhead across ten datasets.
+abstract: Dataset distillation compresses large datasets into compact synthetic ones to reduce storage and computational
+  costs. Among various approaches, distribution matching (DM)-based methods have attracted attention for their high
+  efficiency. However, they often overlook the evolution of feature representations during training, which limits
+  the expressiveness of synthetic data and weakens downstream performance. To address this issue, we propose Trajectory
+  Guided Dataset Distillation (TGDD), which reformulates distribution matching as a dynamic alignment process along
+  the model's training trajectory. At each training stage, TGDD captures evolving semantics by aligning the feature
+  distribution between the synthetic and original dataset. Meanwhile, it introduces a distribution constraint regularization
+  to reduce class overlap. This design helps synthetic data preserve both semantic diversity and representativeness,
+  improving performance in downstream tasks. Without additional optimization overhead, TGDD achieves a favorable
+  balance between performance and efficiency. Experiments on ten datasets demonstrate that TGDD achieves state-of-the-art
+  performance, notably a 5.0% accuracy gain on high-resolution benchmarks.
+awesome_sections:
+- Main / Distribution/Feature Matching Surrogate Objective
+builds_on:
+- dm-2023
+facets:
+  regime: single-level

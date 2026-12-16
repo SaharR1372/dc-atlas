@@ -1,0 +1,55 @@
+id: generative-dataset-distillation-balancing-2024
+type: paper
+title: 'Generative Dataset Distillation: Balancing Global Structure and Local Details'
+arxiv: '2404.17732'
+url: null
+date: '2024-04-26'
+venue:
+  name: CVPR 2024 Workshop
+  status: workshop
+authors:
+- Longzhen Li
+- Guang Li
+- Ren Togo
+- Keisuke Maeda
+- Takahiro Ogawa
+- Miki Haseyama
+kind: method
+settings:
+- image-classification
+families:
+- generator-as-dataset
+facets:
+  parameterization:
+  - generator-weights
+  regime: generator-fine-tuning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Trains a conditional GAN to serve as the distilled artifact while explicitly balancing global
+  structural attributes against local details such as texture and shape, which prior generative distillation
+  methods weighted toward high-level semantics alone; continuously optimizes the generator toward a more
+  information-dense synthetic dataset.
+abstract: In this paper, we propose a new dataset distillation method that considers balancing global
+  structure and local details when distilling the information from a large dataset into a generative model.
+  Dataset distillation has been proposed to reduce the size of the required dataset when training models.
+  The conventional dataset distillation methods face the problem of long redeployment time and poor cross-architecture
+  performance. Moreover, previous methods focused too much on the high-level semantic attributes between
+  the synthetic dataset and the original dataset while ignoring the local features such as texture and
+  shape. Based on the above understanding, we propose a new method for distilling the original image dataset
+  into a generative model. Our method involves using a conditional generative adversarial network to generate
+  the distilled dataset. Subsequently, we ensure balancing global structure and local details in the distillation
+  process, continuously optimizing the generator for more information-dense dataset generation.
+awesome_sections:
+- Main / Generative Distillation / GAN
+notes: 'Reclassified from generative-latent-optimization to generator-as-dataset: the method trains a
+  conditional GAN as the stored artifact rather than optimizing latents of a frozen generator.'
+affiliations:
+- Hokkaido University
+venue_checked_on: '2026-12-15'

@@ -1,0 +1,55 @@
+id: dataset-distillation-of-3d-2025
+type: paper
+title: Dataset Distillation of 3D Point Clouds via Distribution Matching
+short: SADM
+arxiv: '2503.22154'
+url: null
+date: '2025-03-28'
+venue:
+  name: NeurIPS 2025
+  status: conference
+authors:
+- Jae-Young Yim
+- Dongwook Kim
+- Jae-Young Sim
+kind: method
+settings:
+- other-data
+families:
+- distribution-matching
+tier: catalogued
+links:
+  code: https://github.com/donguk071/SADM
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Extends distribution matching to 3D point-cloud dataset distillation, jointly optimizing synthetic
+  point geometry and orientation; introduces a Semantically Aligned Distribution Matching loss computed
+  on per-channel sorted features to correct the semantic misalignment caused by unordered point indexing,
+  and jointly learns rotation angles to correct orientation variation, reporting consistent gains over
+  prior distillation methods with strong cross-architecture generalization.
+abstract: Large-scale datasets are usually required to train deep neural networks, but it increases the
+  computational complexity hindering the practical applications. Recently, dataset distillation for images
+  and texts has been attracting a lot of attention, that reduces the original dataset to a synthetic dataset
+  to alleviate the computational burden of training while preserving essential task-relevant information.
+  However, the dataset distillation for 3D point clouds remains largely unexplored, as the point clouds
+  exhibit fundamentally different characteristics from that of images, making the dataset distillation
+  more challenging. In this paper, we propose a distribution matching-based distillation framework for
+  3D point clouds that jointly optimizes the geometric structures as well as the orientations of the synthetic
+  3D objects. To address the semantic misalignment caused by unordered indexing of points, we introduce
+  a Semantically Aligned Distribution Matching loss computed on the sorted features in each channel. Moreover,
+  to address the rotation variation, we jointly learn the optimal rotation angles while updating the synthetic
+  dataset to better align with the original feature distribution. Extensive experiments on widely used
+  benchmark datasets demonstrate that the proposed method consistently outperforms existing dataset distillation
+  methods, achieving superior accuracy and strong cross-architecture generalization.
+awesome_sections:
+- Applications / Point Cloud
+notes: ''
+affiliations:
+- Ulsan National Institute of Science and Technology
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level

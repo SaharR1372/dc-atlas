@@ -1,0 +1,43 @@
+id: communication-efficient-federated-skin-2023
+type: paper
+title: Communication-Efficient Federated Skin Lesion Classification with Generalizable Dataset Distillation
+short: GDD-FL
+arxiv: null
+url: https://link.springer.com/chapter/10.1007/978-3-031-47401-9_2
+date: '2023-01-01'
+venue:
+  name: MICCAI 2023 Workshop
+  status: workshop
+authors:
+- Yuchen Tian
+- Jiacheng Wang
+- Yueming Jin
+- Liansheng Wang
+kind: application
+settings:
+- image-classification
+families:
+- distribution-matching
+applications:
+- federated-learning
+- medical
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: abstract
+summary: >-
+  GDD-FL condenses thousands of skin-lesion images per client into one synthetic image per class, modeling
+  dataset features as an uncertain Gaussian distribution so the synthetic images capture diverse semantics
+  and resist distribution drift across clients; only these few synthesized images are transmitted once
+  to train a global model. Reports reduced communication cost with performance superior to classical
+  federated learning and existing dataset-distillation baselines.
+abstract: null
+awesome_sections:
+- Applications / Medical
+notes: ''
+venue_checked_on: '2026-12-15'

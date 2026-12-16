@@ -1,0 +1,137 @@
+---
+import Base from "../../layouts/Base.astro";
+import { papers, settings, families, paradigms, paradigmsOf, setting, family, authorsShort, primaryUrl, shortName, KIND_LABEL, TIER_ORDER, VENUE_TIER_LABEL } from "../../lib/atlas";
+
+const all = papers();
+const years = [...new Set(all.map((p) => p.date.slice(0, 4)))].sort().reverse();
+const fams = families();
+const pds = paradigms();
+// Every row carries its facets as data attributes; a small inline script filters client-side,
+// so the page works without a backend and each filter state is a shareable URL.
+---
+<Base title="Paper explorer" description="Filter every dataset condensation paper in the atlas by setting, paradigm, family, kind, tier, venue tier and year.">
+  <p class="eyebrow">All papers</p>
+  <h1 style="font-size:2.2rem; margin:0 0 0.5rem;">Paper explorer</h1>
+  <p class="measure muted" style="margin:0 0 1.4rem;">
+    Every paper in the atlas, filterable by the atlas's facets. The letter after a venue is its tier:
+    A for the field's main venues, B for strong venues of neighbouring communities, C for preprints and workshops. Filters are kept in the URL, so a filtered
+    view can be shared as a link.
+  </p>
+
+  <form id="filters" class="card" style="display:grid; gap:0.7rem 1rem; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); margin-bottom:1rem; padding:1rem;">
+    <label style="font-size:0.8rem;" class="muted">Search title / authors
+      <input name="q" type="search" placeholder="e.g. trajectory, Zhao" style="width:100%; margin-top:0.2rem;" />
+    </label>
+    <label style="font-size:0.8rem;" class="muted">Setting
+      <select name="setting" style="width:100%; margin-top:0.2rem;">
+        <option value="">All settings</option>
+        {settings().map((s) => <option value={s.id}>{s.name}</option>)}
+      </select>
+    </label>
+    <label style="font-size:0.8rem;" class="muted">Paradigm
+      <select name="paradigm" style="width:100%; margin-top:0.2rem;">
+        <option value="">All paradigms</option>
+        {pds.map((p) => <option value={p.id}>{p.code} {p.name}</option>)}
+      </select>
+    </label>
+    <label style="font-size:0.8rem;" class="muted">Family
+      <select name="family" style="width:100%; margin-top:0.2rem;">
+        <option value="">All families</option>
+        {fams.map((f) => <option value={f.id}>{f.name}</option>)}
+      </select>
+    </label>
+    <label style="font-size:0.8rem;" class="muted">Kind
+      <select name="kind" style="width:100%; margin-top:0.2rem;">
+        <option value="">All kinds</option>
+        {Object.entries(KIND_LABEL).map(([k, v]) => <option value={k}>{v}</option>)}
+      </select>
+    </label>
+    <label style="font-size:0.8rem;" class="muted">Tier
+      <select name="tier" style="width:100%; margin-top:0.2rem;">
+        <option value="">All tiers</option>
+        {TIER_ORDER.map((t) => <option value={t}>{t}</option>)}
+      </select>
+    </label>
+    <label style="font-size:0.8rem;" class="muted">Venue tier
+      <select name="vtier" style="width:100%; margin-top:0.2rem;">
+        <option value="">All venues</option>
+        {Object.entries(VENUE_TIER_LABEL).map(([k, v]) => <option value={k}>{v}</option>)}
+      </select>
+    </label>
+    <label style="font-size:0.8rem;" class="muted">Year
+      <select name="year" style="width:100%; margin-top:0.2rem;">
+        <option value="">All years</option>
+        {years.map((y) => <option value={y}>{y}</option>)}
+      </select>
+    </label>
+    <div style="display:flex; align-items:flex-end; gap:0.6rem;">
+      <button type="reset" style="padding:0.3rem 0.8rem;">Clear</button>
+      <span id="count" class="mono muted" style="font-size:0.85rem;"></span>
+    </div>
+  </form>
+
+  <div class="table-wrap">
+    <table id="papers">
+      <thead><tr><th style="width:5rem;">Date</th><th>Paper</th><th style="width:13rem;">Family</th><th style="width:10rem;">Venue</th></tr></thead>
+      <tbody>
+        {all.map((p) => (
+          <tr
+            data-q={`${p.title} ${p.short ?? ""} ${p.authors.join(" ")}`.toLowerCase()}
+            data-setting={p.settings.join(" ")}
+            data-paradigm={paradigmsOf(p).join(" ")}
+            data-family={p.families.join(" ")}
+            data-kind={p.kind}
+            data-tier={p.tier}
+            data-vtier={p.venue_tier ?? "C"}
+            data-year={p.date.slice(0, 4)}
+          >
+            <td class="mono muted" style="font-size:0.8rem;">{p.date.slice(0, 7)}</td>
+            <td>
+              <a href={`/papers/${p.id}`} style="font-weight:600; color:var(--text);">{shortName(p)}</a>
+              {p.short && <span style="font-size:0.9rem;"> — {p.title}</span>}
+              <div class="muted" style="font-size:0.8rem;">
+                {authorsShort(p)}
+                {p.settings.filter((s) => s !== "image-classification").map((s) => <span class="badge" style="margin-left:0.3rem;">{setting(s)?.short}</span>)}
+                {p.tier !== "catalogued" && <span class="badge" style={`margin-left:0.3rem; border-color:var(--tier-${p.tier}); color:var(--tier-${p.tier});`}>{p.tier}</span>}
+                {p.kind !== "method" && <span class="badge" style="margin-left:0.3rem;">{KIND_LABEL[p.kind]}</span>}
+              </div>
+            </td>
+            <td style="font-size:0.82rem;">{p.families.map((f) => <div><a href={`/families/${f}`}>{family(f)?.name}</a></div>)}</td>
+            <td style="font-size:0.82rem;">{p.venue.name} <span class={`vt-badge vt-${p.venue_tier ?? "C"}`} title={VENUE_TIER_LABEL[p.venue_tier ?? "C"]}>{p.venue_tier ?? "C"}</span>{primaryUrl(p) && <> · <a href={primaryUrl(p)!}>↗</a></>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById("filters");
+      var rows = Array.prototype.slice.call(document.querySelectorAll("#papers tbody tr"));
+      var count = document.getElementById("count");
+      var keys = ["setting", "paradigm", "family", "kind", "tier", "vtier", "year"];
+      var params = new URLSearchParams(location.search);
+      keys.concat(["q"]).forEach(function (k) { if (params.get(k)) form.elements[k].value = params.get(k); });
+      function apply() {
+        var q = form.elements.q.value.trim().toLowerCase();
+        var n = 0, url = new URLSearchParams();
+        if (q) url.set("q", q);
+        keys.forEach(function (k) { if (form.elements[k].value) url.set(k, form.elements[k].value); });
+        rows.forEach(function (r) {
+          var ok = (!q || r.dataset.q.indexOf(q) >= 0) && keys.every(function (k) {
+            var v = form.elements[k].value;
+            return !v || (" " + r.dataset[k] + " ").indexOf(" " + v + " ") >= 0;
+          });
+          r.hidden = !ok;
+          if (ok) n++;
+        });
+        count.textContent = n + " of " + rows.length;
+        var s = url.toString();
+        history.replaceState(null, "", s ? "?" + s : location.pathname);
+      }
+      form.addEventListener("input", apply);
+      form.addEventListener("reset", function () { setTimeout(apply, 0); });
+      apply();
+    })();
+  </script>
+</Base>

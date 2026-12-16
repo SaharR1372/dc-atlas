@@ -1,0 +1,45 @@
+id: kernel-closed-form
+type: family
+name: Kernel and closed-form inner solvers
+paradigm: bilevel
+regimes: [bilevel]
+order: 4
+one_line: Replace the inner training loop with kernel ridge regression (NTK, random features, or a trained feature extractor), so the inner problem has a closed-form solution.
+core_bet: >-
+  If the learner can be approximated by a kernel machine, the bi-level problem becomes a single
+  differentiable expression and no unrolling is needed.
+formulation: '\min_{X_s,\,Y_s}\;\tfrac{1}{2}\,\Bigl\|\,Y_t-K_{X_tX_s}\bigl(K_{X_sX_s}+\lambda I\bigr)^{-1}Y_s\Bigr\|_2^2'
+formulation_note: K is the kernel between target and support (synthetic) points. KIP uses the NTK; RFAD approximates it with random features; FRePo uses the features of a network trained alongside.
+since: 2021
+status: mature
+strengths:
+  - Exact inner solution with no truncation bias; strong results at very small budgets.
+  - Learned labels come naturally, since the support labels enter the closed form directly.
+weaknesses:
+  - Kernel matrices scale quadratically with the support set, and NTK computation is expensive for deep convolutional architectures.
+  - A gap remains between infinite-width kernels and the finite networks the data is finally used with.
+competes_with: [meta-learning-bptt, trajectory-matching]
+explanation: null
+arc:
+  - paper: kip-2021
+    role: origin
+    note: >-
+      Kernel Inducing Points uses the correspondence between infinitely wide networks and kernel
+      ridge regression to learn datasets one to two orders of magnitude smaller for KRR, and reports
+      that the learned data transfers to finite-width networks.
+  - paper: frepo-2022
+    role: improvement
+    note: >-
+      Neural feature regression with a pool of models: a truncated alternative to differentiating
+      through the whole inner loop, reported to need an order of magnitude less memory and to train
+      two orders of magnitude faster, with results up to ImageNet-1K.
+  - paper: rfad-2022
+    role: scaling
+    note: >-
+      Replaces KIP's exact kernel matrix, quadratic in the synthetic set size, with a random-feature
+      approximation of the NNGP kernel that is linear in it, for at least a 100-fold speedup on one GPU.
+  - paper: rcig-2023
+    role: improvement
+    note: >-
+      Computes meta-gradients by implicit differentiation on a convexified problem, learning on top of
+      a frozen finite-width neural tangent kernel with analytically computed final-layer parameters.

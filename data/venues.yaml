@@ -1,0 +1,39 @@
+# Venue tiers used by the admission rule (DECISIONS D013).
+#   A: the field's main venues.  B: strong venues of neighbouring communities.
+#   Any other series, any workshop, arXiv and theses are tier C.
+# `aliases` are names bibliographic databases (OpenAlex, arXiv comments) use for the series; they are
+# matched case-insensitively as whole phrases by scripts/check_venues.py.
+A:
+  NeurIPS: [neural information processing systems, neurips, nips]
+  ICML: [international conference on machine learning, icml]
+  ICLR: [international conference on learning representations, iclr]
+  CVPR: [computer vision and pattern recognition, cvpr]
+  ICCV: [international conference on computer vision, iccv]
+  ECCV: [european conference on computer vision, eccv]
+  TPAMI: [ieee transactions on pattern analysis and machine intelligence, tpami]
+  IJCV: [international journal of computer vision, ijcv]
+  JMLR: [journal of machine learning research, jmlr]
+  TMLR: [transactions on machine learning research, tmlr]
+B:
+  AAAI: [aaai conference on artificial intelligence, aaai]
+  IJCAI: [international joint conference on artificial intelligence, ijcai]
+  WACV: [winter conference on applications of computer vision, wacv]
+  AISTATS: [artificial intelligence and statistics, aistats]
+  KDD: [knowledge discovery and data mining, kdd]
+  WWW: [the web conference, web conference, www]
+  ACL: [annual meeting of the association for computational linguistics, acl]
+  EMNLP: [empirical methods in natural language processing, emnlp]
+  NAACL: [north american chapter of the association for computational linguistics, naacl]
+  MICCAI: [medical image computing and computer assisted intervention, medical image computing and computer-assisted intervention, miccai]
+  MM: [acm multimedia, acm international conference on multimedia, acm mm]
+  TIP: [ieee transactions on image processing, tip]
+  TKDE: [ieee transactions on knowledge and data engineering, tkde]
+  VLDB: [very large data bases, proceedings of the vldb endowment, vldb]
+  ICDE: [international conference on data engineering, icde]
+  ICDM: [international conference on data mining, icdm]
+  CIKM: [conference on information and knowledge management, cikm]
+  NDSS: [network and distributed system security, ndss]
+  RecSys: [recommender systems, recsys]
+  Interspeech: [interspeech]
+  PR: [pattern recognition]
+  NN: [neural networks]

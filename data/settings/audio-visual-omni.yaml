@@ -1,0 +1,26 @@
+id: audio-visual-omni
+type: setting
+name: Audio–visual and omnimodal data
+short: Audio–visual & omni
+group: multimodal
+order: 3
+one_line: >-
+  Condense datasets whose samples span audio, vision and sometimes further modalities, while
+  preserving the correspondence between them.
+sample: A labeled (visual frame, audio) pair, or a tuple of modality embeddings in a shared bound space.
+evaluation: Train an audio–visual classifier or retrieval model on the synthetic set and evaluate on the real test split.
+budget_unit: samples per class
+benchmarks: [VGGSound subsets, AVE, Music-21, AudioSet subsets]
+what_is_different:
+  - >-
+    Matching each modality's distribution separately can destroy the alignment between them, so
+    methods add explicit cross-modal terms.
+  - >-
+    Omnimodal work condenses in a shared embedding space that binds more than two modalities, which
+    turns the problem into preserving higher-order relations, not only pairwise ones.
+pitfalls:
+  - >-
+    The literature is small; baselines are often unimodal methods applied per modality, which sets a
+    low bar for a joint method.
+key_papers: [avdd-2024, davdd-2025, imagebinddc-2026]
+explanation: null

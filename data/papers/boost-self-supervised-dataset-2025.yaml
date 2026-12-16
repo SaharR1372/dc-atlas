@@ -1,0 +1,65 @@
+id: boost-self-supervised-dataset-2025
+type: paper
+title: Boost Self-Supervised Dataset Distillation via Parameterization, Predefined Augmentation, and Approximation
+arxiv: '2507.21455'
+url: null
+date: '2025-07-29'
+venue:
+  name: ICLR 2025
+  status: conference
+authors:
+- Sheng-Feng Yu
+- Jia-Jiun Yao
+- Wei-Chen Chiu
+kind: method
+settings:
+- self-supervised
+families:
+- kernel-closed-form
+- parameterization
+- optimization-recipes
+facets:
+  parameterization: [factorized-bases]
+  regime: bilevel
+  labels: none
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Improves self-supervised dataset distillation with a low-dimensional basis parameterization shared
+  by images and their self-supervised representation targets, fixed (non-random) augmentations to stabilize
+  training against a source of instability specific to self-supervised objectives, and a lightweight network
+  that links the representations of augmented views from the same image for more compact pairs; reports
+  gains in distillation efficiency, cross-architecture generalization and downstream transfer performance.
+abstract: 'Although larger datasets are crucial for training large deep models, the rapid growth of dataset
+  size has brought a significant challenge in terms of considerable training costs, which even results
+  in prohibitive computational expenses. Dataset Distillation becomes a popular technique recently to
+  reduce the dataset size via learning a highly compact set of representative exemplars, where the model
+  trained with these exemplars ideally should have comparable performance with respect to the one trained
+  with the full dataset. While most of existing works upon dataset distillation focus on supervised datasets,
+  we instead aim to distill images and their self-supervisedly trained representations into a distilled
+  set. This procedure, named as Self-Supervised Dataset Distillation, effectively extracts rich information
+  from real datasets, yielding the distilled sets with enhanced cross-architecture generalizability. Particularly,
+  in order to preserve the key characteristics of original dataset more faithfully and compactly, several
+  novel techniques are proposed: 1) we introduce an innovative parameterization upon images and representations
+  via distinct low-dimensional bases, where the base selection for parameterization is experimentally
+  shown to play a crucial role; 2) we tackle the instability induced by the randomness of data augmentation
+  -- a key component in self-supervised learning but being underestimated in the prior work of self-supervised
+  dataset distillation -- by utilizing predetermined augmentations; 3) we further leverage a lightweight
+  network to model the connections among the representations of augmented views from the same image, leading
+  to more compact pairs of distillation. Extensive experiments conducted on various datasets validate
+  the superiority of our approach in terms of distillation efficiency, cross-architecture generalization,
+  and transfer learning performance.'
+awesome_sections:
+- Main / Self-Supervised Distillation
+notes: ''
+affiliations:
+- National Yang Ming Chiao Tung University
+venue_checked_on: '2026-12-15'
+builds_on:
+- krr-st-2024

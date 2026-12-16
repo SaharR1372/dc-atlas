@@ -1,0 +1,50 @@
+id: yoco-2023
+type: paper
+title: 'You Only Condense Once: Two Rules for Pruning Condensed Datasets'
+short: YOCO
+arxiv: '2310.14019'
+url: null
+date: '2023-10-21'
+venue:
+  name: NeurIPS 2023
+  status: conference
+authors:
+- Yang He
+- Lingao Xiao
+- Joey Tianyi Zhou
+kind: method
+settings:
+- image-classification
+families:
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/he-y/you-only-condense-once
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Introduces two pruning rules — a Low LBPE (Loss-Based Prediction Error) Score and Balanced Construction
+  — that shrink an already-condensed dataset to smaller sizes on demand without any extra condensation runs, for
+  on-device settings with varying and limited compute; on CIFAR-10 at IPC-10, reports 6.98-8.89 point gains over
+  condensation baselines and 6.31-23.92 point gains over pruning baselines.
+abstract: 'Dataset condensation is a crucial tool for enhancing training efficiency by reducing the size of the
+  training dataset, particularly in on-device scenarios. However, these scenarios have two significant challenges:
+  1) the varying computational resources available on the devices require a dataset size different from the pre-defined
+  condensed dataset, and 2) the limited computational resources often preclude the possibility of conducting additional
+  condensation processes. We introduce You Only Condense Once (YOCO) to overcome these limitations. On top of one
+  condensed dataset, YOCO produces smaller condensed datasets with two embarrassingly simple dataset pruning rules:
+  Low LBPE Score and Balanced Construction. YOCO offers two key advantages: 1) it can flexibly resize the dataset
+  to fit varying computational constraints, and 2) it eliminates the need for extra condensation processes, which
+  can be computationally prohibitive. Experiments validate our findings on networks including ConvNet, ResNet and
+  DenseNet, and datasets including CIFAR-10, CIFAR-100 and ImageNet. For example, our YOCO surpassed various dataset
+  condensation and dataset pruning methods on CIFAR-10 with ten Images Per Class (IPC), achieving 6.98-8.89% and
+  6.31-23.92% accuracy gains, respectively. The code is available at: https://github.com/he-y/you-only-condense-once.'
+awesome_sections:
+- Main / Better Optimization
+facets:
+  scale: [mnist-cifar, imagenet-subsets]
+builds_on:
+- idc-2022

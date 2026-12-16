@@ -1,0 +1,20 @@
+id: self-supervised
+type: setting
+name: Pre-training, transfer and foundation models
+short: Pre-training & transfer
+group: beyond-classification
+order: 8
+one_line: >-
+  Condense unlabeled data for self-supervised pre-training, or condense data for training on top of
+  frozen pretrained models, and judge the result by transfer rather than by in-distribution accuracy.
+sample: An unlabeled image, often paired with a target representation from a pretrained model.
+evaluation: Pre-train on the synthetic set, then linear-probe or fine-tune on downstream tasks; or train a linear head on frozen foundation-model features.
+budget_unit: number of images
+benchmarks: [CIFAR / Tiny-ImageNet / ImageNet as source, downstream classification transfer suites]
+what_is_different:
+  - There are no labels to condition on, and naive bi-level optimization through a self-supervised objective is unstable.
+  - Representation targets from a pretrained model turn the problem into regression on features.
+pitfalls:
+  - Transfer results depend strongly on the downstream protocol and on which pretrained model supplied the targets.
+key_papers: [krr-st-2024, rela-2024, mkdt-2025, linear-gradient-matching-2025]
+explanation: null

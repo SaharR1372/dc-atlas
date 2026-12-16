@@ -1,0 +1,63 @@
+id: mind-your-margin-and-2026
+type: paper
+title: 'Mind Your Margin and Boundary: Are Your Distilled Datasets Truly Robust?'
+short: C^2R
+arxiv: '2605.20606'
+url: null
+date: '2026-05-20'
+venue:
+  name: ICML 2026
+  status: conference
+authors:
+- Muquan Li
+- Yingyi Ma
+- Yihong Huang
+- Hang Gou
+- Ke Qin
+- Ming Li
+- Yuan-Fang Li
+- Tao He
+kind: trustworthy
+settings:
+- image-classification
+families:
+- optimization-recipes
+applications:
+- adversarial-robustness
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Argues prior robust dataset distillation trades off accuracy for robustness poorly because it treats
+  all adversarial examples uniformly and does not explicitly widen inter-class decision-boundary separation;
+  C^2R instead derives a robust-margin perturbation score to build an attack-aware curriculum that prioritizes
+  the smallest-margin adversaries driving robust error, paired with a class-balanced contrastive robustness
+  loss that widens boundary separation. Reports the best robust accuracy across six attacks on CIFAR-10/100,
+  Tiny-ImageNet and ImageNet-1K subsets, beating prior robust DD by 2.8% on average.
+abstract: >-
+  Dataset distillation (DD) compresses a large training set into a small synthetic set for efficient
+  training, but most DD methods optimize only clean accuracy and leave robustness uncontrolled. Recent
+  robust DD methods improve robustness, yet they often suffer from a poor accuracy-robustness trade-off
+  because they (i) treat all adversarially perturbed examples uniformly, despite robust risk being dominated
+  by near-zero robust margins, and (ii) do not explicitly increase inter-class separation in the decision
+  boundary where attacks concentrate. We present Contrastive Curriculum for Robust Dataset Distillation
+  (C^2R), a framework that couples an attack-aware curriculum with a contrastive robustness objective.
+  From a robust-margin perspective, we derive a perturbation score that approximates each sample's robust
+  hinge, enabling a curriculum that prioritizes the smallest-margin adversaries that most directly drive
+  robust error. In parallel, a class-balanced contrastive robustness loss enforces adversarial invariance
+  while explicitly widening boundary separation across classes. Experiments on CIFAR-10/100, Tiny-ImageNet,
+  and multiple ImageNet-1K subsets under six attacks show that C^2R achieves the best robust accuracy,
+  outperforming prior robust DD by 2.8% on average.
+awesome_sections:
+- Applications / Robustness
+notes: ''
+facets:
+  scale: [mnist-cifar, tiny-imagenet, imagenet-subsets]
+builds_on:
+- rome-is-forged-in-2025

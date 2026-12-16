@@ -1,0 +1,21 @@
+id: other-data
+type: setting
+name: Other data types
+short: Other data
+group: other-modalities
+order: 10
+one_line: >-
+  Point clouds, tabular data, recommender interactions, speech, EEG, event streams, reinforcement
+  learning and more, each with a handful of papers adapting condensation to its structure.
+sample: Domain-specific (a point set, a table row, a user–item matrix, a spectrogram, a state–action set, …).
+evaluation: Domain-specific; always training a model on the synthetic data and testing on real data.
+budget_unit: domain-specific
+benchmarks: [ModelNet / ScanObjectNN, recommendation datasets, speech emotion corpora, EEG corpora, RL environments]
+what_is_different:
+  - Each domain has an invariance that images lack (permutation for point sets, sparsity for interaction matrices, temporal dynamics for RL) that the synthesis must respect.
+pitfalls:
+  - Most domains have one to three papers; treat claims as early evidence.
+key_papers:
+- distill-cf-2022
+- dd3d-2025
+explanation: null

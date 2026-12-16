@@ -1,0 +1,36 @@
+id: kernel-ridge-regression-based-2023
+type: paper
+title: Kernel Ridge Regression-Based Graph Dataset Distillation
+short: KIDD
+arxiv: null
+url: https://dl.acm.org/doi/10.1145/3580305.3599398
+date: 2023-01
+venue:
+  name: KDD 2023
+  status: conference
+authors:
+- Zhe Xu
+- Yuzhong Chen
+- Menghai Pan
+kind: method
+settings:
+- graph
+families:
+- kernel-closed-form
+tier: catalogued
+links:
+  code: https://github.com/pricexu/KIDD
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: acm
+  depth: abstract
+summary: KIDD (Kernel ridge regression-based graph Dataset Distillation) replaces the inner GNN training
+  loop with kernel ridge regression, using a purpose-built graph kernel (LiteGNTK, related to the random-walk
+  graph kernel) so the condensation objective has a closed-form solution. The paper reports strong
+  empirical performance across seven real-world graph datasets, in some cases with condensed graphs
+  outperforming the full training set using as few as 1.65% of the original training graphs.
+abstract: null
+notes: 'Non-arXiv (ACM DL, paywalled); title, mechanism and results confirmed via search excerpts of the
+  paper and its ACM listing. Author list may be incomplete (source noted "and others").'

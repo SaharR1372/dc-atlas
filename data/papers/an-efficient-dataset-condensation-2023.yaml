@@ -1,0 +1,50 @@
+id: an-efficient-dataset-condensation-2023
+type: paper
+title: An Efficient Dataset Condensation Plugin and Its Application to Continual Learning
+arxiv: null
+url: https://openreview.net/forum?id=Murj6wcjRw
+date: '2023-01-01'
+venue:
+  name: NeurIPS 2023
+  status: conference
+authors:
+- Enneng Yang
+- Li Shen
+- Zhenyi Wang
+- Tongliang Liu
+- Guibing Guo
+kind: method
+settings:
+- image-classification
+families:
+- gradient-matching
+- distribution-matching
+- parameterization
+facets:
+  parameterization: [factorized-bases]
+  regime: single-level
+applications:
+- continual-learning
+tier: catalogued
+links:
+  code: https://github.com/EnnengYang/An-Efficient-Dataset-Condensation-Plugin
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: openreview
+  depth: abstract
+summary: >-
+  Observes that dataset-condensation matching objectives operate in high-dimensional pixel space
+  even though natural images are locally connected and have lower intrinsic dimension, and proposes
+  a plugin that instead condenses images into two low-rank matrices, matching raw and synthetic data
+  in this low-dimensional manifold for higher condensation efficiency. Demonstrated as a continual-learning
+  replay buffer, presented at NeurIPS 2023.
+abstract: null
+awesome_sections:
+- Applications / Continual Learning
+notes: ''
+venue_checked_on: '2026-12-15'
+builds_on:
+- dc-2021
+- dm-2023

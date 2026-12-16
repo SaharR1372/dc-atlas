@@ -1,0 +1,61 @@
+id: dc3-2025
+type: paper
+title: Dataset Condensation with Color Compensation
+arxiv: '2508.01139'
+url: null
+date: '2025-08-02'
+venue:
+  name: TMLR 2025
+  status: journal
+authors:
+- Huyu Wu
+- Duo Su
+- Junjie Hou
+- Guang Li
+kind: method
+settings:
+- image-classification
+families:
+- diffusion-guided-synthesis
+facets:
+  prior:
+  - diffusion
+  regime: generator-fine-tuning
+tier: catalogued
+links:
+  code: https://github.com/528why/Dataset-Condensation-with-Color-Compensation
+  project: https://528why.github.io/DC3-Page/
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: After a calibrated real-image selection, fine-tunes a pretrained latent diffusion model on the
+  condensed set to enhance the color diversity of the selected images rather than generating new ones
+  from scratch, arguing color is both an information carrier and a semantic unit that prior condensation
+  methods overlook; FID/IS results show the enhanced images avoid model collapse, and DC3 outperforms
+  state-of-the-art methods across benchmarks.
+abstract: 'Dataset condensation always faces a constitutive trade-off: balancing performance and fidelity
+  under extreme compression. Existing methods struggle with two bottlenecks: image-level selection methods
+  (Coreset Selection, Dataset Quantization) suffer from inefficiency condensation, while pixel-level optimization
+  (Dataset Distillation) introduces semantic distortion due to over-parameterization. With empirical observations,
+  we find that a critical problem in dataset condensation is the oversight of color''s dual role as an
+  information carrier and a basic semantic representation unit. We argue that improving the colorfulness
+  of condensed images is beneficial for representation learning. Motivated by this, we propose DC3: a
+  Dataset Condensation framework with Color Compensation. After a calibrated selection strategy, DC3 utilizes
+  the latent diffusion model to enhance the color diversity of an image rather than creating a brand-new
+  one. Extensive experiments demonstrate the superior performance and generalization of DC3 that outperforms
+  SOTA methods across multiple benchmarks. To the best of our knowledge, besides focusing on downstream
+  tasks, DC3 is the first research to fine-tune pre-trained diffusion models with condensed datasets.
+  The Frechet Inception Distance (FID) and Inception Score (IS) results prove that training networks with
+  our high-quality datasets is feasible without model collapse or other degradation issues. Code and generated
+  data are available at https://github.com/528why/Dataset-Condensation-with-Color-Compensation.'
+awesome_sections:
+- Main / Generative Distillation / Diffusion
+affiliations:
+- Hokkaido University
+- Hong Kong University of Science and Technology
+- Tsinghua University
+- University of Chinese Academy of Sciences
+venue_checked_on: '2026-12-15'
+short: DC3

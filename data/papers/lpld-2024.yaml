@@ -1,0 +1,111 @@
+id: lpld-2024
+type: paper
+title: Are Large-scale Soft Labels Necessary for Large-scale Dataset Distillation?
+short: LPLD
+arxiv: '2410.15919'
+url: null
+date: '2024-10-21'
+venue:
+  name: NeurIPS 2024
+  status: conference
+authors:
+- Lingao Xiao
+- Yang He
+kind: method
+settings:
+- image-classification
+families:
+- label-distillation
+- decoupled-synthesis
+tier: notable
+links:
+  code: https://github.com/he-y/soft-label-pruning-for-dataset-distillation
+  project: null
+facets:
+  labels: soft-static
+  regime: decoupled
+  prior:
+  - pretrained-classifier
+  scale:
+  - imagenet-1k
+  - imagenet-21k
+  - tiny-imagenet
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: full-text
+explained:
+  before: >-
+    SRe2L (2023) and CDA decouple synthesis from training via squeeze-recover-relabel: a teacher is
+    pretrained once, images are synthesized by matching per-layer BatchNorm statistics, and every
+    augmented crop is relabeled by the teacher at every training epoch. This relabel phase makes the
+    stored soft-label set over 30x larger than the images themselves for ImageNet-1K. G-VBSM also
+    re-batches within class but for a different reason (adding a model pool) and leaves BN statistics
+    global. FKD (from model distillation) compresses labels by storing only the top-k logits.
+  problem: >-
+    Nobody had asked why the relabel phase needs so much storage in the first place. The paper
+    diagnoses the cause: SRe2L/CDA construct each optimization batch from different classes to match
+    global BN statistics, so images belonging to the same class are optimized independently and end
+    up nearly identical to each other (feature cosine similarity of 0.84 within class on ImageNet-1K,
+    Table 1, versus 0.695 for real images) — this lack of within-class diversity is what forces
+    per-crop, per-epoch relabeling to supply enough distinct supervision.
+  idea: >-
+    If images within a class are made more diverse, the class no longer needs a fresh soft label for
+    every augmentation and epoch; a large, redundant label pool can then be pruned by simple random
+    sampling instead of a carefully engineered selection rule.
+  method: >-
+    Modifies the SRe2L/CDA recover phase to batch and optimize images within one class together
+    (rather than across classes) under class-wise BN running statistics computed in a one-epoch
+    frozen-parameter pass during "squeeze" (class-wise supervision), increasing within-class feature
+    diversity (Table 1: cosine similarity drops from 0.841/0.816 for SRe2L/CDA to 0.796 at IPC50) and
+    lowering Maximum Mean Discrepancy to the real distribution. With images more diverse, the
+    relabel-phase soft-label pool (one softmax vector per augmented crop per epoch, generated once by
+    a pretrained ResNet-18/Timm teacher) is pruned by uniform random sampling at the batch level
+    ("improved label pool") rather than any rule-based criterion (correctness, confidence, cut-ratio,
+    etc., which Table 5 shows perform no better than random). In the loop: a pretrained teacher
+    (frozen) for BN statistics and relabeling; no bi-level optimization or expert trajectories.
+  evidence: >-
+    ImageNet-1K, ResNet-18 eval, teacher relabel-with-KD regime throughout (Table 3): at IPC200,
+    unpruned (1x) SRe2L reaches 57.0%, CDA 63.3%, LPLD 62.6%; at 40x label pruning LPLD reaches 59.6%
+    versus SRe2L's unpruned 57.0% and CDA's degraded score, i.e. LPLD with 40x less label storage
+    still beats unpruned SRe2L by 2.6 points, corresponding to compressing labels from 113 GB to 2.8
+    GB. At IPC10, 1x LPLD is 34.6% vs SRe2L 20.1%/CDA 33.3%, and even at 40x LPLD (20.2%) beats
+    unpruned SRe2L (20.1%). Tiny-ImageNet (Table 2) shows the same pattern, including a stated 7.5%
+    accuracy gain over CDA at 40x label reduction. Ablation (Table 4, IPC50/ResNet18/ImageNet-1K)
+    isolates each mechanism: class-wise batching alone (+C) raises 1x accuracy 52.0->54.7 but still
+    collapses at 100x pruning (22.6, worse than baseline's 25.4); adding class-wise BN supervision
+    (+CS) raises 100x accuracy to 29.1; adding the improved (batch-level) label pool (+ILP) raises it
+    further to 33.7 — showing diversity alone is not sufficient without the improved pruning/sampling
+    scheme. Compute: 4x A100 80GB GPUs for ImageNet-1K/21K-P, 1x for Tiny-ImageNet (Appendix E.5).
+  limitations: >-
+    The paper states two limitations explicitly: generating the (large) soft-label pool is still
+    required before pruning — pruning only reduces what is stored/reused, not the generation cost —
+    and reducing label storage does not reduce training time, since the same number of training
+    epochs is needed regardless of how many distinct labels are sampled. It only evaluates the
+    decoupled BN-matching branch (SRe2L/CDA-style methods), not gradient/trajectory/distribution
+    matching, and label-pruning quality is only validated at fairly high IPCs (10-200); scaling to
+    larger networks (ResNet50/101) gives smaller or inconsistent gains than on ResNet18 (Table 2b).
+summary: Traces the need for large stored soft-label sets in ImageNet-scale distillation to high within-class
+  similarity, itself caused by batch-normalization matching that mixes samples from different classes
+  in one batch; batching within classes during synthesis instead raises within-class diversity, letting
+  soft labels be compressed with simple random pruning; compresses required soft labels from 113GB to
+  2.8GB (40x) at IPC=200 on ImageNet-1K with a 2.6-point accuracy gain.
+abstract: 'In ImageNet-condensation, the storage for auxiliary soft labels exceeds that of the condensed
+  dataset by over 30 times. However, are large-scale soft labels necessary for large-scale dataset distillation?
+  In this paper, we first discover that the high within-class similarity in condensed datasets necessitates
+  the use of large-scale soft labels. This high within-class similarity can be attributed to the fact
+  that previous methods use samples from different classes to construct a single batch for batch normalization
+  (BN) matching. To reduce the within-class similarity, we introduce class-wise supervision during the
+  image synthesizing process by batching the samples within classes, instead of across classes. As a result,
+  we can increase within-class diversity and reduce the size of required soft labels. A key benefit of
+  improved image diversity is that soft label compression can be achieved through simple random pruning,
+  eliminating the need for complex rule-based strategies. Experiments validate our discoveries. For example,
+  when condensing ImageNet-1K to 200 images per class, our approach compresses the required soft labels
+  from 113 GB to 2.8 GB (40x compression) with a 2.6% performance gain. Code is available at: https://github.com/he-y/soft-label-pruning-for-dataset-distillation'
+builds_on:
+- sre2l-2023
+awesome_sections:
+- Main / Label Distillation
+tier_reason: 'A notable step in label distillation: raises within-class diversity so soft labels can be pruned at
+  random, and quantifies soft-label storage far exceeding the images.'

@@ -1,0 +1,45 @@
+id: robust-dataset-condensation-using-2025
+type: paper
+title: Robust Dataset Condensation using Supervised Contrastive Learning
+short: RDC
+arxiv: null
+url: https://openaccess.thecvf.com/content/ICCV2025/html/Kim_Robust_Dataset_Condensation_using_Supervised_Contrastive_Learning_ICCV_2025_paper.html
+date: '2025-01-01'
+venue:
+  name: ICCV 2025
+  status: conference
+authors:
+- Nicole Hee-Yeon Kim
+kind: trustworthy
+settings:
+- image-classification
+families:
+- distribution-matching
+- gradient-matching
+applications:
+- noisy-labels
+tier: catalogued
+links:
+  code: https://github.com/DISL-Lab/RDC-ICCV2025
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: cvf
+  depth: abstract
+summary: >-
+  RDC is an end-to-end dataset-condensation method that mitigates label noise without a separate noise-reduction
+  preprocessing step, using a "golden MixUp contrast" that applies contrastive learning tailored for
+  robust condensation: synthetic samples sharpen class boundaries and reduce noisy representations, while
+  an augmentation strategy pulls clean samples out of the noisy training data to enrich the synthetic
+  images with real-data diversity. Reports outperforming other condensation approaches on CIFAR-10/100
+  across symmetric, asymmetric and real-world noise.
+abstract: null
+awesome_sections:
+- Applications / Learning with Noisy Labels
+notes: 'Full author list not confirmed beyond the first author.'
+facets:
+  regime: single-level
+builds_on:
+- acc-dd-2023
+- idm-2023

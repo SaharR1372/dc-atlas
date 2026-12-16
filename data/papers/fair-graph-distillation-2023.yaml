@@ -1,0 +1,43 @@
+id: fair-graph-distillation-2023
+type: paper
+title: Fair Graph Distillation
+arxiv: null
+url: https://openreview.net/forum?id=xW0ayZxPWs
+date: '2023-01-01'
+venue:
+  name: NeurIPS 2023
+  status: conference
+authors:
+- Qizhang Feng
+- Zhimeng Jiang
+- Ruiquan Li
+- Yicheng Wang
+- Na Zou
+- Jiang Bian
+- Xia Hu
+kind: trustworthy
+settings:
+- graph
+families:
+- gradient-matching
+applications:
+- fairness
+tier: notable
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: openreview
+  depth: abstract
+summary: >-
+  Shows that GNNs trained on graphs condensed by existing graph-distillation methods can exhibit more
+  severe group-fairness problems than GNNs trained on the original graph, then proposes a fair graph-distillation
+  approach that generates small distilled graphs that are both fair and informative.
+abstract: null
+awesome_sections:
+- Applications / Fairness
+notes: ''
+tier_reason: 'A notable trustworthiness step in graph condensation: per its abstract, shows GNNs trained on condensed
+  graphs can be less fair than on the original and proposes fair graph distillation.'

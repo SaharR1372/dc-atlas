@@ -1,0 +1,46 @@
+id: deepcore-2022
+type: paper
+title: 'DeepCore: A Comprehensive Library for Coreset Selection in Deep Learning'
+short: DeepCore
+arxiv: '2204.08499'
+url: null
+date: '2022-04-18'
+venue:
+  name: DEXA 2022
+  status: conference
+authors:
+- Chengcheng Guo
+- Bo Zhao
+- Yanbing Bai
+kind: evaluation-benchmark
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Contributes a code library unifying coreset-selection methods for deep learning and an empirical study
+  of them on CIFAR-10 and ImageNet under matched settings. Reports that although individual methods have advantages
+  in specific settings, random selection remains a strong baseline overall.
+abstract: Coreset selection, which aims to select a subset of the most informative training samples, is a long-standing
+  learning problem that can benefit many downstream tasks such as data-efficient learning, continual learning, neural
+  architecture search, active learning, etc. However, many existing coreset selection methods are not designed for
+  deep learning, which may have high complexity and poor generalization performance. In addition, the recently proposed
+  methods are evaluated on models, datasets, and settings of different complexities. To advance the research of
+  coreset selection in deep learning, we contribute a comprehensive code library, namely DeepCore, and provide an
+  empirical study on popular coreset selection methods on CIFAR10 and ImageNet datasets. Extensive experiments on
+  CIFAR10 and ImageNet datasets verify that, although various methods have advantages in certain experiment settings,
+  random selection is still a strong baseline.
+notes: ''
+affiliations:
+- Renmin University of China
+- University of Edinburgh
+venue_checked_on: '2026-12-15'
+studies:
+- coreset-selection

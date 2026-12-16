@@ -1,0 +1,333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paper.schema.json",
+  "title": "Paper",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "title",
+    "date",
+    "venue",
+    "authors",
+    "kind",
+    "settings",
+    "families",
+    "tier",
+    "status",
+    "summary"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "type": {
+      "const": "paper"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "short": {
+      "type": "string",
+      "description": "The name the community uses, e.g. MTT, SRe2L."
+    },
+    "arxiv": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}\\.\\d{4,5}$"
+    },
+    "url": {
+      "$ref": "common.schema.json#/$defs/url",
+      "description": "Canonical landing page when there is no arXiv version."
+    },
+    "date": {
+      "$ref": "common.schema.json#/$defs/isoDate",
+      "description": "First public version (arXiv v1, or proceedings date)."
+    },
+    "venue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "status"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "preprint",
+            "workshop",
+            "conference",
+            "journal"
+          ]
+        }
+      }
+    },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "kind": {
+      "$ref": "common.schema.json#/$defs/kind"
+    },
+    "settings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/setting"
+      }
+    },
+    "families": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "facets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "parameterization": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "pixels",
+              "downsampled-multiformation",
+              "factorized-bases",
+              "addressable-memory",
+              "frequency",
+              "sparse-dictionary",
+              "neural-field",
+              "gaussian",
+              "color-quantized",
+              "generative-latent",
+              "generator-weights",
+              "embedding-features",
+              "similarity-matrix",
+              "graph-structure",
+              "other"
+            ]
+          }
+        },
+        "labels": {
+          "enum": [
+            "hard",
+            "learned",
+            "soft-static",
+            "soft-relabel",
+            "similarity-matrix",
+            "none",
+            "mixed"
+          ]
+        },
+        "prior": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "none",
+              "random-networks",
+              "trained-experts",
+              "pretrained-classifier",
+              "gan",
+              "vae",
+              "diffusion",
+              "text-to-image-diffusion",
+              "autoregressive",
+              "flow",
+              "vision-language-model",
+              "llm",
+              "ntk-kernel"
+            ]
+          }
+        },
+        "regime": {
+          "enum": [
+            "bilevel",
+            "single-level",
+            "decoupled",
+            "training-free",
+            "generator-fine-tuning",
+            "selection"
+          ]
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "mnist-cifar",
+              "tiny-imagenet",
+              "imagenet-subsets",
+              "imagenet-1k",
+              "imagenet-21k",
+              "flickr30k-coco",
+              "large-scale-other"
+            ]
+          }
+        }
+      }
+    },
+    "applications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tier": {
+      "$ref": "common.schema.json#/$defs/tier"
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "project": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "pdf": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "openreview": {
+          "$ref": "common.schema.json#/$defs/url"
+        }
+      }
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verified",
+        "depth"
+      ],
+      "properties": {
+        "verified": {
+          "type": "boolean",
+          "description": "Title and authors were checked against a fetched primary source."
+        },
+        "verified_on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "enum": [
+            "arxiv-api",
+            "cvf",
+            "openreview",
+            "acm",
+            "ieee",
+            "aclanthology",
+            "pmlr",
+            "other"
+          ]
+        },
+        "depth": {
+          "enum": [
+            "metadata",
+            "abstract",
+            "full-text"
+          ],
+          "description": "The deepest source read before the atlas wrote anything about this paper."
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20,
+      "description": "The atlas's own one-to-three-sentence account, written from the source named in status.depth."
+    },
+    "abstract": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Verbatim arXiv abstract (CC0 metadata). Never hand-written, never copied from non-arXiv venues."
+    },
+    "explained": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "before": {
+          "type": "string"
+        },
+        "problem": {
+          "type": "string"
+        },
+        "idea": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "string"
+        }
+      }
+    },
+    "builds_on": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "awesome_sections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "affiliations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Author institutions, from OpenAlex (scripts/check_venues.py)."
+    },
+    "venue_checked_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When the venue was last re-checked against OpenAlex and arXiv."
+    },
+    "admit": {
+      "type": "boolean",
+      "description": "Overrides the admission rule (D013): true shows, false hides."
+    },
+    "admit_reason": {
+      "type": "string"
+    },
+    "tier_reason": {
+      "type": "string",
+      "description": "Why the paper has its tier, by the D008 definitions."
+    },
+    "studies": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "description": "For non-method papers: the families the paper analyses, attacks, benchmarks or applies."
+    },
+    "short_disambiguation": {
+      "type": "string",
+      "description": "Shown next to `short` when two papers share a short name, e.g. the venue."
+    }
+  }
+}

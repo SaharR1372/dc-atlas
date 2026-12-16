@@ -1,0 +1,50 @@
+id: knowledge-hierarchy-guided-biological-2025
+type: paper
+title: Knowledge Hierarchy Guided Biological-Medical Dataset Distillation for Domain LLM Training
+arxiv: '2501.15108'
+url: null
+date: '2025-01-25'
+venue:
+  name: DASFAA 2025
+  status: conference
+authors:
+- Xunxin Cai
+- Chengrui Wang
+- Qingqing Long
+- Yuanchun Zhou
+- Meng Xiao
+kind: method
+settings:
+- text
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: TODO
+abstract: The rapid advancement of large language models (LLMs) in biological-medical applications has
+  highlighted a gap between their potential and the limited scale and often low quality of available open-source
+  annotated textual datasets. In addition, the inherent complexity of the biomedical knowledge hierarchy
+  significantly hampers efforts to bridge this gap.Can LLMs themselves play a pivotal role in overcoming
+  this limitation? Motivated by this question, we investigate this challenge in the present study.We propose
+  a framework that automates the distillation of high-quality textual training data from the extensive
+  scientific literature. Our approach self-evaluates and generates questions that are more closely aligned
+  with the biomedical domain, guided by the biomedical knowledge hierarchy through medical subject headings
+  (MeSH). This comprehensive framework establishes an automated workflow, thereby eliminating the need
+  for manual intervention. Furthermore, we conducted comprehensive experiments to evaluate the impact
+  of our framework-generated data on downstream language models of varying sizes. Our approach substantially
+  improves question-answering tasks compared to pre-trained models from the life sciences domain and powerful
+  close-source models represented by GPT-4. Notably, the generated AI-Ready dataset enabled the Llama3-70B
+  base model to outperform GPT-4 using MedPrompt with multiple times the number of parameters. Detailed
+  case studies and ablation experiments underscore the significance of each component within our framework
+awesome_sections:
+- Applications / Text
+notes: 'Rejected: this is an LLM-driven question-generation / data-curation pipeline (self-instruct-style
+  synthesis of new QA training data from scientific literature, evaluated by downstream QA accuracy), not
+  dataset condensation/distillation in the atlas sense (compressing a given dataset into a small synthetic
+  set that reproduces the full set''s training utility). "Distillation" here is used loosely.'

@@ -1,0 +1,85 @@
+id: knowledge-distillation-and-dataset-2025
+type: paper
+title: 'Knowledge Distillation and Dataset Distillation of Large Language Models: Emerging Trends, Challenges, and
+  Future Directions'
+arxiv: '2504.14772'
+url: null
+date: '2025-04-20'
+venue:
+  name: arXiv 2025
+  status: preprint
+authors:
+- Luyang Fang
+- Xiaowei Yu
+- Jiazhang Cai
+- Yongkai Chen
+- Shushan Wu
+- Zhengliang Liu
+- Zhenyuan Yang
+- Haoran Lu
+- Xilin Gong
+- Yufang Liu
+- Terry Ma
+- Wei Ruan
+- Ali Abbasi
+- Jing Zhang
+- Tao Wang
+- Ehsan Latif
+- Weihang You
+- Hanqi Jiang
+- Wei Liu
+- Wei Zhang
+- Soheil Kolouri
+- Xiaoming Zhai
+- Dajiang Zhu
+- Wenxuan Zhong
+- Tianming Liu
+- Ping Ma
+kind: survey
+settings:
+- text
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Surveys knowledge distillation (KD) and dataset distillation (DD) as complementary strategies for compressing
+  large language models. Covers KD methodologies (task-specific alignment, rationale-based training, multi-teacher
+  frameworks) alongside DD techniques that synthesize compact fine-tuning data via optimization-based gradient matching,
+  latent-space regularization, and generative synthesis, discusses combining the two, surveys applications in healthcare
+  and education, and identifies open challenges in preserving emergent reasoning and linguistic diversity and in
+  establishing evaluation protocols.
+abstract: 'The exponential growth of Large Language Models (LLMs) continues to highlight the need for efficient
+  strategies to meet ever-expanding computational and data demands. This survey provides a comprehensive analysis
+  of two complementary paradigms: Knowledge Distillation (KD) and Dataset Distillation (DD), both aimed at compressing
+  LLMs while preserving their advanced reasoning capabilities and linguistic diversity. We first examine key methodologies
+  in KD, such as task-specific alignment, rationale-based training, and multi-teacher frameworks, alongside DD techniques
+  that synthesize compact, high-impact datasets through optimization-based gradient matching, latent space regularization,
+  and generative synthesis. Building on these foundations, we explore how integrating KD and DD can produce more
+  effective and scalable compression strategies. Together, these approaches address persistent challenges in model
+  scalability, architectural heterogeneity, and the preservation of emergent LLM abilities. We further highlight
+  applications across domains such as healthcare and education, where distillation enables efficient deployment
+  without sacrificing performance. Despite substantial progress, open challenges remain in preserving emergent reasoning
+  and linguistic diversity, enabling efficient adaptation to continually evolving teacher models and datasets, and
+  establishing comprehensive evaluation protocols. By synthesizing methodological innovations, theoretical foundations,
+  and practical insights, our survey charts a path toward sustainable, resource-efficient LLMs through the tighter
+  integration of KD and DD principles.'
+notes: 'Kept: dataset distillation is a co-equal, substantial half of the survey''s scope, not a passing mention.'
+affiliations:
+- Augusta University
+- Carnegie Mellon University
+- Harvard University
+- Mayo Clinic Comprehensive Cancer Center (Arizona)
+- Mayo Clinic Hospital
+- Mayo Clinic in Arizona
+- The University of Texas at Arlington
+- University of Georgia
+- Vanderbilt University
+venue_checked_on: '2026-12-15'
+studies:
+- gradient-matching

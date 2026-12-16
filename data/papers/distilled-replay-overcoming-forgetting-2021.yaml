@@ -1,0 +1,51 @@
+id: distilled-replay-overcoming-forgetting-2021
+type: paper
+title: 'Distilled Replay: Overcoming Forgetting through Synthetic Samples'
+arxiv: '2103.15851'
+url: null
+date: '2021-03-29'
+venue:
+  name: IJCAI 2021 Workshop
+  status: workshop
+authors:
+- Andrea Rosasco
+- Antonio Carta
+- Andrea Cossu
+- Vincenzo Lomonaco
+- Davide Bacciu
+kind: application
+settings:
+- image-classification
+families: []
+applications:
+- continual-learning
+tier: catalogued
+links:
+  code: https://github.com/andrearosasco/DistilledReplay
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Builds a rehearsal buffer for continual learning by distilling the full dataset into one highly
+  informative synthetic pattern per class, rather than storing real exemplars, keeping the buffer extremely
+  small. Reports effectiveness against popular replay-based continual learning baselines on four benchmarks.
+abstract: Replay strategies are Continual Learning techniques which mitigate catastrophic forgetting by
+  keeping a buffer of patterns from previous experiences, which are interleaved with new data during training.
+  The amount of patterns stored in the buffer is a critical parameter which largely influences the final
+  performance and the memory footprint of the approach. This work introduces Distilled Replay, a novel
+  replay strategy for Continual Learning which is able to mitigate forgetting by keeping a very small
+  buffer (1 pattern per class) of highly informative samples. Distilled Replay builds the buffer through
+  a distillation process which compresses a large dataset into a tiny set of informative examples. We
+  show the effectiveness of our Distilled Replay against popular replay-based strategies on four Continual
+  Learning benchmarks.
+awesome_sections:
+- Applications / Continual Learning
+notes: ''
+affiliations:
+- Scuola Normale Superiore
+- University of Pisa
+venue_checked_on: '2026-12-15'
+studies:
+- meta-learning-bptt

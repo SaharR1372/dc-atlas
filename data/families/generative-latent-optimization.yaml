@@ -1,0 +1,43 @@
+id: generative-latent-optimization
+type: family
+name: Optimization in a generative latent space
+paradigm: generative
+regimes: [single-level]
+order: 9
+one_line: Keep a pretrained generator frozen and optimize its latent codes, instead of pixels, with a matching objective.
+core_bet: >-
+  Constraining synthetic samples to a generator's manifold regularizes them toward realistic images,
+  which improves generalization to unseen architectures and shrinks the search space.
+formulation: '\min_{\{z_i\}}\;\mathcal{L}_{\text{match}}\bigl(\{G(z_i)\}_{i=1}^{m},\,\mathcal{T}\bigr),\qquad G\ \text{frozen}'
+formulation_note: The matching loss can be any of gradient, trajectory or distribution matching; G has been a GAN, a StyleGAN (at chosen intermediate layers) or a latent diffusion model.
+since: 2022
+status: active
+strengths:
+  - Better cross-architecture generalization than pixel-space optimization with the same objective.
+  - A lower-dimensional search space and realistic-looking samples.
+weaknesses:
+  - Requires a generator that covers the target distribution; its biases become the dataset's.
+  - Still pays the full cost of the underlying matching objective, now through the generator.
+competes_with: [parameterization, diffusion-guided-synthesis]
+explanation: null
+arc:
+  - paper: it-gan-2022
+    role: origin
+    note: >-
+      Freezes a pretrained GAN and learns latent vectors whose images are informative for training
+      rather than realistic, presented as a route to dataset condensation.
+  - paper: glad-2023
+    role: evidence
+    note: >-
+      Distills into intermediate feature vectors of a pretrained generator and, added to existing
+      matching objectives, improves cross-architecture generalization in every setting tested.
+  - paper: h-glad-2025
+    role: improvement
+    note: >-
+      Optimizes across a hierarchy of GAN layers rather than one fixed latent space, with a class-relevant
+      feature distance to reduce evaluation cost.
+  - paper: ld3m-2025
+    role: extension
+    note: >-
+      Backpropagates through a pretrained latent diffusion model to learn distilled latents and class
+      embeddings; a decaying skip connection from the initial noise keeps gradients alive across steps.
