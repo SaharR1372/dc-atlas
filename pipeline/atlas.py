@@ -1,8 +1,8 @@
 """
 What the atlas already contains, and the deterministic signals the pipeline reads from it:
 known ids and titles (for the dedupe), the family and setting vocabularies (for the writer's
-schema), the embargo list (D006), atlas papers named in a text, and venue / admission signals
-computed with the same code the validator uses (scripts/atlas_lib.py, D013).
+schema), the embargo list, atlas papers named in a text, and venue / admission signals
+computed with the same code the validator uses (scripts/atlas_lib.py).
 """
 from __future__ import annotations
 
@@ -76,7 +76,7 @@ def enum(kind: str) -> list[str]:
     return list(f["items"]["enum"] if "items" in f else f["enum"])
 
 
-# ------------------------------------------------------------------ embargo (D006)
+# ------------------------------------------------------------------ embargo
 
 def embargo_fragments(path: Path | None = None) -> list[str]:
     path = path or config.EMBARGO_FILE
@@ -189,7 +189,7 @@ def strong_org(affiliations: list[str] | None) -> str | None:
 
 def predicted_shown(venue: dict, published: str, affiliations: list[str] | None,
                     today: date | None = None) -> tuple[bool, str]:
-    """Would the admission rule (D013) show this paper as a catalogued entry? Uses atlas_lib itself."""
+    """Would the admission rule show this paper as a catalogued entry? Uses atlas_lib itself."""
     from atlas_lib import admission
     probe = {"id": "probe-candidate", "venue": venue, "date": published or date.today().isoformat(),
              "tier": "catalogued", "kind": "method", "status": {"depth": "abstract"},

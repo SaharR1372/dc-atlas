@@ -1,4 +1,4 @@
-# Labs and companies whose preprints are shown before they are published (DECISIONS D013).
+# Labs and companies whose preprints are shown before they are published.
 # A preprint younger than 12 months with an author affiliated with one of these is admitted.
 # Names are matched case-insensitively as substrings of OpenAlex institution names.
 # Seeded from the affiliations of the atlas's landmark and core papers; edit freely.

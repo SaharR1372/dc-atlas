@@ -62,7 +62,7 @@ on_exit() {
 }
 trap on_exit EXIT
 
-# ---- the private embargo list (D006): no run without it
+# ---- the private embargo list: no run without it
 if [ ! -s "$EMBARGO_SRC" ]; then
   echo "embargo list not found or empty at $EMBARGO_SRC (set DC_ATLAS_EMBARGO); refusing to run"
   exit 2

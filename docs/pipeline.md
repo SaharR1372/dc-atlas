@@ -25,7 +25,7 @@ and `scripts/weekly_update.sh`.
 2. **Filter and rank (no model).** A topic gate keeps papers that name dataset condensation or
    distillation and drops neighbouring topics that share the vocabulary (diffusion step
    distillation, knowledge distillation between models, LLM data synthesis). The atlas's admission
-   rule (decision D013, `scripts/atlas_lib.py`) is then applied with the same code the validator
+   rule (`scripts/atlas_lib.py`) is then applied with the same code the validator
    uses: a paper is queued for curation only if it is in the main track of a tier A or B venue
    (read from the authors' arXiv comment or journal reference, OpenAlex, or the Awesome listing; a
    comment that says "submitted" or "under review" never counts), or is a preprint younger than
@@ -71,14 +71,14 @@ and `scripts/weekly_update.sh`.
   API (CC0 metadata), never written by a model and never taken from another publisher.
 - **Abstract-only papers** get a summary limited to what the abstract says, no `explained` block,
   and tier `catalogued`.
-- **Numbers carry their protocol** (decision D007): dataset, budget, and label regime or backbone
+- **Numbers carry their protocol**: dataset, budget, and label regime or backbone
   where the paper states them.
 - **Tiers.** The pipeline assigns only `catalogued` or `notable`, and `notable` only to full-text
   papers at a major venue. `landmark` and `core` are assigned by the curator.
 - **Structure.** The pipeline never creates families or settings and never edits essays or the
   taxonomy. When the writer thinks a paper needs a new family, a higher tier or a different
   placement, that suggestion is logged for the curator instead.
-- **Work under review** is never added (decision D006). Titles on a private embargo list are
+- **Work under review** is never added. Titles on a private embargo list are
   dropped before any model sees them, and the run refuses to start without that list.
 - **Provenance.** Each entry's `notes` say when it was added, from which depth, and which models
   wrote, reviewed and approved it.

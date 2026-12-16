@@ -309,14 +309,14 @@
     },
     "admit": {
       "type": "boolean",
-      "description": "Overrides the admission rule (D013): true shows, false hides."
+      "description": "Overrides the admission rule: true shows, false hides."
     },
     "admit_reason": {
       "type": "string"
     },
     "tier_reason": {
       "type": "string",
-      "description": "Why the paper has its tier, by the D008 definitions."
+      "description": "Why the paper has its tier, by the definitions in docs/classification-guide.md."
     },
     "studies": {
       "type": "array",

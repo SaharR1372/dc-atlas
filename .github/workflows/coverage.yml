@@ -1,7 +1,7 @@
 name: Weekly coverage check
 
 # Re-harvests the Awesome Dataset Distillation list and opens an issue listing papers the atlas
-# does not have yet. Nothing is added automatically (DECISIONS D005).
+# does not have yet. Nothing is added automatically.
 on:
   schedule:
     - cron: "17 6 * * 1"

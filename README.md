@@ -55,22 +55,22 @@ A paper is never forced under one heading. Each one is placed by answering four 
 3. **Design choices** that attach to any family: what is stored, what the label is, how it is optimized.
 4. **Lens**: method, analysis, benchmark, trustworthiness, application or survey.
 
-The rationale is in [`docs/taxonomy.md`](docs/taxonomy.md); the decisions behind it are in
-[`DECISIONS.md`](DECISIONS.md).
+The rationale is in [`docs/taxonomy.md`](docs/taxonomy.md), and the rules for placing a paper are in
+[`docs/classification-guide.md`](docs/classification-guide.md).
 
 ## How it stays correct
 
 - **No claim without a source.** Every entry records how deeply the paper was read (metadata,
   abstract, full text) and says nothing beyond it. Abstracts are shown only from arXiv (CC0).
-- **Top venues first.** Pages are built for papers in the main track of leading venues, recent
-  preprints from established labs, and the papers the atlas's narrative rests on. Everything else
-  waits on a watchlist and is promoted automatically when a published version appears.
+- **Top venues first.** The atlas covers papers in the main track of leading venues, recent
+  preprints from established labs, and the papers its narrative rests on. Other preprints are
+  added once a peer-reviewed version appears.
 - **Numbers carry their protocol.** Soft-label and hard-label results, frozen and fine-tuned
   encoders, images-per-class and pair budgets are never put in one ranked column.
 - **Weekly update with cross-model review.** Every Friday new papers are discovered, written from
   their full text, checked mechanically (every classification is backed by a sentence found
   verbatim in the paper), reviewed by a second model, and judged before anything is published.
-  Disputed entries are held, not published. Details in [`docs/pipeline.md`](docs/pipeline.md).
+  Details in [`docs/pipeline.md`](docs/pipeline.md).
 
 ## Contribute
 

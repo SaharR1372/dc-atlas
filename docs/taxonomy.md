@@ -1,6 +1,6 @@
 # Taxonomy of dataset condensation — design rationale
 
-Status: v1.1, 2026-12-15. Supersede by editing this file and logging a DECISIONS entry.
+Status: v1.1, 2026-12-15.
 
 ## The problem with existing organizations
 

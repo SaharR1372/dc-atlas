@@ -6,7 +6,7 @@ subscriptions instead of pay-per-token API keys.
 - GPT:    `codex exec` (OpenAI Codex CLI), signed in with a ChatGPT account.
 
 Both run with no tools, in an empty temporary directory, so they can only work from the text they
-are given (D004), and with API-key variables removed from their environment, so a stray key can
+are given, and with API-key variables removed from their environment, so a stray key can
 never switch them to paid API billing. Large inputs go through stdin, never argv.
 
 `codex` is a Node script usually installed under ~/.nvm/versions/node/<v>/bin, which launchd's bare

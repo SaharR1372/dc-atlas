@@ -1,5 +1,5 @@
 # The five paradigms of dataset condensation, ordered by how tightly the learner is coupled to
-# synthesis (DECISIONS D002), plus the two non-paradigm groups. See docs/taxonomy.md.
+# synthesis, plus the two non-paradigm groups. See docs/taxonomy.md.
 - id: selection
   code: P0
   name: Selection

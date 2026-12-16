@@ -451,7 +451,7 @@ def curate_one(item: dict, ctx: dict) -> dict:
     meta["arxiv"] = item["arxiv"]
 
     if atlas.embargoed(meta["title"], ctx["embargo"]):
-        # D006: drop it without writing its title or id anywhere that is pushed.
+        # Work under review: drop it without writing its title or id anywhere that is pushed.
         store.remove_item(cid)
         ctx["state"].setdefault("dropped", []).append(item["arxiv"])
         return {"candidate": None, "outcome": "dropped", "reason": "embargo", "depth": "-"}

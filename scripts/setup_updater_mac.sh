@@ -55,7 +55,7 @@ else
   bad "run: codex login   (without it, reviews fall back to Claude Opus and say so)"
 fi
 
-echo "Embargo list (D006):"
+echo "Embargo list:"
 if [ -s "$EMBARGO_SRC" ]; then ok "found $EMBARGO_SRC"; else bad "create $EMBARGO_SRC (one title fragment per line); the job refuses to run without it"; fi
 
 echo "GitHub push access for the unattended job:"

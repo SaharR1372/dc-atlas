@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Fetch arXiv metadata (title, authors, v1 date, abstract) into data/cache/arxiv.json so every
-paper entry can be checked against its primary source (D004).
+paper entry can be checked against its primary source.
 
 Two sources, same data:
   * abs  — the arxiv.org/abs/<id> page's Highwire `citation_*` meta tags (default). One request
