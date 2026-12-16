@@ -8,6 +8,10 @@ Decide:
   value is supported by its quote, numbers carry their protocol (dataset, budget, label regime or
   backbone when stated), nothing is overstated, and none of the reviewer's issues or notes points to
   a real error.
+- Not every review issue is an error. An issue that agrees the value is right but asks for a different or
+  more explicit sentence as its quote, or that asks for wording to be more precise where the entry is not
+  wrong, does not block approval. Placement (setting, family, regime, kind), a claim the paper does not
+  support, a number without its protocol, or an overstatement does.
 - `hold` if something should be fixed before publication; say exactly what, in one or two sentences,
   in `reason`. A person or the next week's run will act on that reason.
 - `reject` if the paper is not about condensing or distilling a dataset (or analysing,

@@ -357,11 +357,11 @@ def test_retry_due_once_after_a_week():
 
 
 def test_hold_then_one_retry_with_reason_then_waits_for_curator(tree, offline, monkeypatch):
-    m = Models(monkeypatch, reviews=[REVISE])         # the reviewer never approves
+    m = Models(monkeypatch, reviews=[REVISE], judge="hold")   # reviewer never approves; judge holds after the last revision
     item = make_item()
     store.save_item(item)
     log = curate.curate_one(item, ctx_for())
-    assert log["outcome"] == "held" and "still disputed" in log["reason"]
+    assert log["outcome"] == "held" and "judge, after" in log["reason"]
     held = json.loads(store.queue_path(item["id"]).read_text())
     assert held["curation"]["retried"] is False and not held["curation"]["waiting_for_curator"]
     assert store.curatable([held], date.today()) == []                       # not this week
@@ -371,7 +371,7 @@ def test_hold_then_one_retry_with_reason_then_waits_for_curator(tree, offline, m
     m.calls.clear()
     log2 = curate.curate_one(held, ctx_for())
     first_writer_prompt = next(c[2] for c in m.calls if c[1] == config.WRITER_MODEL)
-    assert "<held_reason>" in first_writer_prompt and "still disputed" in first_writer_prompt
+    assert "<held_reason>" in first_writer_prompt and "judge, after" in first_writer_prompt
     assert log2["outcome"] == "held"
     final = json.loads(store.queue_path(item["id"]).read_text())
     assert final["curation"]["retried"] is True and final["curation"]["waiting_for_curator"] is True
@@ -514,3 +514,13 @@ def test_arxiv_rate_limit_stops_curation_and_keeps_the_queue(tree, monkeypatch):
     s = curate.run(10)
     assert s["attempted"] == 1 and "rate limit" in s["source_unavailable"]
     assert all(i["curation"] == {"status": "open"} for i in store.queue_items())
+
+
+def test_last_round_revision_goes_to_the_judge(tree, offline, monkeypatch):
+    m = Models(monkeypatch, reviews=[REVISE], judge="approve")   # reviewer still has issues; judge approves the revision
+    item = make_item()
+    store.save_item(item)
+    log = curate.curate_one(item, ctx_for())
+    steps = [r["step"] for r in log["rounds"]]
+    assert steps[-1] == "judge" and f"writer-revise-{config.REVIEW_ROUNDS}" in steps
+    assert log["outcome"] == "published"
