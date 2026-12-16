@@ -1,7 +1,7 @@
 id: s2-rl-2026
 type: paper
 title: 'S$^2$-RL: Sample-Set Dual Reinforcement Learning for Generative Semantic Segmentation Dataset Distillation'
-short: S2-RL
+short: S²-RL
 arxiv: '2610.35491'
 url: null
 date: '2026-10-26'

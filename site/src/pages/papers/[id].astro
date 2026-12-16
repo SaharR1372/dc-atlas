@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import PaperRow from "../../components/PaperRow.astro";
 import {
   papers, paper, family, setting, paradigm, paradigmColor, primaryUrl, papersCiting, label, shortName,
-  dateLabel, truncate, facetValue, KIND_LABEL, DEPTH_LABEL, VENUE_TIER_LABEL,
+  dateLabel, truncate, facetValue, KIND_LABEL, DEPTH_LABEL, VENUE_TIER_LABEL, linkIds, nameIds, mathText,
 } from "../../lib/atlas";
 
 export function getStaticPaths() {
@@ -28,13 +28,6 @@ const followUps = papersCiting(p.id);
 // Families a non-method paper (analysis, benchmark, survey, ...) is about, when recorded.
 const studied = p.kind !== "method" ? (p.studies ?? []).map((f) => family(f)).filter(Boolean) : [];
 const affiliations = [...new Set(p.affiliations ?? [])];
-// Explanations refer to other papers by atlas id (e.g. "dd-2018"): show them as named links.
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const linkIds = (s: string) =>
-  esc(s).replace(/\b([a-z0-9]+(?:-[a-z0-9]+)*-(?:19|20)\d{2}(?:-\d)?)\b/g, (m) => {
-    const q = paper(m);
-    return q ? `<a href="/papers/${q.id}" title="${esc(q.title)}">${esc(label(q))}</a>` : m;
-  });
 const prior = (p.builds_on ?? []).map((b) => paper(b)).filter(Boolean);
 // BibTeX: entry type follows the venue status; the year is the venue's year when its name has one.
 const bibYear = p.venue.name.match(/\b(?:19|20)\d{2}\b/)?.[0] ?? p.date.slice(0, 4);
@@ -44,12 +37,12 @@ const [bibType, bibField, bibWhere] =
   : p.venue.status === "journal" ? ["article", "journal", p.venue.name]
   : ["misc", "howpublished", p.arxiv ? `arXiv preprint arXiv:${p.arxiv}` : p.venue.name];
 const bibFields: [string, string][] = [
-  ["title", p.title], ["author", p.authors.join(" and ")], [bibField, bibWhere], ["year", bibYear],
+  ["title", p.title_tex ?? p.title], ["author", p.authors.join(" and ")], [bibField, bibWhere], ["year", bibYear],
 ];
 const bibPad = Math.max(...bibFields.map(([k]) => k.length));
 const bib = `@${bibType}{${bibKey},\n${bibFields.map(([k, v]) => `  ${k.padEnd(bibPad)} = {${v}}`).join(",\n")}\n}`;
 ---
-<Base title={p.short ? shortName(p) : p.title} description={truncate(p.summary, 155)}>
+<Base title={p.short ? shortName(p) : p.title} description={truncate(nameIds(p.summary), 155)}>
   <div style={`--pc:${pdc};`}>
     <p class="eyebrow">
       {KIND_LABEL[p.kind]}
@@ -81,7 +74,7 @@ const bib = `@${bibType}{${bibKey},\n${bibFields.map(([k, v]) => `  ${k.padEnd(b
 
   <section class="card p-border" style={`--pc:${pdc}; margin-bottom:2rem;`}>
     <p class="eyebrow">In one paragraph</p>
-    <p class="measure" style="margin:0; font-size:1.05rem;">{p.summary}</p>
+    <p class="measure" style="margin:0; font-size:1.05rem;" set:html={linkIds(p.summary)} />
   </section>
 
   {p.explained && (
@@ -141,7 +134,7 @@ const bib = `@${bibType}{${bibKey},\n${bibFields.map(([k, v]) => `  ${k.padEnd(b
   {p.abstract && (
     <details class="card" style="margin-bottom:2rem;" open={!p.explained}>
       <summary style="cursor:pointer; font-weight:600;">Abstract <span class="muted" style="font-weight:400; font-size:0.85rem;">(verbatim from arXiv)</span></summary>
-      <p class="measure" style="margin:0.8rem 0 0;">{p.abstract}</p>
+      <p class="measure" style="margin:0.8rem 0 0;" data-verbatim set:html={mathText(p.abstract)} />
     </details>
   )}
 

@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { papers, family, paradigmColor, label, TIER_ORDER } from "../lib/atlas";
+import { papers, family, paradigmColor, label, TIER_ORDER, linkIds } from "../lib/atlas";
 
 // Narrated papers only (landmark / core / notable); the full list lives in the explorer.
 const shown = papers().filter((p) => p.tier !== "catalogued").sort((a, b) => a.date.localeCompare(b.date));
@@ -21,7 +21,7 @@ const ERAS: Record<string, string> = {
   <h1 style="font-size:2.2rem; margin:0 0 0.6rem;">Timeline</h1>
   <p class="measure muted" style="margin:0 0 2.2rem;">
     Landmark, core and notable papers by the date they first became public. Colors mark the paradigm
-    of each paper's primary family. The <a href="/papers">explorer</a> lists every catalogued paper.
+    of each paper's primary family. The <a href="/papers">paper explorer</a> lists every paper in the atlas.
   </p>
   {years.map((y) => (
     <section id={`y${y}`} style="display:grid; grid-template-columns:5rem 1fr; gap:1.2rem; margin-bottom:2rem;">
@@ -37,7 +37,7 @@ const ERAS: Record<string, string> = {
                 <span class="muted" style="font-size:0.85rem;"> · {p.venue.name}{f && ` · ${f.name}`}</span>
                 <span class="badge" style={`margin-left:0.35rem; border-color:var(--tier-${p.tier}); color:var(--tier-${p.tier});`}>{p.tier}</span>
               </p>
-              <p style="margin:0.1rem 0 0; font-size:0.9rem;">{p.summary}</p>
+              <p style="margin:0.1rem 0 0; font-size:0.9rem;" set:html={linkIds(p.summary)} />
             </div>
           );
         })}

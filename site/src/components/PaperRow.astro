@@ -1,5 +1,5 @@
 ---
-import { type Paper, setting, family, authorsShort, primaryUrl, shortName, titleAfterShort, VENUE_TIER_LABEL } from "../lib/atlas";
+import { type Paper, setting, family, authorsShort, primaryUrl, shortName, titleAfterShort, VENUE_TIER_LABEL, linkIds } from "../lib/atlas";
 interface Props { p: Paper; showFamilies?: boolean; showSummary?: boolean }
 const { p, showFamilies = false, showSummary = true } = Astro.props;
 const url = primaryUrl(p);
@@ -27,7 +27,7 @@ const url = primaryUrl(p);
       {p.links?.code && <a href={p.links.code} style="margin-left:0.4rem; font-size:0.8rem;">code ↗</a>}
     </p>
     {showSummary && p.summary && p.summary !== "TODO" && (
-      <p style="margin:0.3rem 0 0; font-size:0.92rem;">{p.summary}</p>
+      <p style="margin:0.3rem 0 0; font-size:0.92rem;" set:html={linkIds(p.summary)} />
     )}
   </div>
 </div>

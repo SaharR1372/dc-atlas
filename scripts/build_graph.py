@@ -8,6 +8,7 @@ Does not validate — run scripts/validate.py first.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import Counter
 from datetime import date
@@ -65,6 +66,29 @@ def side_value(v, keys: tuple[str, ...], cast):
         return None
 
 
+SUP = str.maketrans("0123456789+-n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ")
+SUB = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+
+
+def plain_math(s: str | None) -> str | None:
+    """Titles like 'S$^2$-RL', 'CaO$_2$' or 'CD^2' shown with Unicode super/subscripts ('S²-RL').
+
+    A $...$ span is converted only when it is nothing but a super/subscript; any other math is left
+    for KaTeX on the page. Outside math, a bare 'x^2' becomes 'x²' and '\\%' becomes '%'."""
+    if not s:
+        return s
+    out = []
+    for i, part in enumerate(re.split(r"(\$[^$\n]+?\$)", s)):
+        if i % 2:  # a $...$ span
+            sup = re.fullmatch(r"\$\^\{?([0-9+\-n]+)\}?\$", part)
+            sub = re.fullmatch(r"\$_\{?([0-9]+)\}?\$", part)
+            out.append(sup.group(1).translate(SUP) if sup else sub.group(1).translate(SUB) if sub else part)
+        else:
+            part = re.sub(r"\^\{?([0-9]+)\}?", lambda m: m.group(1).translate(SUP), part)
+            out.append(part.replace("\\%", "%"))
+    return "".join(out)
+
+
 def main() -> int:
     papers = load_dir("papers")
     families = sorted(load_dir("families"), key=lambda f: (f.get("order", 99), f["id"]))
@@ -76,7 +100,10 @@ def main() -> int:
     # Admission rule: papers that fail it stay in data/ but get no page.
     evidence = cited_as_evidence({f["id"]: f for f in families}, {s["id"]: s for s in settings},
                                  {p["id"]: p for p in problems})
-    shown, watchlist = [], 0
+    shown = []
+    # Prose (summaries, explanations, essays) names other papers by id. Papers without a page are
+    # still named in text, so keep a display name for every id.
+    names = {p["id"]: plain_math(p.get("short") or p["title"]) for p in papers}
     for p in papers:
         ok, reason = admission(p, evidence)
         if ok:
@@ -85,8 +112,6 @@ def main() -> int:
             for k in ("notes", "admit", "admit_reason", "venue_checked_on"):
                 p.pop(k, None)
             shown.append(p)
-        else:
-            watchlist += 1
     ids = {p["id"] for p in shown}
     # Citation counts (data/citations.json, from OpenAlex) only choose which star the home-page
     # sky map names in each family; they never rank or filter content. Missing entries stay null.
@@ -95,6 +120,14 @@ def main() -> int:
     # the RSS feed prefers it over the paper's own date.
     added = read_side_file("updates.json")
     for p in shown:
+        # Display form of the title; BibTeX keeps the original LaTeX.
+        if plain_math(p["title"]) != p["title"]:
+            p["title_tex"], p["title"] = p["title"], plain_math(p["title"])
+        p["short"] = plain_math(p.get("short"))
+        for k in ("summary", "abstract"):
+            p[k] = plain_math(p.get(k))
+        if isinstance(p.get("explained"), dict):
+            p["explained"] = {k: plain_math(v) if isinstance(v, str) else v for k, v in p["explained"].items()}
         p["builds_on"] = [b for b in p.get("builds_on") or [] if b in ids]
         p["studies"] = p.get("studies") or []
         p["citations"] = side_value(cites.get(p["id"]), ("count", "citations", "cited_by_count"), int)
@@ -103,7 +136,6 @@ def main() -> int:
 
     stats = {
         "papers": len(papers),
-        "watchlist": watchlist,
         "verified": sum(1 for p in papers if p.get("status", {}).get("verified")),
         "full_text": sum(1 for p in papers if p.get("status", {}).get("depth") == "full-text"),
         "families": len(families),
@@ -121,6 +153,7 @@ def main() -> int:
         "families": families,
         "problems": problems,
         "papers": papers,
+        "names": names,
     }
     payload = json.dumps(doc, indent=1, ensure_ascii=False, default=str) + "\n"
     for out in (OUT, PUBLIC):

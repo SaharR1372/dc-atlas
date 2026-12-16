@@ -2,7 +2,7 @@
 // when the pipeline records it (data/updates.json → `added_on`, see scripts/build_graph.py), and
 // the paper's own first-public date otherwise. Built with the site, so it updates on every deploy.
 import type { APIRoute } from "astro";
-import { papers, family, shortName } from "../lib/atlas";
+import { papers, family, shortName, nameIds } from "../lib/atlas";
 
 const esc = (s: string) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -29,7 +29,7 @@ export const GET: APIRoute = ({ site }) => {
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${rfc822(when(p))}</pubDate>
 ${cats.map((c) => `      <category>${esc(c)}</category>`).join("\n")}
-      <description>${esc(plain(String(p.summary ?? "").trim()))}</description>
+      <description>${esc(plain(nameIds(String(p.summary ?? "").trim())))}</description>
     </item>`.replace(/\n\n/g, "\n");
   });
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -19,6 +19,8 @@ BEFORE = re.compile(rf"[A-Za-z.,;:]<{INLINE}[\s>]")
 AFTER = re.compile(rf"</{INLINE}>[A-Za-z]")
 # Whole elements whose contents are not prose.
 DROP = re.compile(r"<(svg|script|style|pre)\b.*?</\1\s*>", re.S | re.I)
+# Verbatim arXiv abstracts keep their authors' formatting (e.g. bold initials: <strong>D</strong>ataset).
+VERBATIM = re.compile(r"<p\b[^>]*data-verbatim[^>]*>.*?</p>", re.S | re.I)
 # Keep <code> tags (a missing space around them is still a bug) but blank what is inside.
 CODE = re.compile(r"(<code\b[^>]*>).*?(</code>)", re.S | re.I)
 # Tags themselves can contain ">" or "<" only inside quoted attributes; blank attribute values.
@@ -26,7 +28,7 @@ ATTR = re.compile(r'="[^"]*"')
 
 
 def scan(html: str) -> list[str]:
-    html = DROP.sub(" ", html)
+    html = VERBATIM.sub(" ", DROP.sub(" ", html))
     html = CODE.sub(r"\1x\2", html)
     html = ATTR.sub('=""', html)
     hits = []
