@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import PaperRow from "../components/PaperRow.astro";
 import Hero from "../components/home/Hero.astro";
 import Stats from "../components/home/Stats.astro";
-import FieldCard from "../components/home/FieldCard.astro";
+import Findings from "../components/home/Findings.astro";
 import Matrix from "../components/home/Matrix.astro";
 import ParadigmCards from "../components/home/ParadigmCards.astro";
 import StartHere from "../components/home/StartHere.astro";
@@ -17,7 +17,7 @@ const recent = papers().filter((p) => p.kind === "method").slice(0, 8);
   <Hero slot="hero" />
 
   <Stats />
-  <FieldCard />
+  <Findings />
   <Matrix />
   <ParadigmCards />
 
