@@ -30,10 +30,7 @@ facets:
   - pretrained-classifier
   scale:
   - imagenet-1k
-tier: notable
-tier_reason: Replacing repeated real-batch gradient matching with a fixed global class-center statistic is a specific
-  advance over LGM. The text shows it with higher accuracy at one augmentation and lower distillation time at matched
-  augmentation counts (Table 13).
+tier: catalogued
 links:
   code: https://github.com/einsteinxia/SFM
   project: null

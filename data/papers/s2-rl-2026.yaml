@@ -24,9 +24,7 @@ facets:
   regime: generator-fine-tuning
   prior:
   - text-to-image-diffusion
-tier: notable
-tier_reason: Adds a set-level prototype-coverage reward to sample-level diffusion RL, with cumulative ablation gains
-  (Table 4) and a win over unadapted SD3.5 best-of-N at roughly matched generative compute (Table 7b).
+tier: catalogued
 links:
   code: https://github.com/00why00/S2RL
   project: null

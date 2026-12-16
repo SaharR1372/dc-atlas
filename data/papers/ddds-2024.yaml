@@ -1,0 +1,116 @@
+id: ddds-2024
+type: paper
+title: Towards Consistent and Efficient Dataset Distillation via Diffusion-Driven Selection
+short: DDDS
+arxiv: '2412.09959'
+url: null
+date: '2024-12-13'
+venue:
+  name: ECCV 2026
+  status: conference
+authors:
+- Xinhao Zhong
+- Shuoyang Sun
+- Zhaoyang Xu
+- Xulin Gu
+- Bin Chen
+- Min Zhang
+- Yaowei Wang
+kind: method
+settings:
+- image-classification
+families:
+- coreset-selection
+facets:
+  labels: mixed
+  regime: selection
+  prior:
+  - text-to-image-diffusion
+  parameterization:
+  - pixels
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-subsets
+  - imagenet-1k
+tier: catalogued
+links:
+  code: null
+  project: null
+  pdf: https://arxiv.org/pdf/2412.09959
+status:
+  verified: true
+  verified_on: '2026-12-16'
+  source: arxiv-api
+  depth: full-text
+summary: DDDS builds a distilled image set by selecting real patches rather than generating images. A pretrained
+  Stable Diffusion model scores each patch for class relevance from the difference between its class-conditioned
+  and class-free noise predictions, and selected patches are clustered with diffusion features and ranked per class.
+  On high-resolution data patches are cropped, and at low IPC several are concatenated; on low-resolution data the
+  full images are scored and clustered without cropping. The paper reports 61.0% on ImageNet-1K at 50 IPC with ResNet-18
+  as both teacher and evaluated backbone and teacher soft labels, against 60.3% for IGD in the same table.
+abstract: Dataset distillation provides an effective approach to reduce memory and computational costs by optimizing
+  a compact dataset that achieves performance comparable to the full original. However, for large-scale datasets
+  and complex deep networks (e.g., ImageNet-1K with ResNet-101), the vast optimization space hinders distillation
+  effectiveness, limiting practical applications. Recent methods leverage pre-trained diffusion models to directly
+  generate informative images, thereby bypassing pixel-level optimization and achieving promising results. Nonetheless,
+  these approaches often suffer from distribution shifts between the pre-trained diffusion prior and target datasets,
+  as well as the need for multiple distillation steps under varying settings. To overcome these challenges, we propose
+  a novel framework that is orthogonal to existing diffusion-based distillation techniques by utilizing the diffusion
+  prior for patch selection rather than generation. Our method predicts noise from the diffusion model conditioned
+  on input images and optional text prompts (with or without label information), and computes the associated loss
+  for each image-patch pair. Based on the loss differences, we identify distinctive regions within the original
+  images. Furthermore, we apply intra-class clustering and ranking on the selected patches to enforce diversity
+  constraints. This streamlined pipeline enables a one-step distillation process. Extensive experiments demonstrate
+  that our approach consistently outperforms state-of-the-art methods across various metrics and settings.
+explained:
+  before: Diffusion-based distillation generated synthetic images, either by fine-tuning a DiT pretrained on ImageNet-1K
+    (Minimax, IGD) or by fine-tuning prototypes in the latent space of Stable Diffusion (D4M, MGD3). Decoupled methods
+    such as RDED selected and concatenated real patches using a pretrained classifier.
+  problem: Without constraints on the distribution gap between the diffusion model's pretraining data and the target
+    dataset, generated images can be class-irrelevant or noisy. Many methods also need a new distillation run for
+    each class combination or IPC setting. RDED requires a classifier trained for the specific dataset.
+  idea: Use the diffusion prior to localize where in each real image the class evidence lies, instead of generating
+    images. Keep the highest-scoring patches, then cluster and rank them to enforce diversity. The aim is to retain
+    features of the target data and to reuse the selection work across the IPC budgets and class subsets the paper
+    tests.
+  method: For each real image, the frozen SD U-Net predicts noise with the class text prompt and with a generic
+    prompt template with the class name omitted. At timesteps sampled in [0.1, 0.7], the difference between the
+    two noise maps is averaged to give a differential noise map, a class-relevance score. On high-resolution data
+    it is upsampled to image resolution, averaged over channels and pooled over a patch-sized window to score each
+    patch, and the top-scoring patch per image enters a per-class pool. DIFT features from the U-Net at timestep
+    160 are clustered with K-means into 32 clusters. Clusters are ranked by median patch score and patches within
+    a cluster by distance to the centroid, and patches from the top 10 clusters are used; if a cluster has too few
+    patches, the highest-scoring unused patches fill in. At IPC of 10 or below on high-resolution data, several
+    patches are concatenated into one image following RDED, and otherwise each patch is an image. For low-resolution
+    data, the diffusion model scores the full image without cropping, followed by clustering. No diffusion model
+    is trained or fine-tuned during dataset construction; evaluation then trains five randomly initialized student
+    networks on the distilled data, with soft labels from a pretrained teacher.
+  evidence: The main protocol uses teacher soft labels, with ResNet-18 as the backbone for high-resolution data.
+    In Table 1 (ResNet-18 teacher and student, soft labels) the paper reports 61.0% on ImageNet-1K at 50 IPC and
+    63.0% at 100 IPC, against 60.3% and 61.4% for IGD in the same table. On ImageWoof at 10 IPC it reports 44.5%,
+    against 39.8% for IGD. In Table 2 with soft labels and a ResNet-18 backbone, it reports 63.8% on CIFAR-100 at
+    50 IPC against 62.3% for D4M, 58.5% on TinyImageNet at 50 IPC against 52.7% for D4M, and 61.0% on CIFAR-10 at
+    50 IPC against 60.9% for D4M. In the ConvNet block of Table 2 (ConvNet-3 for CIFAR-10/100 and ConvNet-4 for
+    TinyImageNet, soft labels), it is above RDED on CIFAR-100 at 50 IPC (57.6% vs 57.0%) and on TinyImageNet (40.3%
+    vs 39.6% at 10 IPC, 49.2% vs 47.6% at 50 IPC), but below RDED at 10 IPC on CIFAR-100 (47.3% vs 48.1%), and below
+    TESLA, IDM and RDED on CIFAR-10 at both budgets. In the one-hot label experiment on ImageNet-1K (Table 7, backbone
+    not stated) it reports 33.2% at 50 IPC against 30.1% for RDED, while at 10 IPC it reports 10.5% against 11.4%
+    for RDED. In Table 5, with the default high-resolution setup (teacher soft labels, ResNet-18), clustering with
+    DIFT features adds 1.0 to 3.3 points over no clustering on ImageWoof and 1.4 to 2.5 points on ImageNet-1K across
+    10, 50 and 100 IPC. Using 300 randomly selected input images is reported as nearly on par with the full dataset
+    at a 4 times speedup; the text does not specify dataset, IPC or backbone for this result.
+  limitations: 'The paper concedes that running on the full dataset takes substantial time, which is why it studies
+    using fewer real images. It also notes weak teaching from ViT teachers and difficulty for ViT students at small
+    budgets. On CIFAR-10 its result depends on protocol: with ConvNet it is below TESLA, IDM and RDED, while with
+    ResNet-18 it is slightly above D4M. The paper describes its low-resolution results as competitive rather than
+    uniformly better.'
+builds_on:
+- rded-2024
+affiliations:
+- Harbin Institute of Technology
+- Peng Cheng Laboratory
+- Shanghai Jiao Tong University
+venue_checked_on: '2026-12-16'
+notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
+  (Codex CLI), approved by Claude opus.'
