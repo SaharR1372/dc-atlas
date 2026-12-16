@@ -1,0 +1,63 @@
+---
+// One chapter of the synthesis essay: plain headings, an "on this page" list, and previous / next chapters.
+import Base from "../../layouts/Base.astro";
+import { render } from "astro:content";
+import { chapters, chapterHref, readingMinutes, ESSAY, ESSAY_TITLE, type Chapter } from "../../lib/state";
+import "../../styles/state.css";
+
+export async function getStaticPaths() {
+  const chs = await chapters();
+  return chs.map((c, i) => ({ params: { chapter: c.id }, props: { c, prev: chs[i - 1], next: chs[i + 1], n: chs.length } }));
+}
+interface Props { c: Chapter; prev?: Chapter; next?: Chapter; n: number }
+const { c, prev, next, n } = Astro.props;
+const { Content, headings } = await render(c);
+const toc = headings.filter((h) => h.depth === 2);
+---
+<Base title={`${c.data.title} · ${ESSAY_TITLE}`} description={`${c.data.question} ${c.data.dek}`}>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href={ESSAY}>State of the field</a> <span aria-hidden="true">/</span> <span>Chapter {c.data.order} of {n}</span>
+  </nav>
+  <header class="essay-head chapter-head">
+    <h1 class="essay-title">{c.data.title}</h1>
+    <p class="chapter-lede">{c.data.question}</p>
+    <p class="muted chapter-time">{readingMinutes(c)} min read</p>
+  </header>
+
+  <div class:list={["chapter-layout", { "has-toc": toc.length > 1 }]}>
+    {toc.length > 1 && (
+      <aside class="chapter-toc" aria-label="On this page">
+        <p class="eyebrow">On this page</p>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </aside>
+    )}
+    <article class="prose state chapter-body">
+      <Content />
+    </article>
+  </div>
+
+  <nav class="chapter-pager" aria-label="Chapters">
+    {prev ? (
+      <a class="card pager-link" href={chapterHref(prev)}>
+        <span class="eyebrow">&larr; Previous · {prev.data.order}</span>
+        <span class="pager-title">{prev.data.title}</span>
+      </a>
+    ) : (
+      <a class="card pager-link" href={ESSAY}>
+        <span class="eyebrow">&larr; Overview</span>
+        <span class="pager-title">The short answer and five findings</span>
+      </a>
+    )}
+    {next ? (
+      <a class="card pager-link next" href={chapterHref(next)}>
+        <span class="eyebrow">Next · {next.data.order} &rarr;</span>
+        <span class="pager-title">{next.data.title}</span>
+      </a>
+    ) : (
+      <a class="card pager-link next" href={ESSAY}>
+        <span class="eyebrow">Back to the overview &rarr;</span>
+        <span class="pager-title">{ESSAY_TITLE}</span>
+      </a>
+    )}
+  </nav>
+</Base>
