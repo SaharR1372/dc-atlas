@@ -10,7 +10,7 @@ const maxCell = Math.max(1, ...cells.flat());
   <h2 class="home-h2">Setting × paradigm</h2>
   <p class="measure muted home-intro">
     Rows are the five paradigms, ordered by how tightly the learner is coupled to synthesis. Columns are settings,
-    meaning what is being condensed. Each cell counts the papers shown, and empty cells are open territory. Click a
+    meaning what is being condensed. Each cell counts the papers in the atlas, and empty cells are open territory. Click a
     cell to open those papers.
   </p>
   <div class="card table-wrap matrix-wrap">
@@ -35,7 +35,7 @@ const maxCell = Math.max(1, ...cells.flat());
                 <td class:list={["matrix-cell", { strong: a > 0.55 }]} style={`--a:${a.toFixed(2)};`}>
                   {n > 0 ? (
                     <a href={`/papers?setting=${s.id}&paradigm=${pd.id}`} class="mono">{n}</a>
-                  ) : <span class="muted" title="No papers shown: open territory">·</span>}
+                  ) : <span class="muted" title="No papers yet: open territory">·</span>}
                 </td>
               );
             })}

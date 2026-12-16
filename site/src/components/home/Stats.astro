@@ -9,8 +9,7 @@ const nParadigms = new Set(inParadigm.map((f) => f.paradigm)).size;
 const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const famSub = `${inParadigm.length} in ${NUM[nParadigms] ?? nParadigms} paradigms, ${fams.length - inParadigm.length} design choices`;
 const items: { n: number; label: string; sub: string; href?: string }[] = [
-  { n: st.papers, label: "papers shown", sub: `${st.full_text} read in full text`, href: "/papers" },
-  { n: st.watchlist ?? 0, label: "more on the watchlist", sub: "kept, not yet shown", href: "/about#admission" },
+  { n: st.papers, label: "papers", sub: `${st.full_text} read in full text`, href: "/papers" },
   { n: st.families, label: "method families", sub: famSub, href: "/families" },
   { n: st.settings, label: "settings", sub: "images to graphs to image–text", href: "/settings" },
   { n: st.problems, label: "open problems", sub: "with the evidence for each", href: "/problems" },
@@ -26,6 +25,6 @@ const items: { n: number; label: string; sub: string; href?: string }[] = [
   ))}
 </section>
 <p class="home-stats-note muted">
-  Every paper shown was checked against its primary source. Papers outside the main venues stay on a watchlist
-  until a published version appears (<a href="/about#admission">how papers are admitted</a>).
+  Every paper was checked against its primary source; papers come from the field's main venues and leading labs
+  (<a href="/about#admission">how papers are chosen</a>).
 </p>

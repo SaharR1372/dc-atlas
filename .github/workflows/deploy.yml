@@ -51,6 +51,9 @@ jobs:
       - name: Check the built pages for words glued to links
         run: python scripts/check_html_spaces.py site/dist
 
+      - name: Check the built pages for internal bookkeeping terms
+        run: python scripts/check_public_text.py site/dist
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist
