@@ -1,0 +1,64 @@
+id: dataset-distillation-from-first-2024
+type: paper
+title: 'Dataset Distillation from First Principles: Integrating Core Information Extraction and Purposeful Learning'
+arxiv: '2409.01410'
+url: null
+date: '2024-09-02'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Vyacheslav Kungurtsev
+- Yuanfang Peng
+- Jianyang Gu
+- Saeed Vahidian
+- Anthony Quinn
+- Fadwa Idlahcen
+- Yiran Chen
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Argues dataset distillation is under-specified without naming the downstream inference task, formalizes
+  DD relative to a task-specific objective, and uses the formalization to analyze existing methods' faithfulness,
+  with case studies on merging medical datasets that share only some features and on generating more physically
+  faithful boundary data for physics-informed neural networks.
+abstract: 'Dataset distillation (DD) is an increasingly important technique that focuses on constructing a synthetic
+  dataset capable of capturing the core information in training data to achieve comparable performance in models
+  trained on the latter. While DD has a wide range of applications, the theory supporting it is less well evolved.
+  New methods of DD are compared on a common set of benchmarks, rather than oriented towards any particular learning
+  task. In this work, we present a formal model of DD, arguing that a precise characterization of the underlying
+  optimization problem must specify the inference task associated with the application of interest. Without this
+  task-specific focus, the DD problem is under-specified, and the selection of a DD algorithm for a particular task
+  is merely heuristic. Our formalization reveals novel applications of DD across different modeling environments.
+  We analyze existing DD methods through this broader lens, highlighting their strengths and limitations in terms
+  of accuracy and faithfulness to optimal DD operation. Finally, we present numerical results for two case studies
+  important in contemporary settings. Firstly, we address a critical challenge in medical data analysis: merging
+  the knowledge from different datasets composed of intersecting, but not identical, sets of features, in order
+  to construct a larger dataset in what is usually a small sample setting. Secondly, we consider out-of-distribution
+  error across boundary conditions for physics-informed neural networks (PINNs), showing the potential for DD to
+  provide more physically faithful data. By establishing this general formulation of DD, we aim to establish a new
+  research paradigm by which DD can be understood and from which new DD techniques can arise.'
+awesome_sections:
+- Main / Better Understanding
+applications:
+- medical
+affiliations:
+- Czech Technical University in Prague
+- Duke University
+- Hong Kong University of Science and Technology
+- Imperial College London
+- The Ohio State University
+- Trinity College Dublin
+venue_checked_on: '2026-12-15'
+studies:
+- trajectory-matching

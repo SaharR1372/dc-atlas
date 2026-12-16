@@ -1,0 +1,50 @@
+id: multi-modal-vision-pre-2025
+type: paper
+title: Multi-modal Vision Pre-training for Medical Image Analysis
+arxiv: '2410.10604'
+url: null
+date: '2024-10-14'
+venue:
+  name: CVPR 2025
+  status: conference
+authors:
+- Shaohao Rui
+- Lingzhi Chen
+- Zhenyu Tang
+- Lilong Wang
+- Mianxin Liu
+- Shaoting Zhang
+- Xiaosong Wang
+kind: application
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: https://github.com/openmedlab/BrainMVP
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: TODO
+abstract: Self-supervised learning has greatly facilitated medical image analysis by suppressing the training
+  data requirement for real-world applications. Current paradigms predominantly rely on self-supervision
+  within uni-modal image data, thereby neglecting the inter-modal correlations essential for effective
+  learning of cross-modal image representations. This limitation is particularly significant for naturally
+  grouped multi-modal data, e.g., multi-parametric MRI scans for a patient undergoing various functional
+  imaging protocols in the same study. To bridge this gap, we conduct a novel multi-modal image pre-training
+  with three proxy tasks to facilitate the learning of cross-modality representations and correlations
+  using multi-modal brain MRI scans (over 2.4 million images in 16,022 scans of 3,755 patients), i.e.,
+  cross-modal image reconstruction, modality-aware contrastive learning, and modality template distillation.
+  To demonstrate the generalizability of our pre-trained model, we conduct extensive experiments on various
+  benchmarks with ten downstream tasks. The superior performance of our method is reported in comparison
+  to state-of-the-art pre-training methods, with Dice Score improvement of 0.28\%-14.47\% across six segmentation
+  benchmarks and a consistent accuracy boost of 0.65\%-18.07\% in four individual image classification
+  tasks.
+awesome_sections:
+- Applications / Medical
+notes: 'REJECTED: off-topic. This is a self-supervised multi-modal MRI pre-training paper; "modality
+  template distillation" is one proxy task doing knowledge distillation of a modality template, not
+  dataset condensation/distillation.'

@@ -1,0 +1,39 @@
+id: gradient-matching
+type: family
+name: Gradient matching
+paradigm: surrogate-matching
+regimes: [single-level]
+order: 5
+one_line: Make the gradients a network computes on synthetic data match the gradients it computes on real data, step by step along a training run.
+core_bet: >-
+  If every training step on the synthetic set moves the parameters the way a step on real data
+  would, training on the synthetic set follows the real-data trajectory — without unrolling it.
+formulation: '\min_{\mathcal{S}}\;\mathbb{E}_{\theta_0\sim P_{\theta_0}}\Bigl[\sum_{t=0}^{T-1}\sum_{c=1}^{C} D\bigl(\nabla_{\theta}\ell(\theta_t;\mathcal{S}_c),\;\nabla_{\theta}\ell(\theta_t;\mathcal{T}_c)\bigr)\Bigr]'
+formulation_note: D is a layer-wise distance (e.g. cosine-based); the network is updated on the synthetic set between matching steps. DSA applies the same differentiable augmentation to both batches.
+since: 2021
+status: mature
+strengths:
+  - Avoids unrolling; each update needs only one forward–backward pass on each batch.
+  - Its differentiable Siamese augmentation became part of the standard evaluation protocol.
+weaknesses:
+  - Single-step gradients are a short-horizon signal, and errors accumulate over the run.
+  - The nested loop over initializations and steps is still expensive, and results are tied to the matching architecture.
+competes_with: [trajectory-matching, distribution-matching, kernel-closed-form]
+explanation: null
+arc:
+  - paper: dc-2021
+    role: origin
+    note: >-
+      Formulates condensation as matching the gradients of network weights computed on synthetic and
+      on real data, and demonstrates the condensed sets for continual learning and architecture search.
+  - paper: dsa-2021
+    role: improvement
+    note: >-
+      Applies the same differentiable augmentation to real and synthetic batches during matching, so
+      that synthetic images stay informative under the augmentation used to train on them.
+  - paper: dcc-2022
+    role: challenge
+    note: >-
+      Proves that class-wise gradient matching can do worse than random selection when task-irrelevant
+      information dominates the data, and restores contrastive signal between classes; the fix matters
+      most for fine-grained classification.

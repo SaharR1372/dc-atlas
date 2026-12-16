@@ -1,0 +1,56 @@
+id: dcq-2026
+type: paper
+title: 'Dataset Color Quantization: A Training-Oriented Framework for Dataset-Level Compression'
+arxiv: '2602.20650'
+url: null
+date: '2026-02-24'
+venue:
+  name: ICLR 2026
+  status: conference
+authors:
+- Chenyue Yu
+- Lingao Xiao
+- Jinhong Deng
+- Ivor W. Tsang
+- Yang He
+kind: method
+settings:
+- image-classification
+families:
+- parameterization
+facets:
+  parameterization: [color-quantized]
+  scale: [mnist-cifar, tiny-imagenet, imagenet-1k]
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Reduces color-space redundancy across a dataset by enforcing consistent palettes across similar
+  images, selectively retaining semantically important colors under model-perception guidance, and preserving
+  structural detail needed for feature learning; reports improved training performance under aggressive
+  compression on CIFAR-10/100, Tiny-ImageNet and ImageNet-1K.
+abstract: Large-scale image datasets are fundamental to deep learning, but their high storage demands
+  pose challenges for deployment in resource-constrained environments. While existing approaches reduce
+  dataset size by discarding samples, they often ignore the significant redundancy within each image --
+  particularly in the color space. To address this, we propose Dataset Color Quantization (DCQ), a unified
+  framework that compresses visual datasets by reducing color-space redundancy while preserving information
+  crucial for model training. DCQ achieves this by enforcing consistent palette representations across
+  similar images, selectively retaining semantically important colors guided by model perception, and
+  maintaining structural details necessary for effective feature learning. Extensive experiments across
+  CIFAR-10, CIFAR-100, Tiny-ImageNet, and ImageNet-1K show that DCQ significantly improves training performance
+  under aggressive compression, offering a scalable and robust solution for dataset-level storage reduction.
+awesome_sections:
+- Main / Dataset Quantization
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of High Performance Computing
+- Nanyang Technological University
+- National University of Singapore
+- University of Electronic Science and Technology of China
+venue_checked_on: '2026-12-15'
+short: DCQ

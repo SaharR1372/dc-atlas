@@ -1,0 +1,64 @@
+id: a-comprehensive-study-on-2023
+type: paper
+title: 'A Comprehensive Study on Dataset Distillation: Performance, Privacy, Robustness and Fairness'
+arxiv: '2305.03355'
+url: null
+date: '2023-05-05'
+venue:
+  name: arXiv 2023
+  status: preprint
+authors:
+- Zongxiong Chen
+- Jiahui Geng
+- Derui Zhu
+- Herbert Woisetschlaeger
+- Qing Li
+- Sonja Schimmler
+- Ruben Mayer
+- Chunming Rong
+kind: evaluation-benchmark
+settings:
+- image-classification
+families: []
+applications:
+- privacy
+- robustness
+- fairness
+tier: notable
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Runs membership-inference, robustness, and per-class fairness evaluations across several dataset-distillation
+  methods and reports that distillation reduces but does not eliminate privacy leakage, can degrade adversarial
+  robustness to varying degrees, and can amplify unfairness across classes; proposes a large-scale benchmarking
+  framework covering these axes.
+abstract: The aim of dataset distillation is to encode the rich features of an original dataset into a
+  tiny dataset. It is a promising approach to accelerate neural network training and related studies.
+  Different approaches have been proposed to improve the informativeness and generalization performance
+  of distilled images. However, no work has comprehensively analyzed this technique from a security perspective
+  and there is a lack of systematic understanding of potential risks. In this work, we conduct extensive
+  experiments to evaluate current state-of-the-art dataset distillation methods. We successfully use membership
+  inference attacks to show that privacy risks still remain. Our work also demonstrates that dataset distillation
+  can cause varying degrees of impact on model robustness and amplify model unfairness across classes
+  when making predictions. This work offers a large-scale benchmarking framework for dataset distillation
+  evaluation.
+awesome_sections:
+- Main / Benchmark
+notes: ''
+affiliations:
+- Fraunhofer Institute for Open Communication Systems
+- Technical University of Munich
+- University of Stavanger
+venue_checked_on: '2026-12-15'
+studies:
+- gradient-matching
+- distribution-matching
+- trajectory-matching
+- parameterization
+tier_reason: 'A notable evaluation study: per its abstract, finds distillation reduces but does not remove membership-inference
+  leakage, can degrade robustness, and can amplify class unfairness.'

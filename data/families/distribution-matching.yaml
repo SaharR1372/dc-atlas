@@ -1,0 +1,78 @@
+id: distribution-matching
+type: family
+name: Distribution and feature matching
+paradigm: surrogate-matching
+regimes: [single-level, training-free]
+order: 7
+one_line: Make the synthetic set's feature distribution match the real data's, in the embedding spaces of many (often randomly initialized) networks — with no bi-level loop at all.
+core_bet: >-
+  A synthetic set whose features are distributed like the real data's will train a model like the
+  real data, and random networks already provide embeddings informative enough to compare the two.
+formulation: '\min_{\mathcal{S}}\;\mathbb{E}_{\theta\sim P_{\theta}}\sum_{c=1}^{C}\Bigl\|\frac{1}{|\mathcal{T}_c|}\sum_{x\in\mathcal{T}_c}\psi_{\theta}(x)-\frac{1}{|\mathcal{S}_c|}\sum_{s\in\mathcal{S}_c}\psi_{\theta}(s)\Bigr\|_2^2'
+formulation_note: >-
+  The empirical maximum mean discrepancy with a linear kernel, i.e. class-wise mean embeddings.
+  Later members change what is matched (attention maps, higher moments, style statistics, full
+  characteristic functions, Wasserstein barycenters) or which networks provide the embedding.
+since: 2021
+status: active
+branches:
+  - id: richer-statistics
+    name: Richer statistics
+    description: Matching more than the first moment — kernel MMD, higher-order moments, style statistics, characteristic functions, optimal transport.
+    papers: [m3d-2024, wmdd-2025, ncfm-2025]
+  - id: better-embeddings
+    name: Better embedding networks
+    description: Partially trained or model-pool embeddings, layer-wise and attention features, and class-aware weighting.
+    papers: [idm-2023, datadam-2023, dance-2024]
+strengths:
+  - No inner training and no expert trajectories; orders of magnitude cheaper than bi-level methods.
+  - Scales comfortably to more classes and larger budgets, and is simple to extend to new modalities.
+weaknesses:
+  - At very small budgets, plain mean matching trails trajectory matching on standard benchmarks.
+  - Matching a class mean constrains one vector per class and leaves diversity, style and within-class structure free, which later members add back explicitly.
+competes_with: [gradient-matching, trajectory-matching, decoupled-synthesis]
+explanation: null
+arc:
+  - paper: cafe-2022
+    role: precursor
+    note: >-
+      Argues that gradient matching overfits to samples with dominant gradients and lacks global
+      supervision of the data distribution, and aligns multi-scale features instead, still inside a
+      bi-level scheme.
+  - paper: dm-2023
+    role: origin
+    note: >-
+      Removes bi-level optimization. Synthetic images match the feature distributions of real images in
+      many sampled embedding spaces, which cuts synthesis cost enough to use larger datasets and
+      architectures.
+  - paper: idm-2023
+    role: improvement
+    note: >-
+      Identifies imbalanced feature numbers and unvalidated embeddings as weaknesses of naive
+      distribution matching, and adds partition-and-expand augmentation, richer model sampling and
+      class-aware regularization.
+  - paper: datadam-2023
+    role: improvement
+    note: >-
+      Matches spatial attention maps from several layers of randomly initialized networks rather than
+      pooled features only.
+  - paper: m3d-2024
+    role: improvement
+    note: >-
+      Argues that mean matching ignores higher-order alignment, and minimizes maximum mean discrepancy in
+      a reproducing kernel Hilbert space so that all moments are aligned.
+  - paper: dance-2024
+    role: improvement
+    note: >-
+      Uses a few pretrained models to address distribution matching's limits within classes (a proxy
+      for long-term training) and between classes (distribution shift out of the class region).
+  - paper: wmdd-2025
+    role: improvement
+    note: >-
+      Matches the Wasserstein barycenter of features from a pretrained classifier and keeps per-class
+      BatchNorm statistics to preserve intra-class variation.
+  - paper: ncfm-2025
+    role: improvement
+    note: >-
+      Recasts matching as a min-max problem over a neural characteristic-function discrepancy that
+      captures the full distribution, and reports large memory and speed savings.

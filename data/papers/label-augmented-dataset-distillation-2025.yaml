@@ -1,0 +1,47 @@
+id: label-augmented-dataset-distillation-2025
+type: paper
+title: Label-Augmented Dataset Distillation
+arxiv: '2409.16239'
+url: null
+date: '2024-09-24'
+venue:
+  name: WACV 2025
+  status: conference
+authors:
+- Seoungyoon Kang
+- Youngsun Lim
+- Hyunjung Shim
+kind: method
+settings:
+- image-classification
+families:
+- label-distillation
+facets:
+  labels: soft-relabel
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Sub-samples each synthetic image to generate additional dense labels that capture richer semantics
+  than one label per image, at only about 2.5% extra storage on ImageNet subsets; the label-generation
+  strategy is complementary to existing distillation methods, improving three high-performance algorithms
+  by an average of 14.9% accuracy and improving cross-architecture robustness.
+abstract: Traditional dataset distillation primarily focuses on image representation while often overlooking
+  the important role of labels. In this study, we introduce Label-Augmented Dataset Distillation (LADD),
+  a new dataset distillation framework enhancing dataset distillation with label augmentations. LADD sub-samples
+  each synthetic image, generating additional dense labels to capture rich semantics. These dense labels
+  require only a 2.5% increase in storage (ImageNet subsets) with significant performance benefits, providing
+  strong learning signals. Our label generation strategy can complement existing dataset distillation
+  methods for significantly enhancing their training efficiency and performance. Experimental results
+  demonstrate that LADD outperforms existing methods in terms of computational overhead and accuracy.
+  With three high-performance dataset distillation algorithms, LADD achieves remarkable gains by an average
+  of 14.9% in accuracy. Furthermore, the effectiveness of our method is proven across various datasets,
+  distillation hyperparameters, and algorithms. Finally, our method improves the cross-architecture robustness
+  of the distilled dataset, which is important in the application scenario.
+awesome_sections:
+- Main / Label Distillation

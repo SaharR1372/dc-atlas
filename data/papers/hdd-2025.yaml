@@ -1,0 +1,57 @@
+id: hdd-2025
+type: paper
+title: Hyperbolic Dataset Distillation
+short: HDD
+arxiv: '2505.24623'
+url: null
+date: '2025-05-30'
+venue:
+  name: NeurIPS 2025
+  status: conference
+authors:
+- Wenyuan Li
+- Guang Li
+- Keisuke Maeda
+- Takahiro Ogawa
+- Miki Haseyama
+kind: method
+settings:
+- image-classification
+families:
+- distribution-matching
+tier: catalogued
+links:
+  code: https://github.com/Guang000/HDD
+  project: https://guang000.github.io/HDD-Webpage/
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Embeds pretrained-network features into Lorentz hyperbolic space and matches the hyperbolic (geodesic)
+  distance between synthetic and real class centroids instead of Euclidean distribution matching, explicitly encoding
+  the data's hierarchical structure into the distilled set; pruning in hyperbolic space is shown to retain model
+  performance with only 20% of the distilled set.
+abstract: To address the computational and storage challenges posed by large-scale datasets in deep learning, dataset
+  distillation has been proposed to synthesize a compact dataset that replaces the original while maintaining comparable
+  model performance. Unlike optimization-based approaches that require costly bi-level optimization, distribution
+  matching (DM) methods improve efficiency by aligning the distributions of synthetic and original data, thereby
+  eliminating nested optimization. DM achieves high computational efficiency and has emerged as a promising solution.
+  However, existing DM methods, constrained to Euclidean space, treat data as independent and identically distributed
+  points, overlooking complex geometric and hierarchical relationships. To overcome this limitation, we propose
+  a novel hyperbolic dataset distillation method, termed HDD. Hyperbolic space, characterized by negative curvature
+  and exponential volume growth with distance, naturally models hierarchical and tree-like structures. HDD embeds
+  features extracted by a shallow network into the Lorentz hyperbolic space, where the discrepancy between synthetic
+  and original data is measured by the hyperbolic (geodesic) distance between their centroids. By optimizing this
+  distance, the hierarchical structure is explicitly integrated into the distillation process, guiding synthetic
+  samples to gravitate towards the root-centric regions of the original data distribution while preserving their
+  underlying geometric characteristics. Furthermore, we find that pruning in hyperbolic space requires only 20%
+  of the distilled core set to retain model performance, while significantly improving training stability. To the
+  best of our knowledge, this is the first work to incorporate the hyperbolic space into the dataset distillation
+  process. The code is available at https://github.com/Guang000/HDD.
+awesome_sections:
+- Main / Distribution/Feature Matching Surrogate Objective
+builds_on:
+- dm-2023
+facets:
+  regime: single-level

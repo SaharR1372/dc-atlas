@@ -1,0 +1,55 @@
+id: gcsr-2024
+type: paper
+title: Graph Data Condensation via Self-expressive Graph Structure Reconstruction
+arxiv: '2403.07294'
+url: null
+date: '2024-03-12'
+venue:
+  name: KDD 2024
+  status: conference
+authors:
+- Zhanyu Liu
+- Chaolv Zeng
+- Guanjie Zheng
+kind: method
+settings:
+- graph
+families:
+- trajectory-matching
+facets:
+  parameterization: [graph-structure]
+  regime: single-level
+  prior: [trained-experts]
+tier: catalogued
+links:
+  code: https://github.com/zclzcl0223/GCSR
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: GCSR (GCSR) condenses a graph by reconstructing an interpretable, closed-form self-expressive
+  adjacency for the condensed nodes (each node reconstructed from a sparse combination of the others
+  in its feature subspace) instead of learning a structure generator or dropping structure entirely,
+  while node features are refined by multi-step gradient matching against the full graph's training
+  trajectories. The paper reports the best average cross-architecture GNN accuracy among graph
+  condensation baselines, attributing the gain to keeping explicit structural information.
+abstract: With the increasing demands of training graph neural networks (GNNs) on large-scale graphs,
+  graph data condensation has emerged as a critical technique to relieve the storage and time costs during
+  the training phase. It aims to condense the original large-scale graph to a much smaller synthetic graph
+  while preserving the essential information necessary for efficiently training a downstream GNN. However,
+  existing methods concentrate either on optimizing node features exclusively or endeavor to independently
+  learn node features and the graph structure generator. They could not explicitly leverage the information
+  of the original graph structure and failed to construct an interpretable graph structure for the synthetic
+  dataset. To address these issues, we introduce a novel framework named \textbf{G}raph Data \textbf{C}ondensation
+  via \textbf{S}elf-expressive Graph Structure \textbf{R}econstruction (\textbf{GCSR}). Our method stands
+  out by (1) explicitly incorporating the original graph structure into the condensing process and (2)
+  capturing the nuanced interdependencies between the condensed nodes by reconstructing an interpretable
+  self-expressive graph structure. Extensive experiments and comprehensive analysis validate the efficacy
+  of the proposed method across diverse GNN models and datasets. Our code is available at \url{https://github.com/zclzcl0223/GCSR}.
+builds_on:
+- gcond-2022
+notes: Family assigned from secondary sources (paper text/GitHub description via search), since the
+  abstract alone does not name the matching mechanism.
+short: GCSR

@@ -1,0 +1,65 @@
+id: dark-distillation-backdooring-distilled-2026
+type: paper
+title: 'Dark Distillation: Backdooring Distilled Datasets without Accessing Raw Data'
+arxiv: '2502.04229'
+url: null
+date: '2025-02-06'
+venue:
+  name: AAAI 2026
+  status: conference
+authors:
+- Ziyuan Yang
+- Ming Yan
+- Yi Zhang
+- Joey Tianyi Zhou
+kind: trustworthy
+settings:
+- image-classification
+families: []
+applications:
+- backdoor
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Shows that an attacker who intercepts an already-distilled dataset in transit, with no access
+  to the raw data it came from, can still inject a working backdoor by reconstructing per-class conceptual
+  archetypes from a model trained on the distilled set and updating those archetypes with a hybrid loss
+  that adds backdoor information while preserving the original optimization trajectory. Reports that distilled
+  datasets remain highly vulnerable to this raw-data-free attack across multiple raw datasets and distillation
+  methods.
+abstract: >-
+  Dataset distillation (DD) enhances training efficiency and reduces bandwidth by condensing large
+  datasets into smaller synthetic ones. It enables models to achieve performance comparable to those trained
+  on the raw full dataset and has become a widely adopted method for data sharing. However, security concerns
+  in DD remain underexplored. Existing studies typically assume that malicious behavior originates from
+  dataset owners during the initial distillation process, where backdoors are injected into raw datasets.
+  In contrast, this work is the first to address a more realistic and concerning threat: attackers may
+  intercept the dataset distribution process, inject backdoors into the distilled datasets, and redistribute
+  them to users. While distilled datasets were previously considered resistant to backdoor attacks, we
+  demonstrate that they remain vulnerable to such attacks. Furthermore, we show that attackers do not
+  even require access to any raw data to inject the backdoors successfully. Specifically, our approach
+  reconstructs conceptual archetypes for each class from the model trained on the distilled dataset. Backdoors
+  are then injected into these archetypes to update the distilled dataset. Moreover, we ensure the updated
+  dataset not only retains the backdoor but also preserves the original optimization trajectory, thus
+  maintaining the knowledge of the raw dataset. To achieve this, a hybrid loss is designed to integrate
+  backdoor information along the benign optimization trajectory, ensuring that previously learned information
+  is not forgotten. Extensive experiments demonstrate that distilled datasets are highly vulnerable to
+  backdoor attacks, with risks pervasive across various raw datasets, distillation methods, and downstream
+  training strategies. Moreover, our attack method is efficient, capable of synthesizing a malicious distilled
+  dataset in under one minute in certain cases.
+awesome_sections:
+- Applications / Privacy
+notes: 'families left empty: the attack targets an already-distilled dataset regardless of which mechanism
+  family produced it.'
+affiliations:
+- Agency for Science, Technology and Research
+- Sichuan University
+venue_checked_on: '2026-12-15'
+studies:
+- gradient-matching

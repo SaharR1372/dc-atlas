@@ -1,0 +1,51 @@
+id: offline-behavior-distillation-2024
+type: paper
+title: Offline Behavior Distillation
+arxiv: '2410.22728'
+url: null
+date: '2024-10-30'
+venue:
+  name: NeurIPS 2024
+  status: conference
+authors:
+- Shiye Lei
+- Sen Zhang
+- Dacheng Tao
+kind: application
+settings:
+- other-data
+families:
+- meta-learning-bptt
+applications:
+- rl
+tier: catalogued
+links:
+  code: https://github.com/LeavesLei/OBD
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: This paper formulates offline behavior distillation (OBD), synthesizing a small set of expert-like
+  behavioral data from suboptimal offline RL data so that a policy can be learned quickly, and shows that
+  naive decision-difference objectives are hard to optimize through the intractable bi-level problem and
+  give only quadratic-discount-complexity guarantees. It introduces action-value weighted PBC (Av-PBC),
+  proving an equivalence between policy performance and the action-value weighted decision difference,
+  and reports faster convergence, better distillation performance and robust cross-architecture/optimizer
+  generalization than the naive objectives on multiple D4RL datasets.
+abstract: Massive reinforcement learning (RL) data are typically collected to train policies offline without
+  the need for interactions, but the large data volume can cause training inefficiencies. To tackle this
+  issue, we formulate offline behavior distillation (OBD), which synthesizes limited expert behavioral
+  data from sub-optimal RL data, enabling rapid policy learning. We propose two naive OBD objectives,
+  DBC and PBC, which measure distillation performance via the decision difference between policies trained
+  on distilled data and either offline data or a near-expert policy. Due to intractable bi-level optimization,
+  the OBD objective is difficult to minimize to small values, which deteriorates PBC by its distillation
+  performance guarantee with quadratic discount complexity $\mathcal{O}(1/(1-\gamma)^2)$. We theoretically
+  establish the equivalence between the policy performance and action-value weighted decision difference,
+  and introduce action-value weighted PBC (Av-PBC) as a more effective OBD objective. By optimizing the
+  weighted decision difference, Av-PBC achieves a superior distillation guarantee with linear discount
+  complexity $\mathcal{O}(1/(1-\gamma))$. Extensive experiments on multiple D4RL datasets reveal that
+  Av-PBC offers significant improvements in OBD performance, fast distillation convergence speed, and
+  robust cross-architecture/optimizer generalization.
+notes: ''

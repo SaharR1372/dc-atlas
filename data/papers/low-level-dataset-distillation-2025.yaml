@@ -1,0 +1,67 @@
+id: low-level-dataset-distillation-2025
+type: paper
+title: Low-Level Dataset Distillation for Medical Image Enhancement
+arxiv: '2511.13106'
+url: null
+date: '2025-11-17'
+venue:
+  name: ECCV 2026
+  status: conference
+authors:
+- Fengzhi Xu
+- Ziyuan Yang
+- Mengyu Sun
+- Joey Tianyi Zhou
+- Yi Zhang
+kind: method
+settings:
+- dense-prediction
+families:
+- gradient-matching
+applications:
+- medical
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Argues that low-level tasks (denoising, enhancement) make dataset distillation underdetermined
+  because the many-to-many pixel-level mapping cannot be constrained by a small distilled set the way
+  many-to-one classification labels can; proposes the first low-level DD method, which builds a shared
+  anatomical prior from one representative patient, personalizes it per patient with a Structure-Preserving
+  Personalized Generation module, and injects patient-specific knowledge by matching gradients between
+  networks trained on distilled pairs and on the patient's raw data. Downstream users only receive the
+  abstracted distilled pairs, not raw patient data.
+abstract: Medical image enhancement is clinically valuable, but existing methods require large-scale datasets
+  to learn complex pixel-level mappings. However, the substantial training and storage costs associated
+  with these datasets hinder their practical deployment. While dataset distillation (DD) can alleviate
+  these burdens, existing methods mainly target high-level tasks, where multiple samples share the same
+  label. This many-to-one mapping allows distilled data to capture shared semantics and achieve information
+  compression. In contrast, low-level tasks involve a many-to-many mapping that requires pixel-level fidelity,
+  making low-level DD an underdetermined problem, as a small distilled dataset cannot fully constrain
+  the dense pixel-level mappings. To address this, we propose the first low-level DD method for medical
+  image enhancement. We first leverage anatomical similarities across patients to construct the shared
+  anatomical prior based on a representative patient, which serves as the initialization for the distilled
+  data of different patients. This prior is then personalized for each patient using a Structure-Preserving
+  Personalized Generation (SPG) module, which integrates patient-specific anatomical information into
+  the distilled dataset while preserving pixel-level fidelity. For different low-level tasks, the distilled
+  data is used to construct task-specific high- and low-quality training pairs. Patient-specific knowledge
+  is injected into the distilled data by aligning the gradients computed from networks trained on the
+  distilled pairs with those from the corresponding patient's raw data. Notably, downstream users cannot
+  access raw patient data. Instead, only a distilled dataset containing abstract training information
+  is shared, which excludes patient-specific details and thus preserves privacy.
+awesome_sections:
+- Applications / Medical
+notes: 'Venue updated 2026-12-15 from ''arXiv 2025'': OpenAlex source ''Computer Vision – ECCV 2026'' (2026).'
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of Advanced Intelligence and Computing
+- Sichuan University
+- Singapore Management University
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level

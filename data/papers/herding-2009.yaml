@@ -1,0 +1,36 @@
+id: herding-2009
+type: paper
+title: Herding Dynamical Weights to Learn
+short: Herding
+arxiv: null
+url: https://icml.cc/Conferences/2009/papers/447.pdf
+date: 2009-01
+venue:
+  name: ICML 2009
+  status: conference
+authors:
+- Max Welling
+kind: baseline
+settings:
+- image-classification
+families:
+- coreset-selection
+tier: notable
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: metadata
+summary: 'Defines herding, a deterministic weakly-chaotic dynamical system that converts a set of observed moments
+  directly into a sequence of pseudo-samples respecting those moments, without first fitting a joint probability
+  model over the data. Used in the coreset-selection literature as the mean-matching baseline: samples are added
+  greedily to minimize the distance between the running average of selected samples'' features and the true class-mean
+  feature.'
+abstract: null
+notes: No arXiv version; verified against the ICML 2009 proceedings PDF (title, sole author). Abstract not reproduced
+  (non-arXiv source).
+tier_reason: A standard selection baseline in condensation papers, listed as an origin of coreset selection in the
+  atlas arc (metadata depth only).

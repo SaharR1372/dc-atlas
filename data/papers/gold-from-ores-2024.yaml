@@ -1,0 +1,51 @@
+id: gold-from-ores-2024
+type: paper
+title: 'Distill Gold from Massive Ores: Bi-level Data Pruning towards Efficient Dataset Distillation'
+short: Gold from Ores
+arxiv: '2305.18381'
+url: null
+date: '2023-05-28'
+venue:
+  name: ECCV 2024
+  status: conference
+authors:
+- Yue Xu
+- Yong-Lu Li
+- Kaitong Cui
+- Ziyu Wang
+- Cewu Lu
+- Yu-Wing Tai
+- Chi-Keung Tang
+kind: method
+settings:
+- image-classification
+families:
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/silicx/GoldFromOres
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Studies which real training samples are essential to the distillation process itself, proposing a data-pruning
+  criterion based on empirical loss value refined by each sample's causal effect on the distillation outcome, which
+  improves several distillation algorithms' results, including on full ImageNet-1K and Kinetics-400.
+abstract: Data-efficient learning has garnered significant attention, especially given the current trend of large
+  multi-modal models. Recently, dataset distillation has become an effective approach by synthesizing data samples
+  that are essential for network training. However, it remains to be explored which samples are essential for the
+  dataset distillation process itself. In this work, we study the data efficiency and selection for the dataset
+  distillation task. By re-formulating the dynamics of distillation, we provide insight into the inherent redundancy
+  in the real dataset, both theoretically and empirically. We propose to use the empirical loss value as a static
+  data pruning criterion. To further compensate for the variation of the data value in training, we find the most
+  contributing samples based on their causal effects on the distillation. The proposed selection strategy can efficiently
+  exploit the training dataset, outperform the previous SOTA distillation algorithms, and consistently enhance the
+  distillation algorithms, even on much larger-scale and more heterogeneous datasets, e.g., full ImageNet-1K and
+  Kinetics-400. We believe this paradigm will open up new avenues in the dynamics of distillation and pave the way
+  for efficient dataset distillation. Our code is available on https://github.com/silicx/GoldFromOres-BiLP.
+awesome_sections:
+- Main / Better Optimization
+facets:
+  scale: [mnist-cifar, imagenet-1k, large-scale-other]

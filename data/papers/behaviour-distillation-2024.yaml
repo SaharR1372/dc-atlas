@@ -1,0 +1,64 @@
+id: behaviour-distillation-2024
+type: paper
+title: Behaviour Distillation
+arxiv: '2406.15042'
+url: null
+date: '2024-06-21'
+venue:
+  name: ICLR 2024
+  status: conference
+authors:
+- Andrei Lupu
+- Chris Lu
+- Jarek Liesen
+- Robert Tjarko Lange
+- Jakob Foerster
+kind: application
+settings:
+- other-data
+families:
+- meta-learning-bptt
+applications:
+- rl
+tier: catalogued
+links:
+  code: https://github.com/flairox/behaviour-distillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: 'Formalizes behaviour distillation: discovering and condensing the information needed to train
+  an expert policy into a synthetic set of state-action pairs without access to expert data. Introduces
+  HaDES, which searches such datasets with evolution strategies rather than backpropagation, and reports
+  that as few as four state-action pairs can train continuous-control agents to competitive performance,
+  generalizing out of distribution to other architectures and hyperparameters, and to zero-shot multi-task
+  training.'
+abstract: Dataset distillation aims to condense large datasets into a small number of synthetic examples
+  that can be used as drop-in replacements when training new models. It has applications to interpretability,
+  neural architecture search, privacy, and continual learning. Despite strong successes in supervised
+  domains, such methods have not yet been extended to reinforcement learning, where the lack of a fixed
+  dataset renders most distillation methods unusable. Filling the gap, we formalize behaviour distillation,
+  a setting that aims to discover and then condense the information required for training an expert policy
+  into a synthetic dataset of state-action pairs, without access to expert data. We then introduce Hallucinating
+  Datasets with Evolution Strategies (HaDES), a method for behaviour distillation that can discover datasets
+  of just four state-action pairs which, under supervised learning, train agents to competitive performance
+  levels in continuous control tasks. We show that these datasets generalize out of distribution to training
+  policies with a wide range of architectures and hyperparameters. We also demonstrate application to
+  a downstream task, namely training multi-task agents in a zero-shot fashion. Beyond behaviour distillation,
+  HaDES provides significant improvements in neuroevolution for RL over previous approaches and achieves
+  SoTA results on one standard supervised dataset distillation task. Finally, we show that visualizing
+  the synthetic datasets can provide human-interpretable task insights.
+awesome_sections:
+- Applications / Reinforcement Learning
+notes: Family tagged as meta-learning-bptt for the bi-level performance-matching objective, though HaDES
+  optimizes it with evolution strategies rather than backpropagation through time; flagged as a classification
+  doubt.
+affiliations:
+- Meta (United States)
+- Technische Universität Berlin
+- University of Oxford
+venue_checked_on: '2026-12-15'
+facets:
+  regime: bilevel

@@ -1,0 +1,51 @@
+id: survey-lei-2023
+type: paper
+title: A Comprehensive Survey of Dataset Distillation
+short: Lei & Tao survey
+arxiv: '2301.05603'
+url: null
+date: '2023-01-13'
+venue:
+  name: TPAMI 2023
+  status: journal
+authors:
+- Shiye Lei
+- Dacheng Tao
+kind: survey
+settings:
+- image-classification
+families: []
+tier: core
+links:
+  code: https://github.com/Guang000/Awesome-Dataset-Distillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  This survey taxonomizes dataset distillation methods into meta-learning and data-matching frameworks
+  based on whether they explicitly mimic target-data performance, covers distillation algorithms,
+  factorized dataset distillation, performance comparisons and applications, and identifies limitations
+  around high-resolution data and complex label spaces as open challenges.
+abstract: >-
+  Deep learning technology has developed unprecedentedly in the last decade and has become the primary
+  choice in many application domains. This progress is mainly attributed to a systematic collaboration
+  in which rapidly growing computing resources encourage advanced algorithms to deal with massive data.
+  However, it has gradually become challenging to handle the unlimited growth of data with limited computing
+  power. To this end, diverse approaches are proposed to improve data processing efficiency. Dataset
+  distillation, a dataset reduction method, addresses this problem by synthesizing a small typical dataset
+  from substantial data and has attracted much attention from the deep learning community. Existing dataset
+  distillation methods can be taxonomized into meta-learning and data matching frameworks according to
+  whether they explicitly mimic the performance of target data. Although dataset distillation has shown
+  surprising performance in compressing datasets, there are still several limitations such as distilling
+  high-resolution data or data with complex label spaces. This paper provides a holistic understanding
+  of dataset distillation from multiple aspects, including distillation frameworks and algorithms, factorized
+  dataset distillation, performance comparison, and applications. Finally, we discuss challenges and
+  promising directions to further promote future studies on dataset distillation.
+notes: >-
+  The "TITLE MISMATCH" flag on the draft is resolved: the cached arXiv metadata (data/cache/arxiv.json)
+  title matches the draft title exactly, so this is simply a verification, not a rename.
+tier_reason: 'Core as one of the main field surveys: taxonomizes methods into meta-learning and data-matching frameworks
+  and covers factorized distillation and applications.'

@@ -1,0 +1,40 @@
+id: towards-data-quality-aware-2026
+type: paper
+title: Towards Data Quality-Aware Dataset Distillation in Bioimaging
+arxiv: null
+url: https://www.scitepress.org/publishedPapers/2026/143417
+date: '2026-01-01'
+venue:
+  name: BIOIMAGING 2026
+  status: conference
+authors:
+- Bárbara Capelo
+- Maria Russo
+- André Carreiro
+- Hugo Gamboa
+- Duarte Folgado
+kind: evaluation-benchmark
+settings:
+- image-classification
+families: []
+applications:
+- medical
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: abstract
+summary: >-
+  A preliminary study of quality-aware dataset distillation for blood cell microscopy images, arguing
+  that fidelity and diversity metrics should be assessed alongside standard downstream performance measures,
+  and examining how different initialization strategies affect the fidelity and diversity of the resulting
+  distilled data.
+abstract: null
+awesome_sections:
+- Applications / Medical
+notes: 'kind: evaluation-benchmark — the paper is a preliminary quality-assessment study rather than
+  a new method; families left empty since no mechanism is central to its contribution.'

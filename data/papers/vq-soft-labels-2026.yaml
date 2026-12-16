@@ -1,0 +1,55 @@
+id: vq-soft-labels-2026
+type: paper
+title: Vector-Quantized Soft Label Compression for Dataset Distillation
+short: VQAE
+arxiv: '2603.03808'
+url: null
+date: '2026-03-04'
+venue:
+  name: arXiv 2026
+  status: preprint
+authors:
+- Ali Abbasi
+- Ashkan Shahbazi
+- Hamed Pirsiavash
+- Soheil Kolouri
+kind: method
+settings:
+- image-classification
+families:
+- label-distillation
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Quantifies the bit cost of soft teacher labels across augmentations in dataset distillation, showing they
+  dominate total storage in large-class settings such as ImageNet-1K, and introduces a vector-quantized autoencoder
+  (VQAE) to compress them. Reports 30-40x additional compression over RDED, LPLD, SRe2L and CDA on ImageNet-1K while
+  retaining over 90% of their original accuracy, and validates the approach on both vision and language distillation
+  benchmarks.
+abstract: Dataset distillation is an emerging technique for reducing the computational and storage costs of training
+  machine learning models by synthesizing a small, informative subset of data that captures the essential characteristics
+  of a much larger dataset. Recent methods pair synthetic samples and their augmentations with soft labels from
+  a teacher model, enabling student models to generalize effectively despite the small size of the distilled dataset.
+  While soft labels are critical for effective distillation, the storage and communication overhead they incur,
+  especially when accounting for augmentations, is often overlooked. In practice, each distilled sample is associated
+  with multiple soft labels, making them the dominant contributor to storage costs, particularly in large-class
+  settings such as ImageNet-1K. In this paper, we present a rigorous analysis of bit requirements across dataset
+  distillation frameworks, quantifying the storage demands of both distilled samples and their soft labels. To address
+  the overhead, we introduce a vector-quantized autoencoder (VQAE) for compressing soft labels, achieving substantial
+  compression while preserving the effectiveness of the distilled data. We validate our method on both vision and
+  language distillation benchmarks. On ImageNet-1K, our proposed VQAE achieves 30--40x additional compression over
+  RDED, LPLD, SRE2L, and CDA baselines while retaining over $90\%$ of their original performance.
+notes: ''
+affiliations:
+- University of California, Davis
+- Vanderbilt University
+venue_checked_on: '2026-12-15'
+facets:
+  labels: soft-relabel
+  scale: [imagenet-1k]

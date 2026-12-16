@@ -1,0 +1,13 @@
+id: distilled-data-outside-the-protocol
+type: problem
+statement: Distilled data works inside the standard evaluation protocol, but does not substitute for real data outside it.
+why: >-
+  If a distilled set mainly encodes early training dynamics of one training recipe, it will not serve
+  the uses condensation is promoted for (continual learning, architecture search, pre-training)
+  whenever those change the recipe.
+status: open
+settings: [image-classification]
+evidence:
+  - paper: what-is-dd-learning-2024
+    note: Distilled data cannot substitute for real data outside the standard evaluation setting, and it retains performance by compressing information about early training dynamics.
+attacked_by: []

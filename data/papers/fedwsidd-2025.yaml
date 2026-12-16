@@ -1,0 +1,60 @@
+id: fedwsidd-2025
+type: paper
+title: 'FedWSIDD: Federated Whole Slide Image Classification via Dataset Distillation'
+short: FedWSIDD
+arxiv: '2506.15365'
+url: null
+date: '2025-06-18'
+venue:
+  name: MICCAI 2025
+  status: conference
+authors:
+- Haolong Jin
+- Shenglin Liu
+- Cong Cong
+- Qingmin Feng
+- Yongzhi Liu
+- Lina Huang
+- Yingzi Hu
+kind: application
+settings:
+- image-classification
+families:
+- distribution-matching
+applications:
+- federated-learning
+- medical
+tier: catalogued
+links:
+  code: https://github.com/f1oNae/FedWSIDD
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Each client distills its whole-slide images into a compact set of synthetic slides, using a distillation
+  algorithm that adds stain normalization for histopathology, and transmits the synthetic slides (not
+  model parameters) to a server that aggregates and redistributes them; clients then train locally on
+  synthetic plus real slides. Reports improved local WSI classification, tolerance of heterogeneous local
+  models, and preserved patient privacy on CAMELYON16/17.
+abstract: Federated learning (FL) has emerged as a promising approach for collaborative medical image
+  analysis, enabling multiple institutions to build robust predictive models while preserving sensitive
+  patient data. In the context of Whole Slide Image (WSI) classification, FL faces significant challenges,
+  including heterogeneous computational resources across participating medical institutes and privacy
+  concerns. To address these challenges, we propose FedWSIDD, a novel FL paradigm that leverages dataset
+  distillation (DD) to learn and transmit synthetic slides. On the server side, FedWSIDD aggregates synthetic
+  slides from participating centres and distributes them across all centres. On the client side, we introduce
+  a novel DD algorithm tailored to histopathology datasets which incorporates stain normalisation into
+  the distillation process to generate a compact set of highly informative synthetic slides. These synthetic
+  slides, rather than model parameters, are transmitted to the server. After communication, the received
+  synthetic slides are combined with original slides for local tasks. Extensive experiments on multiple
+  WSI classification tasks, including CAMELYON16 and CAMELYON17, demonstrate that FedWSIDD offers flexibility
+  for heterogeneous local models, enhances local WSI classification performance, and preserves patient
+  privacy. This makes it a highly effective solution for complex WSI classification tasks. The code is
+  available at FedWSIDD.
+awesome_sections:
+- Applications / Medical
+notes: ''
+facets:
+  regime: single-level

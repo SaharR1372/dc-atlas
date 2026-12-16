@@ -1,0 +1,19 @@
+id: condensation-amplifies-unfairness
+type: problem
+statement: Condensation tends to preserve the majority and amplify unfairness toward minority groups.
+why: >-
+  Matching objectives align the synthetic set with the whole distribution, which the majority dominates.
+  With only a handful of samples per class, minority subgroups can disappear from the distilled data, and
+  models trained on it inherit the gap, for images and graphs alike.
+status: partially-addressed
+settings: [image-classification, graph]
+evidence:
+  - paper: fairdd-2025
+    note: Distillation does not fix and typically worsens unfairness toward protected-attribute minority groups, because matching aligns to majority-dominated distributions.
+  - paper: fair-graph-distillation-2023
+    note: GNNs trained on condensed graphs can show more severe group-fairness problems than GNNs trained on the original graph.
+  - paper: fair-dataset-distillation-via-2026
+    note: Fairness gaps come from mismatched predictive patterns between subgroups, not only group-size imbalance, and persist after correcting for imbalance.
+  - paper: a-comprehensive-study-on-2023
+    note: Reports that distillation can amplify unfairness across classes.
+attacked_by: [fairdd-2025, fair-graph-distillation-2023, fair-dataset-distillation-via-2026]

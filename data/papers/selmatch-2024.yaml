@@ -1,0 +1,51 @@
+id: selmatch-2024
+type: paper
+title: 'SelMatch: Effectively Scaling Up Dataset Distillation via Selection-Based Initialization and Partial Updates
+  by Trajectory Matching'
+short: SelMatch
+arxiv: '2406.18561'
+url: null
+date: '2024-05-28'
+venue:
+  name: ICML 2024
+  status: conference
+authors:
+- Yongmin Lee
+- Hye Won Chung
+kind: method
+settings:
+- image-classification
+families:
+- trajectory-matching
+- coreset-selection
+tier: notable
+links:
+  code: https://github.com/Yongalls/SelMatch
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Finds that trajectory-matching distillation fails to close the coverage gap between easy and hard test
+  samples as images-per-class grows, and addresses this by initializing the synthetic set with selection-based (coreset)
+  samples and only partially updating them through trajectory matching, tuning the selection-to-update ratio to
+  the target IPC; consistently outperforms leading selection-only and distillation-only methods on CIFAR-10/100
+  and Tiny-ImageNet from 5% to 30% subset ratios.
+abstract: Dataset distillation aims to synthesize a small number of images per class (IPC) from a large dataset
+  to approximate full dataset training with minimal performance loss. While effective in very small IPC ranges,
+  many distillation methods become less effective, even underperforming random sample selection, as IPC increases.
+  Our examination of state-of-the-art trajectory-matching based distillation methods across various IPC scales reveals
+  that these methods struggle to incorporate the complex, rare features of harder samples into the synthetic dataset
+  even with the increased IPC, resulting in a persistent coverage gap between easy and hard test samples. Motivated
+  by such observations, we introduce SelMatch, a novel distillation method that effectively scales with IPC. SelMatch
+  uses selection-based initialization and partial updates through trajectory matching to manage the synthetic dataset's
+  desired difficulty level tailored to IPC scales. When tested on CIFAR-10/100 and TinyImageNet, SelMatch consistently
+  outperforms leading selection-only and distillation-only methods across subset ratios from 5% to 30%.
+awesome_sections:
+- Main / Gradient/Trajectory Matching Surrogate Objective
+builds_on:
+- mtt-2022
+tier_reason: 'A notable step bridging trajectory matching and coreset selection: per its abstract, trajectory matching
+  fails to cover hard samples as images per class grow, so it initializes from selected real images and updates
+  only part of the set.'

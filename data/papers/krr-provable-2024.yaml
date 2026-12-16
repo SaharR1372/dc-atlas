@@ -1,0 +1,42 @@
+id: krr-provable-2024
+type: paper
+title: Provable and Efficient Dataset Distillation for Kernel Ridge Regression
+short: Provable KRR DD
+arxiv: null
+url: https://openreview.net/forum?id=WI2VpcBdnd
+date: 2024-12
+venue:
+  name: NeurIPS 2024
+  status: conference
+authors:
+- Yilan Chen
+- Wei Huang
+- Tsui-Wei Weng
+kind: method
+settings:
+- image-classification
+families:
+- kernel-closed-form
+tier: notable
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: openreview
+  depth: full-text
+summary: Proves that for kernel ridge regression one data point per class is necessary and sufficient to exactly
+  recover the original model in many settings, derives necessary and sufficient conditions for exact recovery with
+  linear and surjective-feature-map kernels, and shows k+1 points suffice for deep linear networks with k classes;
+  the resulting closed-form construction outperforms KIP while reported up to 15,840x faster on CIFAR-100.
+abstract: null
+awesome_sections:
+- Main / Kernel-Based Distillation
+builds_on:
+- kip-2021
+facets:
+  regime: bilevel
+  scale: [mnist-cifar]
+tier_reason: 'A notable theoretical step in the kernel/closed-form family: per its abstract, proves when one point
+  per class suffices to exactly recover a kernel ridge regression model.'

@@ -1,0 +1,58 @@
+id: feddm-2023
+type: paper
+title: 'FedDM: Iterative Distribution Matching for Communication-Efficient Federated Learning'
+short: FedDM
+arxiv: '2207.09653'
+url: null
+date: '2022-07-20'
+venue:
+  name: CVPR 2023
+  status: conference
+authors:
+- Yuanhao Xiong
+- Ruochen Wang
+- Minhao Cheng
+- Felix Yu
+- Cho-Jui Hsieh
+kind: application
+settings:
+- image-classification
+families:
+- distribution-matching
+applications:
+- federated-learning
+- privacy
+tier: catalogued
+links:
+  code: https://github.com/anonymifish/fed-distribution-matching
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Each client builds a local surrogate loss landscape by matching the distribution of a small synthetic
+  set to its own real data, and only this synthetic data (not model weights) is transmitted so the server
+  assembles a global training objective from multiple clients' surrogate landscapes. Reports fewer communication
+  rounds and better model quality than other federated learning methods, and shows the synthetic-data
+  transmission can be made differentially private under a Gaussian mechanism at the same privacy budget.
+abstract: >-
+  Federated learning~(FL) has recently attracted increasing attention from academia and industry,
+  with the ultimate goal of achieving collaborative training under privacy and communication constraints.
+  Existing iterative model averaging based FL algorithms require a large number of communication rounds
+  to obtain a well-performed model due to extremely unbalanced and non-i.i.d data partitioning among different
+  clients. Thus, we propose FedDM to build the global training objective from multiple local surrogate
+  functions, which enables the server to gain a more global view of the loss landscape. In detail, we
+  construct synthetic sets of data on each client to locally match the loss landscape from original data
+  through distribution matching. FedDM reduces communication rounds and improves model quality by transmitting
+  more informative and smaller synthesized data compared with unwieldy model weights. We conduct extensive
+  experiments on three image classification datasets, and results show that our method can outperform
+  other FL counterparts in terms of efficiency and model performance. Moreover, we demonstrate that FedDM
+  can be adapted to preserve differential privacy with Gaussian mechanism and train a better model under
+  the same privacy budget.
+awesome_sections:
+- Applications / Federated Learning
+notes: ''
+facets:
+  regime: single-level

@@ -1,0 +1,25 @@
+id: graph
+type: setting
+name: Graphs
+short: Graphs
+group: other-modalities
+order: 5
+one_line: >-
+  Graph condensation: synthesize a small graph (or a few small graphs) on which a graph neural
+  network trains to the accuracy it reaches on the original large graph.
+sample: Synthetic node features and labels with a synthetic or omitted adjacency structure.
+evaluation: >-
+  Train a GNN (GCN, SGC, APPNP, …) on the condensed graph and evaluate node classification on the
+  original graph (Cora, Citeseer, ogbn-arxiv, Flickr, Reddit) or graph classification on TU datasets.
+budget_unit: condensation ratio (fraction of nodes kept)
+benchmarks: [Cora, Citeseer, ogbn-arxiv, Flickr, Reddit, TU graph-classification datasets]
+what_is_different:
+  - >-
+    Structure must either be synthesized jointly with features or dropped entirely; structure-free
+    condensation shows the latter can work.
+  - Matching passes through message passing, so the condensed graph is tied to the propagation scheme.
+  - The subfield has its own surveys and benchmarks and is often organized alongside graph sparsification and coarsening.
+pitfalls:
+  - Transductive and inductive settings, and differing definitions of the condensation ratio, make results hard to compare.
+key_papers: [gcond-2022, doscond-2022, sfgc-2023, geom-2024, gc-bench-2024, survey-graph-condensation-2025]
+explanation: null

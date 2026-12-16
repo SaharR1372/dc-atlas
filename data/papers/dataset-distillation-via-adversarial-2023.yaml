@@ -1,0 +1,61 @@
+id: dataset-distillation-via-adversarial-2023
+type: paper
+title: Dataset Distillation via Adversarial Prediction Matching
+arxiv: '2312.08912'
+url: null
+date: '2023-12-14'
+venue:
+  name: arXiv 2023
+  status: preprint
+authors:
+- Mingyang Chen
+- Bo Huang
+- Junda Lu
+- Bing Li
+- Yi Wang
+- Minhao Cheng
+- Wei Wang
+kind: method
+settings:
+- image-classification
+families:
+- distribution-matching
+facets:
+  regime: single-level
+  prior: [trained-experts]
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Minimizes the prediction discrepancy on real data between a model trained on the full dataset and one trained
+  on the distilled set, using a single-level adversarial framework in place of nested bi-level optimization or long
+  trajectory unrolling. Reports distilled sets at 10% of the original size reaching 94% of full-data accuracy on
+  average across datasets including ImageNet-1K, at 2.5x less memory and 5x less runtime than the prior state of
+  the art, with ImageNet-1K distillation possible in 6.5GB of GPU memory.
+abstract: 'Dataset distillation is the technique of synthesizing smaller condensed datasets from large original
+  datasets while retaining necessary information to persist the effect. In this paper, we approach the dataset distillation
+  problem from a novel perspective: we regard minimizing the prediction discrepancy on the real data distribution
+  between models, which are respectively trained on the large original dataset and on the small distilled dataset,
+  as a conduit for condensing information from the raw data into the distilled version. An adversarial framework
+  is proposed to solve the problem efficiently. In contrast to existing distillation methods involving nested optimization
+  or long-range gradient unrolling, our approach hinges on single-level optimization. This ensures the memory efficiency
+  of our method and provides a flexible tradeoff between time and memory budgets, allowing us to distil ImageNet-1K
+  using a minimum of only 6.5GB of GPU memory. Under the optimal tradeoff strategy, it requires only 2.5$\times$
+  less memory and 5$\times$ less runtime compared to the state-of-the-art. Empirically, our method can produce synthetic
+  datasets just 10% the size of the original, yet achieve, on average, 94% of the test accuracy of models trained
+  on the full original datasets including ImageNet-1K, significantly surpassing state-of-the-art. Additionally,
+  extensive tests reveal that our distilled datasets excel in cross-architecture generalization capabilities.'
+notes: Matches output predictions via a single-level adversarial objective rather than feature moments; tagged distribution-matching
+  as the closest existing family — worth a second look.
+affiliations:
+- Data61
+- Dongguan University of Technology
+- Hong Kong University of Science and Technology
+- The Hong Kong University of Science and Technology (Guangzhou)
+- University of Electronic Science and Technology of China
+venue_checked_on: '2026-12-15'

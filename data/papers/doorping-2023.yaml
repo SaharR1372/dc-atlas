@@ -1,0 +1,65 @@
+id: doorping-2023
+type: paper
+title: Backdoor Attacks Against Dataset Distillation
+short: Backdoor attacks on DD
+arxiv: '2301.01197'
+url: null
+date: '2023-01-03'
+venue:
+  name: NDSS 2023
+  status: conference
+authors:
+- Yugeng Liu
+- Zheng Li
+- Michael Backes
+- Yun Shen
+- Yang Zhang
+kind: trustworthy
+settings:
+- image-classification
+families: []
+applications:
+- backdoor
+tier: notable
+links:
+  code: https://github.com/liuyugeng/baadd
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Performs the first backdoor attack on models trained on dataset-distilled data, injecting triggers
+  into the synthetic data during the distillation procedure itself rather than during model training;
+  NAIVEATTACK adds a fixed trigger at the start of distillation, while DOORPING iteratively updates the
+  trigger throughout the whole distillation process. Reports DOORPING reaches near-1.0 attack success
+  rate across datasets, architectures and distillation techniques, and that the resulting backdoors evade
+  multiple existing defense mechanisms.
+abstract: >-
+  Dataset distillation has emerged as a prominent technique to improve data efficiency when training
+  machine learning models. It encapsulates the knowledge from a large dataset into a smaller synthetic
+  dataset. A model trained on this smaller distilled dataset can attain comparable performance to a model
+  trained on the original training dataset. However, the existing dataset distillation techniques mainly
+  aim at achieving the best trade-off between resource usage efficiency and model utility. The security
+  risks stemming from them have not been explored. This study performs the first backdoor attack against
+  the models trained on the data distilled by dataset distillation models in the image domain. Concretely,
+  we inject triggers into the synthetic data during the distillation procedure rather than during the
+  model training stage, where all previous attacks are performed. We propose two types of backdoor attacks,
+  namely NAIVEATTACK and DOORPING. NAIVEATTACK simply adds triggers to the raw data at the initial distillation
+  phase, while DOORPING iteratively updates the triggers during the entire distillation procedure. We
+  conduct extensive evaluations on multiple datasets, architectures, and dataset distillation techniques.
+  Empirical evaluation shows that NAIVEATTACK achieves decent attack success rate (ASR) scores in some
+  cases, while DOORPING reaches higher ASR scores (close to 1.0) in all cases. Furthermore, we conduct
+  a comprehensive ablation study to analyze the factors that may affect the attack performance. Finally,
+  we evaluate multiple defense mechanisms against our backdoor attacks and show that our attacks can practically
+  circumvent these defense mechanisms.
+awesome_sections:
+- Applications / Privacy
+notes: 'families left empty: attacks target the distillation procedure of arbitrary DD methods, not
+  one mechanism family.'
+studies:
+- meta-learning-bptt
+- gradient-matching
+tier_reason: 'A notable trustworthiness step: per its abstract, the first backdoor attack on dataset distillation,
+  injecting triggers during the distillation procedure itself.'

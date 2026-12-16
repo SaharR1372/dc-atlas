@@ -1,0 +1,62 @@
+id: concord-2025
+type: paper
+title: 'CONCORD: Concept-Informed Diffusion for Dataset Distillation'
+short: CONCORD
+arxiv: '2505.18358'
+url: null
+date: '2025-05-23'
+venue:
+  name: WACV 2026
+  status: conference
+authors:
+- Jianyang Gu
+- Haonan Wang
+- Ruoxi Jia
+- Saeed Vahidian
+- Vyacheslav Kungurtsev
+- Wei Jiang
+- Yiran Chen
+kind: method
+settings:
+- image-classification
+families:
+- diffusion-guided-synthesis
+facets:
+  prior: [diffusion, llm]
+  regime: training-free
+tier: catalogued
+links:
+  code: https://github.com/vimar-gu/CONCORD
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Retrieves fine-grained, distinguishable concepts from a large language model for each class label and feeds
+  them into the diffusion denoising process to correct missing or incorrect object detail at the instance level,
+  addressing a gap left by prior generative distillation methods that match only dataset-level statistics. Reports
+  state-of-the-art results on ImageNet-1K and its subsets without relying on a pretrained classifier.
+abstract: Dataset distillation (DD) has witnessed significant progress in creating small datasets that encapsulate
+  rich information from large original ones. Particularly, methods based on generative priors show promising performance,
+  while maintaining computational efficiency and cross-architecture generalization. However, the generation process
+  lacks explicit controllability for each sample. Previous distillation methods primarily match the real distribution
+  from the perspective of the entire dataset, whereas overlooking concept completeness at the instance level. The
+  missing or incorrectly represented object details cannot be efficiently compensated due to the constrained sample
+  amount typical in DD settings. To this end, we propose incorporating the concept understanding of large language
+  models (LLMs) to perform Concept-Informed Diffusion (CONCORD) for dataset distillation. Specifically, distinguishable
+  and fine-grained concepts are retrieved based on category labels to inform the denoising process and refine essential
+  object details. By integrating these concepts, the proposed method significantly enhances both the controllability
+  and interpretability of the distilled image generation, without relying on pre-trained classifiers. We demonstrate
+  the efficacy of CONCORD by achieving state-of-the-art performance on ImageNet-1K and its subsets. The code implementation
+  is released in https://github.com/vimar-gu/CONCORD.
+notes: 'Venue updated 2026-12-15 from ''arXiv 2025'': OpenAlex source ''IEEE Winter Conference on Applications of
+  Computer Vision'' (2026).'
+affiliations:
+- Czech Technical University in Prague
+- Duke University
+- National University of Singapore
+- The Ohio State University
+- Virginia Tech
+- Zhejiang University
+venue_checked_on: '2026-12-15'

@@ -1,0 +1,52 @@
+id: size-approx-error-2023
+type: paper
+title: On the Size and Approximation Error of Distilled Sets
+short: Size & approximation error
+arxiv: '2305.14113'
+url: null
+date: '2023-05-23'
+venue:
+  name: NeurIPS 2023
+  status: conference
+authors:
+- Alaa Maalouf
+- Murad Tukan
+- Noel Loo
+- Ramin Hasani
+- Mathias Lechner
+- Daniela Rus
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Gives the first proof, for kernel-ridge-regression-based distillation methods such as Kernel Inducing Points,
+  that a small distilled set exists for shift-invariant kernels by transforming the ridge-regression problem into
+  random Fourier feature space, showing the distilled-set size can be linear in the RFF-space dimension (or near-linear
+  in the kernel's effective degrees of freedom) with an excess-risk bound that depends on the regularization parameter.
+abstract: Dataset Distillation is the task of synthesizing small datasets from large ones while still retaining
+  comparable predictive accuracy to the original uncompressed dataset. Despite significant empirical progress in
+  recent years, there is little understanding of the theoretical limitations/guarantees of dataset distillation,
+  specifically, what excess risk is achieved by distillation compared to the original dataset, and how large are
+  distilled datasets? In this work, we take a theoretical view on kernel ridge regression (KRR) based methods of
+  dataset distillation such as Kernel Inducing Points. By transforming ridge regression in random Fourier features
+  (RFF) space, we provide the first proof of the existence of small (size) distilled datasets and their corresponding
+  excess risk for shift-invariant kernels. We prove that a small set of instances exists in the original input space
+  such that its solution in the RFF space coincides with the solution of the original data. We further show that
+  a KRR solution can be generated using this distilled set of instances which gives an approximation towards the
+  KRR solution optimized on the full input data. The size of this set is linear in the dimension of the RFF space
+  of the input set or alternatively near linear in the number of effective degrees of freedom, which is a function
+  of the kernel, number of datapoints, and the regularization parameter $\lambda$. The error bound of this distilled
+  set is also a function of $\lambda$. We verify our bounds analytically and empirically.
+awesome_sections:
+- Main / Better Understanding
+studies:
+- kernel-closed-form

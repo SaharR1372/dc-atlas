@@ -1,0 +1,59 @@
+id: can-pre-trained-models-2023
+type: paper
+title: Can pre-trained models assist in dataset distillation?
+arxiv: '2310.03295'
+url: null
+date: '2023-10-05'
+venue:
+  name: arXiv 2023
+  status: preprint
+authors:
+- Yao Lu
+- Xuguang Chen
+- Yuchen Zhang
+- Jianyang Gu
+- Tianle Zhang
+- Yifan Zhang
+- Xiaoniu Yang
+- Qi Xuan
+- Kai Wang
+- Yang You
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: https://github.com/yaolu-zjut/DDInterpreter
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Empirically studies which properties of a pretrained model used to guide dataset distillation matter, finding
+  that greater model diversity helps, that sub-optimal (not fully converged) models can outperform well-trained
+  ones, and that only a reasonable domain match — not an exact one — is needed, then uses these findings to improve
+  cross-architecture generalization over baseline distillation methods.
+abstract: 'Dataset Distillation (DD) is a prominent technique that encapsulates knowledge from a large-scale original
+  dataset into a small synthetic dataset for efficient training. Meanwhile, Pre-trained Models (PTMs) function as
+  knowledge repositories, containing extensive information from the original dataset. This naturally raises a question:
+  Can PTMs effectively transfer knowledge to synthetic datasets, guiding DD accurately? To this end, we conduct
+  preliminary experiments, confirming the contribution of PTMs to DD. Afterwards, we systematically study different
+  options in PTMs, including initialization parameters, model architecture, training epoch and domain knowledge,
+  revealing that: 1) Increasing model diversity enhances the performance of synthetic datasets; 2) Sub-optimal models
+  can also assist in DD and outperform well-trained ones in certain cases; 3) Domain-specific PTMs are not mandatory
+  for DD, but a reasonable domain match is crucial. Finally, by selecting optimal options, we significantly improve
+  the cross-architecture generalization over baseline DD methods. We hope our work will facilitate researchers to
+  develop better DD techniques. Our code is available at https://github.com/yaolu-zjut/DDInterpreter.'
+awesome_sections:
+- Main / Better Optimization
+affiliations:
+- National University of Singapore
+- University of Electronic Science and Technology of China
+- Zhejiang University
+- Zhejiang University of Technology
+venue_checked_on: '2026-12-15'
+studies:
+- gradient-matching
+- distribution-matching

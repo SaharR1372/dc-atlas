@@ -1,0 +1,59 @@
+id: infmatch-2026
+type: paper
+title: Dataset Distillation by Influence Matching
+short: InfMatch
+arxiv: '2607.16859'
+url: null
+date: '2026-07-18'
+venue:
+  name: CVPR 2026
+  status: conference
+authors:
+- Haoru Tan
+- Wang Wang
+- Sitong Wu
+- Xiuzhe Wu
+- Yangtian Sun
+- Chirui Chang
+- Shaofeng Zhang
+- Xiaojuan Qi
+kind: method
+settings:
+- image-classification
+- vision-language
+families:
+- meta-learning-bptt
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/hrtan/infmatch
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Replaces process-level surrogates (per-step gradients or training trajectories) with a differentiable,
+  sample-level estimator of each synthetic point's influence on the converged model parameters, computed in linear
+  time by unrolling the optimization dynamics with a first-order Taylor approximation, then learns the synthetic
+  set by matching this influence to that of the real data; reports 31.5% accuracy on Tiny-ImageNet at IPC-10 (a
+  4.7-point gain over NCFM) and extends to vision-language distillation on Flickr30K.
+abstract: 'We revisit dataset distillation from an outcome-centric perspective. Rather than aligning process surrogates
+  (per-step gradients or training trajectories), Influence Matching (Inf-Match) aligns the final outcome of training:
+  it learns a compact synthetic set whose effect on the converged parameters matches that of the full dataset. Concretely,
+  we introduce a fully differentiable, sample-level influence estimator that quantifies parameter shifts from adding
+  or removing data, without time-consuming inverse-Hessian products or convexity assumptions. The estimator runs
+  in linear time by unrolling the optimization dynamics and applying a first-order Taylor approximation. We then
+  learn the synthetic set by minimizing the mismatch between its influence and that of the real dataset, yielding
+  outcome alignment rather than heuristic process imitation. Inf-Match delivers the best accuracy across standard
+  classification benchmarks. For instance, on Tiny-ImageNet (IPC=10), Inf-Match attains 31.5\%, a +4.7\% improvement
+  over NCFM. Beyond classification, Inf-Match scales to vision-language distillation on Flickr30K, outperforming
+  strong process-matching baselines. For instance, with 200 to 1000 synthetic samples, our method achieved a leading
+  impressive average on image/text retrieval tasks, higher than NCFM by 2.5\%. The code will be released via https://github.com/hrtan/infmatch.'
+awesome_sections:
+- Main / Better Optimization
+notes: Influence Matching does not cleanly fit any single P1-P2 family; classified under meta-learning-bptt (it
+  unrolls optimization dynamics like BPTT methods) plus optimization-recipes — flagged for senior review as a possible
+  new mechanism.
+builds_on:
+- ncfm-2025

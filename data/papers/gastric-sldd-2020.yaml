@@ -1,0 +1,54 @@
+id: gastric-sldd-2020
+type: paper
+title: Soft-Label Anonymous Gastric X-ray Image Distillation
+short: Gastric SLDD
+arxiv: '2104.02857'
+url: null
+date: '2021-04-07'
+venue:
+  name: ICIP 2020
+  status: conference
+authors:
+- Guang Li
+- Ren Togo
+- Takahiro Ogawa
+- Miki Haseyama
+kind: application
+settings:
+- image-classification
+families: []
+facets:
+  labels: learned
+  regime: bilevel
+applications:
+- medical
+- privacy
+tier: catalogued
+links:
+  code: https://github.com/Guang000/dataset-distillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Applies gradient-descent dataset distillation, jointly optimizing distilled images, distilled
+  soft labels and the learning rate, to gastric X-ray images so the resulting tiny distilled set both
+  compresses the dataset and anonymizes the original patient images by construction. Reports the compressed
+  images no longer carry identifiable patient information while remaining useful for training.
+abstract: This paper presents a soft-label anonymous gastric X-ray image distillation method based on
+  a gradient descent approach. The sharing of medical data is demanded to construct high-accuracy computer-aided
+  diagnosis (CAD) systems. However, the large size of the medical dataset and privacy protection are remaining
+  problems in medical data sharing, which hindered the research of CAD systems. The idea of our distillation
+  method is to extract the valid information of the medical dataset and generate a tiny distilled dataset
+  that has a different data distribution. Different from model distillation, our method aims to find the
+  optimal distilled images, distilled labels and the optimized learning rate. Experimental results show
+  that the proposed method can not only effectively compress the medical dataset but also anonymize medical
+  images to protect the patient's private information. The proposed approach can improve the efficiency
+  and security of medical data sharing.
+awesome_sections:
+- Applications / Medical
+notes: ''
+studies:
+- meta-learning-bptt
+- label-distillation

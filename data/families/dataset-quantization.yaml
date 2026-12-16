@@ -1,0 +1,25 @@
+id: dataset-quantization
+type: family
+name: Dataset quantization
+paradigm: selection
+regimes: [selection]
+order: 2
+one_line: Partition the dataset into non-overlapping bins by a diversity criterion and sample from every bin, optionally dropping uninformative patches.
+core_bet: >-
+  Coverage of the whole distribution matters more than per-sample informativeness, and a
+  selection that is not tied to one architecture transfers across training recipes.
+since: 2023
+status: active
+strengths:
+  - Keeps real samples and is architecture-agnostic, including for pre-training-style recipes.
+  - Scales to large datasets because no bi-level optimization is involved.
+weaknesses:
+  - Compression is bounded by what real samples can express; very small budgets remain hard.
+competes_with: [coreset-selection]
+explanation: null
+arc:
+  - paper: dq-2023
+    role: origin
+    note: >-
+      Compresses large datasets into subsets usable by any architecture, reporting training with little or
+      no loss from 60% of ImageNet and 20% of Alpaca instruction data across vision and language tasks.

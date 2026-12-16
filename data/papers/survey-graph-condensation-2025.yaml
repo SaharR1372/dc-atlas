@@ -1,0 +1,61 @@
+id: survey-graph-condensation-2025
+type: paper
+title: 'Graph Condensation: A Survey'
+short: Graph condensation survey
+arxiv: '2401.11720'
+url: null
+date: '2024-01-22'
+venue:
+  name: TKDE 2025
+  status: journal
+authors:
+- Xinyi Gao
+- Junliang Yu
+- Tong Chen
+- Guanhua Ye
+- Wentao Zhang
+- Hongzhi Yin
+kind: survey
+settings:
+- graph
+families: []
+tier: notable
+links:
+  code: https://github.com/xygaog/graph-condensation-papers
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  This survey organizes graph condensation research into five categories aligned with evaluation
+  criteria (effectiveness, generalization, efficiency, fairness, robustness), examines optimization
+  strategies and condensed-graph generation as the two core components across methods, empirically
+  compares representative methods against the five criteria, and surveys applications and open-source
+  libraries in the field.
+abstract: >-
+  The rapid growth of graph data poses significant challenges in storage, transmission, and particularly
+  the training of graph neural networks (GNNs). To address these challenges, graph condensation (GC) has
+  emerged as an innovative solution. GC focuses on synthesizing a compact yet highly representative graph,
+  enabling GNNs trained on it to achieve performance comparable to those trained on the original large
+  graph. The notable efficacy of GC and its broad prospects have garnered significant attention and spurred
+  extensive research. This survey paper provides an up-to-date and systematic overview of GC, organizing
+  existing research into five categories aligned with critical GC evaluation criteria: effectiveness,
+  generalization, efficiency, fairness, and robustness. To facilitate an in-depth and comprehensive understanding
+  of GC, this paper examines various methods under each category and thoroughly discusses two essential
+  components within GC: optimization strategies and condensed graph generation. We also empirically compare
+  and analyze representative GC methods with diverse optimization strategies based on the five proposed
+  GC evaluation criteria. Finally, we explore the applications of GC in various fields, outline the related
+  open-source libraries, and highlight the present challenges and novel insights, with the aim of promoting
+  advancements in future research. The related resources can be found at https://github.com/XYGaoG/Graph-Condensation-Papers.
+notes: 'Setting corrected from the draft''s image-classification to graph: this survey is entirely
+  about graph condensation, and the graph setting file already lists it as a key paper.'
+studies:
+- gradient-matching
+- trajectory-matching
+- kernel-closed-form
+- distribution-matching
+- meta-learning-bptt
+tier_reason: 'A notable setting survey: per its abstract, organizes graph-condensation research by evaluation criteria
+  and compares representative methods; not a main field survey, so notable rather than core.'

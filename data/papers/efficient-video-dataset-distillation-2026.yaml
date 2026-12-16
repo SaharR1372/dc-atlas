@@ -1,0 +1,59 @@
+id: efficient-video-dataset-distillation-2026
+type: paper
+title: Efficient Video Dataset Distillation via Cluster-Guided Prototype Blending
+short: ProtoBlend
+arxiv: '2608.03269'
+url: null
+date: '2026-08-04'
+venue:
+  name: arXiv 2026
+  status: preprint
+authors:
+- Chongle Ren
+- Guang Li
+- Wenbo Huang
+- Naoki Saito
+- Takahiro Ogawa
+- Miki Haseyama
+kind: method
+settings:
+- video
+families:
+- decoupled-synthesis
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: 'Builds distilled video sets without any gradient-based optimization of the stored clips: a teacher model
+  selects one high-confidence temporal segment per source video, cluster-guided allocation partitions the selected
+  clips per class in the teacher''s feature space and assigns one distilled slot per cluster, and each slot is blended
+  with an in-cluster anchor clip while their teacher predictions are mixed with the same coefficient. Reports a
+  competitive accuracy-efficiency trade-off against iteratively optimized video distillation methods on four trimmed
+  action-recognition benchmarks.'
+abstract: 'Video dataset distillation aims to compress a large video dataset into a compact surrogate set that preserves
+  its training utility. Most existing approaches synthesize condensed videos through iterative optimization, whose
+  cost is amplified by the temporal dimension. Rather than further reducing the number of optimized variables, we
+  investigate whether effective distilled videos can be constructed without gradient-based optimization of the stored
+  videos. Such a construction-based approach must address three challenges: selecting informative temporal segments,
+  covering diverse intra-class variations under a limited videos-per-class budget, and increasing the information
+  carried by each stored sample. To this end, we propose ProtoBlend, an efficient select-allocate-blend framework.
+  First, teacher-guided temporal clip selection retains a high-confidence segment from each source video. Second,
+  cluster-guided prototype allocation partitions the selected clips in the teacher feature space and assigns one
+  distilled slot to each intra-class cluster. Third, each prototype is blended with an in-cluster anchor, while
+  their teacher predictions are combined using the same coefficient to provide mixture-source supervision. Experiments
+  on four trimmed action-recognition benchmarks demonstrate that ProtoBlend achieves a competitive accuracy-efficiency
+  trade-off without iterative optimization of the distilled videos.'
+notes: ''
+affiliations:
+- Hokkaido University
+- Southeast University
+venue_checked_on: '2026-12-15'
+facets:
+  regime: selection
+  labels: soft-static
+  prior: [pretrained-classifier]

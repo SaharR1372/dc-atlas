@@ -1,0 +1,27 @@
+id: generator-as-dataset
+type: family
+name: The generator as the distilled artifact
+paradigm: generative
+regimes: [generator-fine-tuning]
+order: 10
+one_line: Distill the dataset into the weights of a (small) generative model, and sample training data from it on demand.
+core_bet: >-
+  A model that can produce many informative samples is a more compact and more flexible store of a
+  dataset than any fixed set of images.
+formulation: '\min_{\phi}\;\mathbb{E}_{z,\,y}\;\mathcal{L}_{\text{match}}\bigl(G_{\phi}(z,y),\,\mathcal{T}_y\bigr),\qquad \text{store }G_{\phi}\text{ instead of }\mathcal{S}'
+since: 2023
+status: active
+strengths:
+  - Any number of samples can be drawn, so one artifact serves many budgets and training lengths.
+  - Sample diversity is not capped by a fixed image count.
+weaknesses:
+  - Storage and compute budgets are hard to compare with image-based sets.
+  - Samples must be generated during training, which shifts cost to the consumer.
+competes_with: [parameterization, generative-latent-optimization]
+explanation: null
+arc:
+  - paper: dim-2023
+    role: origin
+    note: >-
+      Stores the dataset in a generator trained so that a pool of models gives matching logits on real and
+      generated images; one generator then serves any distillation ratio and larger architectures.

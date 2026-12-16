@@ -1,0 +1,61 @@
+id: learning-from-dense-events-2025
+type: paper
+title: 'Learning from Dense Events: Towards Fast Spiking Neural Networks Training via Event Dataset Distillation'
+short: PACE
+arxiv: '2511.12095'
+url: null
+date: '2025-11-15'
+venue:
+  name: arXiv 2025
+  status: preprint
+authors:
+- Shuhan Ye
+- Yi Yu
+- Qixin Zhang
+- Chenqi Kong
+- Qiangqiang Wu
+- Kun Wang
+- Xudong Jiang
+kind: method
+settings:
+- other-data
+families:
+- distribution-matching
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: PACE (Phase-Aligned Condensation for Events) is the first dataset distillation framework for
+  spiking neural networks and event-based vision; its ST-DSM module uses residual membrane potentials to
+  densify spike-based features and match amplitude and phase between synthetic and real event streams
+  fine-grained in space and time, while a plug-and-play quantizer (PEQ-N) keeps the output compatible with
+  standard event-frame pipelines. On N-MNIST the paper reports 84.4% accuracy (about 85% of full-data
+  training) with more than 50x faster training and 6000x less storage, and stronger gains than coreset
+  selection and other distillation baselines on DVS-Gesture and CIFAR10-DVS.
+abstract: 'Event cameras sense brightness changes and output binary asynchronous event streams, attracting
+  increasing attention. Their bio-inspired dynamics align well with spiking neural networks (SNNs), offering
+  a promising energy-efficient alternative to conventional vision systems. However, SNNs remain costly
+  to train due to temporal coding, which limits their practical deployment. To alleviate the high training
+  cost of SNNs, we introduce \textbf{PACE} (Phase-Aligned Condensation for Events), the first dataset
+  distillation framework to SNNs and event-based vision. PACE distills a large training dataset into a
+  compact synthetic one that enables fast SNN training, which is achieved by two core modules: \textbf{ST-DSM}
+  and \textbf{PEQ-N}. ST-DSM uses residual membrane potentials to densify spike-based features (SDR) and
+  to perform fine-grained spatiotemporal matching of amplitude and phase (ST-SM), while PEQ-N provides
+  a plug-and-play straight through probabilistic integer quantizer compatible with standard event-frame
+  pipelines. Across DVS-Gesture, CIFAR10-DVS, and N-MNIST datasets, PACE outperforms existing coreset
+  selection and dataset distillation baselines, with particularly strong gains on dynamic event streams
+  and at low or moderate IPC. Specifically, on N-MNIST, it achieves \(84.4\%\) accuracy, about \(85\%\)
+  of the full training set performance, while reducing training time by more than \(50\times\) and storage
+  cost by \(6000\times\), yielding compact surrogates that enable minute-scale SNN training and efficient
+  edge deployment.'
+notes: ''
+affiliations:
+- Nanyang Technological University
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level

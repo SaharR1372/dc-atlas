@@ -1,0 +1,57 @@
+id: label-consistent-dataset-distillation-2025
+type: paper
+title: Label-Consistent Dataset Distillation with Detector-Guided Refinement
+arxiv: '2507.13074'
+url: null
+date: '2025-07-17'
+venue:
+  name: arXiv 2025
+  status: preprint
+authors:
+- Yawen Zou
+- Guang Li
+- Zi Wang
+- Chunzhi Gu
+- Chao Zhang
+kind: method
+settings:
+- image-classification
+families:
+- diffusion-guided-synthesis
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Uses a detector trained on the original dataset to flag diffusion-generated synthetic images with label
+  mismatches or low classification confidence, generates several diffusion candidates conditioned on the flagged
+  image's prototype and label, and replaces it with the candidate that jointly maximizes detector confidence and
+  dissimilarity to already-accepted synthetic samples. Reports state-of-the-art validation performance from the
+  resulting gains in label consistency and image detail.
+abstract: Dataset distillation (DD) aims to generate a compact yet informative dataset that achieves performance
+  comparable to the original dataset, thereby reducing demands on storage and computational resources. Although
+  diffusion models have made significant progress in dataset distillation, the generated surrogate datasets often
+  contain samples with label inconsistencies or insufficient structural detail, leading to suboptimal downstream
+  performance. To address these issues, we propose a detector-guided dataset distillation framework that explicitly
+  leverages a pre-trained detector to identify and refine anomalous synthetic samples, thereby ensuring label consistency
+  and improving image quality. Specifically, a detector model trained on the original dataset is employed to identify
+  anomalous images exhibiting label mismatches or low classification confidence. For each defective image, multiple
+  candidates are generated using a pre-trained diffusion model conditioned on the corresponding image prototype
+  and label. The optimal candidate is then selected by jointly considering the detector's confidence score and dissimilarity
+  to existing qualified synthetic samples, thereby ensuring both label accuracy and intra-class diversity. Experimental
+  results demonstrate that our method can synthesize high-quality representative images with richer details, achieving
+  state-of-the-art performance on the validation set.
+notes: ''
+affiliations:
+- Hokkaido University
+- Niigata University
+- University of Fukui
+- University of Toyama
+venue_checked_on: '2026-12-15'
+facets:
+  prior: [diffusion, pretrained-classifier]
+  regime: training-free

@@ -1,0 +1,45 @@
+id: deda-2025
+type: paper
+title: Diversity-Enhanced Distribution Alignment for Dataset Distillation
+short: DEDA
+arxiv: null
+url: https://openaccess.thecvf.com/content/ICCV2025/html/Li_Diversity-Enhanced_Distribution_Alignment_for_Dataset_Distillation_ICCV_2025_paper.html
+date: 2025-10
+venue:
+  name: ICCV 2025
+  status: conference
+authors:
+- Hongcheng Li
+- Yucan Zhou
+- Xiaoyan Gu
+- Bo Li
+- Weiping Wang
+kind: method
+settings:
+- image-classification
+families:
+- decoupled-synthesis
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: cvf
+  depth: abstract
+summary: Matches both class-wise means and covariance matrices of pretrained-model features between real and synthetic
+  data in a Gaussian-distribution-alignment scheme, then adds a regularizer that maximizes diagonal and minimizes
+  off-diagonal covariance terms in the last feature layer specifically, countering the low diversity and gradient
+  starvation that mean/BN-statistics-only alignment produces; reports state-of-the-art results on CIFAR-10/100,
+  Tiny-ImageNet and ImageNet-1K with no added compute.
+abstract: null
+awesome_sections:
+- Main / Distribution/Feature Matching Surrogate Objective
+builds_on:
+- dsdm-2024
+- dm-2023
+facets:
+  labels: soft-relabel
+  regime: decoupled
+  prior: [pretrained-classifier]

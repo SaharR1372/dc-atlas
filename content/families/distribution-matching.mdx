@@ -1,0 +1,67 @@
+---
+title: Distribution and feature matching
+---
+
+## Why the family exists
+
+By 2021 the strongest condensation methods were bi-level: they unrolled training, or matched gradients step by
+step along it, and synthesis was expensive enough to confine the field to small images. [DM](/papers/dm-2023) asked
+whether training was needed inside the loop at all. If the synthetic images produce the same feature distribution
+as the real images, in the embedding spaces of many randomly initialized networks, perhaps they train a model
+the same way. Dropping the inner loop cut synthesis cost enough to reach larger datasets and architectures. Every
+later member keeps that property.
+
+## What a class mean leaves free
+
+In practice DM matches class-wise **mean embeddings**, the empirical maximum mean discrepancy with a linear kernel:
+
+$$
+\mathcal{L}_{\text{DM}}=\mathbb{E}_{\theta}\sum_{c}\Bigl\|\tfrac{1}{|\mathcal{T}_c|}\textstyle\sum_{x\in\mathcal{T}_c}\psi_\theta(x)-\tfrac{1}{|\mathcal{S}_c|}\sum_{s\in\mathcal{S}_c}\psi_\theta(s)\Bigr\|_2^2 .
+$$
+
+For each class and each sampled network this constrains one $d$-dimensional vector. Two synthetic sets with the same
+class means look identical to the objective, even if one has collapsed its images onto the mean and the other spans
+the class. Most of the family's history answers one question: *what should be matched besides the mean, and in
+which networks?*
+
+## Two lines of improvement that converged
+
+**Richer statistics.** [CAFE](/papers/cafe-2022) had already aligned multi-scale features, inside a bi-level
+scheme. After DM:
+
+- [M3D](/papers/m3d-2024) matches kernel MMD, so all moments are aligned.
+- [NCFM](/papers/ncfm-2025) compares characteristic functions, learning the frequencies where the discrepancy is
+  largest in a min-max game.
+- [WMDD](/papers/wmdd-2025) matches a Wasserstein barycenter of features.
+- [DDM](/papers/ddm-2025) decomposes the distribution into content and style: it matches feature-map moments as style
+  descriptors and increases within-class diversity.
+
+Ablations in M3D and WMDD show that plain mean matching leaves real accuracy on the table.
+
+**Better embeddings.** Random networks are cheap but weak feature extractors.
+[IDM](/papers/idm-2023) keeps a queue of partially trained models and balances feature counts;
+[DataDAM](/papers/datadam-2023) matches spatial attention maps; [DANCE](/papers/dance-2024) brings in a few pretrained
+experts.
+
+By 2024–25 the two lines met. DANCE and WMDD replace "many random networks" with "one or a few pretrained networks".
+That makes distribution matching resemble the [decoupled paradigm](/families/decoupled-synthesis) it was designed to
+avoid: matching statistics of a trained model rather than of random ones. It also brings back that paradigm's
+dependence on a teacher, whose training cost is usually not counted.
+
+## Where it stands against trajectory matching
+
+For years the family traded accuracy at small budgets for cost. On the common hard-label CIFAR-10 benchmark at 10
+images per class, the best 2025 result is now ahead of trajectory-matching methods: NCFM reports 71.8% against ATT's
+67.7% and TESLA's 66.4%, with more than 300× less memory. That table does not separate NCFM's metric from an optional
+soft-label curation step, though, so the gap has not been shown closed under a strictly matched hard-label protocol.
+What is clearly established is the cost advantage, and the fact that distribution-style objectives are the usual
+first choice when condensation moves to a new data type. See [audio–visual](/settings/audio-visual-omni),
+[vision–language](/settings/vision-language) and [graph](/settings/graph) condensation.
+
+## Combining with parameterization
+
+Distribution matching combines naturally with storage-efficient
+[parameterizations](/families/parameterization). M3D and NCFM both report their ImageNet-scale results on top of IDC's
+multi-formation images, and FreD and DDiF show gains with distribution matching as well as gradient and trajectory
+matching. Those gains hold under explicit equal-storage accounting, which supports treating parameterization as a design
+choice independent of the matching objective.

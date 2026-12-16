@@ -1,0 +1,62 @@
+id: dynafed-2023
+type: paper
+title: 'DYNAFED: Tackling Client Data Heterogeneity with Global Dynamics'
+short: DynaFed
+arxiv: '2211.10878'
+url: null
+date: '2022-11-20'
+venue:
+  name: CVPR 2023
+  status: conference
+authors:
+- Renjie Pi
+- Weizhong Zhang
+- Yueqi Xie
+- Jiahui Gao
+- Xiaoyu Wang
+- Sunghun Kim
+- Qifeng Chen
+kind: application
+settings:
+- image-classification
+families:
+- trajectory-matching
+applications:
+- federated-learning
+tier: catalogued
+links:
+  code: https://github.com/pipilurj/dynafed
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Instead of gathering client data, DynaFed reserves a short trajectory of global-model snapshots
+  on the server and synthesizes a pseudo dataset so that a model trained on it mimics that trajectory's
+  dynamics, then uses the synthetic data once to correct client drift during aggregation in later rounds.
+  Reports effectiveness across extensive non-IID federated learning benchmarks without needing an external
+  server-side dataset.
+abstract: 'The Federated Learning (FL) paradigm is known to face challenges under heterogeneous client
+  data. Local training on non-iid distributed data results in deflected local optimum, which causes the
+  client models drift further away from each other and degrades the aggregated global model''s performance.
+  A natural solution is to gather all client data onto the server, such that the server has a global view
+  of the entire data distribution. Unfortunately, this reduces to regular training, which compromises
+  clients'' privacy and conflicts with the purpose of FL. In this paper, we put forth an idea to collect
+  and leverage global knowledge on the server without hindering data privacy. We unearth such knowledge
+  from the dynamics of the global model''s trajectory. Specifically, we first reserve a short trajectory
+  of global model snapshots on the server. Then, we synthesize a small pseudo dataset such that the model
+  trained on it mimics the dynamics of the reserved global model trajectory. Afterward, the synthesized
+  data is used to help aggregate the deflected clients into the global model. We name our method Dynafed,
+  which enjoys the following advantages: 1) we do not rely on any external on-server dataset, which requires
+  no additional cost for data collection; 2) the pseudo data can be synthesized in early communication
+  rounds, which enables Dynafed to take effect early for boosting the convergence and stabilizing training;
+  3) the pseudo data only needs to be synthesized once and can be directly utilized on the server to help
+  aggregation in subsequent rounds. Experiments across extensive benchmarks are conducted to showcase
+  the effectiveness of Dynafed. We also provide insights and understanding of the underlying mechanism
+  of our method.'
+awesome_sections:
+- Applications / Federated Learning
+notes: ''
+facets:
+  regime: single-level

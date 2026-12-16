@@ -1,0 +1,65 @@
+id: dataset-distillers-are-good-2024
+type: paper
+title: Dataset Distillers Are Good Label Denoisers In the Wild
+short: DD_LNL
+arxiv: '2411.11924'
+url: null
+date: '2024-11-18'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Lechao Cheng
+- Kaifeng Chen
+- Jiyang Li
+- Shengeng Tang
+- Shufei Zhang
+- Meng Wang
+kind: trustworthy
+settings:
+- image-classification
+families: []
+applications:
+- noisy-labels
+- privacy
+tier: catalogued
+links:
+  code: https://github.com/Kciiiman/DD_LNL
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Evaluates three existing dataset distillation methods (DATM, DANCE, RCIG) as an offline, feedback-loop-free
+  alternative to noise evaluation for learning with noisy labels. Reports that distillation denoises effectively
+  under symmetric random noise but struggles with structured asymmetric noise, which can be absorbed into
+  the distilled samples, and that clean tail-class samples can be lossily compressed away.
+abstract: Learning from noisy data has become essential for adapting deep learning models to real-world
+  applications. Traditional methods often involve first evaluating the noise and then applying strategies
+  such as discarding noisy samples, re-weighting, or re-labeling. However, these methods can fall into
+  a vicious cycle when the initial noise evaluation is inaccurate, leading to suboptimal performance.
+  To address this, we propose a novel approach that leverages dataset distillation for noise removal.
+  This method avoids the feedback loop common in existing techniques and enhances training efficiency,
+  while also providing strong privacy protection through offline processing. We rigorously evaluate three
+  representative dataset distillation methods (DATM, DANCE, and RCIG) under various noise conditions,
+  including symmetric noise, asymmetric noise, and real-world natural noise. Our empirical findings reveal
+  that dataset distillation effectively serves as a denoising tool in random noise scenarios but may struggle
+  with structured asymmetric noise patterns, which can be absorbed into the distilled samples. Additionally,
+  clean but challenging samples, such as those from tail classes in imbalanced datasets, may undergo lossy
+  compression during distillation. Despite these challenges, our results highlight that dataset distillation
+  holds significant promise for robust model training, especially in high-privacy environments where noise
+  is prevalent. The source code is available at https://github.com/Kciiiman/DD_LNL.
+awesome_sections:
+- Applications / Learning with Noisy Labels
+notes: 'families left empty: the paper evaluates existing methods (DATM=trajectory-matching, RCIG=kernel-closed-form)
+  as a denoising tool rather than proposing a new mechanism.'
+affiliations:
+- Hefei University of Technology
+- Shanghai Artificial Intelligence Laboratory
+- Zhejiang University of Technology
+venue_checked_on: '2026-12-15'
+studies:
+- trajectory-matching
+- distribution-matching
+- kernel-closed-form

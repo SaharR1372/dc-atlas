@@ -1,0 +1,62 @@
+id: rectifying-soft-label-entangled-2025
+type: paper
+title: Rectifying Soft-Label Entangled Bias in Long-Tailed Dataset Distillation
+short: ADSA
+arxiv: '2511.17914'
+url: null
+date: '2025-11-22'
+venue:
+  name: NeurIPS 2025
+  status: conference
+authors:
+- Chenyang Jiang
+- Hang Zhao
+- Xinyu Zhang
+- Zhengcen Li
+- Qiben Shan
+- Shaocong Wu
+- Jingyong Su
+kind: method
+settings:
+- image-classification
+families:
+- label-distillation
+facets:
+  labels: soft-relabel
+applications:
+- long-tail
+tier: catalogued
+links:
+  code: https://github.com/j-cyoung/ADSA_DD
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Derives an imbalance-aware generalization bound for models trained on distilled data and traces long-tailed
+  dataset distillation's performance loss to soft-label bias entangled from two sources, the distillation
+  model and the distilled images themselves, identified through systematic perturbation of imbalance levels;
+  proposes ADSA, a lightweight Adaptive Soft-label Alignment module that calibrates this bias and plugs
+  into existing distillation pipelines. Reports up to 11.8% tail-class accuracy improvement and 41.4%
+  overall accuracy on ImageNet-1k-LT with EDC at IPC=50.
+abstract: >-
+  Dataset distillation compresses large-scale datasets into compact, highly informative synthetic
+  data, significantly reducing storage and training costs. However, existing research primarily focuses
+  on balanced datasets and struggles to perform under real-world long-tailed distributions. In this work,
+  we emphasize the critical role of soft labels in long-tailed dataset distillation and uncover the underlying
+  mechanisms contributing to performance degradation. Specifically, we derive an imbalance-aware generalization
+  bound for model trained on distilled dataset. We then identify two primary sources of soft-label bias,
+  which originate from the distillation model and the distilled images, through systematic perturbation
+  of the data imbalance levels. To address this, we propose ADSA, an Adaptive Soft-label Alignment module
+  that calibrates the entangled biases. This lightweight module integrates seamlessly into existing distillation
+  pipelines and consistently improves performance. On ImageNet-1k-LT with EDC and IPC=50, ADSA improves
+  tail-class accuracy by up to 11.8% and raises overall accuracy to 41.4%. Extensive experiments demonstrate
+  that ADSA provides a robust and generalizable solution under limited label budgets and across a range
+  of distillation techniques. Code is available at: https://github.com/j-cyoung/ADSA_DD.git.
+awesome_sections:
+- Applications / Long-Tail
+builds_on:
+- edc-2024
+notes: ''

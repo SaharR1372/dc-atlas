@@ -1,0 +1,52 @@
+id: structural-assessment-for-understanding-2026
+type: paper
+title: Structural Assessment for Understanding and Guiding Dataset Distillation in Discrete Token Space
+arxiv: '2606.21705'
+url: null
+date: '2026-06-19'
+venue:
+  name: ECCV 2026
+  status: conference
+authors:
+- Yue Cao
+- Jianyang Gu
+- Vyacheslav Kungurtsev
+- Yu Hu
+- Jozsef Hamari
+- Zheng Liu
+- Mohsen Zardadi
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Analyzes distilled datasets through discrete visual tokenizers, introducing a structural score that measures
+  how balanced a distilled dataset's token-level composition is, and finds that balanced token composition — not
+  divergence from the original data distribution — correlates with higher validation performance; shows that samples
+  with high structural scores can guide diffusion-based dataset distillation toward more effective synthetic sets.
+abstract: Dataset distillation (DD) has proven to reduce training cost while preserving accuracy. While promising,
+  the factors that make one distilled dataset more effective than another remain poorly understood. In this work,
+  we investigate this question through the lens of discrete visual tokenizers. Whereas many prior DD efforts emphasize
+  matching global data distributions, we suggest that the effectiveness depends on which semantic concepts are captured
+  and how they are composed. Discrete visual tokenizers provide a finite vocabulary that enables direct statistical
+  analysis of such compositional structure. Through quantitative analysis of token-level statistics, we introduce
+  the structural score to measure the adequacy of token compositions. We observe that distilled datasets with balanced
+  token composition yield higher validation performance. On the other hand, divergence from the original data does
+  not necessarily harm performance. We further show that samples with high structural scores in the discrete token
+  space can effectively guide diffusion-based DD. Our findings highlight the importance of token composition in
+  dataset effectiveness, offering a principled complement to distributional similarity considerations in DD.
+awesome_sections:
+- Main / Better Understanding
+studies:
+- distribution-matching
+- decoupled-synthesis
+- diffusion-guided-synthesis
+- autoregressive-flow-synthesis

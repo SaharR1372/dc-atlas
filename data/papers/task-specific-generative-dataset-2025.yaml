@@ -1,0 +1,56 @@
+id: task-specific-generative-dataset-2025
+type: paper
+title: Task-Specific Generative Dataset Distillation with Difficulty-Guided Sampling
+arxiv: '2507.03331'
+url: null
+date: '2025-07-04'
+venue:
+  name: ICCV 2025 Workshop
+  status: workshop
+authors:
+- Mingzhuo Li
+- Guang Li
+- Jiafeng Mao
+- Linfeng Ye
+- Takahiro Ogawa
+- Miki Haseyama
+kind: method
+settings:
+- image-classification
+families:
+- diffusion-guided-synthesis
+tier: catalogued
+links:
+  code: https://github.com/SumomoTaku/DiffGuideSamp
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Argues that prior generative distillation aligns the distilled set with the original dataset's
+  overall distribution but ignores what the downstream classifier specifically needs, and proposes sampling
+  from a larger generated image pool with a distribution matched to the original dataset's per-sample
+  difficulty, applying a logarithmic transform to correct distributional bias, rather than matching representativeness
+  alone.
+abstract: To alleviate the reliance of deep neural networks on large-scale datasets, dataset distillation
+  aims to generate compact, high-quality synthetic datasets that can achieve comparable performance to
+  the original dataset. The integration of generative models has significantly advanced this field. However,
+  existing approaches primarily focus on aligning the distilled dataset with the original one, often overlooking
+  task-specific information that can be critical for optimal downstream performance. In this paper, focusing
+  on the downstream task of classification, we propose a task-specific sampling strategy for generative
+  dataset distillation that incorporates the concept of difficulty to consider the requirements of the
+  target task better. The final dataset is sampled from a larger image pool with a sampling distribution
+  obtained by matching the difficulty distribution of the original dataset. A logarithmic transformation
+  is applied as a pre-processing step to correct for distributional bias. The results of extensive experiments
+  demonstrate the effectiveness of our method and suggest its potential for enhancing performance on other
+  downstream tasks. The code is available at https://github.com/SumomoTaku/DiffGuideSamp.
+awesome_sections:
+- Main / Generative Distillation / Diffusion
+affiliations:
+- Hokkaido University
+- The University of Tokyo
+- University of Toronto
+venue_checked_on: '2026-12-15'
+facets:
+  regime: training-free

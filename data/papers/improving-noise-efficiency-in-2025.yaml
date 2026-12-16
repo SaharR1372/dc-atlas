@@ -1,0 +1,57 @@
+id: improving-noise-efficiency-in-2025
+type: paper
+title: Improving Noise Efficiency in Privacy-preserving Dataset Distillation
+short: Dosser
+arxiv: '2508.01749'
+url: null
+date: '2025-08-03'
+venue:
+  name: ICCV 2025
+  status: conference
+authors:
+- Runkai Zheng
+- Vishnu Asutosh Dasu
+- Yinong Oliver Wang
+- Haohan Wang
+- Fernando De la Torre
+kind: trustworthy
+settings:
+- image-classification
+families:
+- distribution-matching
+applications:
+- privacy
+tier: catalogued
+links:
+  code: https://github.com/humansensinglab/Dosser
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Identifies that prior differentially-private dataset distillation wastes privacy budget because
+  sampling and optimization are synchronized and training signals come from noisy, randomly-initialized
+  networks; decouples sampling from optimization for better convergence and matches in an informative
+  subspace to reduce the impact of DP noise. Reports a 10.0% accuracy improvement at 50 images per class
+  on CIFAR-10 and an 8.3% gain using only one-fifth the distilled-set size of prior state-of-the-art private
+  DD methods.
+abstract: Modern machine learning models heavily rely on large datasets that often include sensitive and
+  private information, raising serious privacy concerns. Differentially private (DP) data generation offers
+  a solution by creating synthetic datasets that limit the leakage of private information within a predefined
+  privacy budget; however, it requires a substantial amount of data to achieve performance comparable
+  to models trained on the original data. To mitigate the significant expense incurred with synthetic
+  data generation, Dataset Distillation (DD) stands out for its remarkable training and storage efficiency.
+  This efficiency is particularly advantageous when integrated with DP mechanisms, curating compact yet
+  informative synthetic datasets without compromising privacy. However, current state-of-the-art private
+  DD methods suffer from a synchronized sampling-optimization process and the dependency on noisy training
+  signals from randomly initialized networks. This results in the inefficient utilization of private information
+  due to the addition of excessive noise. To address these issues, we introduce a novel framework that
+  decouples sampling from optimization for better convergence and improves signal quality by mitigating
+  the impact of DP noise through matching in an informative subspace. On CIFAR-10, our method achieves
+  a \textbf{10.0\%} improvement with 50 images per class and \textbf{8.3\%} increase with just \textbf{one-fifth}
+  the distilled set size of previous state-of-the-art methods, demonstrating significant potential to
+  advance privacy-preserving DD.
+awesome_sections:
+- Applications / Privacy
+notes: ''

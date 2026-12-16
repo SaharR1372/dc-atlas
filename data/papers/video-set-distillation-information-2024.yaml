@@ -1,0 +1,62 @@
+id: video-set-distillation-information-2024
+type: paper
+title: 'Video Set Distillation: Information Diversification and Temporal Densification'
+short: IDTD
+arxiv: '2412.00111'
+url: null
+date: '2024-11-28'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Yinjie Zhao
+- Heng Zhao
+- Bihan Wen
+- Yew-Soon Ong
+- Joey Tianyi Zhou
+kind: method
+settings:
+- video
+families:
+- distribution-matching
+- parameterization
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: This paper introduces video set distillation, jointly reducing within-sample redundancy (across
+  frames of one video) and inter-sample redundancy (across videos in a set), which prior key-frame selection,
+  dataset pruning or single-video distillation methods each address only one of. Its IDTD method uses
+  a Feature Pool and Feature Selectors to preserve diversity across samples and a Temporal Fusor to keep
+  temporal information dense within each synthesized video, reporting state-of-the-art results in video
+  dataset distillation.
+abstract: 'The rapid development of AI models has led to a growing emphasis on enhancing their capabilities
+  for complex input data such as videos. While large-scale video datasets have been introduced to support
+  this growth, the unique challenges of reducing redundancies in video \textbf{sets} have not been explored.
+  Compared to image datasets or individual videos, video \textbf{sets} have a two-layer nested structure,
+  where the outer layer is the collection of individual videos, and the inner layer contains the correlations
+  among frame-level data points to provide temporal information. Video \textbf{sets} have two dimensions
+  of redundancies: within-sample and inter-sample redundancies. Existing methods like key frame selection,
+  dataset pruning or dataset distillation are not addressing the unique challenge of video sets since
+  they aimed at reducing redundancies in only one of the dimensions. In this work, we are the first to
+  study Video Set Distillation, which synthesizes optimized video data by jointly addressing within-sample
+  and inter-sample redundancies. Our Information Diversification and Temporal Densification (IDTD) method
+  jointly reduces redundancies across both dimensions. This is achieved through a Feature Pool and Feature
+  Selectors mechanism to preserve inter-sample diversity, alongside a Temporal Fusor that maintains temporal
+  information density within synthesized videos. Our method achieves state-of-the-art results in Video
+  Dataset Distillation, paving the way for more effective redundancy reduction and efficient AI model
+  training on video datasets.'
+notes: Families are a best-effort fit (selection/diversity mechanism for dataset-quantization, temporal
+  restructuring for parameterization); no P1-P4 matching objective is explicitly named in the abstract.
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of High Performance Computing
+- Nanyang Technological University
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level

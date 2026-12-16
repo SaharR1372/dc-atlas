@@ -1,0 +1,57 @@
+id: survey-liu-2025
+type: paper
+title: 'The Evolution of Dataset Distillation: Toward Scalable and Generalizable Solutions'
+short: Liu & Du survey
+arxiv: '2502.05673'
+url: null
+date: '2025-02-08'
+venue:
+  name: arXiv 2025
+  status: preprint
+authors:
+- Ping Liu
+- Jiawei Du
+kind: survey
+settings:
+- image-classification
+families: []
+tier: notable
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  This survey focuses on post-2023 advances that scale dataset distillation to ImageNet-1K and
+  ImageNet-21K, organizing progress into trajectory matching, gradient matching, distribution matching,
+  scalable generative approaches and decoupled optimization, and highlights SRe2L, soft-label strategies
+  and lossless-distillation techniques as the field's key breakthroughs. It also reviews robustness to
+  adversarial and backdoor attacks, non-IID data, and emerging applications in video, audio, multimodal
+  learning, medical imaging and scientific computing.
+abstract: >-
+  Dataset distillation, which condenses large-scale datasets into compact synthetic representations,
+  has emerged as a critical solution for training modern deep learning models efficiently. While prior
+  surveys focus on developments before 2023, this work comprehensively reviews recent advances, emphasizing
+  scalability to large-scale datasets such as ImageNet-1K and ImageNet-21K. We categorize progress into
+  a few key methodologies: trajectory matching, gradient matching, distribution matching, scalable generative
+  approaches, and decoupling optimization mechanisms. As a comprehensive examination of recent dataset
+  distillation advances, this survey highlights breakthrough innovations: the SRe2L framework for efficient
+  and effective condensation, soft label strategies that significantly enhance model accuracy, and lossless
+  distillation techniques that maximize compression while maintaining performance. Beyond these methodological
+  advancements, we address critical challenges, including robustness against adversarial and backdoor
+  attacks, effective handling of non-IID data distributions. Additionally, we explore emerging applications
+  in video and audio processing, multi-modal learning, medical imaging, and scientific computing, highlighting
+  its domain versatility. By offering extensive performance comparisons and actionable research directions,
+  this survey equips researchers and practitioners with practical insights to advance efficient and
+  generalizable dataset distillation, paving the way for future innovations.
+notes: ''
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of High Performance Computing
+- University of Nevada, Reno
+venue_checked_on: '2026-12-15'
+tier_reason: A notable survey focused on post-2023 scaling of dataset distillation to ImageNet-1K and -21K; an unrefereed
+  preprint narrower in scope than the main 2023 field surveys.

@@ -1,0 +1,39 @@
+id: data-efficient-neural-network-2023
+type: paper
+title: Data-efficient Neural Network Training with Dataset Condensation
+arxiv: null
+url: https://era.ed.ac.uk/handle/1842/39756
+date: 2023-01
+venue:
+  name: The University of Edinburgh 2023
+  status: preprint
+authors:
+- Bo Zhao
+kind: method
+settings:
+- image-classification
+families:
+- gradient-matching
+- distribution-matching
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: metadata
+summary: PhD thesis presenting the author's own gradient-matching (DC), differentiable-Siamese-augmentation (DSA)
+  and distribution-matching (DM) approaches to dataset condensation as one body of work on data-efficient neural
+  network training.
+abstract: null
+awesome_sections:
+- Main / Thesis
+notes: Thesis compiling the author's own DC/DSA/DM papers, already catalogued individually; kept for completeness
+  of the record.
+builds_on:
+- dc-2021
+- dsa-2021
+- dm-2023
+venue_checked_on: '2026-12-15'

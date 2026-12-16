@@ -1,0 +1,54 @@
+id: reducing-catastrophic-forgetting-with-2020
+type: paper
+title: Reducing catastrophic forgetting with learning on synthetic data
+arxiv: '2004.14046'
+url: null
+date: '2020-04-29'
+venue:
+  name: CVPR 2020 Workshop
+  status: workshop
+authors:
+- Wojciech Masarczyk
+- Ivona Tautkute
+kind: application
+settings:
+- image-classification
+families:
+- meta-learning-bptt
+applications:
+- continual-learning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Generates synthetic replay data via a two-step meta-gradient optimization process specifically so
+  that learning tasks on it in sequence does not cause catastrophic forgetting. Reports that training
+  on such synthetic data in sequence avoids catastrophic forgetting on Split-MNIST, and that the generation
+  method is robust across different learning scenarios.
+abstract: >-
+  Catastrophic forgetting is a problem caused by neural networks' inability to learn data in
+  sequence. After learning two tasks in sequence, performance on the first one drops significantly. This
+  is a serious disadvantage that prevents many deep learning applications to real-life problems where
+  not all object classes are known beforehand; or change in data requires adjustments to the model. To
+  reduce this problem we investigate the use of synthetic data, namely we answer a question: Is it possible
+  to generate such data synthetically which learned in sequence does not result in catastrophic forgetting?
+  We propose a method to generate such data in two-step optimisation process via meta-gradients. Our experimental
+  results on Split-MNIST dataset show that training a model on such synthetic data in sequence does not
+  result in catastrophic forgetting. We also show that our method of generating data is robust to different
+  learning scenarios.
+awesome_sections:
+- Applications / Continual Learning
+notes: ''
+affiliations:
+- Information Technology Institute
+- Institute of Theoretical and Applied Informatics
+- Polish Academy of Sciences
+- Polish-Japanese Academy of Information Technology
+- Warsaw University of Technology
+venue_checked_on: '2026-12-15'

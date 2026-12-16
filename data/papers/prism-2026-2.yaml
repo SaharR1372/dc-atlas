@@ -1,0 +1,60 @@
+id: prism-2026-2
+type: paper
+title: 'PRISM: Video Dataset Condensation with Progressive Refinement and Insertion for Sparse Motion'
+short: PRISM
+short_disambiguation: video
+arxiv: '2505.22564'
+url: null
+date: '2025-05-28'
+venue:
+  name: CVPR 2026
+  status: conference
+authors:
+- Jaehyun Choi
+- Jiwan Hur
+- Gyojin Han
+- Jaemyung Yu
+- Junmo Kim
+kind: method
+settings:
+- video
+families:
+- distribution-matching
+- parameterization
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  PRISM treats a condensed video as one fully coupled spatiotemporal structure rather than
+  disentangling it into separate static and dynamic components, starting from minimal temporal anchors and
+  progressively inserting key-frames only where linear interpolation between them fails to capture
+  non-linear motion, guided by gradient misalignments between synthetic and real data. The paper reports
+  competitive accuracy with state-of-the-art storage efficiency on standard video-distillation benchmarks
+  by allocating representational capacity only where the motion needs it.
+abstract: >-
+  Video dataset condensation aims to reduce the immense computational cost of video processing.
+  However, it faces a fundamental challenge regarding the inseparable interdependence between spatial
+  appearance and temporal dynamics. Prior work follows a static/dynamic disentanglement paradigm where
+  videos are decomposed into static content and auxiliary motion signals. This multi-stage approach often
+  misrepresents the intrinsic coupling of real-world actions. We introduce Progressive Refinement and
+  Insertion for Sparse Motion (PRISM), a holistic approach that treats the video as a unified and fully
+  coupled spatiotemporal structure from the outset. To maximize representational efficiency, PRISM addresses
+  the inherent temporal redundancy of video by avoiding fixed-frame optimization. It begins with minimal
+  temporal anchors and progressively inserts key-frames only where linear interpolation fails to capture
+  non-linear dynamics. These critical moments are identified through gradient misalignments. Such an adaptive
+  process ensures that representational capacity is allocated precisely where needed, minimizing storage
+  requirements while preserving complex motion. Extensive experiments demonstrate that PRISM achieves
+  competitive performance across standard benchmarks while providing state-of-the-art storage efficiency
+  through its sparse and holistically learned representation.
+notes: >-
+  Family inferred from "gradient misalignments" as the matching signal; the abstract does not name the
+  backbone matching objective explicitly, so gradient-matching is a best-effort guess (see handoff doubts).
+facets:
+  regime: single-level
+  parameterization: [other]

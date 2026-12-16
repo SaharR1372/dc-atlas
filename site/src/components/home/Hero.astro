@@ -1,0 +1,21 @@
+---
+// Home-page hero: the headline and entry points, over the sky map.
+import SkyMap from "./SkyMap.astro";
+import { stats } from "../../lib/atlas";
+const st = stats();
+---
+<SkyMap>
+  <p class="badge hero-badge">Living research atlas · data through {String(st.newest_paper ?? "").slice(0, 7)}</p>
+  <h1 class="hero-title">How do you make a small dataset train like a large one?</h1>
+  <p class="hero-lede">
+    <strong>Dataset condensation</strong> (also called <em>dataset distillation</em>) synthesizes or selects a
+    tiny training set, sometimes one image per class, on which a model learns nearly what it would learn from the
+    full data. Since 2018 the field has given five different answers to that question, and it has spread from
+    images to image–text pairs, audio, video, graphs and text. The map shows every paper in the atlas.
+  </p>
+  <p class="hero-actions">
+    <a class="hero-btn primary" href="/state-of-the-field">Start with “The field in 2026”</a>
+    <a class="hero-btn" href="/papers">Browse papers</a>
+    <a class="hero-btn" href="/taxonomy">Taxonomy</a>
+  </p>
+</SkyMap>

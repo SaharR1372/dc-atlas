@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import { paradigms, familiesIn, papersInFamily, paradigmColor } from "../../lib/atlas";
+const groups = paradigms().filter((p) => p.id !== "lens").map((pd) => ({ pd, fams: familiesIn(pd.id) })).filter((g) => g.fams.length);
+---
+<Base title="Method families" description="Every method family in dataset condensation, grouped by paradigm.">
+  <p class="eyebrow">Q2 · How is the synthetic set obtained?</p>
+  <h1 style="font-size:2.2rem; margin:0 0 0.6rem;">Method families</h1>
+  <p class="measure muted" style="margin:0 0 2.4rem;">
+    A family is a group of methods that share one bet about what makes a small dataset train like a
+    large one. Families are grouped into five paradigms, ordered by how much of the learner sits inside
+    the synthesis loop, plus design choices that attach to any paradigm.
+    <a href="/taxonomy">Why this organization &rarr;</a>
+  </p>
+  {groups.map(({ pd, fams }) => (
+    <section id={pd.id} style={`--pc:${paradigmColor(pd.id)}; margin-bottom:2.6rem;`}>
+      <div class="p-border" style="margin-bottom:1rem;">
+        <p class="mono" style="margin:0; color:var(--pc); font-size:0.85rem;">{pd.code}</p>
+        <h2 style="font-size:1.45rem; margin:0.1rem 0 0.3rem;">{pd.name}</h2>
+        <p class="muted" style="margin:0; font-size:0.95rem;"><em>{pd.question}</em> {pd.one_line}</p>
+      </div>
+      <div class="grid" style="--min:300px;">
+        {fams.map((f) => (
+          <a class="card" href={`/families/${f.id}`} style="border-top:3px solid var(--pc);">
+            <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:baseline;">
+              <h3 style="font-size:1.08rem; margin:0 0 0.35rem;">{f.name}</h3>
+              <span class="mono muted" style="font-size:0.8rem;">{papersInFamily(f.id).length}</span>
+            </div>
+            <p style="margin:0 0 0.6rem; font-size:0.92rem;">{f.one_line}</p>
+            <p class="muted mono" style="margin:0; font-size:0.75rem;">since {f.since} · {f.status}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>

@@ -1,0 +1,53 @@
+id: not-all-samples-should-2025
+type: paper
+title: 'Not All Samples Should Be Utilized Equally: Towards Understanding and Improving Dataset Distillation'
+arxiv: '2408.12483'
+url: null
+date: '2024-08-22'
+venue:
+  name: CVPR 2025 Workshop
+  status: workshop
+authors:
+- Shaobo Wang
+- Yantai Yang
+- Qilong Wang
+- Kaixin Li
+- Linfeng Zhang
+- Junchi Yan
+kind: method
+settings:
+- image-classification
+families:
+- optimization-recipes
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Measures sample difficulty by gradient norm and finds that different matching-based distillation methods
+  implicitly favor samples of different difficulty, then extends neural scaling laws for data pruning to dataset
+  distillation to argue that prioritizing easier real samples during synthesis improves the distilled set, especially
+  at low IPC, packaging this as a Sample Difficulty Correction plug-in that improves 7 distillation methods across
+  6 datasets.
+abstract: Dataset Distillation (DD) aims to synthesize a small dataset capable of performing comparably to the original
+  dataset. Despite the success of numerous DD methods, theoretical exploration of this area remains unaddressed.
+  In this paper, we take an initial step towards understanding various matching-based DD methods from the perspective
+  of sample difficulty. We begin by empirically examining sample difficulty, measured by gradient norm, and observe
+  that different matching-based methods roughly correspond to specific difficulty tendencies. We then extend the
+  neural scaling laws of data pruning to DD to theoretically explain these matching-based methods. Our findings
+  suggest that prioritizing the synthesis of easier samples from the original dataset can enhance the quality of
+  distilled datasets, especially in low IPC (image-per-class) settings. Based on our empirical observations and
+  theoretical analysis, we introduce the Sample Difficulty Correction (SDC) approach, designed to predominantly
+  generate easier samples to achieve higher dataset quality. Our SDC can be seamlessly integrated into existing
+  methods as a plugin with minimal code adjustments. Experimental results demonstrate that adding SDC generates
+  higher-quality distilled datasets across 7 distillation methods and 6 datasets.
+awesome_sections:
+- Main / Better Optimization
+affiliations:
+- National University of Singapore
+- Shanghai Jiao Tong University
+venue_checked_on: '2026-12-15'

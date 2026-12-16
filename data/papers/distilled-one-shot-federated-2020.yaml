@@ -1,0 +1,65 @@
+id: distilled-one-shot-federated-2020
+type: paper
+title: Distilled One-Shot Federated Learning
+short: DOSFL
+arxiv: '2009.07999'
+url: null
+date: '2020-09-17'
+venue:
+  name: arXiv 2020
+  status: preprint
+authors:
+- Yanlin Zhou
+- George Pu
+- Xiyao Ma
+- Xiaolin Li
+- Dapeng Wu
+kind: application
+settings:
+- image-classification
+families:
+- meta-learning-bptt
+applications:
+- federated-learning
+- privacy
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Each client distills its private dataset into synthetic data and uploads only that in a single
+  round, training a global model without exchanging model weights or gradients; the distilled data is
+  reported useless to anyone without the exact initial model weights, since it is tied to the specific
+  training trajectory it was distilled for. Reports up to three orders of magnitude less communication
+  than FedAvg while retaining 93-99% of centralized-training performance across vision and language tasks.
+abstract: Current federated learning algorithms take tens of communication rounds transmitting unwieldy
+  model weights under ideal circumstances and hundreds when data is poorly distributed. Inspired by recent
+  work on dataset distillation and distributed one-shot learning, we propose Distilled One-Shot Federated
+  Learning (DOSFL) to significantly reduce the communication cost while achieving comparable performance.
+  In just one round, each client distills their private dataset, sends the synthetic data (e.g. images
+  or sentences) to the server, and collectively trains a global model. The distilled data look like noise
+  and are only useful to the specific model weights, i.e., become useless after the model updates. With
+  this weight-less and gradient-less design, the total communication cost of DOSFL is up to three orders
+  of magnitude less than FedAvg while preserving between 93% to 99% performance of a centralized counterpart.
+  Afterwards, clients could switch to traditional methods such as FedAvg to finetune the last few percent
+  to fit personalized local models with local datasets. Through comprehensive experiments, we show the
+  accuracy and communication performance of DOSFL on both vision and language tasks with different models
+  including CNN, LSTM, Transformer, etc. We demonstrate that an eavesdropping attacker cannot properly
+  train a good model using the leaked distilled data, without knowing the initial model weights. DOSFL
+  serves as an inexpensive method to quickly converge on a performant pre-trained model with less than
+  0.1% communication cost of traditional methods.
+awesome_sections:
+- Applications / Federated Learning
+notes: ''
+affiliations:
+- IEEE France section
+- Institute of Electrical and Electronics Engineers
+- University of Florida
+venue_checked_on: '2026-12-15'
+facets:
+  labels: learned
+  regime: bilevel

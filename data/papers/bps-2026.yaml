@@ -1,0 +1,45 @@
+id: bps-2026
+type: paper
+title: Balanced Dataset Distillation via Modeling Multiple Visual Pattern Distribution
+short: BPS
+arxiv: null
+url: https://openaccess.thecvf.com/content/CVPR2026/html/Shi_Balanced_Dataset_Distillation_via_Modeling_Multiple_Visual_Pattern_Distribution_CVPR_2026_paper.html
+date: 2026-01
+venue:
+  name: CVPR 2026
+  status: conference
+authors:
+- Guanghui Shi
+- Xuefeng Liang
+- Qixiang Wen
+kind: method
+settings:
+- image-classification
+families:
+- coreset-selection
+tier: catalogued
+links:
+  code: https://github.com/BeCarefulOfYournaoke/BPS
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: cvf
+  depth: full-text
+summary: Models each class as multiple visual-pattern clusters via a hierarchical semantic structure,
+  instead of assuming one cluster per class, and selects a balanced coreset of complementary class-general
+  (center) and marginal (boundary) real samples from every cluster; proves the selected coreset aligns
+  with the original dataset in information coverage and reports state-of-the-art results across four benchmarks
+  with model-agnostic, one-shot-for-all-IPCs selection.
+abstract: null
+awesome_sections:
+- Main / Decoupled Distillation
+notes: 'Reclassified from decoupled-synthesis (draft''s Awesome-list section) to coreset-selection: the
+  method selects real samples via hierarchical clustering, it does not synthesize or invert against a
+  teacher.'
+venue_checked_on: '2026-12-15'
+facets:
+  regime: selection
+  labels: soft-static
+  prior: [pretrained-classifier]
+  scale: [mnist-cifar, tiny-imagenet, imagenet-1k]

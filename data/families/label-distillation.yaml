@@ -1,0 +1,59 @@
+id: label-distillation
+type: family
+name: Label distillation and soft labels
+paradigm: orthogonal
+order: 14
+one_line: Treat labels as part of what is distilled — learned labels, soft teacher labels, relabeling at every epoch — and account for what that costs.
+core_bet: >-
+  A label vector can carry far more information about the dataset than a one-hot class index, and
+  this information is cheap relative to images.
+formulation: '\mathcal{L}_{\text{student}}=\mathbb{E}_{x\in\mathcal{S},\,A}\;\mathrm{KL}\Bigl(\sigma\bigl(f_{\text{teacher}}(A(x))/\tau\bigr)\,\Big\|\,\sigma\bigl(f_{\text{student}}(A(x))/\tau\bigr)\Bigr)'
+formulation_note: Relabeling with a pretrained teacher under random augmentation A; earlier work instead learns a fixed label vector jointly with the images.
+since: 2020
+status: contested
+branches:
+  - id: learned-labels
+    name: Learned labels
+    description: Optimize label vectors jointly with (or instead of) the synthetic inputs.
+    papers: [label-distillation-2020]
+  - id: teacher-relabeling
+    name: Teacher relabeling and its cost
+    description: Soft labels from a pretrained teacher, and methods that prune, quantize or lighten the label storage they require.
+    papers: [lpld-2024, helio-2025, gift-2025]
+  - id: critiques
+    name: Critiques
+    description: Analyses showing how much of the reported accuracy the labels, rather than the images, account for.
+    papers: [label-worth-2024]
+strengths:
+  - Large accuracy gains in essentially every paradigm, particularly at ImageNet scale.
+weaknesses:
+  - Per-epoch soft labels for many augmented crops can require more storage than the images they label.
+  - Makes comparisons with hard-label methods invalid unless reported separately; a teacher trained on the full data leaks its knowledge into the student.
+competes_with: []
+explanation: null
+arc:
+  - paper: label-distillation-2020
+    role: origin
+    note: >-
+      Distills labels for a small set of real images instead of distilling images, and reports better
+      compatibility with off-the-shelf optimizers and architectures than image-based distillation.
+  - paper: label-worth-2024
+    role: challenge
+    note: >-
+      Ablations find that soft labels, not the image-synthesis technique, are the main factor behind
+      state-of-the-art accuracy, and that only soft labels carrying structured information help.
+  - paper: lpld-2024
+    role: improvement
+    note: >-
+      Batching synthesis within classes raises within-class diversity so that soft labels can be pruned at
+      random: ImageNet-1K soft labels at 200 IPC shrink from 113 GB to 2.8 GB.
+  - paper: helio-2025
+    role: improvement
+    note: >-
+      Replaces stored soft labels with a CLIP-based image-to-label projector adapted by low-rank
+      fine-tuning, at about 0.003% of the soft-label storage.
+  - paper: gift-2025
+    role: improvement
+    note: >-
+      Finds students highly sensitive to the loss applied to soft labels and adds label refinement with a
+      cosine-similarity loss, notably improving generalization across optimizers.

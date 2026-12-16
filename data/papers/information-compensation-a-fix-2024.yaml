@@ -1,0 +1,36 @@
+id: information-compensation-a-fix-2024
+type: paper
+title: 'Information Compensation: A Fix for Any-scale Dataset Distillation'
+arxiv: null
+url: https://openreview.net/forum?id=2SnmKd1JK4
+date: 2024-01
+venue:
+  name: ICLR 2024 Workshop
+  status: workshop
+authors:
+- Peng Sun
+kind: method
+settings:
+- image-classification
+families:
+- decoupled-synthesis
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: metadata
+summary: 'Addresses information loss that arises when decoupled (''squeeze-recover-relabel'' style) dataset
+  distillation is applied across different compression scales or budgets. Method details could not be
+  independently verified: OpenReview returned only a browser-verification challenge, and no alternative
+  fetchable copy of the abstract was found.'
+abstract: null
+awesome_sections:
+- Main / Decoupled Distillation
+notes: Abstract not accessible (OpenReview verification blocked on both the API and forum page); title
+  and ICLR 2024 Workshop (Data-centric Machine Learning Research) venue confirmed via web search and citations
+  in later papers by the same author (RDED, CIM). Flag for a full-text pass when accessible.
+venue_checked_on: '2026-12-15'

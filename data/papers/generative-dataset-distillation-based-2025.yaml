@@ -1,0 +1,53 @@
+id: generative-dataset-distillation-based-2025
+type: paper
+title: Generative Dataset Distillation Based on Self-knowledge Distillation
+arxiv: '2501.04202'
+url: null
+date: '2025-01-08'
+venue:
+  name: ICASSP 2025
+  status: conference
+authors:
+- Longzhen Li
+- Guang Li
+- Ren Togo
+- Keisuke Maeda
+- Takahiro Ogawa
+- Miki Haseyama
+kind: method
+settings:
+- image-classification
+families:
+- generator-as-dataset
+facets:
+  parameterization:
+  - generator-weights
+  regime: generator-fine-tuning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Improves generative dataset distillation (a follow-up to the same authors' global/local-balancing
+  GAN method) by integrating self-knowledge distillation for more precise logit-based distribution matching
+  between synthetic and original data, adding a standardization step on logits before matching to keep
+  their range consistent; reports gains over existing generative distillation baselines.
+abstract: Dataset distillation is an effective technique for reducing the cost and complexity of model
+  training while maintaining performance by compressing large datasets into smaller, more efficient versions.
+  In this paper, we present a novel generative dataset distillation method that can improve the accuracy
+  of aligning prediction logits. Our approach integrates self-knowledge distillation to achieve more precise
+  distribution matching between the synthetic and original data, thereby capturing the overall structure
+  and relationships within the data. To further improve the accuracy of alignment, we introduce a standardization
+  step on the logits before performing distribution matching, ensuring consistency in the range of logits.
+  Through extensive experiments, we demonstrate that our method outperforms existing state-of-the-art
+  methods, resulting in superior distillation performance.
+builds_on:
+- generative-dataset-distillation-balancing-2024
+awesome_sections:
+- Main / Generative Distillation / GAN
+notes: Reclassified from generative-latent-optimization to generator-as-dataset, consistent with the closely
+  related generative-dataset-distillation-balancing-2024 by an overlapping author team.

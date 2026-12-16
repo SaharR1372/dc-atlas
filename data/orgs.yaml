@@ -1,0 +1,50 @@
+# Labs and companies whose preprints are shown before they are published (DECISIONS D013).
+# A preprint younger than 12 months with an author affiliated with one of these is admitted.
+# Names are matched case-insensitively as substrings of OpenAlex institution names.
+# Seeded from the affiliations of the atlas's landmark and core papers; edit freely.
+companies:
+  - Google
+  - DeepMind
+  - Meta
+  - Microsoft
+  - NVIDIA
+  - Apple
+  - Adobe
+  - Amazon
+  - Sony
+  - Samsung
+  - Huawei
+  - Alibaba
+  - ByteDance
+  - Tencent
+  - Baidu
+  - OpenAI
+  - Anthropic
+labs:
+  - Massachusetts Institute of Technology
+  - Stanford University
+  - University of California, Berkeley
+  - Carnegie Mellon University
+  - University of Toronto
+  - Vector Institute
+  - Mila
+  - University of Oxford
+  - University of Edinburgh
+  - ETH Zurich
+  - EPFL
+  - Max Planck
+  - Mohamed bin Zayed University of Artificial Intelligence
+  - National University of Singapore
+  - Nanyang Technological University
+  - Tsinghua University
+  - Peking University
+  - Shanghai AI Laboratory
+  - Shanghai Artificial Intelligence Laboratory
+  - Zhejiang University
+  - Seoul National University
+  - KAIST
+  - University of Tokyo
+  - Westlake University
+  - Chinese University of Hong Kong
+  - Hong Kong University of Science and Technology
+  - Agency for Science, Technology and Research

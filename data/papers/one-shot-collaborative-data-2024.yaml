@@ -1,0 +1,52 @@
+id: one-shot-collaborative-data-2024
+type: paper
+title: One-Shot Collaborative Data Distillation
+short: CollabDM
+arxiv: '2408.02266'
+url: null
+date: '2024-08-05'
+venue:
+  name: ECAI 2024
+  status: conference
+authors:
+- William Holland
+- Chandra Thapa
+- Sarah Ali Siddiqui
+- Wei Shao
+- Seyit Camtepe
+kind: application
+settings:
+- image-classification
+families:
+- distribution-matching
+applications:
+- federated-learning
+tier: catalogued
+links:
+  code: https://github.com/rayneholland/CollabDM
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  CollabDM captures the global data distribution across distributed clients in a single round of client-server
+  communication, rather than merging independently-distilled local sets (which the paper shows degrades
+  under client data heterogeneity). Reports outperforming the state-of-the-art one-shot distillation method
+  on skewed distributed data and demonstrates benefit on 5G network attack detection.
+abstract: >-
+  Large machine-learning training datasets can be distilled into small collections of informative
+  synthetic data samples. These synthetic sets support efficient model learning and reduce the communication
+  cost of data sharing. Thus, high-fidelity distilled data can support the efficient deployment of machine
+  learning applications in distributed network environments. A naive way to construct a synthetic set
+  in a distributed environment is to allow each client to perform local data distillation and to merge
+  local distillations at a central server. However, the quality of the resulting set is impaired by heterogeneity
+  in the distributions of the local data held by clients. To overcome this challenge, we introduce the
+  first collaborative data distillation technique, called CollabDM, which captures the global distribution
+  of the data and requires only a single round of communication between client and server. Our method
+  outperforms the state-of-the-art one-shot learning method on skewed data in distributed learning environments.
+  We also show the promising practical benefits of our method when applied to attack detection in 5G networks.
+awesome_sections:
+- Applications / Federated Learning
+notes: ''

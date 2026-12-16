@@ -1,0 +1,50 @@
+id: mdc-2024
+type: paper
+title: Multisize Dataset Condensation
+short: MDC
+arxiv: '2403.06075'
+url: null
+date: '2024-03-10'
+venue:
+  name: ICLR 2024
+  status: conference
+authors:
+- Yang He
+- Lingao Xiao
+- Joey Tianyi Zhou
+- Ivor Tsang
+kind: method
+settings:
+- image-classification
+families:
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/he-y/Multisize-Dataset-Condensation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Compresses N separate condensation runs at N target sizes into a single condensation process by adding
+  an adaptive subset loss that keeps any prefix subset of the condensed images representative on its own, addressing
+  the 'subset degradation problem' where a subset of a larger condensed set underperforms a set condensed directly
+  at that smaller size; reports 5.22-6.40 point average accuracy gains condensing CIFAR-10 to 10 images per class.
+abstract: 'While dataset condensation effectively enhances training efficiency, its application in on-device scenarios
+  brings unique challenges. 1) Due to the fluctuating computational resources of these devices, there''s a demand
+  for a flexible dataset size that diverges from a predefined size. 2) The limited computational power on devices
+  often prevents additional condensation operations. These two challenges connect to the "subset degradation problem"
+  in traditional dataset condensation: a subset from a larger condensed dataset is often unrepresentative compared
+  to directly condensing the whole dataset to that smaller size. In this paper, we propose Multisize Dataset Condensation
+  (MDC) by compressing N condensation processes into a single condensation process to obtain datasets with multiple
+  sizes. Specifically, we introduce an "adaptive subset loss" on top of the basic condensation loss to mitigate
+  the "subset degradation problem". Our MDC method offers several benefits: 1) No additional condensation process
+  is required; 2) reduced storage requirement by reusing condensed images. Experiments validate our findings on
+  networks including ConvNet, ResNet and DenseNet, and datasets including SVHN, CIFAR-10, CIFAR-100 and ImageNet.
+  For example, we achieved 5.22%-6.40% average accuracy gains on condensing CIFAR-10 to ten images per class. Code
+  is available at: https://github.com/he-y/Multisize-Dataset-Condensation.'
+awesome_sections:
+- Main / Better Optimization
+builds_on:
+- idc-2022

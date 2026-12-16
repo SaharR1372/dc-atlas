@@ -1,0 +1,58 @@
+id: condensed-composite-memory-continual-2021
+type: paper
+title: Condensed Composite Memory Continual Learning
+short: CCMCL
+arxiv: '2102.09890'
+url: null
+date: '2021-02-19'
+venue:
+  name: IJCNN 2021
+  status: conference
+authors:
+- Felix Wiewel
+- Bin Yang
+kind: application
+settings:
+- image-classification
+families:
+- gradient-matching
+- parameterization
+facets:
+  parameterization: [factorized-bases]
+  regime: single-level
+applications:
+- continual-learning
+tier: catalogued
+links:
+  code: https://github.com/FelixWiewel/CCMCL
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: For rehearsal-based continual learning, learns a small set of shared components combined into
+  per-class synthetic exemplars rather than learning each replay image directly, increasing memory efficiency
+  of the stored rehearsal buffer. Reports improved performance over prior rehearsal baselines, especially
+  at very small buffer sizes.
+abstract: Deep Neural Networks (DNNs) suffer from a rapid decrease in performance when trained on a sequence
+  of tasks where only data of the most recent task is available. This phenomenon, known as catastrophic
+  forgetting, prevents DNNs from accumulating knowledge over time. Overcoming catastrophic forgetting
+  and enabling continual learning is of great interest since it would enable the application of DNNs in
+  settings where unrestricted access to all the training data at any time is not always possible, e.g.
+  due to storage limitations or legal issues. While many recently proposed methods for continual learning
+  use some training examples for rehearsal, their performance strongly depends on the number of stored
+  examples. In order to improve performance of rehearsal for continual learning, especially for a small
+  number of stored examples, we propose a novel way of learning a small set of synthetic examples which
+  capture the essence of a complete dataset. Instead of directly learning these synthetic examples, we
+  learn a weighted combination of shared components for each example that enables a significant increase
+  in memory efficiency. We demonstrate the performance of our method on commonly used datasets and compare
+  it to recently proposed related methods and baselines.
+awesome_sections:
+- Applications / Continual Learning
+notes: ''
+affiliations:
+- University of Stuttgart
+venue_checked_on: '2026-12-15'
+builds_on:
+- dc-2021

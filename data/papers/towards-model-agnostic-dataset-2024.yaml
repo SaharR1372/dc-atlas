@@ -1,0 +1,52 @@
+id: towards-model-agnostic-dataset-2024
+type: paper
+title: Towards Model-Agnostic Dataset Condensation by Heterogeneous Models
+arxiv: '2409.14538'
+url: null
+date: '2024-09-22'
+venue:
+  name: ECCV 2024
+  status: conference
+authors:
+- Jun-Yeong Moon
+- Jung Uk Kim
+- Gyeong-Moon Park
+kind: method
+settings:
+- image-classification
+families:
+- gradient-matching
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/khu-agi/hmdc
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Addresses the tendency of condensed images to overfit to the particular network used during distillation
+  by condensing with multiple heterogeneous models simultaneously, using a Gradient Balance Module to equalize each
+  model's contribution and a Mutual Distillation with spatial-semantic decomposition to keep their semantics aligned,
+  improving the cross-architecture usability of condensed images built on distribution-alignment and trajectory-tracking
+  methods.
+abstract: Abstract. The advancement of deep learning has coincided with the proliferation of both models and available
+  data. The surge in dataset sizes and the subsequent surge in computational requirements have led to the development
+  of the Dataset Condensation (DC). While prior studies have delved into generating synthetic images through methods
+  like distribution alignment and training trajectory tracking for more efficient model training, a significant
+  challenge arises when employing these condensed images practically. Notably, these condensed images tend to be
+  specific to particular models, constraining their versatility and practicality. In response to this limitation,
+  we introduce a novel method, Heterogeneous Model Dataset Condensation (HMDC), designed to produce universally
+  applicable condensed images through cross-model interactions. To address the issues of gradient magnitude difference
+  and semantic distance in models when utilizing heterogeneous models, we propose the Gradient Balance Module (GBM)
+  and Mutual Distillation (MD) with the SpatialSemantic Decomposition method. By balancing the contribution of each
+  model and maintaining their semantic meaning closely, our approach overcomes the limitations associated with model-specific
+  condensed images and enhances the broader utility. The source code is available in https://github.com/KHU-AGI/HMDC.
+awesome_sections:
+- Main / Better Optimization
+facets:
+  regime: single-level
+  parameterization: [downsampled-multiformation]
+builds_on:
+- idc-2022

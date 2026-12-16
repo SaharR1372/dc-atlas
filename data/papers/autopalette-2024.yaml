@@ -1,0 +1,56 @@
+id: autopalette-2024
+type: paper
+title: Color-Oriented Redundancy Reduction in Dataset Distillation
+short: AutoPalette
+arxiv: '2411.11329'
+url: null
+date: '2024-11-18'
+venue:
+  name: NeurIPS 2024
+  status: conference
+authors:
+- Bowen Yuan
+- Zijian Wang
+- Mahsa Baktashmotlagh
+- Yadan Luo
+- Zi Huang
+kind: method
+settings:
+- image-classification
+families:
+- trajectory-matching
+- parameterization
+facets:
+  parameterization: [color-quantized]
+  regime: single-level
+  scale: [mnist-cifar, imagenet-subsets]
+tier: catalogued
+links:
+  code: https://github.com/KeViNYuAn0314/AutoPalette
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Reduces color redundancy in distilled images with a palette network that dynamically allocates
+  colors from a reduced palette to each pixel based on the region's importance for training, plus a color-guided
+  initialization strategy that selects real images with the least redundant color patterns across the
+  dataset.
+abstract: Dataset Distillation (DD) is designed to generate condensed representations of extensive image
+  datasets, enhancing training efficiency. Despite recent advances, there remains considerable potential
+  for improvement, particularly in addressing the notable redundancy within the color space of distilled
+  images. In this paper, we propose AutoPalette, a framework that minimizes color redundancy at the individual
+  image and overall dataset levels, respectively. At the image level, we employ a palette network, a specialized
+  neural network, to dynamically allocate colors from a reduced color space to each pixel. The palette
+  network identifies essential areas in synthetic images for model training and consequently assigns more
+  unique colors to them. At the dataset level, we develop a color-guided initialization strategy to minimize
+  redundancy among images. Representative images with the least replicated color patterns are selected
+  based on the information gain. A comprehensive performance study involving various datasets and evaluation
+  scenarios is conducted, demonstrating the superior performance of our proposed color-aware DD compared
+  to existing DD methods. The code is available at \url{https://github.com/KeViNYuAn0314/AutoPalette}.
+awesome_sections:
+- Main / Distilled Dataset Parametrization
+affiliations:
+- The University of Queensland
+venue_checked_on: '2026-12-15'

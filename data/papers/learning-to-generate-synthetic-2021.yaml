@@ -1,0 +1,42 @@
+id: learning-to-generate-synthetic-2021
+type: paper
+title: Learning to Generate Synthetic Training Data using Gradient Matching and Implicit Differentiation
+arxiv: '2203.08559'
+url: null
+date: '2022-03-16'
+venue:
+  name: AIST 2021
+  status: conference
+authors:
+- Dmitry Medvedev
+- Alexander D'yakonov
+kind: method
+settings:
+- image-classification
+families:
+- gradient-matching
+- generator-as-dataset
+applications:
+- nas
+tier: catalogued
+links:
+  code: https://github.com/dm-medvedev/efficientdistillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Combines ideas from Generative Teaching Networks, gradient matching and the Implicit Function
+  Theorem into new data distillation techniques aimed at reducing training-data requirements. Reports the
+  new methods are more computationally efficient than the prior techniques they combine and improve the
+  performance of models trained on the distilled MNIST data.
+abstract: Using huge training datasets can be costly and inconvenient. This article explores various data
+  distillation techniques that can reduce the amount of data required to successfully train deep networks.
+  Inspired by recent ideas, we suggest new data distillation techniques based on generative teaching networks,
+  gradient matching, and the Implicit Function Theorem. Experiments with the MNIST image classification
+  problem show that the new methods are computationally more efficient than previous ones and allow to
+  increase the performance of models trained on distilled data.
+awesome_sections:
+- Applications / Neural Architecture Search
+notes: ''

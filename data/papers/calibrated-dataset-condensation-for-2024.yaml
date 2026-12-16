@@ -1,0 +1,58 @@
+id: calibrated-dataset-condensation-for-2024
+type: paper
+title: Calibrated Dataset Condensation for Faster Hyperparameter Search
+short: HCDC
+arxiv: '2405.17535'
+url: null
+date: '2024-05-27'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Mucong Ding
+- Yuancheng Xu
+- Tahseen Rabbani
+- Xiaoyu Liu
+- Brian Gravelle
+- Teresa Ranadive
+- Tai-Ching Tuan
+- Furong Huang
+kind: application
+settings:
+- image-classification
+families:
+- gradient-matching
+applications:
+- nas
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Rather than matching gradients to preserve accuracy, HCDC condenses a synthetic validation set
+  so that the ranking of models by hyperparameter/architecture choice is preserved between the condensed
+  and real validation sets, matching hyperparameter gradients via implicit differentiation and an approximate
+  inverse Hessian. The paper reports the condensed validation set keeps model rankings stable and speeds
+  up hyperparameter and architecture search on both image and graph tasks.
+abstract: 'Dataset condensation can be used to reduce the computational cost of training multiple models
+  on a large dataset by condensing the training dataset into a small synthetic set. State-of-the-art approaches
+  rely on matching the model gradients between the real and synthetic data. However, there is no theoretical
+  guarantee of the generalizability of the condensed data: data condensation often generalizes poorly
+  across hyperparameters/architectures in practice. This paper considers a different condensation objective
+  specifically geared toward hyperparameter search. We aim to generate a synthetic validation dataset
+  so that the validation-performance rankings of the models, with different hyperparameters, on the condensed
+  and original datasets are comparable. We propose a novel hyperparameter-calibrated dataset condensation
+  (HCDC) algorithm, which obtains the synthetic validation dataset by matching the hyperparameter gradients
+  computed via implicit differentiation and efficient inverse Hessian approximation. Experiments demonstrate
+  that the proposed framework effectively maintains the validation-performance rankings of models and
+  speeds up hyperparameter/architecture search for tasks on both images and graphs.'
+awesome_sections:
+- Applications / Neural Architecture Search
+notes: ''
+affiliations:
+- University of Maryland, College Park
+venue_checked_on: '2026-12-15'

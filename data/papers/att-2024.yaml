@@ -1,0 +1,57 @@
+id: att-2024
+type: paper
+title: Dataset Distillation by Automatic Training Trajectories
+short: ATT
+arxiv: '2407.14245'
+url: null
+date: '2024-07-19'
+venue:
+  name: ECCV 2024
+  status: conference
+authors:
+- Dai Liu
+- Jindong Gu
+- Hu Cao
+- Carsten Trinitis
+- Martin Schulz
+kind: method
+settings:
+- image-classification
+families:
+- trajectory-matching
+tier: notable
+links:
+  code: https://github.com/NiaLiu/ATT
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Replaces MTT's fixed synthetic-step count with an automatically and adaptively adjusted trajectory length
+  to counter the 'Accumulated Mismatching Problem' caused by forcing the synthetic set to conform to one fixed-length
+  segment of every expert trajectory, improving cross-architecture generalization and stability over fixed-length
+  trajectory matching.
+abstract: Dataset Distillation is used to create a concise, yet informative, synthetic dataset that can replace
+  the original dataset for training purposes. Some leading methods in this domain prioritize long-range matching,
+  involving the unrolling of training trajectories with a fixed number of steps (NS) on the synthetic dataset to
+  align with various expert training trajectories. However, traditional long-range matching methods possess an overfitting-like
+  problem, the fixed step size NS forces synthetic dataset to distortedly conform seen expert training trajectories,
+  resulting in a loss of generality-especially to those from unencountered architecture. We refer to this as the
+  Accumulated Mismatching Problem (AMP), and propose a new approach, Automatic Training Trajectories (ATT), which
+  dynamically and adaptively adjusts trajectory length NS to address the AMP. Our method outperforms existing methods
+  particularly in tests involving cross-architectures. Moreover, owing to its adaptive nature, it exhibits enhanced
+  stability in the face of parameter variations.
+awesome_sections:
+- Main / Gradient/Trajectory Matching Surrogate Objective
+builds_on:
+- mtt-2022
+affiliations:
+- Technical University of Munich
+- University of Oxford
+venue_checked_on: '2026-12-15'
+facets:
+  prior: [trained-experts]
+  regime: single-level
+tier_reason: 'A notable step in trajectory matching: per its abstract, adapts the synthetic trajectory length automatically
+  to counter accumulated mismatching.'

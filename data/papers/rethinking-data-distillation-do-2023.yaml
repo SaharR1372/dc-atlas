@@ -1,0 +1,52 @@
+id: rethinking-data-distillation-do-2023
+type: paper
+title: 'Rethinking Data Distillation: Do Not Overlook Calibration'
+arxiv: '2307.12463'
+url: null
+date: '2023-07-24'
+venue:
+  name: ICCV 2023
+  status: conference
+authors:
+- Dongyao Zhu
+- Bowen Lei
+- Jie Zhang
+- Yanbo Fang
+- Ruqi Zhang
+- Yiqun Xie
+- Dongkuan Xu
+kind: trustworthy
+settings:
+- image-classification
+families:
+- optimization-recipes
+applications:
+- calibration
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Finds that networks trained on distilled data resist standard calibration methods (temperature scaling,
+  mixup), tracing the failure to a more concentrated distribution of maximum logits and to loss of semantically
+  meaningful but classification-irrelevant information in the distilled data; proposes Masked Temperature
+  Scaling and Masked Distillation Training to correct for these effects while preserving distillation
+  efficiency.
+abstract: >-
+  Neural networks trained on distilled data often produce over-confident output and require correction
+  by calibration methods. Existing calibration methods such as temperature scaling and mixup work well
+  for networks trained on original large-scale data. However, we find that these methods fail to calibrate
+  networks trained on data distilled from large source datasets. In this paper, we show that distilled
+  data lead to networks that are not calibratable due to (i) a more concentrated distribution of the maximum
+  logits and (ii) the loss of information that is semantically meaningful but unrelated to classification
+  tasks. To address this problem, we propose Masked Temperature Scaling (MTS) and Masked Distillation
+  Training (MDT) which mitigate the limitations of distilled data and achieve better calibration results
+  while maintaining the efficiency of dataset distillation.
+awesome_sections:
+- Applications / Robustness
+notes: ''

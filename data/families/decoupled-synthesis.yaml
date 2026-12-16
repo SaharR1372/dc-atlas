@@ -1,0 +1,80 @@
+id: decoupled-synthesis
+type: family
+name: Decoupled teacher-driven synthesis
+paradigm: decoupled
+regimes: [decoupled, selection]
+order: 8
+one_line: Train one teacher on the real data, synthesize or select images from the teacher alone, then train students on the teacher's soft labels.
+core_bet: >-
+  The coupling between the synthetic data and a student being trained on it is what prevents
+  scaling; a frozen teacher's batch-norm statistics, logits and features contain enough of the
+  dataset to do without it.
+formulation: '\min_{\tilde{x}}\;\ell\bigl(f_{\theta_{\mathcal{T}}}(\tilde{x}),y\bigr)+\alpha\sum_{l}\Bigl(\bigl\|\mu_l(\tilde{x})-\mathbb{E}[\mu_l\mid\mathcal{T}]\bigr\|_2+\bigl\|\sigma_l^2(\tilde{x})-\mathbb{E}[\sigma_l^2\mid\mathcal{T}]\bigr\|_2\Bigr)'
+formulation_note: >-
+  The "recover" step of squeeze–recover–relabel: invert the teacher f while matching per-layer
+  batch-norm running statistics. The "relabel" step then stores region-level soft labels from the
+  teacher, which the student is trained against.
+since: 2023
+status: ascendant
+branches:
+  - id: inversion
+    name: Inversion from teacher statistics
+    description: Synthesize images by matching batch-norm statistics and class logits of one or several pretrained backbones, with curricula and diversity terms.
+    papers: [sre2l-2023, cda-2024, g-vbsm-2024, edc-2024, dwa-2024, delt-2025, fadrm-2025]
+  - id: realistic-selection
+    name: Realistic patch selection
+    description: Score and select the most representative real crops with the teacher and stitch them into synthetic images, trading optimization for realism and speed.
+    papers: [rded-2024]
+strengths:
+  - Made ImageNet-1K and ImageNet-21K condensation practical; synthesis cost does not depend on a student network.
+  - Distilled sets transfer across student architectures, helped by the teacher's soft labels.
+weaknesses:
+  - Much of the accuracy comes from the teacher's soft labels, which must be stored per crop and per epoch and can outweigh the images in storage.
+  - Inverted images can be unrealistic and low in diversity; realism-oriented variants give up some of the teacher's information.
+  - Hard-label or label-budget-constrained evaluation changes the picture substantially.
+competes_with: [trajectory-matching, diffusion-guided-synthesis, distribution-matching]
+explanation: null
+arc:
+  - paper: sre2l-2023
+    role: origin
+    note: >-
+      Squeeze, recover, relabel: decouples model training from synthetic-data optimization, so
+      resolution and evaluation architecture are free. Reports 60.8% on ImageNet-1K at 50 images per
+      class, with synthesis about 52 times faster than trajectory matching on ConvNet-4.
+  - paper: cda-2024
+    role: improvement
+    note: >-
+      Observes that the first recovery iterations fix each image's outline, and schedules augmentation
+      from global to local. Reports 63.2% on ImageNet-1K at 50 IPC and the first distillation of
+      ImageNet-21K at 224×224.
+  - paper: g-vbsm-2024
+    role: improvement
+    note: >-
+      Replaces one backbone, one layer set and one statistic with matching across several of each, and
+      reports strong results on small and large datasets with the same method.
+  - paper: rded-2024
+    role: extension
+    note: >-
+      Names realism, diversity and efficiency as the requirements at scale and builds synthetic images
+      from selected real content instead of inversion: ImageNet-1K at 10 IPC in 7 minutes on one
+      RTX 4090, reported at 42% top-1 with ResNet-18.
+  - paper: edc-2024
+    role: improvement
+    note: >-
+      Maps the design space (soft category-aware matching, learning-rate schedule and other choices) and
+      reports 48.6% on ImageNet-1K with ResNet-18 at 10 IPC.
+  - paper: dwa-2024
+    role: improvement
+    note: >-
+      Analyzes diversity among independently synthesized batches and perturbs teacher weights in directed
+      ways so that each batch reflects a different large subset of the data.
+  - paper: delt-2025
+    role: improvement
+    note: >-
+      Splits each class's budget into subtasks optimized for different numbers of iterations, breaking the
+      uniformity that shared global supervision imposes on all images of a class.
+  - paper: fadrm-2025
+    role: improvement
+    note: >-
+      Adds data-level residual connections that keep local information from real images during pixel
+      optimization, and reports halving training time and peak GPU memory.

@@ -1,0 +1,51 @@
+id: kip-conv-2021
+type: paper
+title: Dataset Distillation with Infinitely Wide Convolutional Networks
+short: KIP-ConvNet
+arxiv: '2107.13034'
+url: null
+date: '2021-07-27'
+venue:
+  name: NeurIPS 2021
+  status: conference
+authors:
+- Timothy Nguyen
+- Roman Novak
+- Lechao Xiao
+- Jaehoon Lee
+kind: method
+settings:
+- image-classification
+families:
+- kernel-closed-form
+tier: notable
+links:
+  code: https://github.com/google/neural-tangents
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Extends KIP's kernel-ridge-regression meta-learning to infinitely wide convolutional networks via a distributed
+  NTK computation, reporting over 65% CIFAR-10 test accuracy from just 10 datapoints — up from a prior best of 40%
+  — with matching state-of-the-art results across MNIST, Fashion-MNIST, CIFAR-10, CIFAR-100 and SVHN.
+abstract: The effectiveness of machine learning algorithms arises from being able to extract useful features from
+  large amounts of data. As model and dataset sizes increase, dataset distillation methods that compress large datasets
+  into significantly smaller yet highly performant ones will become valuable in terms of training efficiency and
+  useful feature extraction. To that end, we apply a novel distributed kernel based meta-learning framework to achieve
+  state-of-the-art results for dataset distillation using infinitely wide convolutional neural networks. For instance,
+  using only 10 datapoints (0.02% of original dataset), we obtain over 65% test accuracy on CIFAR-10 image classification
+  task, a dramatic improvement over the previous best test accuracy of 40%. Our state-of-the-art results extend
+  across many other settings for MNIST, Fashion-MNIST, CIFAR-10, CIFAR-100, and SVHN. Furthermore, we perform some
+  preliminary analyses of our distilled datasets to shed light on how they differ from naturally occurring data.
+awesome_sections:
+- Main / Kernel-Based Distillation
+builds_on:
+- kip-2021
+facets:
+  regime: bilevel
+  prior: [ntk-kernel]
+  scale: [mnist-cifar]
+tier_reason: 'A notable step in the kernel/closed-form family: per its abstract, extends KIP to infinitely wide
+  convolutional networks and reports a large CIFAR-10 gain at 10 datapoints.'

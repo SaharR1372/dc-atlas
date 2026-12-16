@@ -1,0 +1,39 @@
+id: dsdm-2024
+type: paper
+title: Diversified Semantic Distribution Matching for Dataset Distillation
+short: DSDM
+arxiv: null
+url: https://dl.acm.org/doi/10.1145/3664647.3680900
+date: 2024-10
+venue:
+  name: MM 2024
+  status: conference
+authors:
+- Hongcheng Li
+- Yucan Zhou
+- Xiaoyan Gu
+- Bo Li
+- Weiping Wang
+kind: method
+settings:
+- image-classification
+- other-data
+families:
+- distribution-matching
+tier: catalogued
+links:
+  code: https://github.com/Li-Hongcheng/DSDM
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: acm
+  depth: abstract
+summary: Matches both class-wise Gaussian prototypes and covariance matrices of pretrained-model features between
+  real and synthetic data, rather than means alone, to increase within-class diversity of the distilled set, reporting
+  state-of-the-art distribution-matching results on both image and speech datasets.
+abstract: null
+awesome_sections:
+- Main / Distribution/Feature Matching Surrogate Objective
+builds_on:
+- dm-2023

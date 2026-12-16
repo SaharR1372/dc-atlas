@@ -1,0 +1,33 @@
+name: Weekly coverage check
+
+# Re-harvests the Awesome Dataset Distillation list and opens an issue listing papers the atlas
+# does not have yet. Nothing is added automatically (DECISIONS D005).
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet .
+      - name: Find uncatalogued papers
+        run: |
+          python scripts/harvest_awesome.py
+          python scripts/coverage.py --markdown > coverage.md
+          echo "MISSING=$(grep -c '^- ' coverage.md || true)" >> "$GITHUB_ENV"
+      - name: Open an issue if anything is missing
+        if: env.MISSING != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --title "Coverage check: $MISSING uncatalogued papers ($(date +%F))" --body-file coverage.md

@@ -1,0 +1,64 @@
+id: algorithmic-guarantees-for-distilling-2026
+type: paper
+title: Algorithmic Guarantees for Distilling Supervised and Offline RL Datasets
+arxiv: '2512.00536'
+url: null
+date: '2025-11-29'
+venue:
+  name: ICLR 2026
+  status: conference
+authors:
+- Aaryan Gupta
+- Rishi Saket
+- Aravindan Raghuveer
+kind: method
+settings:
+- other-data
+families:
+- distribution-matching
+facets:
+  regime: single-level
+  prior: [random-networks]
+applications:
+- rl
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Gives a dataset-distillation algorithm for linear regression that matches training and synthetic
+  losses with respect to a fixed set of randomly sampled regressors, with no model training in the loop,
+  proving it needs only O(d^2) sampled regressors for any bounded linear model's synthetic-data loss to
+  track its real-data loss (with a matching Omega(d^2) lower bound), then extends the algorithm to offline
+  reinforcement learning by matching Bellman loss instead of behavioral cloning, using both rewards and
+  next-state information.
+abstract: Given a training dataset, the goal of dataset distillation is to derive a synthetic dataset
+  such that models trained on the latter perform as well as those trained on the training dataset. In
+  this work, we develop and analyze an efficient dataset distillation algorithm for supervised learning,
+  specifically regression in $\mathbb{R}^d$, based on matching the losses on the training and synthetic
+  datasets with respect to a fixed set of randomly sampled regressors without any model training. Our
+  first key contribution is a novel performance guarantee proving that our algorithm needs only $\tilde{O}(d^2)$
+  sampled regressors to derive a synthetic dataset on which the MSE loss of any bounded linear model is
+  nearly the same as its MSE loss on the given training data. In particular, the model optimized on the
+  synthetic data has close to minimum loss on the training data, thus performing nearly as well as the
+  model optimized on the latter. Complementing this, we also prove a matching lower bound of $\Omega(d^2)$
+  for the number of sampled regressors showing the tightness of our analysis. Our second contribution
+  is to extend our algorithm to offline RL dataset distillation by matching the Bellman loss, unlike previous
+  works which used a behavioral cloning objective. This is the first such method which leverages both,
+  the rewards and the next state information, available in offline RL datasets, without any policy model
+  optimization. Our algorithm generates a synthetic dataset whose Bellman loss with respect to any linear
+  action-value predictor is close to the latter's Bellman loss on the offline RL training dataset. Therefore,
+  a policy associated with an action-value predictor optimized on the synthetic dataset performs nearly
+  as well as that derived from the one optimized on the training data. We conduct experiments to validate
+  our theoretical guarantees and observe performance gains.
+awesome_sections:
+- Applications / Reinforcement Learning
+notes: Family tagged as distribution-matching by analogy (random functions replace random networks); flagged
+  as a classification doubt since the paper does not describe itself in P1-P4 terms.
+affiliations:
+- Google DeepMind (United Kingdom)
+venue_checked_on: '2026-12-15'

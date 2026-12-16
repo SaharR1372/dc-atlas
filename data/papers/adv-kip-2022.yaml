@@ -1,0 +1,56 @@
+id: adv-kip-2022
+type: paper
+title: Can we achieve robustness from data alone?
+arxiv: '2207.11727'
+url: null
+date: '2022-07-24'
+venue:
+  name: ICML 2022 Workshop
+  status: workshop
+authors:
+- Nikolaos Tsilivis
+- Jingtong Su
+- Julia Kempe
+kind: trustworthy
+settings:
+- image-classification
+families:
+- kernel-closed-form
+facets:
+  regime: bilevel
+  prior:
+  - ntk-kernel
+applications:
+- adversarial-robustness
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Poses adversarially robust classification as a bi-level kernel-ridge-regression problem over Neural
+  Tangent Kernels, optimizing a dataset once so that plain gradient descent on it yields a robust model
+  with no specialized robust training algorithm. The paper reports experiments across standard vision
+  benchmarks and models, and revisits a prior data-optimization approach to argue that robustness from
+  standard training on an optimized dataset is harder to obtain than previously claimed.
+abstract: We introduce a meta-learning algorithm for adversarially robust classification. The proposed
+  method tries to be as model agnostic as possible and optimizes a dataset prior to its deployment in
+  a machine learning system, aiming to effectively erase its non-robust features. Once the dataset has
+  been created, in principle no specialized algorithm (besides standard gradient descent) is needed to
+  train a robust model. We formulate the data optimization procedure as a bi-level optimization problem
+  on kernel regression, with a class of kernels that describe infinitely wide neural nets (Neural Tangent
+  Kernels). We present extensive experiments on standard computer vision benchmarks using a variety of
+  different models, demonstrating the effectiveness of our method, while also pointing out its current
+  shortcomings. In parallel, we revisit prior work that also focused on the problem of data optimization
+  for robust classification \citep{Ily+19}, and show that being robust to adversarial attacks after standard
+  (gradient descent) training on a suitable dataset is more challenging than previously thought.
+awesome_sections:
+- Applications / Robustness
+notes: ''
+venue_checked_on: '2026-12-15'
+short: adv-KIP
+builds_on:
+- kip-2021

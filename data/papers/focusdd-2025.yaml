@@ -1,0 +1,67 @@
+id: focusdd-2025
+type: paper
+title: 'FocusDD: Real-World Scene Infusion for Robust Dataset Distillation'
+short: FocusDD
+arxiv: '2501.06405'
+url: null
+date: '2025-01-11'
+venue:
+  name: arXiv 2025
+  status: preprint
+authors:
+- Youbing Hu
+- Yun Cheng
+- Olga Saukh
+- Firat Ozdemir
+- Anqi Lu
+- Zhiqiang Cao
+- Zhijun Li
+kind: method
+settings:
+- image-classification
+- dense-prediction
+families:
+- decoupled-synthesis
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Uses a pretrained Vision Transformer to locate key information patches in real images and stitches
+  several such multi-object patches into one resolution-independent distilled image, augmented with a
+  downsampled view of the original for generalization; the first method to apply distilled datasets to
+  object detection as well as classification, reporting 71.0%/62.6% ImageNet-1K validation accuracy for
+  ResNet50/MobileNet-v2 at IPC 100, and 24.4%/32.1% mAP for YOLOv11n/s on COCO2017 at IPC 50.
+abstract: Dataset distillation has emerged as a strategy to compress real-world datasets for efficient
+  training. However, it struggles with large-scale and high-resolution datasets, limiting its practicality.
+  This paper introduces a novel resolution-independent dataset distillation method Focus ed Dataset Distillation
+  (FocusDD), which achieves diversity and realism in distilled data by identifying key information patches,
+  thereby ensuring the generalization capability of the distilled dataset across different network architectures.
+  Specifically, FocusDD leverages a pre-trained Vision Transformer (ViT) to extract key image patches,
+  which are then synthesized into a single distilled image. These distilled images, which capture multiple
+  targets, are suitable not only for classification tasks but also for dense tasks such as object detection.
+  To further improve the generalization of the distilled dataset, each synthesized image is augmented
+  with a downsampled view of the original image. Experimental results on the ImageNet-1K dataset demonstrate
+  that, with 100 images per class (IPC), ResNet50 and MobileNet-v2 achieve validation accuracies of 71.0%
+  and 62.6%, respectively, outperforming state-of-the-art methods by 2.8% and 4.7%. Notably, FocusDD is
+  the first method to use distilled datasets for object detection tasks. On the COCO2017 dataset, with
+  an IPC of 50, YOLOv11n and YOLOv11s achieve 24.4% and 32.1% mAP, respectively, further validating the
+  effectiveness of our approach.
+awesome_sections:
+- Main / Decoupled Distillation
+affiliations:
+- Complexity Science Hub
+- Graz University of Technology
+- Harbin Institute of Technology
+- Swiss Data Science Center
+venue_checked_on: '2026-12-15'
+facets:
+  regime: selection
+  labels: soft-relabel
+  prior: [pretrained-classifier]
+  parameterization: [pixels]
+  scale: [tiny-imagenet, imagenet-1k, large-scale-other]

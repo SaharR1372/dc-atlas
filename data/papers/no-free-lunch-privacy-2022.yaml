@@ -1,0 +1,58 @@
+id: no-free-lunch-privacy-2022
+type: paper
+title: 'No Free Lunch in "Privacy for Free: How does Dataset Condensation Help Privacy"'
+short: No Free Lunch
+arxiv: '2209.14987'
+url: null
+date: '2022-09-29'
+venue:
+  name: arXiv 2022
+  status: preprint
+authors:
+- Nicholas Carlini
+- Vitaly Feldman
+- Milad Nasr
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+applications:
+- privacy
+tier: notable
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  A rebuttal of Dong et al. (2022, "Privacy for Free"), arguing its empirical evaluation and theoretical
+  analysis of dataset condensation's privacy benefit both have major flaws, so the original paper does
+  not provide statistically significant evidence that DC improves privacy over a naive baseline. Points
+  out that DP-SGD, the standard privacy-preserving training approach, simultaneously gives better accuracy
+  and a provably lower membership-attack success rate than the condensation-based claims it disputes.
+abstract: >-
+  New methods designed to preserve data privacy require careful scrutiny. Failure to preserve
+  privacy is hard to detect, and yet can lead to catastrophic results when a system implementing a ``privacy-preserving''
+  method is attacked. A recent work selected for an Outstanding Paper Award at ICML 2022 (Dong et al.,
+  2022) claims that dataset condensation (DC) significantly improves data privacy when training machine
+  learning models. This claim is supported by theoretical analysis of a specific dataset condensation
+  technique and an empirical evaluation of resistance to some existing membership inference attacks. In
+  this note we examine the claims in the work of Dong et al. (2022) and describe major flaws in the empirical
+  evaluation of the method and its theoretical analysis. These flaws imply that their work does not provide
+  statistically significant evidence that DC improves the privacy of training ML models over a naive baseline.
+  Moreover, previously published results show that DP-SGD, the standard approach to privacy preserving
+  ML, simultaneously gives better accuracy and achieves a (provably) lower membership attack success rate.
+awesome_sections:
+- Applications / Privacy
+builds_on:
+- privacy-for-free-2022
+notes: 'kind: analysis-theory — this is a critique/rebuttal note, not a new trust-oriented method; directly
+  contradicts privacy-for-free-2022''s central claim.'
+venue_checked_on: '2026-12-15'
+studies:
+- distribution-matching
+tier_reason: 'A notable analysis rebutting Privacy for Free: per its abstract, argues the original evaluation and
+  theory do not show a statistically significant privacy benefit.'

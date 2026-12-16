@@ -1,0 +1,56 @@
+id: iem-2023
+type: paper
+title: 'Towards Efficient Deep Hashing Retrieval: Condensing Your Data via Feature-Embedding Matching'
+short: IEM
+arxiv: '2305.18076'
+url: null
+date: '2023-05-29'
+venue:
+  name: ICASSP 2025
+  status: conference
+authors:
+- Tao Feng
+- Jie Zhang
+- Huashan Liu
+- Zhijie Wang
+- Shengyuan Pang
+kind: application
+settings:
+- image-classification
+families:
+- distribution-matching
+applications:
+- retrieval
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Adapts dataset condensation to deep hashing retrieval with IEM (Information-intensive feature Embedding
+  Matching), a distribution-matching-centered method that adds model and data augmentation to strengthen
+  the condensed hashing-space features, since retrieval training does not benefit directly from condensation
+  methods designed for classification accuracy. Reports superior performance and efficiency relative to
+  applying mainstream condensation methods to deep hashing retrieval.
+abstract: >-
+  Deep hashing retrieval has gained widespread use in big data retrieval due to its robust feature
+  extraction and efficient hashing process. However, training advanced deep hashing models has become
+  more expensive due to complex optimizations and large datasets. Coreset selection and Dataset Condensation
+  lower overall training costs by reducing the volume of training data without significantly compromising
+  model accuracy for classification task. In this paper, we explore the effect of mainstream dataset condensation
+  methods for deep hashing retrieval and propose IEM (Information-intensive feature Embedding Matching),
+  which is centered on distribution matching and incorporates model and data augmentation techniques to
+  further enhance the feature of hashing space. Extensive experiments demonstrate the superior performance
+  and efficiency of our approach.
+awesome_sections:
+- Applications / Retrieval
+notes: 'Venue updated 2026-12-15 from arXiv: ICASSP 2025 (OpenAlex).'
+affiliations:
+- Donghua University
+- ETH Zurich
+- Zhejiang University
+venue_checked_on: '2026-12-15'

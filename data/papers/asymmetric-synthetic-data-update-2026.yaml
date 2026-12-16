@@ -1,0 +1,39 @@
+id: asymmetric-synthetic-data-update-2026
+type: paper
+title: Asymmetric Synthetic Data Update for Domain Incremental Dataset Distillation
+arxiv: null
+url: https://openreview.net/forum?id=XcsaCHaoJh
+date: '2026-01-01'
+venue:
+  name: ICLR 2026
+  status: conference
+authors:
+- Minyoung Oh
+- Sim
+kind: application
+settings:
+- image-classification
+families: []
+applications:
+- continual-learning
+tier: catalogued
+links:
+  code: https://github.com/myoh97/DIDD-ASU
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: openreview
+  depth: abstract
+summary: >-
+  Introduces Domain Incremental Dataset Distillation, where domains arrive over time and must be
+  continually distilled into a single synthetic set rather than distilled once from a fixed dataset;
+  naively overwriting the synthetic set with each new domain causes catastrophic forgetting. Proposes
+  an Asymmetric Synthetic Data Update strategy that adjusts per-sample update rates to balance stability
+  against plasticity.
+abstract: null
+awesome_sections:
+- Applications / Continual Learning
+notes: 'Second author name incomplete in available sources (given as "Sim" in search results); full
+  name not independently confirmed.'
+venue_checked_on: '2026-12-15'

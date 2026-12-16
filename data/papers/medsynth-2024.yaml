@@ -1,0 +1,49 @@
+id: medsynth-2024
+type: paper
+title: 'MedSynth: Leveraging Generative Model for Healthcare Data Sharing'
+short: MedSynth
+arxiv: null
+url: https://link.springer.com/chapter/10.1007/978-3-031-72390-2_61
+date: '2024-01-01'
+venue:
+  name: MICCAI 2024
+  status: conference
+authors:
+- Renuga Kanagavelu
+- Madhav Walia
+- Yuan Wang
+- Huazhu Fu
+- Qingsong Wei
+- Yong Liu
+- Rick Siow Mong Goh
+kind: application
+settings:
+- image-classification
+families:
+- generator-as-dataset
+applications:
+- medical
+- privacy
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: full-text
+summary: >-
+  Condenses the knowledge in large medical datasets into a small generative model, combining an attention-based
+  generator with a vision transformer so the model can produce a compact set of representative synthetic
+  medical images; sharing the generator across hospitals avoids disclosing raw patient data. Reports outperforming
+  state-of-the-art comparison methods and successfully defending against state-of-the-art membership-inference
+  attacks.
+abstract: null
+awesome_sections:
+- Applications / Medical
+notes: 'Full author list not confirmed beyond the first author (Kanagavelu et al.).'
+facets:
+  regime: generator-fine-tuning
+  parameterization: [generator-weights]
+  prior: [gan]

@@ -1,0 +1,49 @@
+id: multi-source-domain-adaptation-2024
+type: paper
+title: Multi-Source Domain Adaptation meets Dataset Distillation through Dataset Dictionary Learning
+arxiv: '2309.07666'
+url: null
+date: '2023-09-14'
+venue:
+  name: ICASSP 2024
+  status: conference
+authors:
+- Eduardo Fernandes Montesuma
+- Fred Ngolè Mboula
+- Antoine Souloumiac
+kind: application
+settings:
+- image-classification
+families: []
+applications:
+- domain-adaptation
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Poses multi-source domain adaptation and dataset distillation as one joint problem (MSDA-DD), combining
+  Wasserstein Barycenter Transport and Dataset Dictionary Learning from the MSDA literature with the distribution-matching
+  distillation objective. Reports state-of-the-art adaptation performance on four benchmarks with as little
+  as one distilled sample per class.
+abstract: >-
+  In this paper, we consider the intersection of two problems in machine learning: Multi-Source
+  Domain Adaptation (MSDA) and Dataset Distillation (DD). On the one hand, the first considers adapting
+  multiple heterogeneous labeled source domains to an unlabeled target domain. On the other hand, the
+  second attacks the problem of synthesizing a small summary containing all the information about the
+  datasets. We thus consider a new problem called MSDA-DD. To solve it, we adapt previous works in the
+  MSDA literature, such as Wasserstein Barycenter Transport and Dataset Dictionary Learning, as well as
+  DD method Distribution Matching. We thoroughly experiment with this novel problem on four benchmarks
+  (Caltech-Office 10, Tennessee-Eastman Process, Continuous Stirred Tank Reactor, and Case Western Reserve
+  University), where we show that, even with as little as 1 sample per class, one achieves state-of-the-art
+  adaptation performance.
+awesome_sections:
+- Applications / Domain Adaptation
+notes: ''
+studies:
+- distribution-matching

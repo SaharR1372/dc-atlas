@@ -1,0 +1,59 @@
+id: cd-2-2025
+type: paper
+title: 'CD^2: Constrained Dataset Distillation for Few-Shot Class-Incremental Learning'
+short: CD^2
+arxiv: '2601.08519'
+url: null
+date: '2026-01-13'
+venue:
+  name: IJCAI 2025
+  status: conference
+authors:
+- Kexin Bao
+- Daichi Zhang
+- Hansong Zhang
+- Yong Li
+- Yutao Yue
+- Shiming Ge
+kind: application
+settings:
+- image-classification
+families:
+- distribution-matching
+applications:
+- continual-learning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: CD^2 targets few-shot class-incremental learning by pairing a classifier-guided dataset distillation
+  module, which condenses each new session's few-shot samples into highly compacted exemplars, with a
+  distillation constraint module that regularizes the previously learned class distribution so old sessions'
+  distilled knowledge is not overwritten. The paper reports improvements over other class-incremental
+  methods on three public benchmarks.
+abstract: Few-shot class-incremental learning (FSCIL) receives significant attention from the public to
+  perform classification continuously with a few training samples, which suffers from the key catastrophic
+  forgetting problem. Existing methods usually employ an external memory to store previous knowledge and
+  treat it with incremental classes equally, which cannot properly preserve previous essential knowledge.
+  To solve this problem and inspired by recent distillation works on knowledge transfer, we propose a
+  framework termed \textbf{C}onstrained \textbf{D}ataset \textbf{D}istillation (\textbf{CD$^2$}) to facilitate
+  FSCIL, which includes a dataset distillation module (\textbf{DDM}) and a distillation constraint module~(\textbf{DCM}).
+  Specifically, the DDM synthesizes highly condensed samples guided by the classifier, forcing the model
+  to learn compacted essential class-related clues from a few incremental samples. The DCM introduces
+  a designed loss to constrain the previously learned class distribution, which can preserve distilled
+  knowledge more sufficiently. Extensive experiments on three public datasets show the superiority of
+  our method against other state-of-the-art competitors.
+awesome_sections:
+- Applications / Continual Learning
+notes: ''
+affiliations:
+- Chinese Academy of Sciences
+- Institute of Information Engineering
+- The Hong Kong University of Science and Technology (Guangzhou)
+- University of Chinese Academy of Sciences
+venue_checked_on: '2026-12-15'

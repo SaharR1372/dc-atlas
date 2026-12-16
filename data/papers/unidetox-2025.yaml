@@ -1,0 +1,52 @@
+id: unidetox-2025
+type: paper
+title: 'UniDetox: Universal Detoxification of Large Language Models via Dataset Distillation'
+short: UniDetox
+arxiv: '2504.20500'
+url: null
+date: '2025-04-29'
+venue:
+  name: ICLR 2025
+  status: conference
+authors:
+- Huimin Lu
+- Masaru Isonuma
+- Junichiro Mori
+- Ichiro Sakata
+kind: trustworthy
+settings:
+- text
+families: []
+tier: catalogued
+links:
+  code: https://github.com/EminLU/UniDetox
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  UniDetox distills a small synthetic text dataset that carries detoxifying signal, generated from one
+  source model (GPT-2) via contrastive decoding, and fine-tunes any target LLM on it to reduce toxicity
+  without per-model hyperparameter tuning. The paper reports that text distilled from GPT-2 successfully
+  detoxifies larger, unrelated models (OPT, Falcon, LLaMA-2) with a single shared hyperparameter
+  configuration, and that the distilled text also reduces politically biased content.
+abstract: >-
+  We present UniDetox, a universally applicable method designed to mitigate toxicity across various
+  large language models (LLMs). Previous detoxification methods are typically model-specific, addressing
+  only individual models or model families, and require careful hyperparameter tuning due to the trade-off
+  between detoxification efficacy and language modeling performance. In contrast, UniDetox provides a
+  detoxification technique that can be universally applied to a wide range of LLMs without the need for
+  separate model-specific tuning. Specifically, we propose a novel and efficient dataset distillation
+  technique for detoxification using contrastive decoding. This approach distills detoxifying representations
+  in the form of synthetic text data, enabling universal detoxification of any LLM through fine-tuning
+  with the distilled text. Our experiments demonstrate that the detoxifying text distilled from GPT-2
+  can effectively detoxify larger models, including OPT, Falcon, and LLaMA-2. Furthermore, UniDetox
+  eliminates the need for separate hyperparameter tuning for each model, as a single hyperparameter
+  configuration can be seamlessly applied across different models. Additionally, analysis of the
+  detoxifying text reveals a reduction in politically biased content, providing insights into the
+  attributes necessary for effective detoxification of LLMs.
+notes: >-
+  Families left empty: the synthetic text is produced via contrastive decoding, not a P1-P4 matching
+  objective stated in the abstract.

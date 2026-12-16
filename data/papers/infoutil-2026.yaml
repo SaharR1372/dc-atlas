@@ -1,0 +1,57 @@
+id: infoutil-2026
+type: paper
+title: Grounding and Enhancing Informativeness and Utility in Dataset Distillation
+arxiv: '2601.21296'
+url: null
+date: '2026-01-29'
+venue:
+  name: ICLR 2026
+  status: conference
+authors:
+- Shaobo Wang
+- Yantai Yang
+- Guo Chen
+- Peiru Li
+- Kaixin Li
+- Yufa Zhou
+- Zhaorun Chen
+- Linfeng Zhang
+kind: method
+settings:
+- image-classification
+families:
+- decoupled-synthesis
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Defines Informativeness (information within one sample) and Utility (how essential a sample is
+  to the training set) to mathematically characterize optimal dataset distillation, replacing the field's
+  heuristic balancing of efficiency and quality; InfoUtil instantiates both with game-theoretic Shapley-value
+  attribution to extract key per-sample information and gradient-norm-based selection of globally influential
+  samples, reporting a 6.1% accuracy improvement over the prior state of the art on ImageNet-1K with ResNet-18.
+abstract: 'Dataset Distillation (DD) seeks to create a compact dataset from a large, real-world dataset.
+  While recent methods often rely on heuristic approaches to balance efficiency and quality, the fundamental
+  relationship between original and synthetic data remains underexplored. This paper revisits knowledge
+  distillation-based dataset distillation within a solid theoretical framework. We introduce the concepts
+  of Informativeness and Utility, capturing crucial information within a sample and essential samples
+  in the training set, respectively. Building on these principles, we define optimal dataset distillation
+  mathematically. We then present InfoUtil, a framework that balances informativeness and utility in synthesizing
+  the distilled dataset. InfoUtil incorporates two key components: (1) game-theoretic informativeness
+  maximization using Shapley Value attribution to extract key information from samples, and (2) principled
+  utility maximization by selecting globally influential samples based on Gradient Norm. These components
+  ensure that the distilled dataset is both informative and utility-optimized. Experiments demonstrate
+  that our method achieves a 6.1\% performance improvement over the previous state-of-the-art approach
+  on ImageNet-1K dataset using ResNet-18.'
+awesome_sections:
+- Main / Decoupled Distillation
+short: InfoUtil
+facets:
+  regime: selection
+  parameterization: [pixels]
+  scale: [imagenet-1k]

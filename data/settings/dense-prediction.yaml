@@ -1,0 +1,20 @@
+id: dense-prediction
+type: setting
+name: Detection, segmentation and low-level vision
+short: Dense prediction
+group: beyond-classification
+order: 9
+one_line: >-
+  Condense datasets whose labels are spatial (boxes, masks, target images), where one image holds many
+  objects and synthesis must preserve layout.
+sample: An image with boxes, masks, or a paired target image.
+evaluation: Train a detector, segmenter or restoration network on the synthetic set; report mAP, mIoU or PSNR/SSIM.
+budget_unit: number of images, or a fraction of the training set
+benchmarks: [PASCAL VOC, MS-COCO detection, Cityscapes / ADE20K, super-resolution and deraining benchmarks]
+what_is_different:
+  - A class-wise budget is ill-defined when an image contains several classes.
+  - Synthesis must keep object layout and scale statistics, not just class appearance.
+pitfalls:
+  - Very few methods and no shared protocol; results are mostly compared against random subsets.
+key_papers: [dcod-2024, od3-2026]
+explanation: null

@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import { stats } from "../lib/atlas";
+const st = stats();
+const bib = `@misc{rahimimalakshan2026dcatlas,
+  author       = {Rahimi Malakshan, Sahar},
+  title        = {Dataset Condensation Atlas: A Living Map of Dataset Distillation Research},
+  year         = {2026},
+  howpublished = {\\url{https://saharr1372.github.io/dc-atlas/}}
+}`;
+---
+<Base title="About and method" description="How the Dataset Condensation Atlas is built, verified and kept current.">
+  <p class="eyebrow">About</p>
+  <h1 style="font-size:2.2rem; margin:0 0 0.8rem;">How this atlas is built</h1>
+  <div class="prose">
+    <p>
+      The Dataset Condensation Atlas is curated by
+      <a href="https://saharr1372.github.io/">Sahar Rahimi Malakshan</a>, whose PhD research at West
+      Virginia University is on dataset condensation, including distribution matching and generative
+      multimodal distillation. It aims to be the reference she wanted when starting in the field: organized
+      by ideas, honest about evidence, and current.
+    </p>
+
+    <h2>Rules the atlas follows</h2>
+    <ol>
+      <li><strong>No claim without a fetched source.</strong> Every paper's title and authors are checked against a fetched primary source (arXiv, CVF, OpenReview, ACL Anthology, publisher). Each entry records how deeply the atlas read the paper: metadata only, abstract, or full text. Summaries never claim more than that depth supports, and the structured "Explained" sections are written only from full text.</li>
+      <li><strong>Abstracts only from arXiv.</strong> arXiv metadata is released under CC0, so arXiv abstracts are shown verbatim and labelled as such. Text from other venues is never copied.</li>
+      <li><strong>No mixed-protocol leaderboards.</strong> Numbers produced under different label, backbone or budget protocols are never ranked against each other. See <a href="/evaluation">Evaluation</a>.</li>
+      <li><strong>No work under review.</strong> Papers under double-blind review are not listed until they are public and de-anonymized.</li>
+      <li><strong>Discovery is mechanical, classification is judged.</strong> Candidates are harvested from the Awesome Dataset Distillation list and from targeted searches, then placed by hand into the <a href="/taxonomy">four facets</a>.</li>
+    </ol>
+
+    <h2>Tiers and depth</h2>
+    <p>
+      <strong>Landmark</strong> papers originated a family or changed its direction. <strong>Core</strong> papers are needed to
+      understand a family today. <strong>Notable</strong> papers are meaningful steps inside a family.
+      <strong>Catalogued</strong> papers are verified and classified but not narrated. Of {st.papers} papers,
+      {st.verified} are verified against their source and {st.full_text} have been read in full.
+    </p>
+
+    <h2 id="admission">Which papers are shown</h2>
+    <p>
+      A paper gets a page when it appeared in the main track of a tier A venue (the field's main venues) or a tier B
+      venue (strong venues of neighbouring communities), is a preprint less than a year old from a lab listed in the data, is a landmark,
+      core or notable paper, is a selection baseline, or is cited as evidence by a family, setting or open problem.
+      Each paper page says which of these applies. The other {st.watchlist ?? 0} papers stay in the data on a
+      watchlist, are re-checked weekly, and appear here once a published version does.
+    </p>
+
+    <h2>Keeping it current</h2>
+    <p>
+      The repository contains the scripts that harvest candidates, fetch metadata, validate every entry
+      against a schema and build this site. A coverage check lists papers present in the community index but
+      missing here. Data was last built on {st.built_on}.
+    </p>
+
+    <h2>Errors and contributions</h2>
+    <p>
+      If a paper is misclassified, a summary overstates a result, or an important paper is missing, please
+      <a href="https://github.com/SaharR1372/dc-atlas/issues">open an issue</a>. All data is plain YAML in
+      <code>data/</code>; the whole atlas can be downloaded as <a href="/atlas.json">one JSON file</a>.
+    </p>
+
+    <h2 id="cite">Citing</h2>
+    <pre style="font-size:0.82rem;">{bib}</pre>
+    <p>
+      Please also cite the community list that seeds discovery:
+      Li, Zhao and Wang, <a href="https://github.com/Guang000/Awesome-Dataset-Distillation">Awesome Dataset Distillation</a> (2022–).
+    </p>
+  </div>
+</Base>

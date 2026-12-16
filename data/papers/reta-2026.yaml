@@ -1,0 +1,57 @@
+id: reta-2026
+type: paper
+title: 'Fixed Anchors Are Not Enough: Dynamic Retrieval and Persistent Homology for Dataset Distillation'
+arxiv: '2602.24144'
+url: null
+date: '2026-02-27'
+venue:
+  name: CVPR 2026
+  status: conference
+authors:
+- Muquan Li
+- Hang Gou
+- Yingyi Ma
+- Rongzheng Wang
+- Ke Qin
+- Tao He
+kind: method
+settings:
+- image-classification
+families:
+- decoupled-synthesis
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Identifies a 'pull-to-anchor' effect in residual-matching decoupled pipelines that rely on static
+  real patches, which reduces intra-class diversity; RETA's Dynamic Retrieval Connection selects a real
+  patch from a prebuilt pool by minimizing a fit-complexity score in teacher feature space before injecting
+  it via a residual connection, and Persistent Topology Alignment penalizes topological discrepancies
+  between real and synthetic sets via persistence images over a mutual k-NN feature graph; reports 64.3%
+  top-1 on ImageNet-1K with ResNet-18 at 50 images per class, +3.1 points over the prior best.
+abstract: 'Decoupled dataset distillation (DD) compresses large corpora into a few synthetic images by
+  matching a frozen teacher''s statistics. However, current residual-matching pipelines rely on static
+  real patches, creating a fit-complexity gap and a pull-to-anchor effect that reduce intra-class diversity
+  and hurt generalization. To address these issues, we introduce RETA -- a Retrieval and Topology Alignment
+  framework for decoupled DD. First, Dynamic Retrieval Connection (DRC) selects a real patch from a prebuilt
+  pool by minimizing a fit-complexity score in teacher feature space; the chosen patch is injected via
+  a residual connection to tighten feature fit while controlling injected complexity. Second, Persistent
+  Topology Alignment (PTA) regularizes synthesis with persistent homology: we build a mutual k-NN feature
+  graph, compute persistence images of components and loops, and penalize topology discrepancies between
+  real and synthetic sets, mitigating pull-to-anchor effect. Across CIFAR-100, Tiny-ImageNet, ImageNet-1K,
+  and multiple ImageNet subsets, RETA consistently outperforms various baselines under comparable time
+  and memory, especially reaching 64.3% top-1 accuracy on ImageNet-1K with ResNet-18 at 50 images per
+  class, +3.1% over the best prior.'
+awesome_sections:
+- Main / Decoupled Distillation
+short: RETA
+facets:
+  regime: decoupled
+  prior: [pretrained-classifier]
+  parameterization: [pixels]
+  scale: [mnist-cifar, tiny-imagenet, imagenet-subsets, imagenet-1k]

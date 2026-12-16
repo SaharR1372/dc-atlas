@@ -1,0 +1,49 @@
+id: distilling-reinforcement-learning-into-2025
+type: paper
+title: Distilling Reinforcement Learning into Single-Batch Datasets
+arxiv: '2508.09283'
+url: null
+date: '2025-08-12'
+venue:
+  name: ECAI 2025
+  status: conference
+authors:
+- Connor Wilhelm
+- Dan Ventura
+kind: application
+settings:
+- other-data
+families:
+- meta-learning-bptt
+applications:
+- rl
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Extends dataset distillation to reinforcement learning by distilling RL environments into a single
+  batch of supervised-learning examples, using a novel extension of proximal policy optimization for meta-learning
+  to fit the bi-level objective; demonstrates the approach on an extended cart-pole task, MuJoCo environments
+  and Atari games, compressing complex RL environments into one-step supervised training and examining
+  generalization across learner architectures.
+abstract: Dataset distillation compresses a large dataset into a small synthetic dataset such that learning
+  on the synthetic dataset approximates learning on the original. Training on the distilled dataset can
+  be performed in as little as one step of gradient descent. We demonstrate that distillation is generalizable
+  to different tasks by distilling reinforcement learning environments into one-batch supervised learning
+  datasets. This demonstrates not only distillation's ability to compress a reinforcement learning task
+  but also its ability to transform one learning modality (reinforcement learning) into another (supervised
+  learning). We present a novel extension of proximal policy optimization for meta-learning and use it
+  in distillation of a multi-dimensional extension of the classic cart-pole problem, all MuJoCo environments,
+  and several Atari games. We demonstrate distillation's ability to compress complex RL environments into
+  one-step supervised learning, explore RL distillation's generalizability across learner architectures,
+  and demonstrate distilling an environment into the smallest-possible synthetic dataset.
+awesome_sections:
+- Applications / Reinforcement Learning
+notes: ''
+facets:
+  regime: bilevel

@@ -1,0 +1,57 @@
+id: sr-gm-2025
+type: paper
+title: 'Decoupling and Damping: Structurally-Regularized Gradient Matching for Multimodal Graph Condensation'
+short: SR-GM
+arxiv: '2511.20222'
+url: null
+date: '2025-11-25'
+venue:
+  name: KDD 2026
+  status: conference
+authors:
+- Lian Shen
+- Zhendan Chen
+- Meijia Song
+- Yinhui jiang
+- Ziming Su
+- Juan Liu
+- Xiangrong Liu
+kind: method
+settings:
+- graph
+families:
+- gradient-matching
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Condenses multimodal graphs, where node features integrate sources such as vision and text, by decoupling
+  per-modality gradients before matching so that semantic misalignment between modalities does not create gradient
+  conflicts, and adds a structural damping regularizer that suppresses gradient noise the message-passing mechanism
+  would otherwise amplify through the topology. Reports state-of-the-art results and cross-architecture generalization
+  on four multimodal graph datasets.
+abstract: 'In multimodal graph learning, graph structures that integrate information from multiple sources, such
+  as vision and text, can more comprehensively model complex entity relationships. However, the continuous growth
+  of their data scale poses a significant computational bottleneck for training. Graph condensation methods provide
+  a feasible path forward by synthesizing compact and representative datasets. Nevertheless, existing condensation
+  approaches generally suffer from performance limitations in multimodal scenarios, mainly due to two reasons: (1)
+  semantic misalignment between different modalities leads to gradient conflicts; (2) the message-passing mechanism
+  of graph neural networks further structurally amplifies such gradient noise. Based on this, we propose Structural
+  Regularized Gradient Matching (SR-GM), a condensation framework for multimodal graphs. This method alleviates
+  gradient conflicts between modalities through a gradient decoupling mechanism and introduces a structural damping
+  regularizer to suppress the propagation of gradient noise in the topology, thereby transforming the graph structure
+  from a noise amplifier into a training stabilizer. Extensive experiments on four multimodal graph datasets demonstrate
+  the effectiveness of SR-GM, highlighting its state-of-the-art performance and cross-architecture generalization
+  capabilities in multimodal graph dataset condensation.'
+notes: 'Venue updated 2026-12-15 from ''arXiv 2025'': OpenAlex source ''ACM SIGKDD Conference on Knowledge Discovery
+  and Data Mining (KDD)'' (2026).'
+affiliations:
+- Xiamen University
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level

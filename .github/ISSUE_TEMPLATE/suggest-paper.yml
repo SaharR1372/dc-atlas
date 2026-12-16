@@ -1,0 +1,22 @@
+name: Suggest a paper
+description: A dataset condensation or distillation paper the atlas is missing.
+labels: [paper-suggestion]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Paper link
+      description: arXiv, OpenReview or proceedings page.
+    validations:
+      required: true
+  - type: input
+    id: venue
+    attributes:
+      label: Venue
+      description: Where it was published or accepted, if it has been.
+      placeholder: CVPR 2026
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs
+      description: What it does for dataset condensation, in a sentence or two.

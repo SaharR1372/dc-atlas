@@ -1,0 +1,38 @@
+id: utility-boundary-2026
+type: paper
+title: 'Utility Boundary of Dataset Distillation: Scaling and Configuration-Coverage Laws'
+short: Utility boundary laws
+arxiv: '2512.05817'
+url: null
+date: '2025-12-05'
+venue:
+  name: ICML 2026
+  status: conference
+authors:
+- Zhengquan Luo
+- Zhiqiang Xu
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Proposes a unified 'configuration-dynamics-error' framework that reformulates gradient-, distribution-
+  and trajectory-matching dataset distillation as interchangeable surrogates reducing the same generalization error,
+  deriving a scaling law bounding error against distilled sample size (explaining observed performance saturation)
+  and a coverage law showing the required sample size grows linearly with training-configuration diversity, both
+  with matching upper and lower bounds confirmed experimentally.
+abstract: null
+awesome_sections:
+- Main / Better Understanding
+studies:
+- gradient-matching
+- distribution-matching
+- trajectory-matching

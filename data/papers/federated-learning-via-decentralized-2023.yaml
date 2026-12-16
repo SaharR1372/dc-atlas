@@ -1,0 +1,60 @@
+id: federated-learning-via-decentralized-2023
+type: paper
+title: Federated Learning via Decentralized Dataset Distillation in Resource-Constrained Edge Environments
+short: FedD3
+arxiv: '2208.11311'
+url: null
+date: '2022-08-24'
+venue:
+  name: IJCNN 2023
+  status: conference
+authors:
+- Rui Song
+- Dai Liu
+- Dave Zhenyu Chen
+- Andreas Festag
+- Carsten Trinitis
+- Martin Schulz
+- Alois Knoll
+kind: application
+settings:
+- image-classification
+families: []
+applications:
+- federated-learning
+tier: catalogued
+links:
+  code: https://github.com/rruisong/fedd3
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  FedD3 needs only one-shot communication: each client distills its local dataset independently and
+  the server aggregates the decentralized distilled datasets directly for model training, instead of
+  exchanging model updates iteratively. Reports large communication savings over other one-shot federated
+  learning approaches, e.g. over 71% higher accuracy at similar communication volume, or 98% less communication
+  volume at the same accuracy, training AlexNet on non-IID CIFAR-10 with 10 clients.
+abstract: >-
+  In federated learning, all networked clients contribute to the model training cooperatively.
+  However, with model sizes increasing, even sharing the trained partial models often leads to severe
+  communication bottlenecks in underlying networks, especially when communicated iteratively. In this
+  paper, we introduce a federated learning framework FedD3 requiring only one-shot communication by integrating
+  dataset distillation instances. Instead of sharing model updates in other federated learning approaches,
+  FedD3 allows the connected clients to distill the local datasets independently, and then aggregates
+  those decentralized distilled datasets (e.g. a few unrecognizable images) from networks for model training.
+  Our experimental results show that FedD3 significantly outperforms other federated learning frameworks
+  in terms of needed communication volumes, while it provides the additional benefit to be able to balance
+  the trade-off between accuracy and communication cost, depending on usage scenario or target dataset.
+  For instance, for training an AlexNet model on CIFAR-10 with 10 clients under non-independent and identically
+  distributed (Non-IID) setting, FedD3 can either increase the accuracy by over 71% with a similar communication
+  volume, or save 98% of communication volume, while reaching the same accuracy, compared to other one-shot
+  federated learning approaches.
+awesome_sections:
+- Applications / Federated Learning
+notes: 'families left empty: abstract does not name the client-side distillation mechanism.'
+studies:
+- coreset-selection
+- kernel-closed-form

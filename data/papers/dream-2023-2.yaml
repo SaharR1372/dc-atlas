@@ -1,0 +1,58 @@
+id: dream-2023-2
+type: paper
+title: 'DREAM+: Efficient Dataset Distillation by Bidirectional Representative Matching'
+short: DREAM+
+arxiv: '2310.15052'
+url: null
+date: '2023-10-23'
+venue:
+  name: arXiv 2023
+  status: preprint
+authors:
+- Yanqing Liu
+- Jianyang Gu
+- Kai Wang
+- Zheng Zhu
+- Kaipeng Zhang
+- Wei Jiang
+- Yang You
+kind: method
+settings:
+- image-classification
+families:
+- gradient-matching
+- distribution-matching
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/lyq312318224/DREAM
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Extends DREAM's representative-sample selection to bidirectional matching across multiple dimensions of
+  the distillation objective, plugging into gradient-, distribution- and trajectory-matching frameworks alike and
+  cutting the number of distillation iterations needed by more than 15x without hurting accuracy.
+abstract: Dataset distillation plays a crucial role in creating compact datasets with similar training performance
+  compared with original large-scale ones. This is essential for addressing the challenges of data storage and training
+  costs. Prevalent methods facilitate knowledge transfer by matching the gradients, embedding distributions, or
+  training trajectories of synthetic images with those of the sampled original images. Although there are various
+  matching objectives, currently the strategy for selecting original images is limited to naive random sampling.
+  We argue that random sampling overlooks the evenness of the selected sample distribution, which may result in
+  noisy or biased matching targets. Besides, the sample diversity is also not constrained by random sampling. Additionally,
+  current methods predominantly focus on single-dimensional matching, where information is not fully utilized. To
+  address these challenges, we propose a novel matching strategy called Dataset Distillation by Bidirectional REpresentAtive
+  Matching (DREAM+), which selects representative original images for bidirectional matching. DREAM+ is applicable
+  to a variety of mainstream dataset distillation frameworks and significantly reduces the number of distillation
+  iterations by more than 15 times without affecting performance. Given sufficient training time, DREAM+ can further
+  improve the performance and achieve state-of-the-art results. We have released the code at github.com/NUS-HPC-AI-Lab/DREAM+.
+awesome_sections:
+- Main / Better Optimization
+builds_on:
+- dream-2023
+- idc-2022
+venue_checked_on: '2026-12-15'
+facets:
+  regime: single-level

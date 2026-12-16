@@ -1,0 +1,53 @@
+id: soft-label-pruning-and-2026
+type: paper
+title: Soft Label Pruning and Quantization for Large-Scale Dataset Distillation
+arxiv: '2604.18135'
+url: null
+date: '2026-04-20'
+venue:
+  name: TPAMI 2026
+  status: journal
+authors:
+- Xiao Lingao
+- Yang He
+kind: method
+settings:
+- image-classification
+families:
+- label-distillation
+- decoupled-synthesis
+tier: catalogued
+links:
+  code: https://github.com/he-y/soft-label-pruning-quantization-for-dataset-distillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: 'Extends the within-class-batching idea for reducing soft-label storage with two further mechanisms:
+  Label Pruning with Dynamic Knowledge Reuse improves label diversity per augmentation, and Label Quantization
+  with Calibrated Student-Teacher Alignment improves diversity per image; reduces soft-label storage by
+  78x on ImageNet-1K and 500x on ImageNet-21K while improving accuracy by up to 7.2 and 2.8 points respectively.'
+abstract: 'Large-scale dataset distillation requires storing auxiliary soft labels that can be 30-40x
+  larger on ImageNet-1K and 200x larger on ImageNet-21K than the condensed images, undermining the goal
+  of dataset compression. We identify two fundamental issues necessitating such extensive labels: (1)
+  insufficient image diversity, where high within-class similarity in synthetic images requires extensive
+  augmentation, and (2) insufficient supervision diversity, where limited variety in supervisory signals
+  during training leads to performance degradation at high compression rates. To address these challenges,
+  we propose Label Pruning and Quantization for Large-scale Distillation (LPQLD). We enhance image diversity
+  via class-wise batching and batch-normalization supervision during synthesis. For supervision diversity,
+  we introduce Label Pruning with Dynamic Knowledge Reuse to improve label-per-augmentation diversity,
+  and Label Quantization with Calibrated Student-Teacher Alignment to improve augmentation-per-image diversity.
+  Our approach reduces soft label storage by 78x on ImageNet-1K and 500x on ImageNet-21K while improving
+  accuracy by up to 7.2% and 2.8%, respectively. Extensive experiments validate the superiority of LPQLD
+  across different network architectures and dataset distillation methods. Code is available at https://github.com/he-y/soft-label-pruning-quantization-for-dataset-distillation.'
+builds_on:
+- lpld-2024
+- sre2l-2023
+awesome_sections:
+- Main / Label Distillation
+facets:
+  labels: soft-relabel
+  regime: decoupled
+  scale: [imagenet-1k, imagenet-21k]

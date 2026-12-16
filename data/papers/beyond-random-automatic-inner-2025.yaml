@@ -1,0 +1,59 @@
+id: beyond-random-automatic-inner-2025
+type: paper
+title: 'Beyond Random: Automatic Inner-loop Optimization in Dataset Distillation'
+arxiv: '2510.04838'
+url: null
+date: '2025-10-06'
+venue:
+  name: NeurIPS 2025
+  status: conference
+authors:
+- Muquan Li
+- Hang Gou
+- Dongyang Zhang
+- Shuang Liang
+- Xiurui Xie
+- Deqiang Ouyang
+- Ke Qin
+kind: method
+settings:
+- image-classification
+families:
+- meta-learning-bptt
+- optimization-recipes
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Replaces the random truncation used in backpropagation-through-time dataset distillation with Automatic
+  Truncated BPTT (AT-BPTT), which chooses truncation windows and sizes from stage-aware gradient statistics and
+  a low-rank Hessian approximation, reporting a 6.16-point average accuracy gain over baselines on CIFAR-10/100,
+  Tiny-ImageNet and ImageNet-1K along with a 3.9x speedup and 63% less memory.
+abstract: 'The growing demand for efficient deep learning has positioned dataset distillation as a pivotal technique
+  for compressing training dataset while preserving model performance. However, existing inner-loop optimization
+  methods for dataset distillation typically rely on random truncation strategies, which lack flexibility and often
+  yield suboptimal results. In this work, we observe that neural networks exhibit distinct learning dynamics across
+  different training stages-early, middle, and late-making random truncation ineffective. To address this limitation,
+  we propose Automatic Truncated Backpropagation Through Time (AT-BPTT), a novel framework that dynamically adapts
+  both truncation positions and window sizes according to intrinsic gradient behavior. AT-BPTT introduces three
+  key components: (1) a probabilistic mechanism for stage-aware timestep selection, (2) an adaptive window sizing
+  strategy based on gradient variation, and (3) a low-rank Hessian approximation to reduce computational overhead.
+  Extensive experiments on CIFAR-10, CIFAR-100, Tiny-ImageNet, and ImageNet-1K show that AT-BPTT achieves state-of-the-art
+  performance, improving accuracy by an average of 6.16% over baseline methods. Moreover, our approach accelerates
+  inner-loop optimization by 3.9x while saving 63% memory cost.'
+awesome_sections:
+- Main / Better Optimization
+builds_on:
+- rat-bptt-2024
+affiliations:
+- Chongqing University
+- University of Electronic Science and Technology of China
+venue_checked_on: '2026-12-15'
+facets:
+  regime: bilevel
+  scale: [mnist-cifar, tiny-imagenet, imagenet-1k]

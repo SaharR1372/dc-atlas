@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import { settings, papersInSetting } from "../../lib/atlas";
+const GROUPS = [
+  ["unimodal", "Unimodal images"],
+  ["multimodal", "Multimodal data"],
+  ["other-modalities", "Other data types"],
+  ["beyond-classification", "Beyond classification"],
+];
+---
+<Base title="Settings" description="What is being condensed: images, image–text pairs, audio–visual data, video, graphs, text, time series and more.">
+  <p class="eyebrow">Q1 · What is being condensed, for which learner?</p>
+  <h1 style="font-size:2.2rem; margin:0 0 0.6rem;">Settings</h1>
+  <p class="measure muted" style="margin:0 0 2.4rem;">
+    The same method family can be applied to very different data. A setting fixes what one synthetic
+    sample is, how the budget is counted, and how the result is evaluated. Those three facts decide
+    which numbers can be compared.
+  </p>
+  {GROUPS.map(([g, title]) => {
+    const ss = settings().filter((s) => s.group === g);
+    return ss.length > 0 && (
+      <section style="margin-bottom:2.4rem;">
+        <h2 style="font-size:1.35rem; margin:0 0 0.9rem;">{title}</h2>
+        <div class="grid" style="--min:320px;">
+          {ss.map((s) => (
+            <a class="card" href={`/settings/${s.id}`}>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem;">
+                <h3 style="font-size:1.08rem; margin:0 0 0.35rem;">{s.name}</h3>
+                <span class="mono muted" style="font-size:0.8rem;">{papersInSetting(s.id).length}</span>
+              </div>
+              <p style="margin:0 0 0.6rem; font-size:0.92rem;">{s.one_line}</p>
+              <p class="muted" style="margin:0; font-size:0.8rem;">Budget: {s.budget_unit}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+</Base>

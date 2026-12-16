@@ -1,0 +1,40 @@
+id: differentially-private-dataset-condensation-2024
+type: paper
+title: Differentially Private Dataset Condensation
+arxiv: null
+url: https://www.ndss-symposium.org/ndss-paper/auto-draft-542/
+date: '2024-01-01'
+venue:
+  name: NDSS 2024 Workshop
+  status: workshop
+authors:
+- Tianhang Zheng
+- Baochun Li
+kind: trustworthy
+settings:
+- image-classification
+families:
+- gradient-matching
+- distribution-matching
+applications:
+- privacy
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: abstract
+summary: >-
+  Proposes two differentially-private dataset condensation algorithms: LDPDC, a linear DC method that
+  runs on a low-end CPU, and NDPDC, which uses a neural network for representation extraction under a
+  DP feature/gradient-matching objective. Reports LDPDC performs comparably to recent privacy-preserving
+  generative methods, while NDPDC gives acceptable DP guarantees with only mild utility loss relative
+  to plain distribution matching.
+abstract: null
+awesome_sections:
+- Applications / Privacy
+notes: ''
+venue_checked_on: '2026-12-15'

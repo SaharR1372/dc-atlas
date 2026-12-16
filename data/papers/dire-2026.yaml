@@ -1,0 +1,52 @@
+id: dire-2026
+type: paper
+title: 'DiRe: Diversity-promoting Regularization for Dataset Condensation'
+short: DiRe
+arxiv: '2512.13083'
+url: null
+date: '2025-12-15'
+venue:
+  name: WACV 2026
+  status: conference
+authors:
+- Saumyaranjan Mohanty
+- Aravind Reddy
+- Konda Reddy Mopuri
+kind: method
+settings:
+- image-classification
+families:
+- optimization-recipes
+tier: catalogued
+links:
+  code: https://github.com/DIL-IITH/DiRe
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Proposes DiRe, a diversity regularizer combining cosine similarity and Euclidean distance terms
+  that plugs into existing condensation methods off the shelf to reduce redundancy among synthesized samples;
+  reports consistent generalization and diversity-metric improvements when added to state-of-the-art condensation
+  methods from CIFAR-10 to ImageNet-1K.
+abstract: In Dataset Condensation, the goal is to synthesize a small dataset that replicates the training
+  utility of a large original dataset. Existing condensation methods synthesize datasets with significant
+  redundancy, so there is a dire need to reduce redundancy and improve the diversity of the synthesized
+  datasets. To tackle this, we propose an intuitive Diversity Regularizer (DiRe) composed of cosine similarity
+  and Euclidean distance, which can be applied off-the-shelf to various state-of-the-art condensation
+  methods. Through extensive experiments, we demonstrate that the addition of our regularizer improves
+  state-of-the-art condensation methods on various benchmark datasets from CIFAR-10 to ImageNet-1K with
+  respect to generalization and diversity metrics.
+awesome_sections:
+- Main / Decoupled Distillation
+notes: 'Reclassified from decoupled-synthesis to optimization-recipes: the abstract presents DiRe as a
+  general plug-in regularizer for ''various state-of-the-art condensation methods'', not specific to the
+  decoupled/teacher-driven pipeline.'
+builds_on:
+- cda-2024
+- dwa-2024
+- g-vbsm-2024
+- sre2l-2023
+facets:
+  scale: [mnist-cifar, imagenet-1k]

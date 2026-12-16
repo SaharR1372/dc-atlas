@@ -1,0 +1,41 @@
+id: conceptcaps-2026
+type: paper
+title: 'ConceptCaps: a Distilled Concept Dataset for Interpretability in Music Models'
+short: ConceptCaps
+arxiv: '2601.14157'
+url: null
+date: '2026-01-20'
+venue:
+  name: arXiv 2026
+  status: preprint
+authors:
+- Bruno Sienkiewicz
+- Łukasz Neumann
+- Mateusz Modrzejewski
+kind: application
+settings:
+- other-data
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: TODO
+abstract: 'Concept-based interpretability methods like TCAV require clean, well-separated positive and
+  negative examples for each concept. Existing music datasets lack this structure: tags are sparse, noisy,
+  or ill-defined. We introduce ConceptCaps, a dataset of 21k music-caption-tags triplets with explicit
+  labels from a 200-attribute taxonomy. Our pipeline separates semantic modeling from text generation:
+  a VAE learns plausible attribute co-occurrence patterns, a fine-tuned LLM converts attribute lists into
+  professional descriptions, and MusicGen synthesizes corresponding audio. This separation improves coherence
+  and controllability over end-to-end approaches. We validate the dataset through audio-text alignment
+  (CLAP), linguistic quality metrics (BERTScore, MAUVE), and TCAV analysis confirming that concept probes
+  recover musically meaningful patterns. Dataset and code are available online.'
+awesome_sections:
+- Applications / Music
+notes: 'Off-topic: builds a synthetic music-caption-tag dataset for TCAV interpretability probes; not
+  a condensation/compression of an existing training set.'

@@ -1,0 +1,63 @@
+id: c-2-tc-a-2026
+type: paper
+title: 'C$^{2}$TC: A Training-Free Framework for Efficient Tabular Data Condensation'
+short: C2TC
+arxiv: '2602.21717'
+url: null
+date: '2026-02-25'
+venue:
+  name: ICDE 2026
+  status: conference
+authors:
+- Sijia Xu
+- Fan Li
+- Xiaoyang Wang
+- Zhengyi Yang
+- Xuemin Lin
+kind: method
+settings:
+- other-data
+families:
+- distribution-matching
+facets:
+  regime: training-free
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: 'Condenses tabular data without any gradient-based training by reformulating condensation as class-adaptive
+  cluster allocation: a heuristic local search alternates between soft cluster assignment and class-wise clustering,
+  and a hybrid categorical encoding keeps the clustering meaningful over heterogeneous discrete features. Reports
+  at least two orders of magnitude faster condensation than prior gradient-based tabular baselines across 10 real-world
+  datasets, with better downstream accuracy.'
+abstract: Tabular data is the primary data format in industrial relational databases, underpinning modern data analytics
+  and decision-making. However, the increasing scale of tabular data poses significant computational and storage
+  challenges to learning-based analytical systems. This highlights the need for data-efficient learning, which enables
+  effective model training and generalization using substantially fewer samples. Dataset condensation (DC) has emerged
+  as a promising data-centric paradigm that synthesizes small yet informative datasets to preserve data utility
+  while reducing storage and training costs. However, existing DC methods are computationally intensive due to reliance
+  on complex gradient-based optimization. Moreover, they often overlook key characteristics of tabular data, such
+  as heterogeneous features and class imbalance. To address these limitations, we introduce C$^{2}$TC (Class-Adaptive
+  Clustering for Tabular Condensation), the first training-free tabular dataset condensation framework that jointly
+  optimizes class allocation and feature representation, enabling efficient and scalable condensation. Specifically,
+  we reformulate the dataset condensation objective into a novel class-adaptive cluster allocation problem (CCAP),
+  which eliminates costly training and integrates adaptive label allocation to handle class imbalance. To solve
+  the NP-hard CCAP, we develop HFILS, a heuristic local search that alternates between soft allocation and class-wise
+  clustering to efficiently obtain high-quality solutions. Moreover, a hybrid categorical feature encoding (HCFE)
+  is proposed for semantics-preserving clustering of heterogeneous discrete attributes. Extensive experiments on
+  10 real-world datasets demonstrate that C$^{2}$TC improves efficiency by at least 2 orders of magnitude over state-of-the-art
+  baselines, while achieving superior downstream performance.
+notes: 'Bin-and-sample-per-cluster mechanism most resembles dataset-quantization, adapted to tabular features; no
+  network-based matching is involved.
+
+  Venue updated 2026-12-15 from ''arXiv 2026'': OpenAlex source ''IEEE International Conference on Data Engineering
+  (ICDE)'' (2026).'
+affiliations:
+- Shanghai Jiao Tong University
+- UNSW Sydney
+venue_checked_on: '2026-12-15'

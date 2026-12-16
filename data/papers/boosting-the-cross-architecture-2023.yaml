@@ -1,0 +1,48 @@
+id: boosting-the-cross-architecture-2023
+type: paper
+title: Boosting the Cross-Architecture Generalization of Dataset Distillation through an Empirical Study
+short: ELF
+arxiv: '2312.05598'
+url: null
+date: '2023-12-09'
+venue:
+  name: arXiv 2023
+  status: preprint
+authors:
+- Lirui Zhao
+- Yuxin Zhang
+- Fei Chao
+- Rongrong Ji
+kind: analysis-theory
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: https://github.com/Lirui-Zhao/ELF
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Attributes the poor cross-architecture transfer of distilled datasets to an inductive bias the synthetic
+  images inherit from the network used to distill them, then proposes ELF, an evaluation procedure that trains the
+  evaluation network against intermediate features of the distillation model instead of only labels. Reports that
+  ELF improves cross-architecture accuracy for several existing distillation methods without changing the distilled
+  images themselves.
+abstract: The poor cross-architecture generalization of dataset distillation greatly weakens its practical significance.
+  This paper attempts to mitigate this issue through an empirical study, which suggests that the synthetic datasets
+  undergo an inductive bias towards the distillation model. Therefore, the evaluation model is strictly confined
+  to having similar architectures of the distillation model. We propose a novel method of EvaLuation with distillation
+  Feature (ELF), which utilizes features from intermediate layers of the distillation model for the cross-architecture
+  evaluation. In this manner, the evaluation model learns from bias-free knowledge therefore its architecture becomes
+  unfettered while retaining performance. By performing extensive experiments, we successfully prove that ELF can
+  well enhance the cross-architecture generalization of current DD methods. Code of this project is at \url{https://github.com/Lirui-Zhao/ELF}.
+notes: Proposes an evaluation-time fix rather than a synthesis mechanism; no family applies.
+affiliations:
+- Xiamen University
+venue_checked_on: '2026-12-15'
+studies:
+- gradient-matching
+- trajectory-matching

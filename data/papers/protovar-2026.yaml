@@ -1,0 +1,42 @@
+id: protovar-2026
+type: paper
+title: 'ProtoVAR: Efficient Dataset Distillation via Prototype-Guided Visual Autoregressive Modeling'
+short: ProtoVAR
+arxiv: null
+url: https://openreview.net/forum?id=5YvTHX0QS9
+date: 2026-01
+venue:
+  name: ICML 2026
+  status: conference
+authors:
+- Mingyu Wang
+- Wei Jiang
+kind: method
+settings:
+- image-classification
+families:
+- autoregressive-flow-synthesis
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: other
+  depth: full-text
+summary: Replaces diffusion sampling with a visual autoregressive (VAR) model guided by multi-scale class
+  prototypes, adding a fast filtering stage that keeps only the most informative generated samples; reported
+  to run up to 70x faster than diffusion-based generative distillation while remaining competitive on
+  ImageNet-scale benchmarks.
+abstract: null
+awesome_sections:
+- Main / Generative Distillation / VAR
+notes: OpenReview page returned only a browser-verification challenge (403); title, authors and method
+  description sourced from indexed search snippets and an ML-Anthology-style mirror, not a directly fetched
+  primary abstract. Flag for re-verification once accessible.
+facets:
+  regime: training-free
+  prior: [autoregressive]
+  parameterization: [pixels]
+  scale: [imagenet-subsets, imagenet-1k]

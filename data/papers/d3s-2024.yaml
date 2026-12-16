@@ -1,0 +1,41 @@
+id: d3s-2024
+type: paper
+title: Large Scale Dataset Distillation with Domain Shift
+short: D3S
+arxiv: null
+url: https://openreview.net/forum?id=0FWPKHMCSc
+date: 2024-07
+venue:
+  name: ICML 2024
+  status: conference
+authors:
+- Noel Loo
+- Alaa Maalouf
+- Ramin Hasani
+- Mathias Lechner
+- Alexander Amini
+- Daniela Rus
+kind: method
+settings:
+- image-classification
+families:
+- distribution-matching
+tier: catalogued
+links:
+  code: https://github.com/yolky/d3s_distillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: pmlr
+  depth: abstract
+summary: Reframes large-scale dataset distillation as a domain-shift problem between the synthetic and real data
+  distributions, derives a universal upper bound on the distillation loss under this framing and optimizes it efficiently,
+  reporting state-of-the-art results and improved cross-architecture generalization on Tiny-ImageNet, ImageNet-1K
+  and ImageNet-21K.
+abstract: null
+awesome_sections:
+- Main / Better Optimization
+notes: Non-arXiv; family assignment (distribution-matching) is a best fit for the domain-shift framing, not stated
+  verbatim in the abstract — flagged for review.
+venue_checked_on: '2026-12-15'

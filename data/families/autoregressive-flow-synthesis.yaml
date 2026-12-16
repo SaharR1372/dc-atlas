@@ -1,0 +1,30 @@
+id: autoregressive-flow-synthesis
+type: family
+name: Autoregressive and flow-based synthesis
+paradigm: generative
+regimes: [training-free, generator-fine-tuning]
+order: 12
+one_line: The generative-prior idea carried to visual autoregressive (next-scale) models and flow-matching generators.
+core_bet: >-
+  The structure of other generative families — coarse-to-fine token scales, straight transport
+  paths — offers control points for representativeness that diffusion sampling does not.
+since: 2026
+status: ascendant
+strengths:
+  - Coarse-to-fine or path-level control gives a natural place to inject dataset-level guidance.
+weaknesses:
+  - Very recent; few papers, and evidence is concentrated on ImageNet-style benchmarks.
+competes_with: [diffusion-guided-synthesis]
+explanation: null
+arc:
+  - paper: path-guided-fm-2026
+    role: origin
+    note: >-
+      Presented as the first flow-matching framework for generative distillation: class-conditional
+      transport in a frozen VAE's latent space, with ODE-consistent guidance that lands trajectories on
+      assigned prototypes in few steps.
+  - paper: hieramp-2026
+    role: origin
+    note: >-
+      Uses a visual autoregressive model's coarse-to-fine scales, injecting class tokens at each scale to
+      amplify discriminative structure rather than optimizing global proximity.

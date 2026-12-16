@@ -1,0 +1,22 @@
+id: video
+type: setting
+name: Video
+short: Video
+group: other-modalities
+order: 4
+one_line: >-
+  Condense video datasets for action recognition or temporal understanding, where most of the cost
+  and most of the redundancy lie in the time axis.
+sample: A short synthetic clip, or a static image combined with a separately stored dynamic component.
+evaluation: Train an action-recognition model on the synthetic clips and report accuracy on UCF101, HMDB51, Kinetics or Something-Something subsets.
+budget_unit: clips per class
+benchmarks: [UCF101, HMDB51, Kinetics-400 subsets, Something-Something V2]
+what_is_different:
+  - >-
+    Appearance and motion carry different amounts of information per frame, which motivates storing
+    them separately rather than distilling every frame.
+  - Memory for backpropagating through clips limits synthetic clip length and resolution.
+pitfalls:
+  - Very short synthetic clips and small evaluation backbones make it hard to tell whether motion, not appearance, was preserved.
+key_papers: [video-sdd-2024, video-dc-study-2024]
+explanation: null

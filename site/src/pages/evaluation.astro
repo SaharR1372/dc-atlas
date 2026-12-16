@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import PaperRow from "../components/PaperRow.astro";
+import { getCollection, render } from "astro:content";
+import { papers } from "../lib/atlas";
+const entry = (await getCollection("pages")).find((e) => e.id === "evaluation");
+const Content = entry ? (await render(entry)).Content : null;
+const evalPapers = papers().filter((p) => p.kind === "evaluation-benchmark");
+const analysis = papers().filter((p) => p.kind === "analysis-theory");
+---
+<Base title="Evaluation" description="How dataset condensation is evaluated, and why most reported numbers cannot be ranked against each other.">
+  <p class="eyebrow">Reading the numbers</p>
+  <h1 style="font-size:2.2rem; margin:0 0 0.6rem;">Evaluation</h1>
+  <p class="measure" style="font-size:1.1rem; margin:0 0 2rem;">
+    The atlas does not publish a leaderboard. The reason is not squeamishness: the variables that
+    change between papers (labels, evaluation network, epochs, augmentation, budget accounting,
+    backbone protocol) move accuracy by more than most method contributions do.
+  </p>
+  {Content && <article class="prose" style="margin-bottom:2.8rem;"><Content /></article>}
+  <section style="margin-bottom:2.4rem;">
+    <h2 style="font-size:1.35rem; margin:0 0 0.5rem;">Benchmarks and evaluation studies <span class="muted mono" style="font-size:0.9rem;">{evalPapers.length}</span></h2>
+    {evalPapers.map((p) => <PaperRow p={p} />)}
+  </section>
+  <section>
+    <h2 style="font-size:1.35rem; margin:0 0 0.5rem;">Analysis and theory <span class="muted mono" style="font-size:0.9rem;">{analysis.length}</span></h2>
+    {analysis.map((p) => <PaperRow p={p} />)}
+  </section>
+</Base>

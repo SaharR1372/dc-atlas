@@ -1,0 +1,59 @@
+id: compressed-gastric-image-generation-2022
+type: paper
+title: Compressed Gastric Image Generation Based on Soft-Label Dataset Distillation for Medical Data Sharing
+arxiv: '2209.14635'
+url: null
+date: '2022-09-29'
+venue:
+  name: CMPB 2022
+  status: journal
+authors:
+- Guang Li
+- Ren Togo
+- Takahiro Ogawa
+- Miki Haseyama
+kind: application
+settings:
+- image-classification
+families: []
+facets:
+  labels: learned
+  regime: bilevel
+applications:
+- medical
+tier: catalogued
+links:
+  code: https://github.com/Guang000/dataset-distillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Applies soft-label dataset distillation to gastric X-ray images so that tens of thousands of images
+  compress into a handful of anonymized synthetic images plus a distilled model a fraction of the original
+  size, enabling medical data sharing without exposing patient images. Reports high detection performance
+  from the small compressed set alongside large reductions in image count and stored-model size.
+abstract: 'Background and objective: Sharing of medical data is required to enable the cross-agency flow
+  of healthcare information and construct high-accuracy computer-aided diagnosis systems. However, the
+  large sizes of medical datasets, the massive amount of memory of saved deep convolutional neural network
+  (DCNN) models, and patients'' privacy protection are problems that can lead to inefficient medical data
+  sharing. Therefore, this study proposes a novel soft-label dataset distillation method for medical data
+  sharing. Methods: The proposed method distills valid information of medical image data and generates
+  several compressed images with different data distributions for anonymous medical data sharing. Furthermore,
+  our method can extract essential weights of DCNN models to reduce the memory required to save trained
+  models for efficient medical data sharing. Results: The proposed method can compress tens of thousands
+  of images into several soft-label images and reduce the size of a trained model to a few hundredths
+  of its original size. The compressed images obtained after distillation have been visually anonymized;
+  therefore, they do not contain the private information of the patients. Furthermore, we can realize
+  high-detection performance with a small number of compressed images. Conclusions: The experimental results
+  show that the proposed method can improve the efficiency and security of medical data sharing.'
+awesome_sections:
+- Applications / Medical
+notes: ''
+affiliations:
+- Hokkaido University
+venue_checked_on: '2026-12-15'
+studies:
+- meta-learning-bptt
+- label-distillation

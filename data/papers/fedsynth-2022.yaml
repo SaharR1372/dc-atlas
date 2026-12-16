@@ -1,0 +1,55 @@
+id: fedsynth-2022
+type: paper
+title: 'FedSynth: Gradient Compression via Synthetic Data in Federated Learning'
+short: FedSynth
+arxiv: '2204.01273'
+url: null
+date: '2022-04-04'
+venue:
+  name: arXiv 2022
+  status: preprint
+authors:
+- Shengyuan Hu
+- Jack Goetz
+- Kshitiz Malik
+- Hongyuan Zhan
+- Zhe Liu
+- Yue Liu
+kind: application
+settings:
+- image-classification
+families:
+- meta-learning-bptt
+applications:
+- federated-learning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Instead of transmitting a sparsified model update, each client learns and uploads a small synthetic
+  dataset such that training on it reproduces the client's local update, which the server recovers and
+  aggregates as usual. Reports comparable or better upstream compression than random-masking baselines
+  on three common federated learning benchmarks.
+abstract: Model compression is important in federated learning (FL) with large models to reduce communication
+  cost. Prior works have been focusing on sparsification based compression that could desparately affect
+  the global model accuracy. In this work, we propose a new scheme for upstream communication where instead
+  of transmitting the model update, each client learns and transmits a light-weight synthetic dataset
+  such that using it as the training data, the model performs similarly well on the real training data.
+  The server will recover the local model update via the synthetic data and apply standard aggregation.
+  We then provide a new algorithm FedSynth to learn the synthetic data locally. Empirically, we find our
+  method is comparable/better than random masking baselines in all three common federated learning benchmark
+  datasets.
+awesome_sections:
+- Applications / Federated Learning
+notes: 'families left empty: abstract does not name the matching mechanism used to learn the synthetic
+  data.'
+affiliations:
+- Carnegie Mellon University
+venue_checked_on: '2026-12-15'
+facets:
+  regime: bilevel

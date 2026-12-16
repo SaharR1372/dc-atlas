@@ -1,0 +1,63 @@
+id: two-trades-is-not-2024
+type: paper
+title: 'Two Trades is not Baffled: Condensing Graph via Crafting Rational Gradient Matching'
+short: CTRL
+arxiv: '2402.04924'
+url: null
+date: '2024-02-07'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Tianle Zhang
+- Yuchen Zhang
+- Kun Wang
+- Kai Wang
+- Beining Yang
+- Kaipeng Zhang
+- Wenqi Shao
+- Ping Liu
+- Joey Tianyi Zhou
+- Yang You
+kind: method
+settings:
+- graph
+families:
+- gradient-matching
+tier: catalogued
+links:
+  code: https://github.com/nus-hpc-ai-lab/ctrl
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: CTRL observes that prior graph condensation methods match only the direction of gradients, which
+  lets the condensed graph's training trajectory drift from the real graph's and accumulates error (worsened
+  by condensation/evaluation-phase mismatch); it corrects this with an optimized starting point closer
+  to the real feature distribution and a more refined gradient-matching strategy. The paper reports that
+  CTRL neutralizes the impact of accumulated errors on condensed-graph performance, with experiments across
+  multiple graph datasets and downstream tasks.
+abstract: Training on large-scale graphs has achieved remarkable results in graph representation learning,
+  but its cost and storage have raised growing concerns. As one of the most promising directions, graph
+  condensation methods address these issues by employing gradient matching, aiming to condense the full
+  graph into a more concise yet information-rich synthetic set. Though encouraging, these strategies primarily
+  emphasize matching directions of the gradients, which leads to deviations in the training trajectories.
+  Such deviations are further magnified by the differences between the condensation and evaluation phases,
+  culminating in accumulated errors, which detrimentally affect the performance of the condensed graphs.
+  In light of this, we propose a novel graph condensation method named \textbf{C}raf\textbf{T}ing \textbf{R}ationa\textbf{L}
+  trajectory (\textbf{CTRL}), which offers an optimized starting point closer to the original dataset's
+  feature distribution and a more refined strategy for gradient matching. Theoretically, CTRL can effectively
+  neutralize the impact of accumulated errors on the performance of condensed graphs. We provide extensive
+  experiments on various graph datasets and downstream tasks to support the effectiveness of CTRL. Code
+  is released at https://github.com/NUS-HPC-AI-Lab/CTRL.
+builds_on:
+- gcond-2022
+notes: ''
+affiliations:
+- Agency for Science, Technology and Research
+- National University of Singapore
+- Shanghai Artificial Intelligence Laboratory
+- University of Nevada, Reno
+venue_checked_on: '2026-12-15'

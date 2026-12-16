@@ -1,0 +1,55 @@
+id: timedc-2025
+type: paper
+title: 'Less is More: Efficient Time Series Dataset Condensation via Two-fold Modal Matching--Extended
+  Version'
+short: TimeDC
+arxiv: '2410.20905'
+url: null
+date: '2024-10-28'
+venue:
+  name: VLDB 2025
+  status: journal
+authors:
+- Hao Miao
+- Ziqiao Liu
+- Yan Zhao
+- Chenjuan Guo
+- Bin Yang
+- Kai Zheng
+- Christian S. Jensen
+kind: method
+settings:
+- time-series
+families:
+- trajectory-matching
+- distribution-matching
+tier: catalogued
+links:
+  code: https://github.com/uestc-liuzq/STdistillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: TimeDC condenses time series with two-fold modal matching, decomposition-driven frequency
+  matching to preserve spectral structure and curriculum training-trajectory matching (with a buffer of
+  precomputed expert trajectories) to preserve temporal dependencies, aiming for effective and generalized
+  condensation rather than a single-domain surrogate objective. The paper reports effectiveness and
+  efficiency gains over prior time-series condensation baselines across real datasets.
+abstract: The expanding instrumentation of processes throughout society with sensors yields a proliferation
+  of time series data that may in turn enable important applications, e.g., related to transportation
+  infrastructures or power grids. Machine-learning based methods are increasingly being used to extract
+  value from such data. We provide means of reducing the resulting considerable computational and data
+  storage costs. We achieve this by providing means of condensing large time series datasets such that
+  models trained on the condensed data achieve performance comparable to those trained on the original,
+  large data. Specifically, we propose a time series dataset condensation framework, TimeDC, that employs
+  two-fold modal matching, encompassing frequency matching and training trajectory matching. Thus, TimeDC
+  performs time series feature extraction and decomposition-driven frequency matching to preserve complex
+  temporal dependencies in the reduced time series. Further, TimeDC employs curriculum training trajectory
+  matching to ensure effective and generalized time series dataset condensation. To avoid memory overflow
+  and to reduce the cost of dataset condensation, the framework includes an expert buffer storing pre-computed
+  expert trajectories. Extensive experiments on real data offer insight into the effectiveness and efficiency
+  of the proposed solutions.
+notes: The community name for this method is TimeDC (per its own abstract); note that the unrelated KDD 2024 paper
+  condtsc-2024 in this atlas calls itself CondTSC despite its id.

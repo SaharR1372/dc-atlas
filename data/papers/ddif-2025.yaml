@@ -1,0 +1,123 @@
+id: ddif-2025
+type: paper
+title: Distilling Dataset into Neural Field
+short: DDiF
+arxiv: '2503.04835'
+url: null
+date: '2025-03-05'
+venue:
+  name: ICLR 2025
+  status: conference
+authors:
+- Donghyeok Shin
+- HeeSun Bae
+- Gyuwon Sim
+- Wanmo Kang
+- Il-Chul Moon
+kind: method
+settings:
+- image-classification
+families:
+- trajectory-matching
+- parameterization
+facets:
+  parameterization:
+  - neural-field
+  labels: hard
+  prior:
+  - none
+  regime: single-level
+  scale:
+  - imagenet-subsets
+  - large-scale-other
+tier: notable
+links:
+  code: https://github.com/aailab-kaist/DDiF
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: full-text
+builds_on:
+- idc-2022
+- fred-2023
+- haba-2022
+- rtp-2022
+- mtt-2022
+explained:
+  before: >-
+    Static decoders (idc-2022's bilinear upsampling, fred-2023's inverse frequency transform) are fast and
+    training-free but fixed, which the paper argues caps expressiveness; parameterized decoders (haba-2022,
+    rtp-2022) are more flexible but the decoder's own parameters consume storage budget, and deep generative
+    priors (e.g. glad-family latent optimization) need a large pretrained generator and slow backward passes.
+  problem: >-
+    All prior decoding functions map a low-dimensional code into a fixed, instance-sized output, so their
+    representational capacity is tied to the data dimension D: as D grows (high resolution, video, 3D), the
+    decoder or code must grow too, which is exactly the scalability problem parameterization is meant to solve,
+    and no prior parameterization method has a theoretical account of its own expressiveness.
+  idea: >-
+    Store each synthetic instance as a small neural network (a neural field) that maps a coordinate to a
+    value, rather than as a code plus decoder tied to the instance's shape; because a neural field's parameter
+    count is independent of the output resolution and grid dimensionality, the same budget-constrained network
+    can decode images, video frames, audio samples or 3D voxels by simply changing the input coordinate set,
+    and (proven via a feasible-space argument) achieves a strictly larger feasible output space than fred-2023
+    under an equal per-instance parameter budget.
+  method: >-
+    A coordinate set $\mathcal{C}$ (the lattice of pixel/voxel/time-sample locations) is fixed and never
+    optimized or stored. Each synthetic instance is one small L-layer sine-activated MLP $F_\psi$ (a SIREN);
+    a decoded instance is $\tilde x=F_\psi(\mathcal{C})$. The synthetic set is $\mathcal{S}=\{(F_{\psi_j}
+    (\mathcal{C}),\tilde y_j)\}_{j=1}^{|\Psi|}$, trained end-to-end under any distillation loss (default:
+    trajectory matching), with a warm-up step that fits each field to a randomly sampled real instance before
+    distillation begins. Budget is the number of parameters $b$ per field (independent of data dimension D)
+    times the number of fields $|\Psi|$, constrained to the total budget $B$; width/depth are tuned to fit.
+    A theorem (feasible-space comparison) shows that, at equal per-instance parameter budget, DDiF's output
+    space strictly contains FreD's, so DDiF should reach a lower or equal distillation loss for the same
+    instance count -- confirmed empirically by a -0.89 correlation between reconstruction error and downstream
+    accuracy. Hard, fixed one-hot labels by default (soft-label compatibility is shown but not used in the
+    headline tables).
+  evidence: >-
+    ImageNet-Subset, 128x128, IPC=1 (#Params=491.52k, equal-parameter budget across all parameterizations):
+    DDiF 72.0% on ImageNette vs. FreD 66.8%, SPEED 66.9%, Vanilla+RTP 69.6%, HaBa 51.9%, GLaD 38.7% (Table 1).
+    ImageSquawk, same budget: DDiF 67.0% vs. FreD 57.0%, SPEED 60.9%. At 256x256, IPC=1: DDiF 67.8% vs. FreD
+    54.2%, Vanilla (full pixels) 32.1% -- DDiF beats even the uncompressed pixel baseline at higher resolution.
+    Fixed-decoded-instance-count comparison (Table 7): at the same number of decoded instances per class (8),
+    DDiF matches FreD's accuracy (67.1 vs 66.8 on ImageNette) using only 77.04k of the 491.52k budget FreD
+    needs (15.7% of the budget) -- isolating coding efficiency from raw budget size. Cross-objective (Table 4):
+    DDiF improves over baselines when paired with gradient matching (DC) and distribution matching (DM), not
+    only trajectory matching, confirming compatibility beyond its default loss. Other modalities: video
+    (miniUCF) at 1.7% of SDD's (a video-specific method) storage budget reaches competitive accuracy; audio
+    (Speech Commands) and 3D voxel (ModelNet/ShapeNet) each show DDiF as best among tested parameterizations.
+    Ablation (Fig. 7): performance improves consistently across neural-field width and depth choices and is
+    robust to swapping the field architecture for an FFN-based one.
+  limitations: >-
+    States its own limitations (Appendix D.4): less efficient on low-dimensional datasets, because a
+    sufficiently expressive-yet-small neural field is harder to design when the output dimension is already
+    small (the coding-efficiency advantage is shown mainly on 128x128+/multi-modal high-dimensional data,
+    less so at CIFAR-scale). One-to-one correspondence between a synthetic instance and its neural field means
+    there is no shared component storing cross-instance or cross-class information, unlike rtp-2022's shared
+    memories or haba-2022's shared hallucinators/bases -- the paper suggests adding modulation/conditional
+    codes as future work rather than solving it here. As with fred-2023, its default headline loss is
+    trajectory matching (mtt-2022), so absolute numbers inherit that objective's expert-trajectory cost, not
+    separately reported for DDiF's own overhead.
+summary: Parameterizes each synthetic instance as a neural field mapping coordinates to output quantities
+  instead of storing pixels directly, theoretically shown to be more expressive than prior parameterizations
+  at the same per-instance budget; reports superior performance on several benchmarks and extends beyond
+  images to video, audio and 3D voxel data.
+abstract: Utilizing a large-scale dataset is essential for training high-performance deep learning models,
+  but it also comes with substantial computation and storage costs. To overcome these challenges, dataset
+  distillation has emerged as a promising solution by compressing the large-scale dataset into a smaller
+  synthetic dataset that retains the essential information needed for training. This paper proposes a
+  novel parameterization framework for dataset distillation, coined Distilling Dataset into Neural Field
+  (DDiF), which leverages the neural field to store the necessary information of the large-scale dataset.
+  Due to the unique nature of the neural field, which takes coordinates as input and output quantity,
+  DDiF effectively preserves the information and easily generates various shapes of data. We theoretically
+  confirm that DDiF exhibits greater expressiveness than some previous literature when the utilized budget
+  for a single synthetic instance is the same. Through extensive experiments, we demonstrate that DDiF
+  achieves superior performance on several benchmark datasets, extending beyond the image domain to include
+  video, audio, and 3D voxel. We release the code at https://github.com/aailab-kaist/DDiF.
+awesome_sections:
+- Main / Distilled Dataset Parametrization
+tier_reason: 'A meaningful step in parameterization: stores each instance as a neural field over coordinates, extending
+  parameterization to video, audio and 3D voxels; an extension of the family on a par with FreD rather than a paper
+  needed to understand it.'

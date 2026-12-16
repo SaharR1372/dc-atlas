@@ -1,0 +1,67 @@
+id: drupi-2024
+type: paper
+title: 'DRUPI: Dataset Reduction Using Privileged Information'
+short: DRUPI
+arxiv: '2410.01611'
+url: null
+date: '2024-10-02'
+venue:
+  name: arXiv 2024
+  status: preprint
+authors:
+- Shaobo Wang
+- Youxin Jiang
+- Tianle Niu
+- Yantai Yang
+- Ruiji Zhang
+- Shuhao Hu
+- Shuaiyu Zhang
+- Chenghao Sun
+- Weiya Li
+- Conghui He
+- Xuming Hu
+- Linfeng Zhang
+kind: method
+settings:
+- image-classification
+families:
+- label-distillation
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: 'Introduces Dataset Condensation using Privileged Information (DRUPI/DCPI): alongside condensed
+  images and labels, synthesizes auxiliary feature or attention labels as an additional training target;
+  finds that moderately (not maximally) discriminative and diverse feature labels work best, and shows
+  the technique plugs into existing condensation methods for consistent gains on ImageNet-1K, CIFAR-10/100
+  and Tiny-ImageNet.'
+abstract: Dataset Condensation (DC) seeks to select or distill samples from large datasets into smaller
+  subsets while preserving performance on target tasks. Existing methods primarily focus on pruning or
+  synthesizing data in the same format as the original dataset, typically being the input data and corresponding
+  labels. However, in DC settings, we find it is possible to synthesize more information beyond the data-label
+  pair as an additional learning target to facilitate model training. In this paper, we introduce Dataset
+  Condensation using Privileged Information (DCPI), which enriches DC by synthesizing privileged information
+  alongside the reduced dataset. This privileged information can take the form of feature labels or attention
+  labels, providing auxiliary supervision to improve model learning. Our findings reveal that effective
+  feature labels must balance between being overly discriminative and excessively diverse, with a moderate
+  level proves optimal for improving the reduced dataset's efficacy. Extensive experiments on ImageNet-1K,
+  CIFAR-10/100 and Tiny ImageNet demonstrate that DCPI integrates seamlessly with existing dataset condensation
+  methods, offering significant performance gains.
+awesome_sections:
+- Main / Label Distillation
+affiliations:
+- Central South University
+- Harbin Institute of Technology
+- Hong Kong University of Science and Technology
+- Industrial and Commercial Bank of China
+- Shanghai Jiao Tong University
+- The Hong Kong University of Science and Technology (Guangzhou)
+venue_checked_on: '2026-12-15'
+facets:
+  labels: mixed
+  scale: [mnist-cifar, tiny-imagenet, imagenet-1k]

@@ -1,0 +1,51 @@
+id: rethinking-backdoor-attacks-on-2024
+type: paper
+title: 'Rethinking Backdoor Attacks on Dataset Distillation: A Kernel Method Perspective'
+arxiv: '2311.16646'
+url: null
+date: '2023-11-28'
+venue:
+  name: ICLR 2024
+  status: conference
+authors:
+- Ming-Yu Chung
+- Sheng-Yen Chou
+- Chia-Mu Yu
+- Pin-Yu Chen
+- Sy-Yen Kuo
+- Tsung-Yi Ho
+kind: trustworthy
+settings:
+- image-classification
+families: []
+applications:
+- backdoor
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Counters the view that kernel-based dataset distillation counteracts backdoor risk, deriving two new
+  theory-driven trigger-generation methods specialized for kernel-based distillation from a theoretical
+  analysis of backdoor attacks under kernel methods. Reports its optimization-based trigger design produces
+  resilient backdoor attacks that evade conventional backdoor detection and mitigation methods.
+abstract: >-
+  Dataset distillation offers a potential means to enhance data efficiency in deep learning. Recent
+  studies have shown its ability to counteract backdoor risks present in original training samples. In
+  this study, we delve into the theoretical aspects of backdoor attacks and dataset distillation based
+  on kernel methods. We introduce two new theory-driven trigger pattern generation methods specialized
+  for dataset distillation. Following a comprehensive set of analyses and experiments, we show that our
+  optimization-based trigger design framework informs effective backdoor attacks on dataset distillation.
+  Notably, datasets poisoned by our designed trigger prove resilient against conventional backdoor attack
+  detection and mitigation methods. Our empirical results validate that the triggers developed using our
+  approaches are proficient at executing resilient backdoor attacks.
+awesome_sections:
+- Applications / Privacy
+notes: ''
+studies:
+- kernel-closed-form

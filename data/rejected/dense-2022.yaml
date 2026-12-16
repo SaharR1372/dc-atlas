@@ -1,0 +1,57 @@
+id: dense-2022
+type: paper
+title: 'DENSE: Data-Free One-Shot Federated Learning'
+short: DENSE
+arxiv: '2112.12371'
+url: null
+date: '2021-12-23'
+venue:
+  name: NeurIPS 2022
+  status: conference
+authors:
+- Jie Zhang
+- Chen Chen
+- Bo Li
+- Lingjuan Lyu
+- Shuang Wu
+- Shouhong Ding
+- Chunhua Shen
+- Chao Wu
+kind: application
+settings: [image-classification]
+families: [decoupled-synthesis]
+facets:
+  prior: [pretrained-classifier]
+  regime: decoupled
+applications: [federated-learning]
+tier: notable
+links:
+  code: https://github.com/zj-jayzhang/DENSE
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  For one-shot federated learning with heterogeneous client architectures, DENSE trains a generator to invert
+  an ensemble of the uploaded client models into synthetic images, then distills that ensemble's knowledge
+  into a single global model on the synthetic data, needing no public dataset and no extra information beyond
+  model parameters. Reports outperforming the strongest prior one-shot FL baseline by 5.08% on CIFAR-10.
+abstract: >-
+  One-shot Federated Learning (FL) has recently emerged as a promising approach, which allows the central server
+  to learn a model in a single communication round. Despite the low communication cost, existing one-shot FL
+  methods are mostly impractical or face inherent limitations, \eg a public dataset is required, clients' models
+  are homogeneous, and additional data/model information need to be uploaded. To overcome these issues, we
+  propose a novel two-stage \textbf{D}ata-fre\textbf{E} o\textbf{N}e-\textbf{S}hot federated l\textbf{E}arning
+  (DENSE) framework, which trains the global model by a data generation stage and a model distillation stage.
+  DENSE is a practical one-shot FL method that can be applied in reality due to the following advantages: (1)
+  DENSE requires no additional information compared with other methods (except the model parameters) to be
+  transferred between clients and the server; (2) DENSE does not require any auxiliary dataset for training;
+  (3) DENSE considers model heterogeneity in FL, \ie different clients can have different model architectures.
+  Experiments on a variety of real-world datasets demonstrate the superiority of our method.For example, DENSE
+  outperforms the best baseline method Fed-ADI by 5.08\% on CIFAR10 dataset.
+awesome_sections: [Applications / Federated Learning]
+notes: >-
+  Rejected 2026-12-15 (placement audit): data-free knowledge distillation for one-shot federated learning;
+  no condensed dataset is produced.

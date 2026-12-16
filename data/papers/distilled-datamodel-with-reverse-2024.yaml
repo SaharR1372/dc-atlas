@@ -1,0 +1,53 @@
+id: distilled-datamodel-with-reverse-2024
+type: paper
+title: Distilled Datamodel with Reverse Gradient Matching
+arxiv: '2404.14006'
+url: null
+date: '2024-04-22'
+venue:
+  name: CVPR 2024
+  status: conference
+authors:
+- Jingwen Ye
+- Ruonan Yu
+- Songhua Liu
+- Xinchao Wang
+kind: application
+settings:
+- image-classification
+families:
+- gradient-matching
+applications:
+- data-attribution
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Approximates each training sample's influence on a pretrained model without leave-one-out retraining,
+  by first distilling the training set into a synset via reverse gradient matching (offline) and then
+  using that synset to speed up leave-one-out evaluation and compute an attribution matrix (online). Reports
+  training-data-attribution and data-quality evaluations comparable to direct retraining at substantially
+  lower cost.
+abstract: The proliferation of large-scale AI models trained on extensive datasets has revolutionized
+  machine learning. With these models taking on increasingly central roles in various applications, the
+  need to understand their behavior and enhance interpretability has become paramount. To investigate
+  the impact of changes in training data on a pre-trained model, a common approach is leave-one-out retraining.
+  This entails systematically altering the training dataset by removing specific samples to observe resulting
+  changes within the model. However, retraining the model for each altered dataset presents a significant
+  computational challenge, given the need to perform this operation for every dataset variation. In this
+  paper, we introduce an efficient framework for assessing data impact, comprising offline training and
+  online evaluation stages. During the offline training phase, we approximate the influence of training
+  data on the target model through a distilled synset, formulated as a reversed gradient matching problem.
+  For online evaluation, we expedite the leave-one-out process using the synset, which is then utilized
+  to compute the attribution matrix based on the evaluation objective. Experimental evaluations, including
+  training data attribution and assessments of data quality, demonstrate that our proposed method achieves
+  comparable model behavior evaluation while significantly speeding up the process compared to the direct
+  retraining method.
+awesome_sections:
+- Applications / Machine Unlearning
+notes: ''

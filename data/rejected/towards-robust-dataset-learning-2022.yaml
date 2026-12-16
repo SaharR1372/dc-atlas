@@ -1,0 +1,46 @@
+id: towards-robust-dataset-learning-2022
+type: paper
+title: Towards Robust Dataset Learning
+arxiv: '2211.10752'
+url: null
+date: '2022-11-19'
+venue:
+  name: arXiv 2022
+  status: preprint
+authors: [Yihan Wu, Xinda Li, Florian Kerschbaum, Heng Huang, Hongyang Zhang]
+kind: trustworthy
+settings: [image-classification]
+families: [meta-learning-bptt]
+applications: [adversarial-robustness]
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Poses learning a dataset such that any classifier naturally trained on it is adversarially robust as a tri-level
+  optimization problem, avoiding the cost of adversarial training on the downstream task and showing the robustness
+  property transfers between models and data. Proves the method learns a provably robust dataset under an abstraction
+  that separates robust from non-robust features, and reports effectiveness across different network initializations
+  and architectures on MNIST, CIFAR-10 and Tiny-ImageNet.
+abstract: >-
+  Adversarial training has been actively studied in recent computer vision research to improve the robustness
+  of models. However, due to the huge computational cost of generating adversarial samples, adversarial training
+  methods are often slow. In this paper, we study the problem of learning a robust dataset such that any classifier
+  naturally trained on the dataset is adversarially robust. Such a dataset benefits the downstream tasks as
+  natural training is much faster than adversarial training, and demonstrates that the desired property of
+  robustness is transferable between models and data. In this work, we propose a principled, tri-level optimization
+  to formulate the robust dataset learning problem. We show that, under an abstraction model that characterizes
+  robust vs. non-robust features, the proposed method provably learns a robust dataset. Extensive experiments
+  on MNIST, CIFAR10, and TinyImageNet demostrate the effectiveness of our algorithm with different network
+  initializations and architectures.
+awesome_sections: [Applications / Robustness]
+notes: >-
+  Rejected 2026-12-15 (placement audit): learns a robust dataset rather than a condensed one; the paper calls
+  dataset distillation related but orthogonal.
+affiliations: [University of Pittsburgh, University of Waterloo]
+venue_checked_on: '2026-12-15'

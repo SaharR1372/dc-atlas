@@ -1,0 +1,65 @@
+id: shapecond-2026
+type: paper
+title: 'ShapeCond: Fast Shapelet-Guided Dataset Condensation for Time Series Classification'
+short: ShapeCond
+arxiv: '2602.09008'
+url: null
+date: '2026-02-09'
+venue:
+  name: arXiv 2026
+  status: preprint
+authors:
+- Sijia Peng
+- Yun Xiong
+- Xi Chen
+- Yi Xie
+- Guanzhi Li
+- Yanwei Yu
+- Yangyong Zhu
+- Zhiqiang Shen
+kind: method
+settings:
+- time-series
+families:
+- decoupled-synthesis
+tier: catalogued
+links:
+  code: https://github.com/lunaaa95/ShapeCond
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: ShapeCond condenses time series for classification by extracting shapelets, discriminative local
+  motifs that image-centric condensation methods miss, and using a shapelet-guided optimization strategy
+  to preserve them explicitly, with a synthesis cost that is independent of sequence length. The paper
+  reports large speedups over the prior state of the art (CondTSC), e.g. 29x faster and up to 10,000x
+  faster than naively using shapelets on a 3,000-timestep dataset, while improving downstream accuracy
+  over prior time-series condensation methods.
+abstract: 'Time series data supports many domains (e.g., finance and climate science), but its rapid growth
+  strains storage and computation. Dataset condensation can alleviate this by synthesizing a compact training
+  set that preserves key information. Yet most condensation methods are image-centric and often fail on
+  time series because they miss time-series-specific temporal structure, especially local discriminative
+  motifs such as shapelets. In this work, we propose ShapeCond, a novel and efficient condensation framework
+  for time series classification that leverages shapelet-based dataset knowledge via a shapelet-guided
+  optimization strategy. Our shapelet-assisted synthesis cost is independent of sequence length: longer
+  series yield larger speedups in synthesis (e.g., 29$\times$ faster over prior state-of-the-art method
+  CondTSC for time-series condensation, and up to 10,000$\times$ over naively using shapelets on the Sleep
+  dataset with 3,000 timesteps). By explicitly preserving critical local patterns, ShapeCond improves
+  downstream accuracy and consistently outperforms all prior state-of-the-art time series dataset condensation
+  methods across extensive experiments. Code is available at https://github.com/lunaaa95/ShapeCond.'
+builds_on:
+- condtsc-2024
+notes: Family (distribution-matching) is a tentative fit for shapelet-statistic alignment; the abstract does not
+  name the matching type explicitly (see handoff doubts). "CondTSC" here is the baseline named condtsc-2024 in this
+  atlas.
+affiliations:
+- Fudan University
+- Mohamed bin Zayed University of Artificial Intelligence
+- Ocean University of China
+- Stanford University
+venue_checked_on: '2026-12-15'
+facets:
+  regime: decoupled
+  prior: [pretrained-classifier]

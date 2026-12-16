@@ -1,0 +1,62 @@
+id: dcfl-2024
+type: paper
+title: 'DCFL: Non-IID awareness Data Condensation aided Federated Learning'
+short: DCFL
+arxiv: '2312.14219'
+url: null
+date: '2023-12-21'
+venue:
+  name: IJCNN 2024
+  status: conference
+authors:
+- Shaohan Sha
+- YaFeng Sun
+kind: application
+settings:
+- image-classification
+families: []
+applications:
+- federated-learning
+tier: catalogued
+links:
+  code: https://github.com/JLUssh/DCFL
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Groups federated clients by Centered Kernel Alignment similarity, then uses non-IID-aware dataset
+  condensation so that clients within the same group share each other's condensed data as complementary
+  information; CKA-guided client selection, filtering and data-enhancement techniques are added to make
+  use of the condensed data efficiently. Reports competitive performance on MNIST, FashionMNIST, SVHN
+  and CIFAR-10 against existing FL protocols.
+abstract: >-
+  Federated learning is a decentralized learning paradigm wherein a central server trains a global
+  model iteratively by utilizing clients who possess a certain amount of private datasets. The challenge
+  lies in the fact that the client side private data may not be identically and independently distributed,
+  significantly impacting the accuracy of the global model. Existing methods commonly address the Non-IID
+  challenge by focusing on optimization, client selection and data complement. However, most approaches
+  tend to overlook the perspective of the private data itself due to privacy constraints. Intuitively,
+  statistical distinctions among private data on the client side can help mitigate the Non-IID degree.
+  Besides, the recent advancements in dataset condensation technology have inspired us to investigate
+  its potential applicability in addressing Non-IID issues while maintaining privacy. Motivated by this,
+  we propose DCFL which divides clients into groups by using the Centered Kernel Alignment (CKA) method,
+  then uses dataset condensation methods with non-IID awareness to complete clients. The private data
+  from clients within the same group is complementary and their condensed data is accessible to all clients
+  in the group. Additionally, CKA-guided client selection strategy, filtering mechanisms, and data enhancement
+  techniques are incorporated to efficiently and precisely utilize the condensed data, enhance model performance,
+  and minimize communication time. Experimental results demonstrate that DCFL achieves competitive performance
+  on popular federated learning benchmarks including MNIST, FashionMNIST, SVHN, and CIFAR-10 with existing
+  FL protocol.
+awesome_sections:
+- Applications / Federated Learning
+notes: 'Corrected authors and abstract from the arXiv version (2312.14219), which the draft had missed
+  (draft listed arxiv: null with a placeholder author).'
+affiliations:
+- Jilin University
+venue_checked_on: '2026-12-15'
+studies:
+- gradient-matching
+- distribution-matching

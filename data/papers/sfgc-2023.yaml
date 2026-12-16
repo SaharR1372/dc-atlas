@@ -1,0 +1,121 @@
+id: sfgc-2023
+type: paper
+title: 'Structure-free Graph Condensation: From Large-scale Graphs to Condensed Graph-free Data'
+short: SFGC
+arxiv: '2306.02664'
+url: null
+date: '2023-06-05'
+venue:
+  name: NeurIPS 2023
+  status: conference
+authors:
+- Xin Zheng
+- Miao Zhang
+- Chunyang Chen
+- Quoc Viet Hung Nguyen
+- Xingquan Zhu
+- Shirui Pan
+kind: method
+settings:
+- graph
+families:
+- trajectory-matching
+facets:
+  parameterization: [other]
+  labels: hard
+  prior: [trained-experts]
+  regime: single-level
+  scale: [large-scale-other]
+tier: notable
+links:
+  code: https://github.com/amanda-zheng/sfgc
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: full-text
+summary: >-
+  SFGC drops the joint node-and-structure optimization of prior graph condensation methods and instead
+  distills only a condensed node set with topology reduced to the identity matrix (graph-free data),
+  implicitly folding structural information into the node attributes; a training-trajectory meta-matching
+  scheme aligns the long-term GNN learning behavior between the original and condensed graph, and a
+  closed-form graph neural feature score dynamically evaluates candidate condensed data during training.
+  The paper reports superior performance across different condensation ratios versus prior graph
+  condensation baselines.
+abstract: >-
+  Graph condensation, which reduces the size of a large-scale graph by synthesizing a small-scale
+  condensed graph as its substitution, has immediate benefits for various graph learning tasks. However,
+  existing graph condensation methods rely on the joint optimization of nodes and structures in the condensed
+  graph, and overlook critical issues in effectiveness and generalization ability. In this paper, we advocate
+  a new Structure-Free Graph Condensation paradigm, named SFGC, to distill a large-scale graph into a
+  small-scale graph node set without explicit graph structures, i.e., graph-free data. Our idea is to
+  implicitly encode topology structure information into the node attributes in the synthesized graph-free
+  data, whose topology is reduced to an identity matrix. Specifically, SFGC contains two collaborative
+  components: (1) a training trajectory meta-matching scheme for effectively synthesizing small-scale
+  graph-free data; (2) a graph neural feature score metric for dynamically evaluating the quality of the
+  condensed data. Through training trajectory meta-matching, SFGC aligns the long-term GNN learning behaviors
+  between the large-scale graph and the condensed small-scale graph-free data, ensuring comprehensive
+  and compact transfer of informative knowledge to the graph-free data. Afterward, the underlying condensed
+  graph-free data would be dynamically evaluated with the graph neural feature score, which is a closed-form
+  metric for ensuring the excellent expressiveness of the condensed graph-free data. Extensive experiments
+  verify the superiority of SFGC across different condensation ratios.
+builds_on:
+- gcond-2022
+notes: ''
+explained:
+  before: >-
+    GCond (and its one-step cousin DosCond) solve graph condensation by jointly optimizing condensed
+    features, a learned/generated adjacency matrix, and GNN parameters — a triple-level problem — using
+    short-range (single- or few-step) online gradient matching against the real graph's GNN gradients.
+    SFGC argues this inherits two problems from that design rather than from graphs per se.
+  problem: >-
+    Short-range online gradient matching only imitates a few steps of GNN training at a time ("short-sight"),
+    so the condensed graph fails to capture the GNN's holistic, long-term learning behavior; and jointly
+    learning node features, a graph-structure-learning module, and GNN parameters (triple-level) makes it
+    hard to reach a jointly optimal solution and causes the condensed structure to overfit the specific
+    GNN convolution used during condensation, hurting cross-architecture generalization.
+  idea: >-
+    If the graph condensation goal is really about matching long-term GNN training behavior, drop the graph
+    structure entirely — represent the condensed data as a bare node set with identity adjacency — and let
+    the node features implicitly absorb whatever structural information matters, learned by matching whole
+    segments of pretrained expert training trajectories (not single gradient steps) instead of raw gradients.
+  method: >-
+    Offline, trains $K$ expert GNNs on the full graph and stores their parameter snapshots
+    $\{\theta_t^{*,i}\}_{t=1}^T$ as trajectories. Online, samples a trajectory and a start step $t_0$,
+    initializes a student GNN$_\mathcal{S}$ at $\theta_{t_0}^{*,i}$, trains it for $q$ steps on the
+    condensed graph-free data $\mathcal{S}=(\widetilde{\mathbf{X}},\mathbf{I},\widetilde{\mathbf{Y}})$
+    (identity adjacency, fixed hard labels), and minimizes a meta-matching loss
+    $\mathcal{L}_{\text{meta-tt}}=\|\widetilde{\theta}_{t_0+q}-\theta_{t_0+p}^{*,i}\|^2 /
+    \|\widetilde{\theta}_{t_0}-\theta_{t_0+p}^{*,i}\|^2$ that aligns the student's endpoint after $q$ steps
+    to the expert's endpoint after $p$ steps, backpropagating through the $q$-step training to update
+    $\widetilde{\mathbf{X}}$. Because a condensed-graph-free candidate cannot be scored without training a
+    GNN on it, a graph neural tangent kernel (GNTK) ridge-regression "graph neural feature score" gives a
+    closed-form validation error (a KIP-style criterion adapted to GNTK) used to pick the best candidate
+    across the meta-matching trajectory without extra iterative training.
+  evidence: >-
+    Table 1 (GCN condensation and evaluation, hard labels, node classification, 10 repeats): SFGC wins 13
+    of 15 dataset x ratio combinations against GCond, GCond-X, DC-Graph, coreset and coarsening baselines;
+    on Cora r=2.6% SFGC reaches 81.7% vs. 81.2% whole-dataset (exceeding the original graph); on ogbn-arxiv
+    r=0.05% SFGC reaches 65.5% vs. GCond's 61.3% (whole 71.4%), the largest margin over GCond in the table.
+    Table 2 (cross-architecture transfer to MLP/GAT/APPNP/Cheby/GCN/SAGE/SGC): SFGC's average score beats
+    GCond and GCond-X on both Citeseer (71.5 vs. 69.0/70.2) and Cora (80.3 vs. 78.4/75.7), including on GAT
+    and MLP where GCond loses much more accuracy (e.g. GCond's GAT drops to 55.4/66.2 on Citeseer/Cora vs.
+    SFGC's 72.1/80.8) — attributed directly to identity-structure data having nothing for any specific
+    convolution operator to overfit. Key ablation (Fig. 3): five variants that add back a learned structure
+    (discrete kNN with k=1/2/5, continuous cosine-similarity structure, a GCond-style parameterized structure
+    module) all underperform the structure-free SFGC across three transductive datasets and nine ratios,
+    and the parameterized-structure variant "almost fails" under the meta-matching objective. Efficiency
+    (Appendix E.1): the GNTK-based score takes 0.015s vs. 0.845s for iterative-training evaluation on Flickr
+    (r=0.1%), and 0.042s vs. 4.264s on ogbn-arxiv (r=0.05%).
+  limitations: >-
+    Only node-level condensation of a single graph is addressed; the conclusion explicitly leaves
+    graph-level condensation (condensing a set of many graphs, DosCond/SFGC's counterpart problem) to future
+    work. The offline expert-trajectory pretraining is an added upfront cost not folded into the reported
+    per-step efficiency numbers. Results are reported only with GCN as the trajectory-generating architecture
+    (cross-architecture generalization is evaluated only at test time, not for experts of other architectures).
+    The parameterized-structure ablation "almost fails," suggesting the meta-matching objective is specifically
+    tuned to the identity-structure case and may not transfer cleanly to methods that still want some
+    structure.
+tier_reason: 'A notable step in graph condensation: structure-free condensation by trajectory matching, part of
+  the shift away from gradient-matched graph structure.'

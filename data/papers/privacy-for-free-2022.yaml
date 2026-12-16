@@ -1,0 +1,60 @@
+id: privacy-for-free-2022
+type: paper
+title: 'Privacy for Free: How does Dataset Condensation Help Privacy?'
+short: Privacy for Free
+arxiv: '2206.00240'
+url: null
+date: '2022-06-01'
+venue:
+  name: ICML 2022
+  status: conference
+authors:
+- Tian Dong
+- Bo Zhao
+- Lingjuan Lyu
+kind: trustworthy
+settings:
+- image-classification
+families: []
+applications:
+- privacy
+tier: notable
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Argues dataset condensation, though designed for training efficiency, also serves as a private-data
+  generator "for free," and proves for linear (then extended to non-linear) feature extractors that any
+  one of the n raw samples has only O(m/n) influence on the parameter distribution of networks trained
+  on m condensed samples. Empirically supports this with loss-based and likelihood-based membership-inference
+  attacks against DC-synthesized data. This claim's empirical and theoretical basis is disputed by no-free-lunch-privacy-2022.
+abstract: >-
+  To prevent unintentional data leakage, research community has resorted to data generators that
+  can produce differentially private data for model training. However, for the sake of the data privacy,
+  existing solutions suffer from either expensive training cost or poor generalization performance. Therefore,
+  we raise the question whether training efficiency and privacy can be achieved simultaneously. In this
+  work, we for the first time identify that dataset condensation (DC) which is originally designed for
+  improving training efficiency is also a better solution to replace the traditional data generators for
+  private data generation, thus providing privacy for free. To demonstrate the privacy benefit of DC,
+  we build a connection between DC and differential privacy, and theoretically prove on linear feature
+  extractors (and then extended to non-linear feature extractors) that the existence of one sample has
+  limited impact ($O(m/n)$) on the parameter distribution of networks trained on $m$ samples synthesized
+  from $n (n \gg m)$ raw samples by DC. We also empirically validate the visual privacy and membership
+  privacy of DC-synthesized data by launching both the loss-based and the state-of-the-art likelihood-based
+  membership inference attacks. We envision this work as a milestone for data-efficient and privacy-preserving
+  machine learning.
+awesome_sections:
+- Applications / Privacy
+notes: 'families left empty: the theoretical/empirical privacy analysis applies to dataset condensation
+  generally, not one mechanism family. Disputed by no-free-lunch-privacy-2022 (see handoff notes).'
+studies:
+- distribution-matching
+- gradient-matching
+- kernel-closed-form
+tier_reason: 'A notable trustworthiness paper: per its abstract, argues dataset condensation acts as a private-data
+  generator and bounds a raw sample''s influence on models trained on condensed data; its claim is disputed.'

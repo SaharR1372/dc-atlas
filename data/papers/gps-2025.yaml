@@ -1,0 +1,59 @@
+id: gps-2025
+type: paper
+title: 'GPS: Distilling Compact Memories via Grid-based Patch Sampling for Efficient Online Class-Incremental Learning'
+short: GPS
+arxiv: '2504.10409'
+url: null
+date: '2025-04-14'
+venue:
+  name: arXiv 2025
+  status: preprint
+authors:
+- Mingchuan Ma
+- Yuhao Zhou
+- Jindi Lv
+- Yuxin Tian
+- Dan Si
+- Shujian Li
+- Qing Ye
+- Jiancheng Lv
+kind: application
+settings:
+- image-classification
+families:
+- parameterization
+facets:
+  parameterization: [downsampled-multiformation]
+  regime: selection
+applications:
+- continual-learning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: For online class-incremental replay, generates memory samples by sampling a grid of pixels from each real
+  image into a compact low-resolution representation, with no trainable model or optimization, then reassembles
+  the grid at replay time — avoiding the bi-level optimization cost of prior distilled-memory replay methods. Reports
+  3-4 percentage-point average end-accuracy gains when substituted into existing replay frameworks under memory-constrained
+  settings, with limited computational overhead.
+abstract: Online class-incremental learning aims to enable models to continuously adapt to new classes with limited
+  access to past data, while mitigating catastrophic forgetting. Replay-based methods address this by maintaining
+  a small memory buffer of previous samples, achieving competitive performance. For effective replay under constrained
+  storage, recent approaches leverage distilled data to enhance the informativeness of memory. However, such approaches
+  often involve significant computational overhead due to the use of bi-level optimization. Motivated by these limitations,
+  we introduce Grid-based Patch Sampling (GPS), a lightweight and effective strategy for distilling informative
+  memory samples without relying on a trainable model. GPS generates informative samples by sampling a subset of
+  pixels from the original image, yielding compact low-resolution representations that preserve both semantic content
+  and structural information. During replay, these representations are reassembled to support training and evaluation.
+  Experiments on extensive benchmarks demonstrate that GRS can be seamlessly integrated into existing replay frameworks,
+  leading to 3%-4% improvements in average end accuracy under memory-constrained settings, with limited computational
+  overhead.
+notes: ''
+affiliations:
+- Sichuan University
+venue_checked_on: '2026-12-15'

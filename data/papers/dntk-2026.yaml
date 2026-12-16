@@ -1,0 +1,48 @@
+id: dntk-2026
+type: paper
+title: Efficient Analysis of the Distilled Neural Tangent Kernel
+short: DNTK
+arxiv: '2602.11320'
+url: null
+date: '2026-02-11'
+venue:
+  name: arXiv 2026
+  status: preprint
+authors:
+- Jamie Mahowald
+- Brian Bell
+- Alex Ho
+- Michael Geyer
+kind: application
+settings:
+- image-classification
+families: []
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Shows that the neural tangent kernel's dependence on per-point Jacobians can be reduced by compressing
+  the input data itself with NTK-tuned dataset distillation, cutting required Jacobian evaluations by 20-100x, and
+  that per-class NTK matrices keep a low effective rank under this reduction. Combines NTK-tuned distillation with
+  existing projection and sketching methods as the distilled neural tangent kernel (DNTK), reporting up to five
+  further orders of magnitude reduction in NTK computation while preserving kernel structure and predictive performance.
+abstract: Neural tangent kernel (NTK) methods are computationally limited by the need to evaluate large Jacobians
+  across many data points. Existing approaches reduce this cost primarily through projecting and sketching the Jacobian.
+  We show that NTK computation can also be reduced by compressing the data dimension itself using NTK-tuned dataset
+  distillation. We demonstrate that the neural tangent space spanned by the input data can be induced by dataset
+  distillation, yielding a 20-100$\times$ reduction in required Jacobian calculations. We further show that per-class
+  NTK matrices have low effective rank that is preserved by this reduction. Building on these insights, we propose
+  the distilled neural tangent kernel (DNTK), which combines NTK-tuned dataset distillation with state-of-the-art
+  projection methods to reduce up NTK computational complexity by up to five orders of magnitude while preserving
+  kernel structure and predictive performance.
+notes: ''
+venue_checked_on: '2026-12-15'
+studies:
+- kernel-closed-form
+applications:
+- ntk-computation

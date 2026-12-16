@@ -1,0 +1,96 @@
+id: m3d-2024
+type: paper
+title: 'M3D: Dataset Condensation by Minimizing Maximum Mean Discrepancy'
+short: M3D
+arxiv: '2312.15927'
+url: null
+date: '2023-12-26'
+venue:
+  name: AAAI 2024
+  status: conference
+authors:
+- Hansong Zhang
+- Shikun Li
+- Pengju Wang
+- Dan Zeng
+- Shiming Ge
+kind: method
+settings:
+- image-classification
+families:
+- distribution-matching
+facets:
+  parameterization:
+  - pixels
+  - downsampled-multiformation
+  labels: hard
+  prior:
+  - random-networks
+  regime: single-level
+  scale:
+  - mnist-cifar
+  - imagenet-subsets
+tier: notable
+links:
+  code: https://github.com/Hansong-Zhang/M3D
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: full-text
+summary: Argues that prior distribution-matching methods only align first-moment (mean) statistics and
+  so under-match the real and synthetic feature distributions, and proposes minimizing the maximum mean
+  discrepancy in a reproducing kernel Hilbert space to align all orders of moments, surpassing the optimization-oriented
+  method IDC on high-resolution ImageNet.
+abstract: Training state-of-the-art (SOTA) deep models often requires extensive data, resulting in substantial
+  training and storage costs. To address these challenges, dataset condensation has been developed to
+  learn a small synthetic set that preserves essential information from the original large-scale dataset.
+  Nowadays, optimization-oriented methods have been the primary method in the field of dataset condensation
+  for achieving SOTA results. However, the bi-level optimization process hinders the practical application
+  of such methods to realistic and larger datasets. To enhance condensation efficiency, previous works
+  proposed Distribution-Matching (DM) as an alternative, which significantly reduces the condensation
+  cost. Nonetheless, current DM-based methods still yield less comparable results to SOTA optimization-oriented
+  methods. In this paper, we argue that existing DM-based methods overlook the higher-order alignment
+  of the distributions, which may lead to sub-optimal matching results. Inspired by this, we present a
+  novel DM-based method named M3D for dataset condensation by Minimizing the Maximum Mean Discrepancy
+  between feature representations of the synthetic and real images. By embedding their distributions in
+  a reproducing kernel Hilbert space, we align all orders of moments of the distributions of real and
+  synthetic images, resulting in a more generalized condensed set. Notably, our method even surpasses
+  the SOTA optimization-oriented method IDC on the high-resolution ImageNet dataset. Extensive analysis
+  is conducted to verify the effectiveness of the proposed method. Source codes are available at https://github.com/Hansong-Zhang/M3D.
+explained:
+  before: dm-2023-family methods (including idm-2023's class-aware regularization) align only the mean
+    of the feature distribution; optimization-oriented methods such as idc-2022 pay a heavy bi-level cost,
+    reportedly around 4 days for ImageNet-10 at IPC=20.
+  problem: Matching only the mean leaves higher-order statistics (variance, skewness, and beyond) unmatched,
+    so real and synthetic feature distributions can still differ substantially even once their means agree.
+  idea: Embed features into a reproducing kernel Hilbert space and minimize the Maximum Mean Discrepancy
+    there, which implicitly aligns all orders of moments rather than just the first, without training
+    any network.
+  method: Optimizes synthetic pixel images against a class-wise MMD loss computed in an RKHS (Gaussian
+    RBF kernel by default; polynomial/linear kernels give similar results) using several randomly initialized,
+    untrained encoder networks. No bi-level loop and no classification loss -- the MMD term is the sole
+    objective. For the high-resolution ImageNet experiments, M3D is combined with idc-2022's downsampled-multiformation
+    parameterization (factor l=3) rather than plain pixels.
+  evidence: 'CIFAR-10, IPC=10: 63.5% vs. DM 58.6% (Table 2). CIFAR-10, IPC=50: 69.9%, on par with IDM''s
+    69.9%. ImageNet-10, IPC=10 (ResNetAP-10): 73.4% vs. IDC 72.8%, DM 52.3% (Table 3); IPC=20: 76.8% vs.
+    IDC 76.6%. ImageNet-100, IPC=10: 46.9% vs. IDC 46.7%; IPC=20: 55.5% vs. IDC 53.7% -- the first DM-family
+    result to surpass the optimization-oriented IDC at ImageNet scale. Cost (Table 3): ImageNet-10 IPC=10,
+    M3D 1.1h vs. DM 1.4h vs. IDC 70.1h; IPC=20, M3D 3.1h vs. IDC 92.8h (about 30x faster than IDC, slightly
+    faster than DM). Ablation (Table 1, CIFAR-10, IPC=10): first/second/third-order moment distances shrink
+    from DM''s 4.91/7.37/6.76 to M3D''s 0.82/1.23/1.64 as accuracy rises from 48.9% to 63.5%, directly
+    linking higher-moment alignment to the accuracy gain.'
+  limitations: No full ImageNet-1K evaluation is reported, only subsets of up to 100 classes. Kernel choice
+    is ablated only lightly (roughly a 1-point spread across Gaussian/polynomial/linear). The ImageNet-scale
+    results combine M3D's MMD objective with IDC's multi-formation parameterization, so the isolated contribution
+    of higher-moment matching at that scale is entangled with the parameterization gain rather than cleanly
+    separated.
+builds_on:
+- dm-2023
+- idm-2023
+- idc-2022
+awesome_sections:
+- Main / Distribution/Feature Matching Surrogate Objective
+tier_reason: 'A notable step in distribution matching: minimizes maximum mean discrepancy so that all moments, not
+  only means, are aligned.'

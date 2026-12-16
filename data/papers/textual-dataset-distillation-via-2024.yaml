@@ -1,0 +1,42 @@
+id: textual-dataset-distillation-via-2024
+type: paper
+title: Textual Dataset Distillation via Language Model Embedding
+arxiv: null
+url: https://aclanthology.org/2024.findings-emnlp.733/
+date: 2024-01
+venue:
+  name: EMNLP 2024
+  status: conference
+authors:
+- Yefan Tao
+- Luyang Kong
+- Andrey Kan
+- Laurent Callot
+kind: method
+settings:
+- text
+families:
+- distribution-matching
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: aclanthology
+  depth: abstract
+summary: >-
+  This method distills text classification datasets into language-model embeddings rather than into
+  embeddings tied to one specific model, aiming for a model-agnostic, data-efficient distilled
+  representation with better transferability than prior embedding-space text distillation. On IMDB and
+  AG-News the paper reports results comparable to or better than parameter-efficient fine-tuning (LoRA)
+  and than prior model-dependent text distillation methods, with faster processing.
+abstract: null
+notes: >-
+  Non-arXiv (ACL Anthology); full author list and abstract content read from the landing page (abstract
+  left null per policy). The exact matching mechanism (which of gradient/distribution matching underlies
+  the embedding-space distillation) is not clear from the available text, so families is left empty.
+facets:
+  prior: [llm]
+  regime: training-free

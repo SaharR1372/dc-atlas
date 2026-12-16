@@ -1,0 +1,33 @@
+id: image-classification
+type: setting
+name: Image classification
+short: Images
+group: unimodal
+order: 1
+one_line: >-
+  The canonical setting. Condense a labeled image dataset so that a freshly initialized classifier
+  trained only on the synthetic set approaches the accuracy of one trained on the full data.
+sample: An image, or a stored parameterization that decodes to images, with a hard, learned or soft class label.
+evaluation: >-
+  Train a network from scratch on the synthetic set (a 3–4 layer ConvNet on small benchmarks,
+  ResNet-18/50 on ImageNet-1K) and report top-1 accuracy on the real test set, averaged over several
+  training runs. Cross-architecture transfer is reported separately.
+budget_unit: images per class (IPC)
+benchmarks: [MNIST / Fashion-MNIST, CIFAR-10 / CIFAR-100, Tiny-ImageNet, ImageNet subsets (ImageNette, ImageWoof, …), ImageNet-1K, ImageNet-21K]
+what_is_different:
+  - >-
+    The budget is counted per class, so class-conditional structure comes for free: almost every
+    method matches statistics, gradients or trajectories class by class.
+  - >-
+    There are two scale regimes with different winners. On CIFAR-scale benchmarks with hard labels,
+    surrogate-matching methods (P2) set the pace for years. At ImageNet-1K scale, decoupled (P3) and
+    generative (P4) methods with teacher soft labels are the ones that run at all.
+  - >-
+    Reported accuracy depends on the evaluation recipe (epochs, augmentation, the soft-label teacher)
+    nearly as much as on the synthetic images. The evaluation page treats this as a first-class issue.
+pitfalls:
+  - Comparing a result evaluated with soft labels from a pretrained teacher against one evaluated with hard labels.
+  - Comparing numbers obtained with different evaluation networks, epochs or augmentation pipelines.
+  - Reporting accuracy only on the architecture used during distillation.
+key_papers: [dd-2018, dc-2021, kip-2021, mtt-2022, dm-2023, idc-2022, sre2l-2023, rded-2024, glad-2023, d4m-2024, minimax-2024, label-worth-2024, dc-bench-2022]
+explanation: null

@@ -1,0 +1,4578 @@
+[
+  {
+    "title": "Dataset Distillation",
+    "url": "https://arxiv.org/abs/1811.10959",
+    "arxiv": "1811.10959",
+    "authors_listed": "Tongzhou Wang et al.",
+    "venue_listed": "2018",
+    "year_listed": 2018,
+    "code": "https://github.com/SsnL/dataset-distillation",
+    "project": "https://ssnl.github.io/dataset_distillation/",
+    "sections": [
+      "Main"
+    ]
+  },
+  {
+    "title": "Gradient-Based Hyperparameter Optimization Through Reversible Learning",
+    "url": "https://arxiv.org/abs/1502.03492",
+    "arxiv": "1502.03492",
+    "authors_listed": "Dougal Maclaurin et al.",
+    "venue_listed": "ICML 2015",
+    "year_listed": 2015,
+    "code": "https://github.com/HIPS/hypergrad",
+    "project": null,
+    "sections": [
+      "Main / Early Work"
+    ]
+  },
+  {
+    "title": "Dataset Condensation with Gradient Matching",
+    "url": "https://arxiv.org/abs/2006.05929",
+    "arxiv": "2006.05929",
+    "authors_listed": "Bo Zhao et al.",
+    "venue_listed": "ICLR 2021",
+    "year_listed": 2021,
+    "code": "https://github.com/VICO-UoE/DatasetCondensation",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Dataset Condensation with Differentiable Siamese Augmentation",
+    "url": "https://arxiv.org/abs/2102.08259",
+    "arxiv": "2102.08259",
+    "authors_listed": "Bo Zhao et al.",
+    "venue_listed": "ICML 2021",
+    "year_listed": 2021,
+    "code": "https://github.com/VICO-UoE/DatasetCondensation",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Dataset Distillation by Matching Training Trajectories",
+    "url": "https://arxiv.org/abs/2203.11932",
+    "arxiv": "2203.11932",
+    "authors_listed": "George Cazenavette et al.",
+    "venue_listed": "CVPR 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/georgecazenavette/mtt-distillation",
+    "project": "https://georgecazenavette.github.io/mtt-distillation/",
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Dataset Condensation with Contrastive Signals",
+    "url": "https://arxiv.org/abs/2202.02916",
+    "arxiv": "2202.02916",
+    "authors_listed": "Saehyung Lee et al.",
+    "venue_listed": "ICML 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/saehyung-lee/dcc",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Loss-Curvature Matching for Dataset Selection and Condensation",
+    "url": "https://arxiv.org/abs/2303.04449",
+    "arxiv": "2303.04449",
+    "authors_listed": "Seungjae Shin & Heesun Bae et al.",
+    "venue_listed": "AISTATS 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/SJShin-AI/LCMat",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Minimizing the Accumulated Trajectory Error to Improve Dataset Distillation",
+    "url": "https://arxiv.org/abs/2211.11004",
+    "arxiv": "2211.11004",
+    "authors_listed": "Jiawei Du & Yidi Jiang et al.",
+    "venue_listed": "CVPR 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/AngusDujw/FTD-distillation",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Scaling Up Dataset Distillation to ImageNet-1K with Constant Memory",
+    "url": "https://arxiv.org/abs/2211.10586",
+    "arxiv": "2211.10586",
+    "authors_listed": "Justin Cui et al.",
+    "venue_listed": "ICML 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/justincui03/tesla",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Sequential Subset Matching for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2311.01570",
+    "arxiv": "2311.01570",
+    "authors_listed": "Jiawei Du et al.",
+    "venue_listed": "NeurIPS 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/shqii1j/seqmatch",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Towards Lossless Dataset Distillation via Difficulty-Aligned Trajectory Matching",
+    "url": "https://arxiv.org/abs/2310.05773",
+    "arxiv": "2310.05773",
+    "authors_listed": "Ziyao Guo & Kai Wang et al.",
+    "venue_listed": "ICLR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/GzyAftermath/DATM",
+    "project": "https://gzyaftermath.github.io/DATM/",
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "SelMatch: Effectively Scaling Up Dataset Distillation via Selection-Based Initialization and Partial Updates by Trajectory Matching",
+    "url": "https://arxiv.org/abs/2406.18561",
+    "arxiv": "2406.18561",
+    "authors_listed": "Yongmin Lee et al.",
+    "venue_listed": "ICML 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/Yongalls/SelMatch",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Dataset Distillation by Automatic Training Trajectories",
+    "url": "https://arxiv.org/abs/2407.14245",
+    "arxiv": "2407.14245",
+    "authors_listed": "Dai Liu et al.",
+    "venue_listed": "ECCV 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/NiaLiu/ATT",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Neural Spectral Decomposition for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2408.16236",
+    "arxiv": "2408.16236",
+    "authors_listed": "Shaolei Yang et al.",
+    "venue_listed": "ECCV 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/slyang2021/NSD",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Prioritize Alignment in Dataset Distillation",
+    "url": "https://arxiv.org/abs/2408.03360",
+    "arxiv": "2408.03360",
+    "authors_listed": "Zekai Li & Ziyao Guo et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": "https://github.com/NUS-HPC-AI-Lab/PAD",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Towards Stable and Storage-efficient Dataset Distillation: Matching Convexified Trajectory",
+    "url": "https://arxiv.org/abs/2406.19827",
+    "arxiv": "2406.19827",
+    "authors_listed": "Wenliang Zhong et al.",
+    "venue_listed": "CVPR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/Zhong0x29a/MCT",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Emphasizing Discriminative Features for Dataset Distillation in Complex Scenarios",
+    "url": "https://arxiv.org/abs/2410.17193",
+    "arxiv": "2410.17193",
+    "authors_listed": "Kai Wang & Zekai Li et al.",
+    "venue_listed": "CVPR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/NUS-HPC-AI-Lab/EDF",
+    "project": null,
+    "sections": [
+      "Main / Gradient/Trajectory Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "CAFE: Learning to Condense Dataset by Aligning Features",
+    "url": "https://arxiv.org/abs/2203.01531",
+    "arxiv": "2203.01531",
+    "authors_listed": "Kai Wang & Bo Zhao et al.",
+    "venue_listed": "CVPR 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/kaiwang960112/cafe",
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Dataset Condensation with Distribution Matching",
+    "url": "https://arxiv.org/abs/2110.04181",
+    "arxiv": "2110.04181",
+    "authors_listed": "Bo Zhao et al.",
+    "venue_listed": "WACV 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/VICO-UoE/DatasetCondensation",
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Improved Distribution Matching for Dataset Condensation",
+    "url": "https://arxiv.org/abs/2307.09742",
+    "arxiv": "2307.09742",
+    "authors_listed": "Ganlong Zhao et al.",
+    "venue_listed": "CVPR 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/uitrbn/IDM",
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "DataDAM: Efficient Dataset Distillation with Attention Matching",
+    "url": "https://arxiv.org/abs/2310.00093",
+    "arxiv": "2310.00093",
+    "authors_listed": "Ahmad Sajedi & Samir Khaki et al.",
+    "venue_listed": "ICCV 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/DataDistillation/DataDAM",
+    "project": "https://datadistillation.github.io/DataDAM/",
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "M3D: Dataset Condensation by Minimizing Maximum Mean Discrepancy",
+    "url": "https://arxiv.org/abs/2312.15927",
+    "arxiv": "2312.15927",
+    "authors_listed": "Hansong Zhang & Shikun Li et al.",
+    "venue_listed": "AAAI 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/Hansong-Zhang/M3D",
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Exploiting Inter-sample and Inter-feature Relations in Dataset Distillation",
+    "url": "https://arxiv.org/abs/2404.00563",
+    "arxiv": "2404.00563",
+    "authors_listed": "Wenxiao Deng et al.",
+    "venue_listed": "CVPR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/VincenDen/IID",
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Dataset Condensation with Latent Quantile Matching",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024W/DDCV/html/Wei_Dataset_Condensation_with_Latent_Quantile_Matching_CVPRW_2024_paper.html",
+    "arxiv": null,
+    "authors_listed": "Wei Wei et al.",
+    "venue_listed": "CVPR 2024 Workshop",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "DANCE: Dual-View Distribution Alignment for Dataset Condensation",
+    "url": "https://arxiv.org/abs/2406.01063",
+    "arxiv": "2406.01063",
+    "authors_listed": "Hansong Zhang et al.",
+    "venue_listed": "IJCAI 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/Hansong-Zhang/DANCE",
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Diversified Semantic Distribution Matching for Dataset Distillation",
+    "url": "https://dl.acm.org/doi/10.1145/3664647.3680900",
+    "arxiv": null,
+    "authors_listed": "Hongcheng Li et al.",
+    "venue_listed": "MM 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/Li-Hongcheng/DSDM",
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Dataset Distillation with Neural Characteristic Function: A Minmax Perspective",
+    "url": "https://arxiv.org/abs/2502.20653",
+    "arxiv": "2502.20653",
+    "authors_listed": "Shaobo Wang et al.",
+    "venue_listed": "CVPR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/gszfwsb/NCFM",
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "OPTICAL: Leveraging Optimal Transport for Contribution Allocation in Dataset Distillation",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Cui_OPTICAL_Leveraging_Optimal_Transport_for_Contribution_Allocation_in_Dataset_Distillation_CVPR_2025_paper.html",
+    "arxiv": null,
+    "authors_listed": "Xiao Cui et al.",
+    "venue_listed": "CVPR 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Dataset Distillation via the Wasserstein Metric",
+    "url": "https://arxiv.org/abs/2311.18531",
+    "arxiv": "2311.18531",
+    "authors_listed": "Haoyang Liu et al.",
+    "venue_listed": "ICCV 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/Liu-Hy/WMDD",
+    "project": "https://liu-hy.github.io/WMDD/",
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Diversity-Enhanced Distribution Alignment for Dataset Distillation",
+    "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Li_Diversity-Enhanced_Distribution_Alignment_for_Dataset_Distillation_ICCV_2025_paper.html",
+    "arxiv": null,
+    "authors_listed": "Hongcheng Li et al.",
+    "venue_listed": "ICCV 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Hyperbolic Dataset Distillation",
+    "url": "https://arxiv.org/abs/2505.24623",
+    "arxiv": "2505.24623",
+    "authors_listed": "Wenyuan Li & Guang Li et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/Guang000/HDD",
+    "project": "https://guang000.github.io/HDD-Webpage/",
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "TGDD: Trajectory Guided Dataset Distillation with Balanced Distribution",
+    "url": "https://arxiv.org/abs/2512.02469",
+    "arxiv": "2512.02469",
+    "authors_listed": "Fengli Ran et al.",
+    "venue_listed": "AAAI 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/FlyFinley/TGDD",
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "GeoDM: Geometry-aware Distribution Matching for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2512.08317",
+    "arxiv": "2512.08317",
+    "authors_listed": "Xuhui Li et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Distribution/Feature Matching Surrogate Objective"
+    ]
+  },
+  {
+    "title": "Dataset Meta-Learning from Kernel Ridge-Regression",
+    "url": "https://arxiv.org/abs/2011.00050",
+    "arxiv": "2011.00050",
+    "authors_listed": "Timothy Nguyen et al.",
+    "venue_listed": "ICLR 2021",
+    "year_listed": 2021,
+    "code": "https://github.com/google/neural-tangents",
+    "project": null,
+    "sections": [
+      "Main / Kernel-Based Distillation"
+    ]
+  },
+  {
+    "title": "Dataset Distillation with Infinitely Wide Convolutional Networks",
+    "url": "https://arxiv.org/abs/2107.13034",
+    "arxiv": "2107.13034",
+    "authors_listed": "Timothy Nguyen et al.",
+    "venue_listed": "NeurIPS 2021",
+    "year_listed": 2021,
+    "code": "https://github.com/google/neural-tangents",
+    "project": null,
+    "sections": [
+      "Main / Kernel-Based Distillation"
+    ]
+  },
+  {
+    "title": "Dataset Distillation using Neural Feature Regression",
+    "url": "https://arxiv.org/abs/2206.00719",
+    "arxiv": "2206.00719",
+    "authors_listed": "Yongchao Zhou et al.",
+    "venue_listed": "NeurIPS 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/yongchao97/FRePo",
+    "project": "https://sites.google.com/view/frepo",
+    "sections": [
+      "Main / Kernel-Based Distillation"
+    ]
+  },
+  {
+    "title": "Efficient Dataset Distillation using Random Feature Approximation",
+    "url": "https://arxiv.org/abs/2210.12067",
+    "arxiv": "2210.12067",
+    "authors_listed": "Noel Loo et al.",
+    "venue_listed": "NeurIPS 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/yolky/RFAD",
+    "project": null,
+    "sections": [
+      "Main / Kernel-Based Distillation"
+    ]
+  },
+  {
+    "title": "Dataset Distillation with Convexified Implicit Gradients",
+    "url": "https://arxiv.org/abs/2302.06755",
+    "arxiv": "2302.06755",
+    "authors_listed": "Noel Loo et al.",
+    "venue_listed": "ICML 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/yolky/RCIG",
+    "project": null,
+    "sections": [
+      "Main / Kernel-Based Distillation"
+    ]
+  },
+  {
+    "title": "Provable and Efficient Dataset Distillation for Kernel Ridge Regression",
+    "url": "https://openreview.net/forum?id=WI2VpcBdnd",
+    "arxiv": null,
+    "authors_listed": "Yilan Chen et al.",
+    "venue_listed": "NeurIPS 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Kernel-Based Distillation"
+    ]
+  },
+  {
+    "title": "Dataset Condensation via Efficient Synthetic-Data Parameterization",
+    "url": "https://arxiv.org/abs/2205.14959",
+    "arxiv": "2205.14959",
+    "authors_listed": "Jang-Hyun Kim et al.",
+    "venue_listed": "ICML 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/snu-mllab/efficient-dataset-condensation",
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Remember the Past: Distilling Datasets into Addressable Memories for Neural Networks",
+    "url": "https://arxiv.org/abs/2206.02916",
+    "arxiv": "2206.02916",
+    "authors_listed": "Zhiwei Deng et al.",
+    "venue_listed": "NeurIPS 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/princetonvisualai/RememberThePast-DatasetDistillation",
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "On Divergence Measures for Bayesian Pseudocoresets",
+    "url": "https://arxiv.org/abs/2210.06205",
+    "arxiv": "2210.06205",
+    "authors_listed": "Balhae Kim et al.",
+    "venue_listed": "NeurIPS 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/balhaekim/bpc-divergences",
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Dataset Distillation via Factorization",
+    "url": "https://arxiv.org/abs/2210.16774",
+    "arxiv": "2210.16774",
+    "authors_listed": "Songhua Liu et al.",
+    "venue_listed": "NeurIPS 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/Huage001/DatasetFactorization",
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Dataset Condensation with Latent Space Knowledge Factorization and Sharing",
+    "url": "https://arxiv.org/abs/2208.10494",
+    "arxiv": "2208.10494",
+    "authors_listed": "Hae Beom Lee & Dong Bok Lee et al.",
+    "venue_listed": "2022",
+    "year_listed": 2022,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Slimmable Dataset Condensation",
+    "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Liu_Slimmable_Dataset_Condensation_CVPR_2023_paper.html",
+    "arxiv": null,
+    "authors_listed": "Songhua Liu et al.",
+    "venue_listed": "CVPR 2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "PRANC: Pseudo RAndom Networks for Compacting Deep Models",
+    "url": "https://arxiv.org/abs/2206.08464",
+    "arxiv": "2206.08464",
+    "authors_listed": "Parsa Nooralinejad et al.",
+    "venue_listed": "ICCV 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/UCDvision/PRANC",
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Few-Shot Dataset Distillation via Translative Pre-Training",
+    "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Liu_Few-Shot_Dataset_Distillation_via_Translative_Pre-Training_ICCV_2023_paper.html",
+    "arxiv": null,
+    "authors_listed": "Songhua Liu et al.",
+    "venue_listed": "ICCV 2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "MGDD: A Meta Generator for Fast Dataset Distillation",
+    "url": "https://openreview.net/forum?id=D9CMRR5Lof",
+    "arxiv": null,
+    "authors_listed": "Songhua Liu et al.",
+    "venue_listed": "NeurIPS 2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Sparse Parameterization for Epitomic Dataset Distillation",
+    "url": "https://openreview.net/forum?id=ZIfhYAE2xg",
+    "arxiv": null,
+    "authors_listed": "Xing Wei & Anjia Cao et al.",
+    "venue_listed": "NeurIPS 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/MIV-XJTU/SPEED",
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Frequency Domain-based Dataset Distillation",
+    "url": "https://arxiv.org/abs/2311.08819",
+    "arxiv": "2311.08819",
+    "authors_listed": "Donghyeok Shin & Seungjae Shin et al.",
+    "venue_listed": "NeurIPS 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/sdh0818/FreD",
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Leveraging Hierarchical Feature Sharing for Efficient Dataset Condensation",
+    "url": "https://arxiv.org/abs/2310.07506",
+    "arxiv": "2310.07506",
+    "authors_listed": "Haizhong Zheng et al.",
+    "venue_listed": "ECCV 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "FYI: Flip Your Images for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2407.08113",
+    "arxiv": "2407.08113",
+    "authors_listed": "Byunggwan Son et al.",
+    "venue_listed": "ECCV 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/cvlab-yonsei/FYI",
+    "project": "https://cvlab.yonsei.ac.kr/projects/FYI/",
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Color-Oriented Redundancy Reduction in Dataset Distillation",
+    "url": "https://arxiv.org/abs/2411.11329",
+    "arxiv": "2411.11329",
+    "authors_listed": "Bowen Yuan et al.",
+    "venue_listed": "NeurIPS 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/KeViNYuAn0314/AutoPalette",
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Distilling Dataset into Neural Field",
+    "url": "https://arxiv.org/abs/2503.04835",
+    "arxiv": "2503.04835",
+    "authors_listed": "Donghyeok Shin et al.",
+    "venue_listed": "ICLR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/aailab-kaist/DDiF",
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Dataset Distillation as Data Compression: A Rate-Utility Perspective",
+    "url": "https://arxiv.org/abs/2507.17221",
+    "arxiv": "2507.17221",
+    "authors_listed": "Youneng Bao & Yiping Liu et al.",
+    "venue_listed": "ICCV 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/nouise/DD-RUO",
+    "project": "https://nouise.github.io/DD-RUO/",
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Beyond Pixels: Efficient Dataset Distillation via Sparse Gaussian Representation",
+    "url": "https://arxiv.org/abs/2509.26219",
+    "arxiv": "2509.26219",
+    "authors_listed": "Chenyang Jiang et al.",
+    "venue_listed": "2025",
+    "year_listed": 2025,
+    "code": "https://github.com/j-cyoung/GSDatasetDistillation",
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Post Training Quantization for Efficient Dataset Condensation",
+    "url": "https://arxiv.org/abs/2603.13346",
+    "arxiv": "2603.13346",
+    "authors_listed": "Linh-Tam Tran et al.",
+    "venue_listed": "AAAI 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Distilled Dataset Parametrization"
+    ]
+  },
+  {
+    "title": "Synthesizing Informative Training Samples with GAN",
+    "url": "https://arxiv.org/abs/2204.07513",
+    "arxiv": "2204.07513",
+    "authors_listed": "Bo Zhao et al.",
+    "venue_listed": "NeurIPS 2022 Workshop",
+    "year_listed": 2022,
+    "code": "https://github.com/vico-uoe/it-gan",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / GAN"
+    ]
+  },
+  {
+    "title": "Generalizing Dataset Distillation via Deep Generative Prior",
+    "url": "https://arxiv.org/abs/2305.01649",
+    "arxiv": "2305.01649",
+    "authors_listed": "George Cazenavette et al.",
+    "venue_listed": "CVPR 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/georgecazenavette/glad",
+    "project": "https://georgecazenavette.github.io/glad/",
+    "sections": [
+      "Main / Generative Distillation / GAN"
+    ]
+  },
+  {
+    "title": "DiM: Distilling Dataset into Generative Model",
+    "url": "https://arxiv.org/abs/2303.04707",
+    "arxiv": "2303.04707",
+    "authors_listed": "Kai Wang & Jianyang Gu et al.",
+    "venue_listed": "2023",
+    "year_listed": 2023,
+    "code": "https://github.com/vimar-gu/DiM",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / GAN"
+    ]
+  },
+  {
+    "title": "Dataset Condensation via Generative Model",
+    "url": "https://arxiv.org/abs/2309.07698",
+    "arxiv": "2309.07698",
+    "authors_listed": "Junhao Zhang et al.",
+    "venue_listed": "2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / GAN"
+    ]
+  },
+  {
+    "title": "Generative Dataset Distillation: Balancing Global Structure and Local Details",
+    "url": "https://arxiv.org/abs/2404.17732",
+    "arxiv": "2404.17732",
+    "authors_listed": "Longzhen Li & Guang Li et al.",
+    "venue_listed": "CVPR 2024 Workshop",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / GAN"
+    ]
+  },
+  {
+    "title": "Data-to-Model Distillation: Data-Efficient Learning Framework",
+    "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/6020_ECCV_2024_paper.php",
+    "arxiv": null,
+    "authors_listed": "Ahmad Sajedi & Samir Khaki et al.",
+    "venue_listed": "ECCV 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / GAN"
+    ]
+  },
+  {
+    "title": "Generative Dataset Distillation Based on Self-knowledge Distillation",
+    "url": "https://arxiv.org/abs/2501.04202",
+    "arxiv": "2501.04202",
+    "authors_listed": "Longzhen Li & Guang Li et al.",
+    "venue_listed": "ICASSP 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / GAN"
+    ]
+  },
+  {
+    "title": "Hierarchical Features Matter: A Deep Exploration of GAN Priors for Improved Dataset Distillation",
+    "url": "https://arxiv.org/abs/2406.05704",
+    "arxiv": "2406.05704",
+    "authors_listed": "Xinhao Zhong & Hao Fang et al.",
+    "venue_listed": "CVPR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/ndhg1213/H-GLaD",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / GAN"
+    ]
+  },
+  {
+    "title": "Efficient Dataset Distillation via Minimax Diffusion",
+    "url": "https://arxiv.org/abs/2311.15529",
+    "arxiv": "2311.15529",
+    "authors_listed": "Jianyang Gu et al.",
+    "venue_listed": "CVPR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/vimar-gu/MinimaxDiffusion",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "D4M: Dataset Distillation via Disentangled Diffusion Model",
+    "url": "https://arxiv.org/abs/2407.15138",
+    "arxiv": "2407.15138",
+    "authors_listed": "Duo Su & Junjie Hou et al.",
+    "venue_listed": "CVPR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/suduo94/D4M",
+    "project": "https://junjie31.github.io/D4M/",
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Generative Dataset Distillation Based on Diffusion Model",
+    "url": "https://arxiv.org/abs/2408.08610",
+    "arxiv": "2408.08610",
+    "authors_listed": "Duo Su & Junjie Hou & Guang Li et al.",
+    "venue_listed": "ECCV 2024 Workshop",
+    "year_listed": 2024,
+    "code": "https://github.com/Guang000/Generative-Dataset-Distillation-Based-on-Diffusion-Model",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Influence-Guided Diffusion for Dataset Distillation",
+    "url": "https://openreview.net/forum?id=0whx8MhysK",
+    "arxiv": null,
+    "authors_listed": "Mingyang Chen et al.",
+    "venue_listed": "ICLR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/mchen725/DD_IGD",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Taming Diffusion for Dataset Distillation with High Representativeness",
+    "url": "https://arxiv.org/abs/2505.18399",
+    "arxiv": "2505.18399",
+    "authors_listed": "Lin Zhao et al.",
+    "venue_listed": "ICML 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/lin-zhao-resoLve/D3HR",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "MGD3: Mode-Guided Dataset Distillation using Diffusion Models",
+    "url": "https://arxiv.org/abs/2505.18963",
+    "arxiv": "2505.18963",
+    "authors_listed": "Jeffrey A. Chan-Santiago et al.",
+    "venue_listed": "ICML 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/jachansantiago/mode_guidance/",
+    "project": "https://jachansantiago.com/mode-guided-distillation/",
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Enhancing Diffusion-based Dataset Distillation via Adversary-Guided Curriculum Sampling",
+    "url": "https://arxiv.org/abs/2508.01264",
+    "arxiv": "2508.01264",
+    "authors_listed": "Lexiao Zou et al.",
+    "venue_listed": "ICME 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "CaO2: Rectifying Inconsistencies in Diffusion-Based Dataset Distillation",
+    "url": "https://arxiv.org/abs/2506.22637",
+    "arxiv": "2506.22637",
+    "authors_listed": "Haoxuan Wang et al.",
+    "venue_listed": "ICCV 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/hatchetProject/CaO2",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Dataset Distillation via Vision-Language Category Prototype",
+    "url": "https://arxiv.org/abs/2506.23580",
+    "arxiv": "2506.23580",
+    "authors_listed": "Yawen Zou & Guang Li et al.",
+    "venue_listed": "ICCV 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/zou-yawen/Dataset-Distillation-via-Vision-Language-Category-Prototype/",
+    "project": "https://zou-yawen.github.io/DD_via_vision-language",
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Task-Specific Generative Dataset Distillation with Difficulty-Guided Sampling",
+    "url": "https://arxiv.org/abs/2507.03331",
+    "arxiv": "2507.03331",
+    "authors_listed": "Mingzhuo Li & Guang Li et al.",
+    "venue_listed": "ICCV 2025 Workshop",
+    "year_listed": 2025,
+    "code": "https://github.com/SumomoTaku/DiffGuideSamp",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Unlocking Dataset Distillation with Diffusion Models",
+    "url": "https://arxiv.org/abs/2403.03881",
+    "arxiv": "2403.03881",
+    "authors_listed": "Brian B. Moser & Federico Raue et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/Brian-Moser/prune_and_distill",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Optimizing Distributional Geometry Alignment with Optimal Transport for Generative Dataset Distillation",
+    "url": "https://arxiv.org/abs/2512.00308",
+    "arxiv": "2512.00308",
+    "authors_listed": "Xiao Cui et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Dataset Condensation with Color Compensation",
+    "url": "https://arxiv.org/abs/2508.01139",
+    "arxiv": "2508.01139",
+    "authors_listed": "Huyu Wu et al.",
+    "venue_listed": "TMLR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/528why/Dataset-Condensation-with-Color-Compensation",
+    "project": "https://528why.github.io/DC3-Page/",
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Diffusion Models as Dataset Distillation Priors",
+    "url": "https://arxiv.org/abs/2510.17421",
+    "arxiv": "2510.17421",
+    "authors_listed": "Duo Su et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "CoDA: From Text-to-Image Diffusion Models to Training-Free Dataset Distillation",
+    "url": "https://arxiv.org/abs/2512.03844",
+    "arxiv": "2512.03844",
+    "authors_listed": "Letian Zhou et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/zzzlt422/CoDA",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "ManifoldGD: Training-Free Hierarchical Manifold Guidance for Diffusion-Based Dataset Distillation",
+    "url": "https://arxiv.org/abs/2602.23295",
+    "arxiv": "2602.23295",
+    "authors_listed": "Ayush Roy et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/AyushRoy2001/ManifoldGD",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "IMS3: Breaking Distributional Aggregation in Diffusion-Based Dataset Distillation",
+    "url": "https://arxiv.org/abs/2603.13960",
+    "arxiv": "2603.13960",
+    "authors_listed": "Chenru Wang & Yunyi Chen et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "EVLF: Early Vision-Language Fusion for Generative Dataset Distillation",
+    "url": "https://arxiv.org/abs/2603.07476",
+    "arxiv": "2603.07476",
+    "authors_listed": "Wenqi Cai et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/wenqi-cai297/earlyfusion-for-dd/",
+    "project": "https://wenqi-cai297.github.io/earlyfusion-HP/",
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Learnability-Guided Diffusion for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2604.00519",
+    "arxiv": "2604.00519",
+    "authors_listed": "Jeffrey A. Chan-Santiago et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": "https://jachansantiago.com/learnability-guided-distillation/",
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "DMGD: Train-Free Dataset Distillation with Semantic-Distribution Matching in Diffusion Models",
+    "url": "https://arxiv.org/abs/2605.03877",
+    "arxiv": "2605.03877",
+    "authors_listed": "Qichao Wang et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Mitigating the Distribution Shift of Diffusion-based Dataset Distillation",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Xu_Mitigating_The_Distribution_Shift_of_Diffusion-based_Dataset_Distillation_CVPR_2026_paper.html",
+    "arxiv": null,
+    "authors_listed": "Yue Xu et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Geometry-Aware Dataset Condensation for Diffusion Model Training",
+    "url": "https://arxiv.org/abs/2606.05883",
+    "arxiv": "2606.05883",
+    "authors_listed": "Xiao Cui et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/2018cx/GADC",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "DIVER: Diving Deeper into Distilled Data via Expressive Semantic Recovery",
+    "url": "https://arxiv.org/abs/2605.12649",
+    "arxiv": "2605.12649",
+    "authors_listed": "Qianxin Xia et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/einsteinxia/DIVER",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "Set-Coupled Guidance: Set-Level Coordination in Diffusion-Based Dataset Distillation",
+    "url": "https://openreview.net/forum?id=onosLtwoiK",
+    "arxiv": null,
+    "authors_listed": "Ziang Gan et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/tade1s/SCG",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
+    "title": "HIERAMP: Coarse-to-Fine Autoregressive Amplification for Generative Dataset Distillation",
+    "url": "https://arxiv.org/abs/2603.06932",
+    "arxiv": "2603.06932",
+    "authors_listed": "Lin Zhao & Xinru Jiang et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/Oshikaka/HIERAMP",
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / VAR"
+    ]
+  },
+  {
+    "title": "ProtoVAR: Efficient Dataset Distillation via Prototype-Guided Visual Autoregressive Modeling",
+    "url": "https://openreview.net/forum?id=5YvTHX0QS9",
+    "arxiv": null,
+    "authors_listed": "Mingyu Wang et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / VAR"
+    ]
+  },
+  {
+    "title": "Path-Guided Flow Matching for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2602.05616",
+    "arxiv": "2602.05616",
+    "authors_listed": "Xuhui Li et al.",
+    "venue_listed": "2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Flow"
+    ]
+  },
+  {
+    "title": "Accelerating Dataset Distillation via Model Augmentation",
+    "url": "https://arxiv.org/abs/2212.06152",
+    "arxiv": "2212.06152",
+    "authors_listed": "Lei Zhang & Jie Zhang et al.",
+    "venue_listed": "CVPR 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/ncsu-dk-lab/Acc-DD",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "DREAM: Efficient Dataset Distillation by Representative Matching",
+    "url": "https://arxiv.org/abs/2302.14416",
+    "arxiv": "2302.14416",
+    "authors_listed": "Yanqing Liu & Jianyang Gu & Kai Wang et al.",
+    "venue_listed": "ICCV 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/lyq312318224/DREAM",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "You Only Condense Once: Two Rules for Pruning Condensed Datasets",
+    "url": "https://arxiv.org/abs/2310.14019",
+    "arxiv": "2310.14019",
+    "authors_listed": "Yang He et al.",
+    "venue_listed": "NeurIPS 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/he-y/you-only-condense-once",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "MIM4DD: Mutual Information Maximization for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2312.16627",
+    "arxiv": "2312.16627",
+    "authors_listed": "Yuzhang Shang et al.",
+    "venue_listed": "NeurIPS 2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Can Pre-Trained Models Assist in Dataset Distillation?",
+    "url": "https://arxiv.org/abs/2310.03295",
+    "arxiv": "2310.03295",
+    "authors_listed": "Yao Lu et al.",
+    "venue_listed": "2023",
+    "year_listed": 2023,
+    "code": "https://github.com/yaolu-zjut/DDInterpreter",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "DREAM+: Efficient Dataset Distillation by Bidirectional Representative Matching",
+    "url": "https://arxiv.org/abs/2310.15052",
+    "arxiv": "2310.15052",
+    "authors_listed": "Yanqing Liu & Jianyang Gu & Kai Wang et al.",
+    "venue_listed": "2023",
+    "year_listed": 2023,
+    "code": "https://github.com/lyq312318224/DREAM",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Dataset Distillation in Latent Space",
+    "url": "https://arxiv.org/abs/2311.15547",
+    "arxiv": "2311.15547",
+    "authors_listed": "Yuxuan Duan et al.",
+    "venue_listed": "2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Data Distillation Can Be Like Vodka: Distilling More Times For Better Quality",
+    "url": "https://arxiv.org/abs/2310.06982",
+    "arxiv": "2310.06982",
+    "authors_listed": "Xuxi Chen & Yu Yang et al.",
+    "venue_listed": "ICLR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/VITA-Group/ProgressiveDD",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Embarassingly Simple Dataset Distillation",
+    "url": "https://arxiv.org/abs/2311.07025",
+    "arxiv": "2311.07025",
+    "authors_listed": "Yunzhen Feng et al.",
+    "venue_listed": "ICLR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/fengyzpku/Simple_Dataset_Distillation",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Multisize Dataset Condensation",
+    "url": "https://arxiv.org/abs/2403.06075",
+    "arxiv": "2403.06075",
+    "authors_listed": "Yang He et al.",
+    "venue_listed": "ICLR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/he-y/Multisize-Dataset-Condensation",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Large Scale Dataset Distillation with Domain Shift",
+    "url": "https://openreview.net/forum?id=0FWPKHMCSc",
+    "arxiv": null,
+    "authors_listed": "Noel Loo & Alaa Maalouf et al.",
+    "venue_listed": "ICML 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/yolky/d3s_distillation",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Distill Gold from Massive Ores: Bi-level Data Pruning towards Efficient Dataset Distillation",
+    "url": "https://arxiv.org/abs/2305.18381",
+    "arxiv": "2305.18381",
+    "authors_listed": "Yue Xu et al.",
+    "venue_listed": "ECCV 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/silicx/GoldFromOres",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Towards Model-Agnostic Dataset Condensation by Heterogeneous Models",
+    "url": "https://arxiv.org/abs/2409.14538",
+    "arxiv": "2409.14538",
+    "authors_listed": "Jun-Yeong Moon et al.",
+    "venue_listed": "ECCV 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/khu-agi/hmdc",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Teddy: Efficient Large-Scale Dataset Distillation via Taylor-Approximated Matching",
+    "url": "https://arxiv.org/abs/2410.07579",
+    "arxiv": "2410.07579",
+    "authors_listed": "Ruonan Yu et al.",
+    "venue_listed": "ECCV 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "BACON: Bayesian Optimal Condensation Framework for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2406.01112",
+    "arxiv": "2406.01112",
+    "authors_listed": "Zheng Zhou et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": "https://github.com/zhouzhengqd/BACON",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Going Beyond Feature Similarity: Effective Dataset Distillation based on Class-aware Conditional Mutual Information",
+    "url": "https://arxiv.org/abs/2412.09945",
+    "arxiv": "2412.09945",
+    "authors_listed": "Xinhao Zhong et al.",
+    "venue_listed": "ICLR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/ndhg1213/CMIDD",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Curriculum Coarse-to-Fine Selection for High-IPC Dataset Distillation",
+    "url": "https://arxiv.org/abs/2503.18872",
+    "arxiv": "2503.18872",
+    "authors_listed": "Yanda Chen & Gongwei Chen et al.",
+    "venue_listed": "CVPR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/CYDaaa30/CCFS",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Not All Samples Should Be Utilized Equally: Towards Understanding and Improving Dataset Distillation",
+    "url": "https://arxiv.org/abs/2408.12483",
+    "arxiv": "2408.12483",
+    "authors_listed": "Shaobo Wang et al.",
+    "venue_listed": "CVPR 2025 Workshop",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Beyond Random: Automatic Inner-loop Optimization in Dataset Distillation",
+    "url": "https://arxiv.org/abs/2510.04838",
+    "arxiv": "2510.04838",
+    "authors_listed": "Muquan Li et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Dataset Distillation as Pushforward Optimal Quantization",
+    "url": "https://arxiv.org/abs/2501.07681",
+    "arxiv": "2501.07681",
+    "authors_listed": "Hongye Tan et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Dataset Distillation by Influence Matching",
+    "url": "https://arxiv.org/abs/2607.16859",
+    "arxiv": "2607.16859",
+    "authors_listed": "Haoru Tan & Wang Wang et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/hrtan/infmatch",
+    "project": null,
+    "sections": [
+      "Main / Better Optimization"
+    ]
+  },
+  {
+    "title": "Optimizing Millions of Hyperparameters by Implicit Differentiation",
+    "url": "https://arxiv.org/abs/1911.02590",
+    "arxiv": "1911.02590",
+    "authors_listed": "Jonathan Lorraine et al.",
+    "venue_listed": "AISTATS 2020",
+    "year_listed": 2020,
+    "code": "https://github.com/MaximeVandegar/Papers-in-100-Lines-of-Code/tree/main/Optimizing_Millions_of_Hyperparameters_by_Implicit_Differentiation",
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "On Implicit Bias in Overparameterized Bilevel Optimization",
+    "url": "https://proceedings.mlr.press/v162/vicol22a.html",
+    "arxiv": null,
+    "authors_listed": "Paul Vicol et al.",
+    "venue_listed": "ICML 2022",
+    "year_listed": 2022,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "On the Size and Approximation Error of Distilled Sets",
+    "url": "https://arxiv.org/abs/2305.14113",
+    "arxiv": "2305.14113",
+    "authors_listed": "Alaa Maalouf & Murad Tukan et al.",
+    "venue_listed": "NeurIPS 2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "A Theoretical Study of Dataset Distillation",
+    "url": "https://openreview.net/forum?id=dq5QGXGxoJ",
+    "arxiv": null,
+    "authors_listed": "Zachary Izzo et al.",
+    "venue_listed": "NeurIPS 2023 Workshop",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "What is Dataset Distillation Learning?",
+    "url": "https://arxiv.org/abs/2406.04284",
+    "arxiv": "2406.04284",
+    "authors_listed": "William Yang et al.",
+    "venue_listed": "ICML 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/princetonvisualai/What-is-Dataset-Distillation-Learning",
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "Mitigating Bias in Dataset Distillation",
+    "url": "https://arxiv.org/abs/2406.06609",
+    "arxiv": "2406.06609",
+    "authors_listed": "Justin Cui et al.",
+    "venue_listed": "ICML 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "Dataset Distillation from First Principles: Integrating Core Information Extraction and Purposeful Learning",
+    "url": "https://arxiv.org/abs/2409.01410",
+    "arxiv": "2409.01410",
+    "authors_listed": "Vyacheslav Kungurtsev et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "Flowing Datasets with Wasserstein over Wasserstein Gradient Flows",
+    "url": "https://arxiv.org/abs/2506.07534",
+    "arxiv": "2506.07534",
+    "authors_listed": "Clément Bonet & Christophe Vauthier et al.",
+    "venue_listed": "ICML 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/clbonet/Flowing_Datasets_with_WoW_Gradient_Flows",
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "Information-Guided Diffusion Sampling for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2507.04619",
+    "arxiv": "2507.04619",
+    "authors_listed": "Linfeng Ye et al.",
+    "venue_listed": "NeurIPS 2025 Workshop",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "A Discrepancy-Based Perspective on Dataset Condensation",
+    "url": "https://arxiv.org/abs/2509.10367",
+    "arxiv": "2509.10367",
+    "authors_listed": "Tong Chen et al.",
+    "venue_listed": "2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "Understanding Dataset Distillation via Spectral Filtering",
+    "url": "https://arxiv.org/abs/2503.01212",
+    "arxiv": "2503.01212",
+    "authors_listed": "Deyu Bo et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "Dataset Distillation for Memorized Data: Soft Labels can Leak Held-Out Teacher Knowledge",
+    "url": "https://arxiv.org/abs/2506.14457",
+    "arxiv": "2506.14457",
+    "authors_listed": "Freya Behrens et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "Rethinking Dataset Distillation: Hard Truths about Soft Labels",
+    "url": "https://arxiv.org/abs/2604.18811",
+    "arxiv": "2604.18811",
+    "authors_listed": "Priyam Dey & Aditya Sahdev et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "Dataset Distillation Efficiently Encodes Low-Dimensional Representations from Gradient-Based Learning of Non-Linear Tasks",
+    "url": "https://arxiv.org/abs/2603.14830",
+    "arxiv": "2603.14830",
+    "authors_listed": "Yuri Kinoshita et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "Utility Boundary of Dataset Distillation: Scaling and Configuration-Coverage Laws",
+    "url": "https://openreview.net/forum?id=wbXPNPw5jW",
+    "arxiv": null,
+    "authors_listed": "Zhengquan Luo et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "Structural Assessment for Understanding and Guiding Dataset Distillation in Discrete Token Space",
+    "url": "https://arxiv.org/abs/2606.21705",
+    "arxiv": "2606.21705",
+    "authors_listed": "Yue Cao et al.",
+    "venue_listed": "ECCV 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "Rethinking Dataset Distillation for Classification: Do Distilled Sets Outperform Coresets?",
+    "url": "https://arxiv.org/abs/2606.18209",
+    "arxiv": "2606.18209",
+    "authors_listed": "Trisha Mittal & Akshay Mehra et al.",
+    "venue_listed": "2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Better Understanding"
+    ]
+  },
+  {
+    "title": "Flexible Dataset Distillation: Learn Labels Instead of Images",
+    "url": "https://arxiv.org/abs/2006.08572",
+    "arxiv": "2006.08572",
+    "authors_listed": "Ondrej Bohdal et al.",
+    "venue_listed": "NeurIPS 2020 Workshop",
+    "year_listed": 2020,
+    "code": "https://github.com/ondrejbohdal/label-distillation",
+    "project": null,
+    "sections": [
+      "Main / Label Distillation"
+    ]
+  },
+  {
+    "title": "Soft-Label Dataset Distillation and Text Dataset Distillation",
+    "url": "https://arxiv.org/abs/1910.02551",
+    "arxiv": "1910.02551",
+    "authors_listed": "Ilia Sucholutsky et al.",
+    "venue_listed": "IJCNN 2021",
+    "year_listed": 2021,
+    "code": "https://github.com/ilia10000/dataset-distillation",
+    "project": null,
+    "sections": [
+      "Main / Label Distillation"
+    ]
+  },
+  {
+    "title": "A Label is Worth a Thousand Images in Dataset Distillation",
+    "url": "https://arxiv.org/abs/2406.10485",
+    "arxiv": "2406.10485",
+    "authors_listed": "Tian Qin et al.",
+    "venue_listed": "NeurIPS 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/sunnytqin/no-distillation",
+    "project": null,
+    "sections": [
+      "Main / Label Distillation"
+    ]
+  },
+  {
+    "title": "Are Large-scale Soft Labels Necessary for Large-scale Dataset Distillation?",
+    "url": "https://arxiv.org/abs/2410.15919",
+    "arxiv": "2410.15919",
+    "authors_listed": "Lingao Xiao et al.",
+    "venue_listed": "NeurIPS 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/he-y/soft-label-pruning-for-dataset-distillation",
+    "project": null,
+    "sections": [
+      "Main / Label Distillation"
+    ]
+  },
+  {
+    "title": "DRUPI: Dataset Reduction Using Privileged Information",
+    "url": "https://arxiv.org/abs/2410.01611",
+    "arxiv": "2410.01611",
+    "authors_listed": "Shaobo Wang et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Label Distillation"
+    ]
+  },
+  {
+    "title": "Label-Augmented Dataset Distillation",
+    "url": "https://arxiv.org/abs/2409.16239",
+    "arxiv": "2409.16239",
+    "authors_listed": "Seoungyoon Kang & Youngsun Lim et al.",
+    "venue_listed": "WACV 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Label Distillation"
+    ]
+  },
+  {
+    "title": "GIFT: Unlocking Full Potential of Labels in Distilled Dataset at Near-zero Cost",
+    "url": "https://arxiv.org/abs/2405.14736",
+    "arxiv": "2405.14736",
+    "authors_listed": "Xinyi Shang & Peng Sun et al.",
+    "venue_listed": "ICLR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/LINs-lab/GIFT",
+    "project": null,
+    "sections": [
+      "Main / Label Distillation"
+    ]
+  },
+  {
+    "title": "Heavy Labels Out! Dataset Distillation with Label Space Lightening",
+    "url": "https://arxiv.org/abs/2408.08201",
+    "arxiv": "2408.08201",
+    "authors_listed": "Ruonan Yu et al.",
+    "venue_listed": "ICCV 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Label Distillation"
+    ]
+  },
+  {
+    "title": "Soft Label Pruning and Quantization for Large-Scale Dataset Distillation",
+    "url": "https://arxiv.org/abs/2604.18135",
+    "arxiv": "2604.18135",
+    "authors_listed": "Lingao Xiao et al.",
+    "venue_listed": "TPAMI 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/he-y/soft-label-pruning-quantization-for-dataset-distillation",
+    "project": null,
+    "sections": [
+      "Main / Label Distillation"
+    ]
+  },
+  {
+    "title": "Dataset Quantization",
+    "url": "https://arxiv.org/abs/2308.10524",
+    "arxiv": "2308.10524",
+    "authors_listed": "Daquan Zhou & Kai Wang & Jianyang Gu et al.",
+    "venue_listed": "ICCV 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/magic-research/Dataset_Quantization",
+    "project": null,
+    "sections": [
+      "Main / Dataset Quantization"
+    ]
+  },
+  {
+    "title": "Dataset Quantization with Active Learning based Adaptive Sampling",
+    "url": "https://arxiv.org/abs/2407.07268",
+    "arxiv": "2407.07268",
+    "authors_listed": "Zhenghao Zhao et al.",
+    "venue_listed": "ECCV 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/ichbill/DQAS",
+    "project": null,
+    "sections": [
+      "Main / Dataset Quantization"
+    ]
+  },
+  {
+    "title": "Adaptive Dataset Quantization",
+    "url": "https://www.arxiv.org/abs/2412.16895",
+    "arxiv": "2412.16895",
+    "authors_listed": "Muquan Li et al.",
+    "venue_listed": "AAAI 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Dataset Quantization"
+    ]
+  },
+  {
+    "title": "Dataset Color Quantization: A Training-Oriented Framework for Dataset-Level Compression",
+    "url": "https://arxiv.org/abs/2602.20650",
+    "arxiv": "2602.20650",
+    "authors_listed": "Chenyue Yu et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Dataset Quantization"
+    ]
+  },
+  {
+    "title": "Squeeze, Recover and Relabel: Dataset Condensation at ImageNet Scale From A New Perspective",
+    "url": "https://arxiv.org/abs/2306.13092",
+    "arxiv": "2306.13092",
+    "authors_listed": "Zeyuan Yin & Zhiqiang Shen et al.",
+    "venue_listed": "NeurIPS 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/VILA-Lab/SRe2L/tree/main/SRe2L",
+    "project": "https://zeyuanyin.github.io/projects/SRe2L/",
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Dataset Distillation via Curriculum Data Synthesis in Large Data Era",
+    "url": "https://arxiv.org/abs/2311.18838",
+    "arxiv": "2311.18838",
+    "authors_listed": "Zeyuan Yin et al.",
+    "venue_listed": "TMLR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/VILA-Lab/SRe2L/tree/main/CDA",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Generalized Large-Scale Data Condensation via Various Backbone and Statistical Matching",
+    "url": "https://arxiv.org/abs/2311.17950",
+    "arxiv": "2311.17950",
+    "authors_listed": "Shitong Shao et al.",
+    "venue_listed": "CVPR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/shaoshitong/G_VBSM_Dataset_Condensation",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "On the Diversity and Realism of Distilled Dataset: An Efficient Dataset Distillation Paradigm",
+    "url": "https://arxiv.org/abs/2312.03526",
+    "arxiv": "2312.03526",
+    "authors_listed": "Peng Sun et al.",
+    "venue_listed": "CVPR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/LINs-lab/RDED",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Information Compensation: A Fix for Any-scale Dataset Distillation",
+    "url": "https://openreview.net/forum?id=2SnmKd1JK4",
+    "arxiv": null,
+    "authors_listed": "Peng Sun et al.",
+    "venue_listed": "ICLR 2024 Workshop",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Elucidating the Design Space of Dataset Condensation",
+    "url": "https://arxiv.org/abs/2404.13733",
+    "arxiv": "2404.13733",
+    "authors_listed": "Shitong Shao et al.",
+    "venue_listed": "NeurIPS 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/shaoshitong/EDC",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Diversity-Driven Synthesis: Enhancing Dataset Distillation through Directed Weight Adjustment",
+    "url": "https://arxiv.org/abs/2409.17612",
+    "arxiv": "2409.17612",
+    "authors_listed": "Jiawei Du et al.",
+    "venue_listed": "NeurIPS 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/AngusDujw/Diversity-Driven-Synthesis",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Breaking Class Barriers: Efficient Dataset Distillation via Inter-Class Feature Compensator",
+    "url": "https://arxiv.org/abs/2408.06927",
+    "arxiv": "2408.06927",
+    "authors_listed": "Xin Zhang et al.",
+    "venue_listed": "ICLR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/zhangxin-xd/UFC",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "DELT: A Simple Diversity-driven EarlyLate Training for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2411.19946",
+    "arxiv": "2411.19946",
+    "authors_listed": "Zhiqiang Shen & Ammar Sherif et al.",
+    "venue_listed": "CVPR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/VILA-Lab/DELT",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Enhancing Dataset Distillation via Non-Critical Region Refinement",
+    "url": "https://arxiv.org/abs/2503.18267",
+    "arxiv": "2503.18267",
+    "authors_listed": "Minh-Tuan Tran et al.",
+    "venue_listed": "CVPR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/tmtuan1307/NRR-DD",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Curriculum Dataset Distillation",
+    "url": "https://arxiv.org/abs/2405.09150",
+    "arxiv": "2405.09150",
+    "authors_listed": "Zhiheng Ma & Anjia Cao et al.",
+    "venue_listed": "TIP 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/MIV-XJTU/CUDD",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "FADRM: Fast and Accurate Data Residual Matching for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2506.24125",
+    "arxiv": "2506.24125",
+    "authors_listed": "Jiacheng Cui & Xinyue Bi et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/Jiacheng8/FADRM",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "FocusDD: Real-World Scene Infusion for Robust Dataset Distillation",
+    "url": "https://arxiv.org/abs/2501.06405",
+    "arxiv": "2501.06405",
+    "authors_listed": "Youbin Hu et al.",
+    "venue_listed": "2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Dataset Distillation via Committee Voting",
+    "url": "https://arxiv.org/abs/2501.07575",
+    "arxiv": "2501.07575",
+    "authors_listed": "Jiacheng Cui et al.",
+    "venue_listed": "2025",
+    "year_listed": 2025,
+    "code": "https://github.com/Jiacheng8/CV-DD",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "PRISM: Diversifying Dataset Distillation by Decoupling Architectural Priors",
+    "url": "https://arxiv.org/abs/2511.09905",
+    "arxiv": "2511.09905",
+    "authors_listed": "Brian B. Moser et al.",
+    "venue_listed": "TMLR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/Brian-Moser/prism",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "DiRe: Diversity-promoting Regularization for Dataset Condensation",
+    "url": "https://arxiv.org/abs/2512.13083",
+    "arxiv": "2512.13083",
+    "authors_listed": "Saumyaranjan Mohanty et al.",
+    "venue_listed": "WACV 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/DIL-IITH/DiRe",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Grounding and Enhancing Informativeness and Utility in Dataset Distillation",
+    "url": "https://arxiv.org/abs/2601.21296",
+    "arxiv": "2601.21296",
+    "authors_listed": "Shaobo Wang et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Fixed Anchors Are Not Enough: Dynamic Retrieval and Persistent Homology for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2602.24144",
+    "arxiv": "2602.24144",
+    "authors_listed": "Muquan Li et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Balanced Dataset Distillation via Modeling Multiple Visual Pattern Distribution",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Shi_Balanced_Dataset_Distillation_via_Modeling_Multiple_Visual_Pattern_Distribution_CVPR_2026_paper.html",
+    "arxiv": null,
+    "authors_listed": "Guanghui Shi et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/BeCarefulOfYournaoke/BPS",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Beyond Soft Label: Dataset Distillation via Orthogonal Gradient Matching",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Bo_Beyond_Soft_Label_Dataset_Distillation_via_Orthogonal_Gradient_Matching_CVPR_2026_paper.html",
+    "arxiv": null,
+    "authors_listed": "Deyu Bo et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Condensing Large-Scale Datasets Directly with Minimal Information Loss",
+    "url": "https://arxiv.org/abs/2607.00916",
+    "arxiv": "2607.00916",
+    "authors_listed": "Xinyi Shang & Peng Sun & Bei Shi et al.",
+    "venue_listed": "ECCV 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/LINs-lab/CIM",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Hard Labels In! Rethinking the Role of Hard Labels in Mitigating Local Semantic Drift",
+    "url": "https://arxiv.org/abs/2512.15647",
+    "arxiv": "2512.15647",
+    "authors_listed": "Jiacheng Cui et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/Jiacheng8/HALD",
+    "project": null,
+    "sections": [
+      "Main / Decoupled Distillation"
+    ]
+  },
+  {
+    "title": "Vision-Language Dataset Distillation",
+    "url": "https://arxiv.org/abs/2308.07545",
+    "arxiv": "2308.07545",
+    "authors_listed": "Xindi Wu et al.",
+    "venue_listed": "TMLR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/princetonvisualai/multimodal_dataset_distillation",
+    "project": "https://princetonvisualai.github.io/multimodal_dataset_distillation/",
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "Low-Rank Similarity Mining for Multimodal Dataset Distillation",
+    "url": "https://arxiv.org/abs/2406.03793",
+    "arxiv": "2406.03793",
+    "authors_listed": "Yue Xu et al.",
+    "venue_listed": "ICML 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/silicx/LoRS_Distill",
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "Audio-Visual Dataset Distillation",
+    "url": "https://openreview.net/forum?id=IJlbuSrXmk",
+    "arxiv": null,
+    "authors_listed": "Saksham Singh Kushwaha et al.",
+    "venue_listed": "TMLR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/sakshamsingh1/AVDD",
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "Beyond Modality Collapse: Representations Blending for Multimodal Dataset Distillation",
+    "url": "https://arxiv.org/abs/2505.14705",
+    "arxiv": "2505.14705",
+    "authors_listed": "Xin Zhang et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "Efficient Multimodal Dataset Distillation via Generative Models",
+    "url": "https://arxiv.org/abs/2509.15472",
+    "arxiv": "2509.15472",
+    "authors_listed": "Zhenghao Zhao et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/ichbill/EDGE",
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "CovMatch: Cross-Covariance Guided Multimodal Dataset Distillation with Trainable Text Encoder",
+    "url": "https://arxiv.org/abs/2510.18583",
+    "arxiv": "2510.18583",
+    "authors_listed": "Yongmin Lee et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/Yongalls/CovMatch",
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "Decoupled Audio-Visual Dataset Distillation",
+    "url": "https://arxiv.org/abs/2511.17890",
+    "arxiv": "2511.17890",
+    "authors_listed": "Wenyuan Li & Guang Li et al.",
+    "venue_listed": "2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "ImageBindDC: Compressing Multi-modal Data with ImageBind-based Condensation",
+    "url": "https://arxiv.org/abs/2511.08263",
+    "arxiv": "2511.08263",
+    "authors_listed": "Yue Min & Shaobo Wang et al.",
+    "venue_listed": "AAAI 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "Multimodal Dataset Distillation Made Simple by Prototype-Guided Data Synthesis",
+    "url": "https://arxiv.org/abs/2602.19756",
+    "arxiv": "2602.19756",
+    "authors_listed": "Junhyeok Choi et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/junhyeok9712/PDS",
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "Multimodal Dataset Distillation via Phased Teacher Models",
+    "url": "https://arxiv.org/abs/2603.25388",
+    "arxiv": "2603.25388",
+    "authors_listed": "Shengbin Guo & Hang Zhao et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/Previsior/PTM-ST",
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "Asynchronous Matching with Dynamic Sampling for Multimodal Dataset Distillation",
+    "url": "https://openreview.net/forum?id=7SgSMKM2KF",
+    "arxiv": null,
+    "authors_listed": "Ding Qi et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "Multimodal Distribution Matching for Vision-Language Dataset Distillation",
+    "url": "https://arxiv.org/abs/2605.23482",
+    "arxiv": "2605.23482",
+    "authors_listed": "Jongoh Jeong & Hoyong Kwon & Minseok Kim et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/andyj1/mdm",
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "Efficient Multi-modal Dataset Distillation via Analytic Parameter Matching",
+    "url": "https://openreview.net/forum?id=Yh4dMR5mJ0",
+    "arxiv": null,
+    "authors_listed": "Deyu Bo et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/bdy9527/MMDD",
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "Rank-Aware Hyperbolic Alignment for Vision-Language Dataset Distillation",
+    "url": "https://arxiv.org/abs/2606.29464",
+    "arxiv": "2606.29464",
+    "authors_listed": "Jongoh Jeong et al.",
+    "venue_listed": "ECCV 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/andyj1/raha",
+    "project": "https://andyj1.github.io/raha/",
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
+    "title": "Self-Supervised Dataset Distillation for Transfer Learning",
+    "url": "https://arxiv.org/abs/2310.06511",
+    "arxiv": "2310.06511",
+    "authors_listed": "Dong Bok Lee & Seanie Lee et al.",
+    "venue_listed": "ICLR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/db-Lee/selfsup_dd",
+    "project": null,
+    "sections": [
+      "Main / Self-Supervised Distillation"
+    ]
+  },
+  {
+    "title": "Efficiency for Free: Ideal Data Are Transportable Representations",
+    "url": "https://arxiv.org/abs/2405.14669",
+    "arxiv": "2405.14669",
+    "authors_listed": "Peng Sun et al.",
+    "venue_listed": "NeurIPS 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/LINs-lab/ReLA",
+    "project": null,
+    "sections": [
+      "Main / Self-Supervised Distillation"
+    ]
+  },
+  {
+    "title": "Self-supervised Dataset Distillation: A Good Compression Is All You Need",
+    "url": "https://arxiv.org/abs/2404.07976",
+    "arxiv": "2404.07976",
+    "authors_listed": "Muxin Zhou et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": "https://github.com/VILA-Lab/SRe2L/tree/main/SCDD/",
+    "project": null,
+    "sections": [
+      "Main / Self-Supervised Distillation"
+    ]
+  },
+  {
+    "title": "Dataset Distillation via Knowledge Distillation: Towards Efficient Self-Supervised Pre-Training of Deep Networks",
+    "url": "https://arxiv.org/abs/2410.02116",
+    "arxiv": "2410.02116",
+    "authors_listed": "Siddharth Joshi et al.",
+    "venue_listed": "ICLR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/jiayini1119/MKDT",
+    "project": null,
+    "sections": [
+      "Main / Self-Supervised Distillation"
+    ]
+  },
+  {
+    "title": "Boost Self-Supervised Dataset Distillation via Parameterization, Predefined Augmentation, and Approximation",
+    "url": "https://arxiv.org/abs/2507.21455",
+    "arxiv": "2507.21455",
+    "authors_listed": "Sheng-Feng Yu et al.",
+    "venue_listed": "ICLR 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Self-Supervised Distillation"
+    ]
+  },
+  {
+    "title": "Dataset Distillation for Pre-Trained Self-Supervised Vision Models",
+    "url": "https://arxiv.org/abs/2511.16674",
+    "arxiv": "2511.16674",
+    "authors_listed": "George Cazenavette et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/GeorgeCazenavette/linear-gradient-matching",
+    "project": "https://linear-gradient-matching.github.io/",
+    "sections": [
+      "Main / Self-Supervised Distillation"
+    ]
+  },
+  {
+    "title": "Closed-Form Linear-Probe Dataset Distillation for Pre-trained Vision Models",
+    "url": "https://arxiv.org/abs/2605.07194",
+    "arxiv": "2605.07194",
+    "authors_listed": "Bincheng Peng & Guang Li et al.",
+    "venue_listed": "2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Self-Supervised Distillation"
+    ]
+  },
+  {
+    "title": "DC-BENCH: Dataset Condensation Benchmark",
+    "url": "https://arxiv.org/abs/2207.09639",
+    "arxiv": "2207.09639",
+    "authors_listed": "Justin Cui et al.",
+    "venue_listed": "NeurIPS 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/justincui03/dc_benchmark",
+    "project": "https://dc-bench.github.io/",
+    "sections": [
+      "Main / Benchmark"
+    ]
+  },
+  {
+    "title": "A Comprehensive Study on Dataset Distillation: Performance, Privacy, Robustness and Fairness",
+    "url": "https://arxiv.org/abs/2305.03355",
+    "arxiv": "2305.03355",
+    "authors_listed": "Zongxiong Chen & Jiahui Geng et al.",
+    "venue_listed": "2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Benchmark"
+    ]
+  },
+  {
+    "title": "BEARD: Benchmarking the Adversarial Robustness for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2411.09265",
+    "arxiv": "2411.09265",
+    "authors_listed": "Zheng Zhou et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": "https://github.com/zhouzhengqd/BEARD/",
+    "project": "https://beard-leaderboard.github.io/",
+    "sections": [
+      "Main / Benchmark"
+    ]
+  },
+  {
+    "title": "DD-RobustBench: An Adversarial Robustness Benchmark for Dataset Distillation",
+    "url": "https://arxiv.org/abs/2403.13322",
+    "arxiv": "2403.13322",
+    "authors_listed": "Yifan Wu et al.",
+    "venue_listed": "TIP 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/FredWU-HUST/DD-RobustBench",
+    "project": null,
+    "sections": [
+      "Main / Benchmark"
+    ]
+  },
+  {
+    "title": "DD-Ranking: Rethinking the Evaluation of Dataset Distillation",
+    "url": "https://arxiv.org/abs/2505.13300",
+    "arxiv": "2505.13300",
+    "authors_listed": "Zekai Li & Xinhao Zhong et al.",
+    "venue_listed": "2025",
+    "year_listed": 2025,
+    "code": "https://github.com/NUS-HPC-AI-Lab/DD-Ranking",
+    "project": "https://nus-hpc-ai-lab.github.io/DD-Ranking/",
+    "sections": [
+      "Main / Benchmark"
+    ]
+  },
+  {
+    "title": "Rectified Decoupled Dataset Distillation: A Closer Look for Fair and Comprehensive Evaluation",
+    "url": "https://arxiv.org/abs/2509.19743",
+    "arxiv": "2509.19743",
+    "authors_listed": "Xinhao Zhong et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Benchmark"
+    ]
+  },
+  {
+    "title": "Data Distillation: A Survey",
+    "url": "https://arxiv.org/abs/2301.04272",
+    "arxiv": "2301.04272",
+    "authors_listed": "Noveen Sachdeva et al.",
+    "venue_listed": "TMLR 2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Survey"
+    ]
+  },
+  {
+    "title": "A Survey on Dataset Distillation: Approaches, Applications and Future Directions",
+    "url": "https://arxiv.org/abs/2305.01975",
+    "arxiv": "2305.01975",
+    "authors_listed": "Jiahui Geng & Zongxiong Chen et al.",
+    "venue_listed": "IJCAI 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/Guang000/Awesome-Dataset-Distillation",
+    "project": null,
+    "sections": [
+      "Main / Survey"
+    ]
+  },
+  {
+    "title": "A Comprehensive Survey to Dataset Distillation",
+    "url": "https://arxiv.org/abs/2301.05603",
+    "arxiv": "2301.05603",
+    "authors_listed": "Shiye Lei et al.",
+    "venue_listed": "TPAMI 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/Guang000/Awesome-Dataset-Distillation",
+    "project": null,
+    "sections": [
+      "Main / Survey"
+    ]
+  },
+  {
+    "title": "Dataset Distillation: A Comprehensive Review",
+    "url": "https://arxiv.org/abs/2301.07014",
+    "arxiv": "2301.07014",
+    "authors_listed": "Ruonan Yu & Songhua Liu et al.",
+    "venue_listed": "TPAMI 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/Guang000/Awesome-Dataset-Distillation",
+    "project": null,
+    "sections": [
+      "Main / Survey"
+    ]
+  },
+  {
+    "title": "The Evolution of Dataset Distillation: Toward Scalable and Generalizable Solutions",
+    "url": "https://arxiv.org/abs/2502.05673",
+    "arxiv": "2502.05673",
+    "authors_listed": "Ping Liu et al.",
+    "venue_listed": "2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Survey"
+    ]
+  },
+  {
+    "title": "Dataset Distillation in the Era of Large-Scale Data: Methods, Analysis, and Future Directions",
+    "url": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.174785525.52679852/v1",
+    "arxiv": null,
+    "authors_listed": "Xinyi Shang et al.",
+    "venue_listed": "2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Survey"
+    ]
+  },
+  {
+    "title": "Data-efficient Neural Network Training with Dataset Condensation",
+    "url": "https://era.ed.ac.uk/handle/1842/39756",
+    "arxiv": null,
+    "authors_listed": "Bo Zhao",
+    "venue_listed": "The University of Edinburgh 2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Thesis"
+    ]
+  },
+  {
+    "title": "Generative Dataset Distillation",
+    "url": "https://jcicvaric.com/assets/Cicvaric2023.pdf",
+    "arxiv": null,
+    "authors_listed": "Jovan Cicvarić",
+    "venue_listed": "University of Tübingen 2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Thesis"
+    ]
+  },
+  {
+    "title": "Reducing Catastrophic Forgetting with Learning on Synthetic Data",
+    "url": "https://arxiv.org/abs/2004.14046",
+    "arxiv": "2004.14046",
+    "authors_listed": "Wojciech Masarczyk et al.",
+    "venue_listed": "CVPR 2020 Workshop",
+    "year_listed": 2020,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Continual Learning"
+    ]
+  },
+  {
+    "title": "Condensed Composite Memory Continual Learning",
+    "url": "https://arxiv.org/abs/2102.09890",
+    "arxiv": "2102.09890",
+    "authors_listed": "Felix Wiewel et al.",
+    "venue_listed": "IJCNN 2021",
+    "year_listed": 2021,
+    "code": "https://github.com/FelixWiewel/CCMCL",
+    "project": null,
+    "sections": [
+      "Applications / Continual Learning"
+    ]
+  },
+  {
+    "title": "Distilled Replay: Overcoming Forgetting through Synthetic Samples",
+    "url": "https://arxiv.org/abs/2103.15851",
+    "arxiv": "2103.15851",
+    "authors_listed": "Andrea Rosasco et al.",
+    "venue_listed": "IJCAI 2021 Workshop",
+    "year_listed": 2021,
+    "code": "https://github.com/andrearosasco/DistilledReplay",
+    "project": null,
+    "sections": [
+      "Applications / Continual Learning"
+    ]
+  },
+  {
+    "title": "Sample Condensation in Online Continual Learning",
+    "url": "https://arxiv.org/abs/2206.11849",
+    "arxiv": "2206.11849",
+    "authors_listed": "Mattia Sangermano et al.",
+    "venue_listed": "IJCNN 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/MattiaSangermano/OLCGM",
+    "project": null,
+    "sections": [
+      "Applications / Continual Learning"
+    ]
+  },
+  {
+    "title": "An Efficient Dataset Condensation Plugin and Its Application to Continual Learning",
+    "url": "https://openreview.net/forum?id=Murj6wcjRw",
+    "arxiv": null,
+    "authors_listed": "Enneng Yang et al.",
+    "venue_listed": "NeurIPS 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/EnnengYang/An-Efficient-Dataset-Condensation-Plugin",
+    "project": null,
+    "sections": [
+      "Applications / Continual Learning"
+    ]
+  },
+  {
+    "title": "Summarizing Stream Data for Memory-Restricted Online Continual Learning",
+    "url": "https://arxiv.org/abs/2305.16645",
+    "arxiv": "2305.16645",
+    "authors_listed": "Jianyang Gu et al.",
+    "venue_listed": "AAAI 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/vimar-gu/SSD",
+    "project": null,
+    "sections": [
+      "Applications / Continual Learning"
+    ]
+  },
+  {
+    "title": "CD2: Constrained Dataset Distillation for Few-Shot Class-Incremental Learning",
+    "url": "https://arxiv.org/abs/2601.08519",
+    "arxiv": "2601.08519",
+    "authors_listed": "Kexin Bao et al.",
+    "venue_listed": "IJCAI 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Continual Learning"
+    ]
+  },
+  {
+    "title": "Asymmetric Synthetic Data Update for Domain Incremental Dataset Distillation",
+    "url": "https://openreview.net/forum?id=XcsaCHaoJh",
+    "arxiv": null,
+    "authors_listed": "Minyoung Oh et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/myoh97/DIDD-ASU",
+    "project": null,
+    "sections": [
+      "Applications / Continual Learning"
+    ]
+  },
+  {
+    "title": "Privacy for Free: How does Dataset Condensation Help Privacy?",
+    "url": "https://arxiv.org/abs/2206.00240",
+    "arxiv": "2206.00240",
+    "authors_listed": "Tian Dong et al.",
+    "venue_listed": "ICML 2022",
+    "year_listed": 2022,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "Private Set Generation with Discriminative Information",
+    "url": "https://arxiv.org/abs/2211.04446",
+    "arxiv": "2211.04446",
+    "authors_listed": "Dingfan Chen et al.",
+    "venue_listed": "NeurIPS 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/DingfanChen/Private-Set",
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "No Free Lunch in \"Privacy for Free: How does Dataset Condensation Help Privacy\"",
+    "url": "https://arxiv.org/abs/2209.14987",
+    "arxiv": "2209.14987",
+    "authors_listed": "Nicholas Carlini et al.",
+    "venue_listed": "2022",
+    "year_listed": 2022,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "Backdoor Attacks Against Dataset Distillation",
+    "url": "https://arxiv.org/abs/2301.01197",
+    "arxiv": "2301.01197",
+    "authors_listed": "Yugeng Liu et al.",
+    "venue_listed": "NDSS 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/liuyugeng/baadd",
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "Differentially Private Kernel Inducing Points (DP-KIP) for Privacy-preserving Data Distillation",
+    "url": "https://arxiv.org/abs/2301.13389",
+    "arxiv": "2301.13389",
+    "authors_listed": "Margarita Vinaroz et al.",
+    "venue_listed": "2023",
+    "year_listed": 2023,
+    "code": "https://github.com/dpclip/dpclip",
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "Understanding Reconstruction Attacks with the Neural Tangent Kernel and Dataset Distillation",
+    "url": "https://arxiv.org/abs/2302.01428",
+    "arxiv": "2302.01428",
+    "authors_listed": "Noel Loo et al.",
+    "venue_listed": "ICLR 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "Rethinking Backdoor Attacks on Dataset Distillation: A Kernel Method Perspective",
+    "url": "https://arxiv.org/abs/2311.16646",
+    "arxiv": "2311.16646",
+    "authors_listed": "Ming-Yu Chung et al.",
+    "venue_listed": "ICLR 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "Differentially Private Dataset Condensation",
+    "url": "https://www.ndss-symposium.org/ndss-paper/auto-draft-542/",
+    "arxiv": null,
+    "authors_listed": "Zheng et al.",
+    "venue_listed": "NDSS 2024 Workshop",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "Adaptive Backdoor Attacks Against Dataset Distillation for Federated Learning",
+    "url": "https://ieeexplore.ieee.org/abstract/document/10622462?casa_token=tHyZ-Pz7DpUAAAAA:vmCYI4cUcKzMluUsASHhIhr0CvBkjzBR-0N7REVj7aFN5hT5TinQTpSEsE0Bo3Fl8auh52Fipm_v",
+    "arxiv": null,
+    "authors_listed": "Ze Chai et al.",
+    "venue_listed": "ICC 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "Improving Noise Efficiency in Privacy-preserving Dataset Distillation",
+    "url": "https://arxiv.org/abs/2508.01749",
+    "arxiv": "2508.01749",
+    "authors_listed": "Runkai Zheng et al.",
+    "venue_listed": "ICCV 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/humansensinglab/Dosser",
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "SNEAKDOOR: Stealthy Backdoor Attacks against Distribution Matching-based Dataset Condensation",
+    "url": "https://arxiv.org/abs/2603.28824",
+    "arxiv": "2603.28824",
+    "authors_listed": "He Yang & Dongyi Lv et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "Poisoned Distillation: Injecting Backdoors into Distilled Datasets Without Raw Data Access",
+    "url": "https://arxiv.org/abs/2502.04229",
+    "arxiv": "2502.04229",
+    "authors_listed": "Ziyuan Yang et al.",
+    "venue_listed": "AAAI 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "DP-GENG: Differentially Private Dataset Distillation Guided by DP-Generated Data",
+    "url": "https://arxiv.org/abs/2511.09876",
+    "arxiv": "2511.09876",
+    "authors_listed": "Shuo Shi et al.",
+    "venue_listed": "AAAI 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "Attention Hijacking: Backdooring Text Dataset Distillation via Semantic Anchors",
+    "url": "https://openreview.net/forum?id=g4BWfkULIo",
+    "arxiv": null,
+    "authors_listed": "Hang Ren et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "Soft-Label Anonymous Gastric X-ray Image Distillation",
+    "url": "https://arxiv.org/abs/2104.02857",
+    "arxiv": "2104.02857",
+    "authors_listed": "Guang Li et al.",
+    "venue_listed": "ICIP 2020",
+    "year_listed": 2020,
+    "code": "https://github.com/Guang000/dataset-distillation",
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "Compressed Gastric Image Generation Based on Soft-Label Dataset Distillation for Medical Data Sharing",
+    "url": "https://arxiv.org/abs/2209.14635",
+    "arxiv": "2209.14635",
+    "authors_listed": "Guang Li et al.",
+    "venue_listed": "CMPB 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/Guang000/dataset-distillation",
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "Dataset Distillation for Medical Dataset Sharing",
+    "url": "https://r2hcai.github.io/AAAI-23/pages/accepted-papers.html",
+    "arxiv": null,
+    "authors_listed": "Guang Li et al.",
+    "venue_listed": "AAAI 2023 Workshop",
+    "year_listed": 2023,
+    "code": "https://github.com/Guang000/mtt-distillation",
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "Communication-Efficient Federated Skin Lesion Classification with Generalizable Dataset Distillation",
+    "url": "https://link.springer.com/chapter/10.1007/978-3-031-47401-9_2",
+    "arxiv": null,
+    "authors_listed": "Yuchen Tian & Jiacheng Wang et al.",
+    "venue_listed": "MICCAI 2023 Workshop",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "Importance-Aware Adaptive Dataset Distillation",
+    "url": "https://arxiv.org/abs/2401.15863",
+    "arxiv": "2401.15863",
+    "authors_listed": "Guang Li et al.",
+    "venue_listed": "NN 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "Image Distillation for Safe Data Sharing in Histopathology",
+    "url": "https://arxiv.org/abs/2406.13536",
+    "arxiv": "2406.13536",
+    "authors_listed": "Zhe Li et al.",
+    "venue_listed": "MICCAI 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/ZheLi2020/InfoDist",
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "MedSynth: Leveraging Generative Model for Healthcare Data Sharing",
+    "url": "https://link.springer.com/chapter/10.1007/978-3-031-72390-2_61",
+    "arxiv": null,
+    "authors_listed": "Renuga Kanagavelu et al.",
+    "venue_listed": "MICCAI 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "Progressive Trajectory Matching for Medical Dataset Distillation",
+    "url": "https://arxiv.org/abs/2403.13469",
+    "arxiv": "2403.13469",
+    "authors_listed": "Zhen Yu et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "Dataset Distillation in Medical Imaging: A Feasibility Study",
+    "url": "https://arxiv.org/abs/2407.14429",
+    "arxiv": "2407.14429",
+    "authors_listed": "Muyang Li et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "Dataset Distillation for Histopathology Image Classification",
+    "url": "https://arxiv.org/abs/2408.09709",
+    "arxiv": "2408.09709",
+    "authors_listed": "Cong Cong et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "Multi-modal Vision Pre-training for Medical Image Analysis",
+    "url": "https://arxiv.org/abs/2410.10604",
+    "arxiv": "2410.10604",
+    "authors_listed": "Shaohao Rui & Lingzhi Chen et al.",
+    "venue_listed": "CVPR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/openmedlab/BrainMVP",
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "FedWSIDD: Federated Whole Slide Image Classification via Dataset Distillation",
+    "url": "https://arxiv.org/abs/2506.15365",
+    "arxiv": "2506.15365",
+    "authors_listed": "Haolong Jin et al.",
+    "venue_listed": "MICCAI 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/f1oNae/FedWSIDD",
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "High-Order Progressive Trajectory Matching for Medical Image Dataset Distillation",
+    "url": "https://arxiv.org/abs/2509.24177",
+    "arxiv": "2509.24177",
+    "authors_listed": "Le Dong et al.",
+    "venue_listed": "MICCAI 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/Bian-jh/HoP-TM",
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "Low-Level Dataset Distillation for Medical Image Enhancemen",
+    "url": "https://arxiv.org/abs/2511.13106",
+    "arxiv": "2511.13106",
+    "authors_listed": "Fengzhi Xu et al.",
+    "venue_listed": "2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "Towards Data Quality-Aware Dataset Distillation in Bioimaging",
+    "url": "https://www.scitepress.org/publishedPapers/2026/143417",
+    "arxiv": null,
+    "authors_listed": "Bárbara Capelo et al.",
+    "venue_listed": "Bioimaging 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Medical"
+    ]
+  },
+  {
+    "title": "Federated Learning via Synthetic Data",
+    "url": "https://arxiv.org/abs/2008.04489",
+    "arxiv": "2008.04489",
+    "authors_listed": "Jack Goetz et al.",
+    "venue_listed": "2020",
+    "year_listed": 2020,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "Distilled One-Shot Federated Learning",
+    "url": "https://arxiv.org/abs/2009.07999",
+    "arxiv": "2009.07999",
+    "authors_listed": "Yanlin Zhou et al.",
+    "venue_listed": "2020",
+    "year_listed": 2020,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "DENSE: Data-Free One-Shot Federated Learning",
+    "url": "https://arxiv.org/abs/2112.12371",
+    "arxiv": "2112.12371",
+    "authors_listed": "Jie Zhang & Chen Chen et al.",
+    "venue_listed": "NeurIPS 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/zj-jayzhang/DENSE",
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "FedSynth: Gradient Compression via Synthetic Data in Federated Learning",
+    "url": "https://arxiv.org/abs/2204.01273",
+    "arxiv": "2204.01273",
+    "authors_listed": "Shengyuan Hu et al.",
+    "venue_listed": "2022",
+    "year_listed": 2022,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "Meta Knowledge Condensation for Federated Learning",
+    "url": "https://arxiv.org/abs/2209.14851",
+    "arxiv": "2209.14851",
+    "authors_listed": "Ping Liu et al.",
+    "venue_listed": "ICLR 2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "DYNAFED: Tackling Client Data Heterogeneity with Global Dynamics",
+    "url": "https://arxiv.org/abs/2211.10878",
+    "arxiv": "2211.10878",
+    "authors_listed": "Renjie Pi et al.",
+    "venue_listed": "CVPR 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/pipilurj/dynafed",
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "FedDM: Iterative Distribution Matching for Communication-Efficient Federated Learning",
+    "url": "https://arxiv.org/abs/2207.09653",
+    "arxiv": "2207.09653",
+    "authors_listed": "Yuanhao Xiong & Ruochen Wang et al.",
+    "venue_listed": "CVPR 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/anonymifish/fed-distribution-matching",
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "Federated Learning via Decentralized Dataset Distillation in Resource-Constrained Edge Environments",
+    "url": "https://arxiv.org/abs/2208.11311",
+    "arxiv": "2208.11311",
+    "authors_listed": "Rui Song et al.",
+    "venue_listed": "IJCNN 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/rruisong/fedd3",
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "FedLAP-DP: Federated Learning by Sharing Differentially Private Loss Approximations",
+    "url": "https://arxiv.org/abs/2302.01068",
+    "arxiv": "2302.01068",
+    "authors_listed": "Hui-Po Wang et al.",
+    "venue_listed": "2023",
+    "year_listed": 2023,
+    "code": "https://github.com/a514514772/fedlap-dp",
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "Federated Learning on Virtual Heterogeneous Data with Local-global Distillation",
+    "url": "https://arxiv.org/abs/2303.02278",
+    "arxiv": "2303.02278",
+    "authors_listed": "Chun-Yin Huang et al.",
+    "venue_listed": "TMLR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/ubc-tea/FedLGD",
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "An Aggregation-Free Federated Learning for Tackling Data Heterogeneity",
+    "url": "https://arxiv.org/abs/2404.18962",
+    "arxiv": "2404.18962",
+    "authors_listed": "Yuan Wang et al.",
+    "venue_listed": "CVPR 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "Overcoming Data and Model Heterogeneities in Decentralized Federated Learning via Synthetic Anchors",
+    "url": "https://arxiv.org/abs/2405.11525",
+    "arxiv": "2405.11525",
+    "authors_listed": "Chun-Yin Huang et al.",
+    "venue_listed": "ICML 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/ubc-tea/DESA",
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "DCFL: Non-IID Awareness Dataset Condensation Aided Federated Learning",
+    "url": "https://ieeexplore.ieee.org/document/10650791",
+    "arxiv": null,
+    "authors_listed": "Xingwang Wang et al.",
+    "venue_listed": "IJCNN 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/JLUssh/DCFL",
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "Unlocking the Potential of Federated Learning: The Symphony of Dataset Distillation via Deep Generative Latents",
+    "url": "https://arxiv.org/abs/2312.01537",
+    "arxiv": "2312.01537",
+    "authors_listed": "Yuqi Jia & Saeed Vahidian et al.",
+    "venue_listed": "ECCV 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/FedDG23/FedDG-main",
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "One-Shot Collaborative Data Distillation",
+    "url": "https://arxiv.org/abs/2408.02266",
+    "arxiv": "2408.02266",
+    "authors_listed": "William Holland et al.",
+    "venue_listed": "ECAI 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/rayneholland/CollabDM",
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "FedVCK: Non-IID Robust and Communication-Efficient Federated Learning via Valuable Condensed Knowledge for Medical Image Analysis",
+    "url": "https://arxiv.org/abs/2412.18557",
+    "arxiv": "2412.18557",
+    "authors_listed": "Guochen Yan et al.",
+    "venue_listed": "AAAI 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/Youth-49/FedVCK_2024",
+    "project": null,
+    "sections": [
+      "Applications / Federated Learning"
+    ]
+  },
+  {
+    "title": "Graph Condensation for Graph Neural Networks",
+    "url": "https://arxiv.org/abs/2110.07580",
+    "arxiv": "2110.07580",
+    "authors_listed": "Wei Jin et al.",
+    "venue_listed": "ICLR 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/chandlerbang/gcond",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network"
+    ]
+  },
+  {
+    "title": "Condensing Graphs via One-Step Gradient Matching",
+    "url": "https://arxiv.org/abs/2206.07746",
+    "arxiv": "2206.07746",
+    "authors_listed": "Wei Jin et al.",
+    "venue_listed": "KDD 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/amazon-research/DosCond",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network"
+    ]
+  },
+  {
+    "title": "Graph Condensation via Receptive Field Distribution Matching",
+    "url": "https://arxiv.org/abs/2206.13697",
+    "arxiv": "2206.13697",
+    "authors_listed": "Mengyang Liu et al.",
+    "venue_listed": "2022",
+    "year_listed": 2022,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network"
+    ]
+  },
+  {
+    "title": "Kernel Ridge Regression-Based Graph Dataset Distillation",
+    "url": "https://dl.acm.org/doi/10.1145/3580305.3599398",
+    "arxiv": null,
+    "authors_listed": "Zhe Xu et al.",
+    "venue_listed": "KDD 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/pricexu/KIDD",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network"
+    ]
+  },
+  {
+    "title": "Structure-free Graph Condensation: From Large-scale Graphs to Condensed Graph-free Data",
+    "url": "https://arxiv.org/abs/2306.02664",
+    "arxiv": "2306.02664",
+    "authors_listed": "Xin Zheng et al.",
+    "venue_listed": "NeurIPS 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/amanda-zheng/sfgc",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network"
+    ]
+  },
+  {
+    "title": "Does Graph Distillation See Like Vision Dataset Counterpart?",
+    "url": "https://arxiv.org/abs/2310.09192",
+    "arxiv": "2310.09192",
+    "authors_listed": "Beining Yang & Kai Wang et al.",
+    "venue_listed": "NeurIPS 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/RingBDStack/SGDD",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network"
+    ]
+  },
+  {
+    "title": "CaT: Balanced Continual Graph Learning with Graph Condensation",
+    "url": "https://arxiv.org/abs/2309.09455",
+    "arxiv": "2309.09455",
+    "authors_listed": "Yilun Liu et al.",
+    "venue_listed": "ICDM 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/superallen13/CaT-CGL",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network"
+    ]
+  },
+  {
+    "title": "Mirage: Model-Agnostic Graph Distillation for Graph Classification",
+    "url": "https://arxiv.org/abs/2310.09486",
+    "arxiv": "2310.09486",
+    "authors_listed": "Mridul Gupta & Sahil Manchanda et al.",
+    "venue_listed": "ICLR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/frigategnn/Mirage",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network"
+    ]
+  },
+  {
+    "title": "Graph Distillation with Eigenbasis Matching",
+    "url": "https://arxiv.org/abs/2310.09202",
+    "arxiv": "2310.09202",
+    "authors_listed": "Yang Liu & Deyu Bo et al.",
+    "venue_listed": "ICML 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/liuyang-tian/GDEM",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network"
+    ]
+  },
+  {
+    "title": "Navigating Complexity: Toward Lossless Graph Condensation via Expanding Window Matching",
+    "url": "https://arxiv.org/abs/2402.05011",
+    "arxiv": "2402.05011",
+    "authors_listed": "Yuchen Zhang & Tianle Zhang & Kai Wang et al.",
+    "venue_listed": "ICML 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/nus-hpc-ai-lab/geom",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network"
+    ]
+  },
+  {
+    "title": "Graph Data Condensation via Self-expressive Graph Structure Reconstruction",
+    "url": "https://arxiv.org/abs/2403.07294",
+    "arxiv": "2403.07294",
+    "authors_listed": "Zhanyu Liu & Chaolv Zeng et al.",
+    "venue_listed": "KDD 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/zclzcl0223/GCSR",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network"
+    ]
+  },
+  {
+    "title": "Two Trades is not Baffled: Condensing Graph via Crafting Rational Gradient Matching",
+    "url": "https://arxiv.org/abs/2402.04924",
+    "arxiv": "2402.04924",
+    "authors_listed": "Tianle Zhang & Yuchen Zhang & Kai Wang et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": "https://github.com/nus-hpc-ai-lab/ctrl",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network"
+    ]
+  },
+  {
+    "title": "A Comprehensive Survey on Graph Reduction: Sparsification, Coarsening, and Condensation",
+    "url": "https://arxiv.org/abs/2402.03358",
+    "arxiv": "2402.03358",
+    "authors_listed": "Mohammad Hashemi et al.",
+    "venue_listed": "IJCAI 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/Emory-Melody/awesome-graph-reduction",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network / Survey"
+    ]
+  },
+  {
+    "title": "A Survey on Graph Condensation",
+    "url": "https://arxiv.org/abs/2402.02000",
+    "arxiv": "2402.02000",
+    "authors_listed": "Hongjia Xu et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": "https://github.com/Frostland12138/Awesome-Graph-Condensation",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network / Survey"
+    ]
+  },
+  {
+    "title": "Graph Condensation: A Survey",
+    "url": "https://arxiv.org/abs/2401.11720",
+    "arxiv": "2401.11720",
+    "authors_listed": "Xinyi Gao et al.",
+    "venue_listed": "TKDE 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/xygaog/graph-condensation-papers",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network / Survey"
+    ]
+  },
+  {
+    "title": "GC-Bench: An Open and Unified Benchmark for Graph Condensation",
+    "url": "https://arxiv.org/abs/2407.00615",
+    "arxiv": "2407.00615",
+    "authors_listed": "Qingyun Sun & Ziying Chen et al.",
+    "venue_listed": "NeurIPS 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/RingBDStack/GC-Bench",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network / Benchmark"
+    ]
+  },
+  {
+    "title": "GCondenser: Benchmarking Graph Condensation",
+    "url": "https://arxiv.org/abs/2405.14246",
+    "arxiv": "2405.14246",
+    "authors_listed": "Yilun Liu et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": "https://github.com/superallen13/GCondenser",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network / Benchmark"
+    ]
+  },
+  {
+    "title": "GC-Bench: A Benchmark Framework for Graph Condensation with New Insights",
+    "url": "https://arxiv.org/abs/2406.16715",
+    "arxiv": "2406.16715",
+    "authors_listed": "Shengbo Gong & Juntong Ni et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": "https://github.com/Emory-Melody/GraphSlim",
+    "project": null,
+    "sections": [
+      "Applications / Graph Neural Network / Benchmark"
+    ]
+  },
+  {
+    "title": "Generative Teaching Networks: Accelerating Neural Architecture Search by Learning to Generate Synthetic Training Data",
+    "url": "https://arxiv.org/abs/1912.07768",
+    "arxiv": "1912.07768",
+    "authors_listed": "Felipe Petroski Such et al.",
+    "venue_listed": "ICML 2020",
+    "year_listed": 2020,
+    "code": "https://github.com/uber-research/GTN",
+    "project": null,
+    "sections": [
+      "Applications / Neural Architecture Search"
+    ]
+  },
+  {
+    "title": "Learning to Generate Synthetic Training Data using Gradient Matching and Implicit Differentiation",
+    "url": "https://arxiv.org/abs/2203.08559",
+    "arxiv": "2203.08559",
+    "authors_listed": "Dmitry Medvedev et al.",
+    "venue_listed": "AIST 2021",
+    "year_listed": 2021,
+    "code": "https://github.com/dm-medvedev/efficientdistillation",
+    "project": null,
+    "sections": [
+      "Applications / Neural Architecture Search"
+    ]
+  },
+  {
+    "title": "Calibrated Dataset Condensation for Faster Hyperparameter Search",
+    "url": "https://arxiv.org/abs/2405.17535",
+    "arxiv": "2405.17535",
+    "authors_listed": "Mucong Ding et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Neural Architecture Search"
+    ]
+  },
+  {
+    "title": "Wearable ImageNet: Synthesizing Tileable Textures via Dataset Distillation",
+    "url": "https://openaccess.thecvf.com/content/CVPR2022W/CVFAD/html/Cazenavette_Wearable_ImageNet_Synthesizing_Tileable_Textures_via_Dataset_Distillation_CVPRW_2022_paper.html",
+    "arxiv": null,
+    "authors_listed": "George Cazenavette et al.",
+    "venue_listed": "CVPR 2022 Workshop",
+    "year_listed": 2022,
+    "code": "https://github.com/georgecazenavette/mtt-distillation",
+    "project": "https://georgecazenavette.github.io/mtt-distillation/",
+    "sections": [
+      "Applications / Fashion, Art, and Design"
+    ]
+  },
+  {
+    "title": "Learning from Designers: Fashion Compatibility Analysis Via Dataset Distillation",
+    "url": "https://ieeexplore.ieee.org/document/9897234",
+    "arxiv": null,
+    "authors_listed": "Yulan Chen et al.",
+    "venue_listed": "ICIP 2022",
+    "year_listed": 2022,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Fashion, Art, and Design"
+    ]
+  },
+  {
+    "title": "Galaxy Dataset Distillation with Self-Adaptive Trajectory Matching",
+    "url": "https://arxiv.org/abs/2311.17967",
+    "arxiv": "2311.17967",
+    "authors_listed": "Haowen Guan et al.",
+    "venue_listed": "NeurIPS 2023 Workshop",
+    "year_listed": 2023,
+    "code": "https://github.com/HaowenGuan/Galaxy-Dataset-Distillation",
+    "project": null,
+    "sections": [
+      "Applications / Fashion, Art, and Design"
+    ]
+  },
+  {
+    "title": "Infinite Recommendation Networks: A Data-Centric Approach",
+    "url": "https://arxiv.org/abs/2206.02626",
+    "arxiv": "2206.02626",
+    "authors_listed": "Noveen Sachdeva et al.",
+    "venue_listed": "NeurIPS 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/noveens/distill_cf",
+    "project": null,
+    "sections": [
+      "Applications / Recommender Systems"
+    ]
+  },
+  {
+    "title": "Gradient Matching for Categorical Data Distillation in CTR Prediction",
+    "url": "https://dl.acm.org/doi/10.1145/3604915.3608769",
+    "arxiv": null,
+    "authors_listed": "Chen Wang et al.",
+    "venue_listed": "RecSys 2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Recommender Systems"
+    ]
+  },
+  {
+    "title": "TD3: Tucker Decomposition Based Dataset Distillation Method for Sequential Recommendation",
+    "url": "https://arxiv.org/abs/2502.02854",
+    "arxiv": "2502.02854",
+    "authors_listed": "Jiaqing Zhang et al.",
+    "venue_listed": "WWW 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/USTC-StarTeam/TD3",
+    "project": null,
+    "sections": [
+      "Applications / Recommender Systems"
+    ]
+  },
+  {
+    "title": "DIET: Learning to Distill Dataset Continually for Recommender Systems",
+    "url": "https://arxiv.org/abs/2603.24958",
+    "arxiv": "2603.24958",
+    "authors_listed": "Jiaqing Zhang et al.",
+    "venue_listed": "2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Recommender Systems"
+    ]
+  },
+  {
+    "title": "FOSTER: First-order Dataset Distillation for Text-based Sequential Recommendation",
+    "url": "https://arxiv.org/abs/2605.30772",
+    "arxiv": "2605.30772",
+    "authors_listed": "Hung Vinh Tran et al.",
+    "venue_listed": "arXiv 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Recommender Systems"
+    ]
+  },
+  {
+    "title": "Bidirectional Learning for Offline Infinite-width Model-based Optimization",
+    "url": "https://arxiv.org/abs/2209.07507",
+    "arxiv": "2209.07507",
+    "authors_listed": "Can Chen et al.",
+    "venue_listed": "NeurIPS 2022",
+    "year_listed": 2022,
+    "code": "https://github.com/ggchen1997/bdi",
+    "project": null,
+    "sections": [
+      "Applications / Blackbox Optimization"
+    ]
+  },
+  {
+    "title": "Bidirectional Learning for Offline Model-based Biological Sequence Design",
+    "url": "https://arxiv.org/abs/2301.02931",
+    "arxiv": "2301.02931",
+    "authors_listed": "Can Chen et al.",
+    "venue_listed": "ICML 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/GGchen1997/BIB-ICML2023-Submission",
+    "project": null,
+    "sections": [
+      "Applications / Blackbox Optimization"
+    ]
+  },
+  {
+    "title": "Can We Achieve Robustness from Data Alone?",
+    "url": "https://arxiv.org/abs/2207.11727",
+    "arxiv": "2207.11727",
+    "authors_listed": "Nikolaos Tsilivis et al.",
+    "venue_listed": "ICML 2022 Workshop",
+    "year_listed": 2022,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Robustness"
+    ]
+  },
+  {
+    "title": "Towards Robust Dataset Learning",
+    "url": "https://arxiv.org/abs/2211.10752",
+    "arxiv": "2211.10752",
+    "authors_listed": "Yihan Wu et al.",
+    "venue_listed": "2022",
+    "year_listed": 2022,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Robustness"
+    ]
+  },
+  {
+    "title": "Rethinking Data Distillation: Do Not Overlook Calibration",
+    "url": "https://arxiv.org/abs/2307.12463",
+    "arxiv": "2307.12463",
+    "authors_listed": "Dongyao Zhu et al.",
+    "venue_listed": "ICCV 2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Robustness"
+    ]
+  },
+  {
+    "title": "Towards Trustworthy Dataset Distillation",
+    "url": "https://arxiv.org/abs/2307.09165",
+    "arxiv": "2307.09165",
+    "authors_listed": "Shijie Ma et al.",
+    "venue_listed": "PR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/mashijie1028/TrustDD/",
+    "project": null,
+    "sections": [
+      "Applications / Robustness"
+    ]
+  },
+  {
+    "title": "Towards Adversarially Robust Dataset Distillation by Curvature Regularization",
+    "url": "https://arxiv.org/abs/2403.10045",
+    "arxiv": "2403.10045",
+    "authors_listed": "Eric Xue et al.",
+    "venue_listed": "AAAI 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/yumozi/GUARD",
+    "project": "https://yumozi.github.io/GUARD/",
+    "sections": [
+      "Applications / Robustness"
+    ]
+  },
+  {
+    "title": "Group Distributionally Robust Dataset Distillation with Risk Minimization",
+    "url": "https://arxiv.org/abs/2402.04676",
+    "arxiv": "2402.04676",
+    "authors_listed": "Saeed Vahidian & Mingyu Wang & Jianyang Gu et al.",
+    "venue_listed": "ICLR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/Mming11/RobustDatasetDistillation",
+    "project": null,
+    "sections": [
+      "Applications / Robustness"
+    ]
+  },
+  {
+    "title": "ROME is Forged in Adversity: Robust Distilled Datasets via Information Bottleneck",
+    "url": "https://openreview.net/forum?id=agtwOsnLUB",
+    "arxiv": null,
+    "authors_listed": "Zheng Zhou et al.",
+    "venue_listed": "ICML 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/zhouzhengqd/ROME",
+    "project": "https://zhouzhengqd.github.io/rome.page/",
+    "sections": [
+      "Applications / Robustness"
+    ]
+  },
+  {
+    "title": "Mind Your Margin and Boundary: Are Your Distilled Datasets Truly Robust?",
+    "url": "https://arxiv.org/abs/2605.20606",
+    "arxiv": "2605.20606",
+    "authors_listed": "Muquan Li et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Robustness"
+    ]
+  },
+  {
+    "title": "Fair Graph Distillation",
+    "url": "https://openreview.net/forum?id=xW0ayZxPWs",
+    "arxiv": null,
+    "authors_listed": "Qizhang Feng et al.",
+    "venue_listed": "NeurIPS 2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Fairness"
+    ]
+  },
+  {
+    "title": "FairDD: Fair Dataset Distillation",
+    "url": "https://arxiv.org/abs/2411.19623",
+    "arxiv": "2411.19623",
+    "authors_listed": "Qihang Zhou et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/zqhang/FairDD",
+    "project": null,
+    "sections": [
+      "Applications / Fairness"
+    ]
+  },
+  {
+    "title": "Fair Dataset Distillation via Cross-Group Barycenter Alignment",
+    "url": "https://arxiv.org/abs/2605.00185",
+    "arxiv": "2605.00185",
+    "authors_listed": "Mohammad Hossein Moslemi et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/mhmoslemi/COBRA",
+    "project": null,
+    "sections": [
+      "Applications / Fairness"
+    ]
+  },
+  {
+    "title": "Data Distillation for Text Classification",
+    "url": "https://arxiv.org/abs/2104.08448",
+    "arxiv": "2104.08448",
+    "authors_listed": "Yongqi Li et al.",
+    "venue_listed": "2021",
+    "year_listed": 2021,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Text"
+    ]
+  },
+  {
+    "title": "Dataset Distillation with Attention Labels for Fine-tuning BERT",
+    "url": "https://aclanthology.org/2023.acl-short.12/",
+    "arxiv": null,
+    "authors_listed": "Aru Maekawa et al.",
+    "venue_listed": "ACL 2023",
+    "year_listed": 2023,
+    "code": "https://github.com/arumaekawa/dataset-distillation-with-attention-labels",
+    "project": null,
+    "sections": [
+      "Applications / Text"
+    ]
+  },
+  {
+    "title": "DiLM: Distilling Dataset into Language Model for Text-level Dataset Distillation",
+    "url": "https://arxiv.org/abs/2404.00264",
+    "arxiv": "2404.00264",
+    "authors_listed": "Aru Maekawa et al.",
+    "venue_listed": "NAACL 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/arumaekawa/DiLM",
+    "project": null,
+    "sections": [
+      "Applications / Text"
+    ]
+  },
+  {
+    "title": "Textual Dataset Distillation via Language Model Embedding",
+    "url": "https://aclanthology.org/2024.findings-emnlp.733/",
+    "arxiv": null,
+    "authors_listed": "Yefan Tao et al.",
+    "venue_listed": "EMNLP 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Text"
+    ]
+  },
+  {
+    "title": "UniDetox: Universal Detoxification of Large Language Models via Dataset Distillation",
+    "url": "https://arxiv.org/abs/2504.20500",
+    "arxiv": "2504.20500",
+    "authors_listed": "Huimin Lu et al.",
+    "venue_listed": "ICLR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/EminLU/UniDetox",
+    "project": null,
+    "sections": [
+      "Applications / Text"
+    ]
+  },
+  {
+    "title": "Knowledge Hierarchy Guided Biological-Medical Dataset Distillation for Domain LLM Training",
+    "url": "https://arxiv.org/abs/2501.15108",
+    "arxiv": "2501.15108",
+    "authors_listed": "Xunxin Cai & Chengrui Wang & Qingqing Long et al.",
+    "venue_listed": "DASFAA 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Text"
+    ]
+  },
+  {
+    "title": "Synthetic Text Generation for Training Large Language Models via Gradient Matching",
+    "url": "https://arxiv.org/abs/2502.17607",
+    "arxiv": "2502.17607",
+    "authors_listed": "Dang Nguyen & Zeman Li et al.",
+    "venue_listed": "ICML 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/BigML-CS-UCLA/GRADMM",
+    "project": null,
+    "sections": [
+      "Applications / Text"
+    ]
+  },
+  {
+    "title": "CondenseLM: LLMs-driven Text Dataset Condensation via Reward Matching",
+    "url": "https://aclanthology.org/2025.emnlp-main.65/",
+    "arxiv": null,
+    "authors_listed": "Cheng Shen et al.",
+    "venue_listed": "EMNLP 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/cs6331/CondenseLM/",
+    "project": null,
+    "sections": [
+      "Applications / Text"
+    ]
+  },
+  {
+    "title": "Dancing with Still Images: Video Distillation via Static-Dynamic Disentanglement",
+    "url": "https://arxiv.org/abs/2312.00362",
+    "arxiv": "2312.00362",
+    "authors_listed": "Ziyu Wang & Yue Xu et al.",
+    "venue_listed": "CVPR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/yuz1wan/video_distillation",
+    "project": null,
+    "sections": [
+      "Applications / Video"
+    ]
+  },
+  {
+    "title": "Video Set Distillation: Information Diversification and Temporal Densifica",
+    "url": "https://arxiv.org/abs/2412.00111",
+    "arxiv": "2412.00111",
+    "authors_listed": "Yinjie Zhao et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Video"
+    ]
+  },
+  {
+    "title": "A Large-Scale Study on Video Action Dataset Condensation",
+    "url": "https://arxiv.org/abs/2412.21197",
+    "arxiv": "2412.21197",
+    "authors_listed": "Yang Chen et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": "https://github.com/MCG-NJU/Video-DC",
+    "project": null,
+    "sections": [
+      "Applications / Video"
+    ]
+  },
+  {
+    "title": "Condensing Action Segmentation Datasets via Generative Network Inversion",
+    "url": "https://arxiv.org/abs/2503.14112",
+    "arxiv": "2503.14112",
+    "authors_listed": "Guodong Ding et al.",
+    "venue_listed": "CVPR 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Video"
+    ]
+  },
+  {
+    "title": "Latent Video Dataset Distillation",
+    "url": "https://arxiv.org/abs/2504.17132",
+    "arxiv": "2504.17132",
+    "authors_listed": "Ning Li et al.",
+    "venue_listed": "CVPR 2025 Workshop",
+    "year_listed": 2025,
+    "code": "https://github.com/liningresearch/Latent_Video_Dataset_Distillation",
+    "project": null,
+    "sections": [
+      "Applications / Video"
+    ]
+  },
+  {
+    "title": "Distill Video Datasets into Images",
+    "url": "https://arxiv.org/abs/2512.14621",
+    "arxiv": "2512.14621",
+    "authors_listed": "Zhenghao Zhao et al.",
+    "venue_listed": "2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Video"
+    ]
+  },
+  {
+    "title": "PRISM: Video Dataset Condensation with Progressive Refinement and Insertion for Sparse Motion",
+    "url": "https://arxiv.org/abs/2505.22564",
+    "arxiv": "2505.22564",
+    "authors_listed": "Jaehyun Choi et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Video"
+    ]
+  },
+  {
+    "title": "Adaptive Latent Trajectory Anchoring for Action Segmentation Dataset Condensation",
+    "url": "https://arxiv.org/abs/2607.09081",
+    "arxiv": "2607.09081",
+    "authors_listed": "Arthème Gauthier-Villars & Guodong Ding et al.",
+    "venue_listed": "ECCV 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Video"
+    ]
+  },
+  {
+    "title": "New Properties of the Data Distillation Method When Working With Tabular Data",
+    "url": "https://arxiv.org/abs/2010.09839",
+    "arxiv": "2010.09839",
+    "authors_listed": "Dmitry Medvedev et al.",
+    "venue_listed": "AIST 2020",
+    "year_listed": 2020,
+    "code": "https://github.com/dm-medvedev/dataset-distillation",
+    "project": null,
+    "sections": [
+      "Applications / Tabular"
+    ]
+  },
+  {
+    "title": "Towards Efficient Deep Hashing Retrieval: Condensing Your Data via Feature-Embedding Matching",
+    "url": "https://arxiv.org/abs/2305.18076",
+    "arxiv": "2305.18076",
+    "authors_listed": "Tao Feng & Jie Zhang et al.",
+    "venue_listed": "2023",
+    "year_listed": 2023,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Retrieval"
+    ]
+  },
+  {
+    "title": "Multi-Source Domain Adaptation Meets Dataset Distillation through Dataset Dictionary Learning",
+    "url": "https://arxiv.org/abs/2309.07666",
+    "arxiv": "2309.07666",
+    "authors_listed": "Eduardo Montesuma et al.",
+    "venue_listed": "ICASSP 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Domain Adaptation"
+    ]
+  },
+  {
+    "title": "GSDD: Generative Space Dataset Distillation for Image Super-resolution",
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/28534",
+    "arxiv": null,
+    "authors_listed": "Haiyu Zhang et al.",
+    "venue_listed": "AAAI 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Super Resolution"
+    ]
+  },
+  {
+    "title": "Dataset Condensation for Time Series Classification via Dual Domain Matching",
+    "url": "https://arxiv.org/abs/2403.07245",
+    "arxiv": "2403.07245",
+    "authors_listed": "Zhanyu Liu et al.",
+    "venue_listed": "KDD 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/zhyliu00/TimeSeriesCond",
+    "project": null,
+    "sections": [
+      "Applications / Time Series"
+    ]
+  },
+  {
+    "title": "CondTSF: One-line Plugin of Dataset Condensation for Time Series Forecasting",
+    "url": "https://arxiv.org/abs/2406.02131",
+    "arxiv": "2406.02131",
+    "authors_listed": "Jianrong Ding & Zhanyu Liu et al.",
+    "venue_listed": "NeurIPS 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/RafaDD/CondTSF",
+    "project": null,
+    "sections": [
+      "Applications / Time Series"
+    ]
+  },
+  {
+    "title": "Less is More: Efficient Time Series Dataset Condensation via Two-fold Modal Matching",
+    "url": "https://arxiv.org/abs/2410.20905",
+    "arxiv": "2410.20905",
+    "authors_listed": "Hao Miao et al.",
+    "venue_listed": "VLDB 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/uestc-liuzq/STdistillation",
+    "project": null,
+    "sections": [
+      "Applications / Time Series"
+    ]
+  },
+  {
+    "title": "DDTime: Dataset Distillation with Spectral Alignment and Information Bottleneck for Time-Series Forecasting",
+    "url": "https://arxiv.org/abs/2511.16715",
+    "arxiv": "2511.16715",
+    "authors_listed": "Yuqi Li & Kuiye Ding et al.",
+    "venue_listed": "2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Time Series"
+    ]
+  },
+  {
+    "title": "Harmonic Dataset Distillation for Time Series Forecasting",
+    "url": "https://arxiv.org/abs/2603.03760",
+    "arxiv": "2603.03760",
+    "authors_listed": "Seungha Hong et al.",
+    "venue_listed": "AAAI 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Time Series"
+    ]
+  },
+  {
+    "title": "Distilling Time Series Foundation Models for Efficient Forecasting",
+    "url": "https://arxiv.org/abs/2601.12785",
+    "arxiv": "2601.12785",
+    "authors_listed": "Yuqi Li & Kuiye Ding et al.",
+    "venue_listed": "ICASSP 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/itsnotacie/DistilTS-ICASSP2026",
+    "project": null,
+    "sections": [
+      "Applications / Time Series"
+    ]
+  },
+  {
+    "title": "Effective Dataset Distillation for Spatio-Temporal Forecasting with Bi-dimensional Compression",
+    "url": "https://arxiv.org/abs/2603.10410",
+    "arxiv": "2603.10410",
+    "authors_listed": "Taehyung Kwon & Yeonje Choi et al.",
+    "venue_listed": "ICDE 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/kbrother/STemDist",
+    "project": null,
+    "sections": [
+      "Applications / Time Series"
+    ]
+  },
+  {
+    "title": "ShapeCond: Fast Shapelet-Guided Dataset Condensation for Time Series Classification",
+    "url": "https://arxiv.org/abs/2602.09008",
+    "arxiv": "2602.09008",
+    "authors_listed": "Sijia Peng et al.",
+    "venue_listed": "2026",
+    "year_listed": 2026,
+    "code": "https://github.com/lunaaa95/ShapeCond",
+    "project": null,
+    "sections": [
+      "Applications / Time Series"
+    ]
+  },
+  {
+    "title": "One Batch Is Enough: A Unified Dataset Condensation Framework for General Time Series Analysis",
+    "url": "https://openreview.net/forum?id=i8FO7f2OYJ",
+    "arxiv": null,
+    "authors_listed": "Wei Shao et al.",
+    "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/ZJU-DAILY/UniTSC",
+    "project": null,
+    "sections": [
+      "Applications / Time Series"
+    ]
+  },
+  {
+    "title": "Dataset-Distillation Generative Model for Speech Emotion Recognition",
+    "url": "https://arxiv.org/abs/2406.02963",
+    "arxiv": "2406.02963",
+    "authors_listed": "Fabian Ritter-Gutierrez et al.",
+    "venue_listed": "Interspeech 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Speech"
+    ]
+  },
+  {
+    "title": "Distilled Datamodel with Reverse Gradient Matching",
+    "url": "https://arxiv.org/abs/2404.14006",
+    "arxiv": "2404.14006",
+    "authors_listed": "Jingwen Ye et al.",
+    "venue_listed": "CVPR 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Machine Unlearning"
+    ]
+  },
+  {
+    "title": "Dataset Condensation Driven Machine Unlearning",
+    "url": "https://arxiv.org/abs/2402.00195",
+    "arxiv": "2402.00195",
+    "authors_listed": "Junaid Iqbal Khan",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": "https://github.com/algebraicdianuj/DC_U",
+    "project": null,
+    "sections": [
+      "Applications / Machine Unlearning"
+    ]
+  },
+  {
+    "title": "Behaviour Distillation",
+    "url": "https://arxiv.org/abs/2406.15042",
+    "arxiv": "2406.15042",
+    "authors_listed": "Andrei Lupu et al.",
+    "venue_listed": "ICLR 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/flairox/behaviour-distillation",
+    "project": null,
+    "sections": [
+      "Applications / Reinforcement Learning"
+    ]
+  },
+  {
+    "title": "Dataset Distillation for Offline Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2407.20299",
+    "arxiv": "2407.20299",
+    "authors_listed": "Jonathan Light & Yuanzhe Liu et al.",
+    "venue_listed": "ICML 2024 Workshop",
+    "year_listed": 2024,
+    "code": "https://github.com/ggflow123/DDRL",
+    "project": "https://datasetdistillation4rl.github.io/",
+    "sections": [
+      "Applications / Reinforcement Learning"
+    ]
+  },
+  {
+    "title": "Offline Behavior Distillation",
+    "url": "https://arxiv.org/abs/2410.22728",
+    "arxiv": "2410.22728",
+    "authors_listed": "Shiye Lei et al.",
+    "venue_listed": "NeurIPS 2024",
+    "year_listed": 2024,
+    "code": "https://github.com/LeavesLei/OBD",
+    "project": null,
+    "sections": [
+      "Applications / Reinforcement Learning"
+    ]
+  },
+  {
+    "title": "Distilling Reinforcement Learning into Single-Batch Datasets",
+    "url": "https://arxiv.org/abs/2508.09283",
+    "arxiv": "2508.09283",
+    "authors_listed": "Connor Wilhelm et al.",
+    "venue_listed": "ECAI 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Reinforcement Learning"
+    ]
+  },
+  {
+    "title": "Algorithmic Guarantees for Distilling Supervised and Offline RL Datasets",
+    "url": "https://arxiv.org/abs/2512.00536",
+    "arxiv": "2512.00536",
+    "authors_listed": "Aaryan Gupta et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Reinforcement Learning"
+    ]
+  },
+  {
+    "title": "Distilling Long-tailed Datasets",
+    "url": "https://arxiv.org/abs/2408.14506",
+    "arxiv": "2408.14506",
+    "authors_listed": "Zhenghao Zhao & Haoxuan Wang et al.",
+    "venue_listed": "CVPR 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/ichbill/LTDD",
+    "project": null,
+    "sections": [
+      "Applications / Long-Tail"
+    ]
+  },
+  {
+    "title": "Rectifying Soft-Label Entangled Bias in Long-Tailed Dataset Distillation",
+    "url": "https://arxiv.org/abs/2511.17914",
+    "arxiv": "2511.17914",
+    "authors_listed": "Chenyang Jiang et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/j-cyoung/ADSA_DD",
+    "project": null,
+    "sections": [
+      "Applications / Long-Tail"
+    ]
+  },
+  {
+    "title": "Rethinking Long-tailed Dataset Distillation: A Uni-Level Framework with Unbiased Recovery and Relabeling",
+    "url": "https://arxiv.org/abs/2511.18858",
+    "arxiv": "2511.18858",
+    "authors_listed": "Xiao Cui et al.",
+    "venue_listed": "AAAI 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Long-Tail"
+    ]
+  },
+  {
+    "title": "Dataset Distillers Are Good Label Denoisers In the Wild",
+    "url": "https://arxiv.org/abs/2411.11924",
+    "arxiv": "2411.11924",
+    "authors_listed": "Lechao Cheng et al.",
+    "venue_listed": "2024",
+    "year_listed": 2024,
+    "code": "https://github.com/Kciiiman/DD_LNL",
+    "project": null,
+    "sections": [
+      "Applications / Learning with Noisy Labels"
+    ]
+  },
+  {
+    "title": "Robust Dataset Condensation using Supervised Contrastive Learning",
+    "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Kim_Robust_Dataset_Condensation_using_Supervised_Contrastive_Learning_ICCV_2025_paper.html",
+    "arxiv": null,
+    "authors_listed": "Nicole Hee-Yeon Kim et al.",
+    "venue_listed": "ICCV 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/DISL-Lab/RDC-ICCV2025",
+    "project": null,
+    "sections": [
+      "Applications / Learning with Noisy Labels"
+    ]
+  },
+  {
+    "title": "Fetch and Forge: Efficient Dataset Condensation for Object Detection",
+    "url": "https://openreview.net/forum?id=m8MElyzuwp",
+    "arxiv": null,
+    "authors_listed": "Ding Qi et al.",
+    "venue_listed": "NeurIPS 2024",
+    "year_listed": 2024,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Object Detection"
+    ]
+  },
+  {
+    "title": "OD3: Optimization-free Dataset Distillation for Object Detection",
+    "url": "https://arxiv.org/abs/2506.01942",
+    "arxiv": "2506.01942",
+    "authors_listed": "Salwa K. Al Khatib & Ahmed ElHagry & Shitong Shao et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/VILA-Lab/OD3",
+    "project": null,
+    "sections": [
+      "Applications / Object Detection"
+    ]
+  },
+  {
+    "title": "Point Cloud Dataset Distillation",
+    "url": "https://openreview.net/forum?id=Us8v5tDOFd",
+    "arxiv": null,
+    "authors_listed": "Deyu Bo et al.",
+    "venue_listed": "ICML 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Point Cloud"
+    ]
+  },
+  {
+    "title": "Dataset Distillation of 3D Point Clouds via Distribution Matching",
+    "url": "https://arxiv.org/abs/2503.22154",
+    "arxiv": "2503.22154",
+    "authors_listed": "Jae-Young Yim & Dongwook Kim et al.",
+    "venue_listed": "NeurIPS 2025",
+    "year_listed": 2025,
+    "code": "https://github.com/donguk071/SADM",
+    "project": null,
+    "sections": [
+      "Applications / Point Cloud"
+    ]
+  },
+  {
+    "title": "Parameterization-Based Dataset Distillation of 3D Point Clouds through Learnable Shape Morphing",
+    "url": "https://openreview.net/forum?id=Qe7dKZOtWM",
+    "arxiv": null,
+    "authors_listed": "Dongwook Kim & Jae-Young Yim et al.",
+    "venue_listed": "ICLR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/donguk071/3DDP",
+    "project": null,
+    "sections": [
+      "Applications / Point Cloud"
+    ]
+  },
+  {
+    "title": "Towards Universal Dataset Distillation via Task-Driven Diffusion",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Qi_Towards_Universal_Dataset_Distillation_via_Task-Driven_Diffusion_CVPR_2025_paper.html",
+    "arxiv": null,
+    "authors_listed": "Ding Qi et al.",
+    "venue_listed": "CVPR 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Universal Distillation"
+    ]
+  },
+  {
+    "title": "Learning from Dense Events: Towards Fast Spiking Neural Networks Training via Event Dataset Distillation",
+    "url": "https://arxiv.org/abs/2511.12095",
+    "arxiv": "2511.12095",
+    "authors_listed": "Shuhan Ye et al.",
+    "venue_listed": "2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Spiking Neural Network"
+    ]
+  },
+  {
+    "title": "EEG-DLite: Dataset Distillation for Efficient Large EEG Model Training",
+    "url": "https://arxiv.org/abs/2512.12210",
+    "arxiv": "2512.12210",
+    "authors_listed": "Yuting Tang et al.",
+    "venue_listed": "AAAI 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/t170815518/EEG-DLite",
+    "project": null,
+    "sections": [
+      "Applications / EEG"
+    ]
+  },
+  {
+    "title": "Secure and Explainable Fraud Detection in Finance via Hierarchical Multi-source Dataset Distillation",
+    "url": "https://arxiv.org/abs/2512.21866",
+    "arxiv": "2512.21866",
+    "authors_listed": "Yiming Qian et al.",
+    "venue_listed": "ICAIFW 2025",
+    "year_listed": 2025,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Finance"
+    ]
+  },
+  {
+    "title": "ConceptCaps: a Distilled Concept Dataset for Interpretability in Music Models",
+    "url": "https://arxiv.org/abs/2601.14157",
+    "arxiv": "2601.14157",
+    "authors_listed": "Bruno Sienkiewicz et al.",
+    "venue_listed": "2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Music"
+    ]
+  },
+  {
+    "title": "Towards Realistic Remote Sensing Dataset Distillation with Discriminative Prototype-guided Diffusion",
+    "url": "https://arxiv.org/abs/2601.15829",
+    "arxiv": "2601.15829",
+    "authors_listed": "Yonghao Xu et al.",
+    "venue_listed": "2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Remote Sensing"
+    ]
+  },
+  {
+    "title": "UniRain: Unified Image Deraining with RAG-based Dataset Distillation and Multi-objective Reweighted Optimization",
+    "url": "https://arxiv.org/abs/2603.03967",
+    "arxiv": "2603.03967",
+    "authors_listed": "Qianfeng Yang et al.",
+    "venue_listed": "CVPR 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/QianfengY/UniRain",
+    "project": null,
+    "sections": [
+      "Applications / Deraining"
+    ]
+  },
+  {
+    "title": "FD2: A Dedicated Framework for Fine-Grained Dataset Distillation",
+    "url": "https://arxiv.org/abs/2603.25144",
+    "arxiv": "2603.25144",
+    "authors_listed": "Hongxu Ma & Guang Li et al.",
+    "venue_listed": "ECCV 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Fine-grained"
+    ]
+  },
+  {
+    "title": "Distill Once, Adapt Life-Long: Exploring Dataset Distillation for Continual Test-Time Adaptation",
+    "url": "https://arxiv.org/abs/2606.20196",
+    "arxiv": "2606.20196",
+    "authors_listed": "Hyun-Kurl Jang & Jihun Kim & Hyeokjun Kweon et al.",
+    "venue_listed": "ECCV 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/blue-531/DOALL",
+    "project": null,
+    "sections": [
+      "Applications / Test-Time Adaptation"
+    ]
+  },
+  {
+    "title": "D3S2: Diffusion-Guided Dataset Distillation for Semantic Segmentation",
+    "url": "https://arxiv.org/abs/2605.25022",
+    "arxiv": "2605.25022",
+    "authors_listed": "Wenjie Zheng et al.",
+    "venue_listed": "arXiv 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Semantic Segmentation"
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+id: data-distill-net-a-2025
+type: paper
+title: 'Data-Distill-Net: A Data Distillation Approach Tailored for Reply-based Continual Learning'
+short: Data-Distill-Net
+arxiv: '2505.20135'
+url: null
+date: '2025-05-26'
+venue:
+  name: arXiv 2025
+  status: preprint
+authors:
+- Wenyang Liao
+- Quanziang Wang
+- Yichen Wu
+- Renzhen Wang
+- Deyu Meng
+kind: application
+settings:
+- image-classification
+families:
+- label-distillation
+applications:
+- continual-learning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: For replay-based continual learning, keeps a learnable memory buffer of real replay images but, instead
+  of optimizing the images themselves, trains a lightweight module that generates learned soft labels distilling
+  both the current task's data and knowledge accumulated in the prior buffer. Reports competitive accuracy and reduced
+  forgetting across continual-learning benchmarks relative to standard replay baselines, at lower overhead than
+  distilling the buffer images directly.
+abstract: Replay-based continual learning (CL) methods assume that models trained on a small subset can also effectively
+  minimize the empirical risk of the complete dataset. These methods maintain a memory buffer that stores a sampled
+  subset of data from previous tasks to consolidate past knowledge. However, this assumption is not guaranteed in
+  practice due to the limited capacity of the memory buffer and the heuristic criteria used for buffer data selection.
+  To address this issue, we propose a new dataset distillation framework tailored for CL, which maintains a learnable
+  memory buffer to distill the global information from the current task data and accumulated knowledge preserved
+  in the previous memory buffer. Moreover, to avoid the computational overhead and overfitting risks associated
+  with parameterizing the entire buffer during distillation, we introduce a lightweight distillation module that
+  can achieve global information distillation solely by generating learnable soft labels for the memory buffer data.
+  Extensive experiments show that, our method can achieve competitive results and effectively mitigates forgetting
+  across various datasets. The source code will be publicly available.
+notes: ''
+affiliations:
+- City University of Hong Kong
+- Xi'an Jiaotong University
+venue_checked_on: '2026-12-15'
+facets:
+  labels: learned

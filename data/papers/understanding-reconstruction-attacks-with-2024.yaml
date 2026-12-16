@@ -1,0 +1,54 @@
+id: understanding-reconstruction-attacks-with-2024
+type: paper
+title: Understanding Reconstruction Attacks with the Neural Tangent Kernel and Dataset Distillation
+arxiv: '2302.01428'
+url: null
+date: '2023-02-02'
+venue:
+  name: ICLR 2024
+  status: conference
+authors:
+- Noel Loo
+- Ramin Hasani
+- Mathias Lechner
+- Alexander Amini
+- Daniela Rus
+kind: trustworthy
+settings:
+- image-classification
+families: []
+applications:
+- privacy
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Strengthens the dataset-reconstruction attack on trained network parameters and proves it can recover
+  the entire training set in the infinite-width Neural Tangent Kernel regime, showing empirically that
+  success depends on deviation from the frozen infinite-width limit and that easily-reconstructed images
+  tend to be dataset outliers. Turns this into a dataset distillation method by retraining on the reconstructed
+  images, reporting high predictive accuracy from the reconstructed-then-distilled set.
+abstract: >-
+  Modern deep learning requires large volumes of data, which could contain sensitive or private
+  information that cannot be leaked. Recent work has shown for homogeneous neural networks a large portion
+  of this training data could be reconstructed with only access to the trained network parameters. While
+  the attack was shown to work empirically, there exists little formal understanding of its effective
+  regime which datapoints are susceptible to reconstruction. In this work, we first build a stronger version
+  of the dataset reconstruction attack and show how it can provably recover the \emph{entire training set}
+  in the infinite width regime. We then empirically study the characteristics of this attack on two-layer
+  networks and reveal that its success heavily depends on deviations from the frozen infinite-width Neural
+  Tangent Kernel limit. Next, we study the nature of easily-reconstructed images. We show that both theoretically
+  and empirically, reconstructed images tend to "outliers" in the dataset, and that these reconstruction
+  attacks can be used for \textit{dataset distillation}, that is, we can retrain on reconstructed images
+  and obtain high predictive accuracy.
+awesome_sections:
+- Applications / Privacy
+notes: ''
+studies:
+- kernel-closed-form

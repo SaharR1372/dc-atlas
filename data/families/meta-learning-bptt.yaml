@@ -1,0 +1,36 @@
+id: meta-learning-bptt
+type: family
+name: Meta-learning through unrolled training
+paradigm: bilevel
+regimes: [bilevel]
+order: 3
+one_line: Treat the synthetic data as hyperparameters of training and optimize them by backpropagating through the unrolled inner optimization.
+core_bet: >-
+  The faithful objective — the real-data loss of a model trained on the synthetic set — is worth
+  optimizing directly, if the cost of differentiating through training can be managed.
+formulation: '\min_{\mathcal{S}}\;\mathcal{L}\bigl(\theta_{T}(\mathcal{S});\,\mathcal{T}\bigr),\qquad \theta_{t+1}=\theta_{t}-\eta\,\nabla_{\theta}\,\ell\bigl(\theta_{t};\,\mathcal{S}\bigr)'
+formulation_note: The outer gradient flows through all T inner steps (backpropagation through time), or a truncated window of them.
+since: 2018
+status: foundational
+strengths:
+  - Optimizes the quantity that is actually evaluated, with no surrogate mismatch.
+  - Conceptually simple, and it defined the task.
+weaknesses:
+  - Memory and compute grow with the number of unrolled steps; long unrolls are also numerically unstable.
+  - Truncating the unroll biases the solution toward early-training behavior.
+competes_with: [kernel-closed-form, gradient-matching, trajectory-matching]
+explanation: null
+arc:
+  - paper: dd-2018
+    role: origin
+    note: >-
+      Poses the task. Synthetic points need not come from the data distribution; they only have to
+      reproduce, through a few gradient steps from a fixed initialization, the model trained on the
+      full data. MNIST's 60,000 training images are compressed into 10 synthetic images.
+  - paper: rat-bptt-2024
+    role: improvement
+    note: >-
+      Returns to backpropagation through time, traces its difficulty to gradient variance, compute
+      and long-range dependencies, and stabilizes it with randomly placed truncation windows. Also
+      finds that subsets of a distilled set perform much worse than a set distilled directly at the
+      smaller size.

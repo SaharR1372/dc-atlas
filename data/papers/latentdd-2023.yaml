@@ -1,0 +1,52 @@
+id: latentdd-2023
+type: paper
+title: Dataset Distillation in Latent Space
+arxiv: '2311.15547'
+url: null
+date: '2023-11-27'
+venue:
+  name: arXiv 2023
+  status: preprint
+authors:
+- Yuxuan Duan
+- Jianfu Zhang
+- Liqing Zhang
+kind: method
+settings:
+- image-classification
+families:
+- generative-latent-optimization
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Moves three mainstream dataset-distillation algorithms from pixel space into the latent space of a pretrained
+  autoencoder, cutting time and memory cost and allowing more latent codes to be stored than pixel images at the
+  same budget, which extends distillation to higher-resolution datasets and larger data ratios than the pixel-space
+  versions reach.
+abstract: 'Dataset distillation (DD) is a newly emerging research area aiming at alleviating the heavy computational
+  load in training models on large datasets. It tries to distill a large dataset into a small and condensed one
+  so that models trained on the distilled dataset can perform comparably with those trained on the full dataset
+  when performing downstream tasks. Among the previous works in this area, there are three key problems that hinder
+  the performance and availability of the existing DD methods: high time complexity, high space complexity, and
+  low info-compactness. In this work, we simultaneously attempt to settle these three problems by moving the DD
+  processes from conventionally used pixel space to latent space. Encoded by a pretrained generic autoencoder, latent
+  codes in the latent space are naturally info-compact representations of the original images in much smaller sizes.
+  After transferring three mainstream DD algorithms to latent space, we significantly reduce time and space consumption
+  while achieving similar performance, allowing us to distill high-resolution datasets or target at greater data
+  ratio that previous methods have failed. Besides, within the same storage budget, we can also quantitatively deliver
+  more latent codes than pixel-level images, which further boosts the performance of our methods.'
+awesome_sections:
+- Main / Better Optimization
+facets:
+  parameterization: [generative-latent]
+  regime: single-level
+affiliations:
+- Shanghai Jiao Tong University
+venue_checked_on: '2026-12-15'
+short: LatentDD

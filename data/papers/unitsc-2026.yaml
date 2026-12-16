@@ -1,0 +1,42 @@
+id: unitsc-2026
+type: paper
+title: 'One Batch Is Enough: A Unified Dataset Condensation Framework for General Time Series Analysis'
+short: UniTSC
+arxiv: null
+url: https://openreview.net/forum?id=i8FO7f2OYJ
+date: 2026-01
+venue:
+  name: ICML 2026
+  status: conference
+authors:
+- Wei Shao
+- Ziquan Fang
+- Zheqi Lu
+- Yongfeng Su
+- Yuzhu Wang
+- Yunjun Gao
+kind: method
+settings:
+- time-series
+families:
+- distribution-matching
+tier: catalogued
+links:
+  code: https://github.com/ZJU-DAILY/UniTSC
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: openreview
+  depth: abstract
+summary: >-
+  UniTSC argues that prior time-series condensation methods are task-specific (optimized for one
+  downstream task such as forecasting and performing poorly on others such as imputation), and proposes
+  a task-invariant condensation framework that jointly captures temporal, spectral and topological
+  properties of the data so the same condensed set generalizes across multiple time-series analysis
+  tasks.
+abstract: null
+notes: >-
+  Non-arXiv (OpenReview access was blocked for direct fetch); title, authors and scope confirmed via
+  independent search excerpts. Family (distribution-matching) is a tentative fit; the exact matching
+  mechanism is not clearly described in the available text.

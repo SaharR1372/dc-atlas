@@ -1,0 +1,62 @@
+id: foster-2026
+type: paper
+title: 'FOSTER: First-order Dataset Distillation for Text-based Sequential Recommendation'
+short: FOSTER
+arxiv: '2605.30772'
+url: null
+date: '2026-05-29'
+venue:
+  name: arXiv 2026
+  status: preprint
+authors:
+- Hung Vinh Tran
+- Tong Chen
+- Xinyi Gao
+- Junliang Yu
+- Julien Monteil
+- Hongzhi Yin
+kind: method
+settings:
+- other-data
+families:
+- meta-learning-bptt
+facets:
+  regime: bilevel
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Proposes FOSTER for text-based sequential-recommendation dataset distillation, replacing the
+  bi-level gradient computation that language-model-based item encoding makes prohibitively expensive
+  with a first-order optimization scheme using trajectory-anchored parameter resets, stochastic item-subset
+  sampling in place of full-corpus embedding extraction, and a regularizer that encourages co-occurrence
+  of semantically similar items in the synthetic sequences; reports it approximates full-dataset performance
+  with as few as 20 synthetic interaction sequences across three benchmarks.
+abstract: 'Text-based sequential recommender systems, while greatly improving recommendation accuracy
+  by incorporating item contexts, are undeniably more expensive to train. By condensing a large dataset
+  into a compact set of synthetic samples for model training, dataset distillation offers a promising
+  solution. However, its adoption in text-based sequential recommendation is non-trivial given the large
+  pool of discrete items. This challenge is further compounded by language model-based item encoding,
+  which makes bi-level optimization commonly used in dataset distillation prohibitively expensive. To
+  this end, we propose First-order dataset distillation for Text-based Sequential Recommendation (FOSTER),
+  which facilitates effectiveness and efficiency via three novel components: (1) stochastic item subset
+  sampling that replaces costly full-corpus embedding extraction at each distillation step; (2) first-order
+  optimization with trajectory-anchored parameter reset to avoid expensive bi-level gradient computation;
+  and (3) regularization that explicitly promotes co-occurrence between semantically similar items in
+  the synthetic sequences. Extensive experiments on three benchmarks show that FOSTER consistently outperforms
+  existing dataset distillation and coreset selection baselines, approximating full-dataset performance
+  using as few as 20 synthetic interaction sequences.'
+awesome_sections:
+- Applications / Recommender Systems
+notes: '"Trajectory-anchored parameter reset" is not a clean match to any P1-P4 family as described in
+  the abstract; left empty and flagged as a doubt.'
+affiliations:
+- Amazon (United States)
+- Griffith University
+- The University of Queensland
+venue_checked_on: '2026-12-15'

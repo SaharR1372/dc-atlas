@@ -1,0 +1,38 @@
+id: attention-hijacking-2026
+type: paper
+title: 'Attention Hijacking: Backdooring Text Dataset Distillation via Semantic Anchors'
+short: Attention Hijacking
+arxiv: null
+url: https://openreview.net/forum?id=g4BWfkULIo
+date: '2026-01-01'
+venue:
+  name: ICML 2026
+  status: conference
+authors:
+- Hang Ren
+kind: trustworthy
+settings:
+- text
+families: []
+applications:
+- backdoor
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: openreview
+  depth: metadata
+summary: >-
+  Proposes a backdoor attack on text dataset distillation built on a "Semantic Anchoring Hypothesis":
+  the attack reshapes gradients into input embeddings so the synthetic data evolves to turn a trigger
+  word into an adversarial feature, integrated into the bi-level distillation loop so the attack satisfies
+  both the clean-task and backdoor objectives at once.
+abstract: null
+awesome_sections:
+- Applications / Privacy
+notes: 'OpenReview page blocked by a bot-verification wall; landing-page abstract could not be fetched.
+  Description reconstructed from a search-engine summary of the paper only (status.depth: metadata).'
+venue_checked_on: '2026-12-15'

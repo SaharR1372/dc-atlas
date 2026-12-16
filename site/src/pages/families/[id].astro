@@ -1,0 +1,176 @@
+---
+import Base from "../../layouts/Base.astro";
+import PaperRow from "../../components/PaperRow.astro";
+import { getCollection, render } from "astro:content";
+import {
+  families, family, paper, paradigm, papersInFamily, problem, setting, tex, label, year,
+  paradigmColor, ROLE_LABEL, ROLE_ORDER, TIER_ORDER,
+} from "../../lib/atlas";
+
+export function getStaticPaths() {
+  return families().map((f) => ({ params: { id: f.id } }));
+}
+const { id } = Astro.params;
+const f = family(id as string)!;
+const pd = paradigm(f.paradigm)!;
+const entry = (await getCollection("families")).find((e) => e.id === f.id);
+const Content = entry ? (await render(entry)).Content : null;
+
+const members = papersInFamily(f.id).sort(
+  (a, b) => TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier) || b.date.localeCompare(a.date),
+);
+const arc = f.arc ?? [];
+const arcGroups = ROLE_ORDER.map((role) => ({ role, steps: arc.filter((s) => s.role === role) })).filter((g) => g.steps.length);
+const inArc = new Set(arc.map((s) => s.paper));
+const rest = members.filter((p) => !inArc.has(p.id));
+
+// Where this family has been applied: count members per setting.
+const settingCounts = Object.entries(
+  members.reduce<Record<string, number>>((acc, p) => {
+    p.settings.forEach((s) => (acc[s] = (acc[s] ?? 0) + 1));
+    return acc;
+  }, {}),
+).sort((a, b) => b[1] - a[1]);
+const byYear = members.reduce<Record<string, number>>((acc, p) => ((acc[year(p)] = (acc[year(p)] ?? 0) + 1), acc), {});
+const years = Object.keys(byYear).sort();
+const maxY = Math.max(1, ...Object.values(byYear));
+---
+<Base title={f.name} description={f.one_line}>
+  <div style={`--pc:${paradigmColor(f.paradigm)};`}>
+    <p class="eyebrow">
+      <a href={`/taxonomy#${pd.id}`} style="color:var(--pc);">{pd.code} · {pd.name}</a> · since {f.since} · {f.status}
+    </p>
+    <h1 style="font-size:2.2rem; margin:0 0 0.6rem;">{f.name}</h1>
+    <p class="measure" style="font-size:1.12rem; margin:0 0 1.6rem;">{f.one_line}</p>
+
+    <div class="card p-border" style="margin-bottom:1.6rem;">
+      <p class="eyebrow">The bet every member shares</p>
+      <p style="margin:0;">{f.core_bet}</p>
+    </div>
+
+    {f.formulation && (
+      <section class="card" style="margin-bottom:2.2rem;">
+        <p class="eyebrow">Defining objective</p>
+        <div set:html={tex(f.formulation)} />
+        {f.formulation_note && <p class="muted" style="margin:0.4rem 0 0; font-size:0.9rem;">{f.formulation_note}</p>}
+      </section>
+    )}
+  </div>
+
+  {Content && (
+    <article class="prose" style="margin-bottom:2.5rem;"><Content /></article>
+  )}
+
+  {f.branches && f.branches.length > 0 && (
+    <section style="margin-bottom:2.5rem;">
+      <h2 style="font-size:1.35rem; margin:0 0 0.9rem;">Branches</h2>
+      <div class="grid" style="--min:260px;">
+        {f.branches.map((b) => (
+          <div class="card">
+            <h3 style="font-size:1rem; margin:0 0 0.35rem;">{b.name}</h3>
+            <p class="muted" style="margin:0 0 0.5rem; font-size:0.92rem;">{b.description}</p>
+            {b.papers && b.papers.length > 0 && (
+              <p style="margin:0; font-size:0.88rem;">
+                {b.papers.map((pid, i) => (<>{i > 0 && ", "}<a href={`/papers/${pid}`}>{label(paper(pid))}</a></>))}
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {arcGroups.length > 0 && (
+    <section style="margin-bottom:2.5rem;">
+      <h2 style="font-size:1.35rem; margin:0 0 0.3rem;">How the family developed</h2>
+      <p class="muted" style="margin:0 0 1.3rem; font-size:0.92rem;">The papers that moved the family, in the role each one played.</p>
+      {arcGroups.map(({ role, steps }) => (
+        <div style="margin-bottom:1.4rem;">
+          <p class="eyebrow">{ROLE_LABEL[role]}</p>
+          <div style="display:flex; flex-direction:column; gap:0.8rem;">
+            {steps.map((s) => {
+              const p = paper(s.paper);
+              return (
+                <div style={`border-left:2px solid ${paradigmColor(f.paradigm)}; padding-left:1rem;`}>
+                  <p style="margin:0 0 0.15rem;">
+                    <a href={`/papers/${s.paper}`} style="font-weight:600;">{label(p)}</a>
+                    <span class="muted" style="font-size:0.85rem;"> · {p?.venue.name}</span>
+                  </p>
+                  <p style="margin:0;">{s.note}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </section>
+  )}
+
+  {(f.strengths || f.weaknesses) && (
+    <section class="grid" style="--min:300px; margin-bottom:2.5rem;">
+      {f.strengths && (
+        <div class="card">
+          <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">What it gets right</h2>
+          <ul style="margin:0; padding-left:1.15rem;">{f.strengths.map((s) => <li style="margin-bottom:0.4rem;">{s}</li>)}</ul>
+        </div>
+      )}
+      {f.weaknesses && (
+        <div class="card">
+          <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">Where it is weak</h2>
+          <ul style="margin:0; padding-left:1.15rem;">{f.weaknesses.map((s) => <li style="margin-bottom:0.4rem;">{s}</li>)}</ul>
+        </div>
+      )}
+    </section>
+  )}
+
+  <section class="grid" style="--min:260px; margin-bottom:2.5rem;">
+    <div>
+      <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">Applied to</h2>
+      {settingCounts.length === 0 ? <p class="muted">No catalogued papers yet.</p> : (
+        <ul style="margin:0; padding-left:1.15rem;">
+          {settingCounts.map(([sid, n]) => (
+            <li><a href={`/settings/${sid}`}>{setting(sid)?.name ?? sid}</a> <span class="muted mono" style="font-size:0.8rem;">{n}</span></li>
+          ))}
+        </ul>
+      )}
+    </div>
+    <div>
+      <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">Papers per year</h2>
+      <div style="display:flex; align-items:flex-end; gap:4px; height:70px;">
+        {years.map((y) => (
+          <div title={`${y}: ${byYear[y]}`} style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;">
+            <div style={`width:100%; height:${(byYear[y] / maxY) * 52}px; background:${paradigmColor(f.paradigm)}; border-radius:2px; opacity:0.85;`}></div>
+            <span class="mono muted" style="font-size:0.62rem;">{y.slice(2)}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div>
+      {f.competes_with && f.competes_with.length > 0 && (
+        <>
+          <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">Competing answers</h2>
+          <ul style="margin:0 0 1rem; padding-left:1.15rem;">
+            {f.competes_with.map((c) => <li><a href={`/families/${c}`}>{family(c)?.name ?? c}</a></li>)}
+          </ul>
+        </>
+      )}
+      {f.open_problems && f.open_problems.length > 0 && (
+        <>
+          <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">Open problems</h2>
+          <ul style="margin:0; padding-left:1.15rem;">
+            {f.open_problems.map((pr) => <li><a href={`/problems#${pr}`}>{problem(pr)?.statement ?? pr}</a></li>)}
+          </ul>
+        </>
+      )}
+    </div>
+  </section>
+
+  <section>
+    <h2 style="font-size:1.35rem; margin:0 0 0.3rem;">All papers in this family <span class="muted mono" style="font-size:0.9rem;">{members.length}</span></h2>
+    <p class="muted" style="margin:0 0 1rem; font-size:0.9rem;">
+      {arc.length > 0 ? "Papers not already discussed above, " : ""}ordered by tier, then newest first.
+      <a href={`/papers?family=${f.id}`}>Open in the explorer &rarr;</a>
+    </p>
+    <div>{(arc.length > 0 ? rest : members).map((p) => <PaperRow p={p} />)}</div>
+  </section>
+</Base>

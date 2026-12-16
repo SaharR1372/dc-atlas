@@ -1,0 +1,17 @@
+id: optimization-recipes
+type: family
+name: Optimization and training recipes
+paradigm: orthogonal
+order: 15
+one_line: Improvements to how any condensation objective is optimized — initialization, model augmentation, sample weighting, curricula, multi-size and prunable sets.
+core_bet: >-
+  Much of the gap between a condensation objective and its potential lies in optimization details
+  that transfer across families.
+since: 2023
+status: active
+strengths:
+  - Often plug-in improvements that apply to several families at once.
+weaknesses:
+  - Gains are reported against different baselines and budgets and are hard to attribute.
+competes_with: []
+explanation: null

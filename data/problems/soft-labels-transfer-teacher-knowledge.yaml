@@ -1,0 +1,15 @@
+id: soft-labels-transfer-teacher-knowledge
+type: problem
+statement: Soft labels transfer teacher knowledge that is not in the distilled data at all.
+why: >-
+  If a student can recover what a teacher memorized about held-out examples from soft labels alone,
+  then a teacher-relabeled distilled set is partly a compressed teacher. That changes both what the
+  accuracy means and what privacy a distilled dataset can offer.
+status: open
+settings: [image-classification]
+evidence:
+  - paper: soft-label-leakage-2026
+    note: Students trained on teacher soft labels reach non-trivial accuracy on held-out memorized data they never observed, sometimes perfect accuracy.
+  - paper: label-worth-2024
+    note: Soft labels must contain structured information to be beneficial.
+attacked_by: []

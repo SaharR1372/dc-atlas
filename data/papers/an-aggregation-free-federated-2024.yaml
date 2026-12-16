@@ -1,0 +1,59 @@
+id: an-aggregation-free-federated-2024
+type: paper
+title: An Aggregation-Free Federated Learning for Tackling Data Heterogeneity
+short: FedAF
+arxiv: '2404.18962'
+url: null
+date: '2024-04-29'
+venue:
+  name: CVPR 2024
+  status: conference
+authors:
+- Yuan Wang
+- Huazhu Fu
+- Renuga Kanagavelu
+- Qingsong Wei
+- Yong Liu
+- Rick Siow Mong Goh
+kind: application
+settings:
+- image-classification
+families:
+- distribution-matching
+facets:
+  labels: soft-static
+  regime: single-level
+applications:
+- federated-learning
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: FedAF replaces iterative model aggregation with a collaborative distribution-matching condensation
+  step, where clients jointly learn condensed data and soft labels from peer knowledge that the server
+  then trains the global model on directly. It reports faster convergence and higher global-model accuracy
+  than prior one-shot and iterative FL baselines under label- and feature-skew heterogeneity.
+abstract: The performance of Federated Learning (FL) hinges on the effectiveness of utilizing knowledge
+  from distributed datasets. Traditional FL methods adopt an aggregate-then-adapt framework, where clients
+  update local models based on a global model aggregated by the server from the previous training round.
+  This process can cause client drift, especially with significant cross-client data heterogeneity, impacting
+  model performance and convergence of the FL algorithm. To address these challenges, we introduce FedAF,
+  a novel aggregation-free FL algorithm. In this framework, clients collaboratively learn condensed data
+  by leveraging peer knowledge, the server subsequently trains the global model using the condensed data
+  and soft labels received from the clients. FedAF inherently avoids the issue of client drift, enhances
+  the quality of condensed data amid notable data heterogeneity, and improves the global model performance.
+  Extensive numerical studies on several popular benchmark datasets show FedAF surpasses various state-of-the-art
+  FL algorithms in handling label-skew and feature-skew data heterogeneity, leading to superior global
+  model accuracy and faster convergence.
+awesome_sections:
+- Applications / Federated Learning
+notes: ''
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of High Performance Computing
+venue_checked_on: '2026-12-15'

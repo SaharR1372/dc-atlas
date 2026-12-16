@@ -1,0 +1,40 @@
+id: condenselm-2025
+type: paper
+title: 'CondenseLM: LLMs-driven Text Dataset Condensation via Reward Matching'
+short: CondenseLM
+arxiv: null
+url: https://aclanthology.org/2025.emnlp-main.65/
+date: 2025-01
+venue:
+  name: EMNLP 2025
+  status: conference
+authors:
+- Cheng Shen
+- Yew-Soon Ong
+- Joey Tianyi Zhou
+kind: method
+settings:
+- text
+families: []
+tier: catalogued
+links:
+  code: https://github.com/cs6331/CondenseLM/
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: aclanthology
+  depth: abstract
+summary: Proposes CondenseLM, which uses an LLM-driven pipeline guided by reward matching to generate
+  condensed text-classification datasets directly rather than optimizing embedding-level synthetic samples,
+  aiming to improve representability and coverage over prior text condensation methods; reports it substantially
+  outperforms coreset-selection and dataset-condensation baselines on SST-2, MNLI, AG News and IMDB while
+  reducing computational cost.
+abstract: null
+awesome_sections:
+- Applications / Text
+notes: Mechanism does not map onto the P1-P4 matching families; left empty.
+venue_checked_on: '2026-12-15'
+facets:
+  prior: [llm]
+  regime: training-free

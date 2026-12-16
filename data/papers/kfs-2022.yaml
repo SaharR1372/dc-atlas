@@ -1,0 +1,53 @@
+id: kfs-2022
+type: paper
+title: Dataset Condensation with Latent Space Knowledge Factorization and Sharing
+short: KFS
+arxiv: '2208.10494'
+url: null
+date: '2022-08-21'
+venue:
+  name: arXiv 2022
+  status: preprint
+authors:
+- Hae Beom Lee
+- Dong Bok Lee
+- Sung Ju Hwang
+kind: method
+settings:
+- image-classification
+families:
+- distribution-matching
+- parameterization
+facets:
+  parameterization: [factorized-bases]
+  regime: single-level
+tier: catalogued
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: Assumes a generative process for the distilled data -- a set of learnable latent codes in a compact
+  space combined with several tiny decoders -- so combining codes and decoders interchangeably multiplies
+  the number of distinct synthetic examples at nearly the same parameter count; reports new state-of-the-art
+  results by significant margins on SVHN, CIFAR-10, CIFAR-100 and Tiny-ImageNet.
+abstract: In this paper, we introduce a novel approach for systematically solving dataset condensation
+  problem in an efficient manner by exploiting the regularity in a given dataset. Instead of condensing
+  the dataset directly in the original input space, we assume a generative process of the dataset with
+  a set of learnable codes defined in a compact latent space followed by a set of tiny decoders which
+  maps them differently to the original input space. By combining different codes and decoders interchangeably,
+  we can dramatically increase the number of synthetic examples with essentially the same parameter count,
+  because the latent space is much lower dimensional and since we can assume as many decoders as necessary
+  to capture different styles represented in the dataset with negligible cost. Such knowledge factorization
+  allows efficient sharing of information between synthetic examples in a systematic way, providing far
+  better trade-off between compression ratio and quality of the generated examples. We experimentally
+  show that our method achieves new state-of-the-art records by significant margins on various benchmark
+  datasets such as SVHN, CIFAR10, CIFAR100, and TinyImageNet.
+awesome_sections:
+- Main / Distilled Dataset Parametrization
+affiliations:
+- Korea Advanced Institute of Science and Technology
+venue_checked_on: '2026-12-15'

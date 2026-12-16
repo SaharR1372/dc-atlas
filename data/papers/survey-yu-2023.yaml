@@ -1,0 +1,46 @@
+id: survey-yu-2023
+type: paper
+title: 'Dataset Distillation: A Comprehensive Review'
+short: Yu et al. review
+arxiv: '2301.07014'
+url: null
+date: '2023-01-17'
+venue:
+  name: TPAMI 2023
+  status: journal
+authors:
+- Ruonan Yu
+- Songhua Liu
+- Xinchao Wang
+kind: survey
+settings:
+- image-classification
+families: []
+tier: core
+links:
+  code: https://github.com/Guang000/Awesome-Dataset-Distillation
+  project: null
+status:
+  verified: true
+  verified_on: '2026-09-13'
+  source: arxiv-api
+  depth: abstract
+summary: This review formalizes dataset distillation with an overall algorithmic framework common to existing
+  methods, proposes a systematic taxonomy of methodologies and discusses their theoretical interconnections,
+  and presents current challenges and future directions supported by extensive experiments.
+abstract: Recent success of deep learning is largely attributed to the sheer amount of data used for training
+  deep neural networks.Despite the unprecedented success, the massive data, unfortunately, significantly
+  increases the burden on storage and transmission and further gives rise to a cumbersome model training
+  process. Besides, relying on the raw data for training \emph{per se} yields concerns about privacy and
+  copyright. To alleviate these shortcomings, dataset distillation~(DD), also known as dataset condensation
+  (DC), was introduced and has recently attracted much research attention in the community. Given an original
+  dataset, DD aims to derive a much smaller dataset containing synthetic samples, based on which the trained
+  models yield performance comparable with those trained on the original dataset. In this paper, we give
+  a comprehensive review and summary of recent advances in DD and its application. We first introduce
+  the task formally and propose an overall algorithmic framework followed by all existing DD methods.
+  Next, we provide a systematic taxonomy of current methodologies in this area, and discuss their theoretical
+  interconnections. We also present current challenges in DD through extensive experiments and envision
+  possible directions for future works.
+notes: ''
+tier_reason: 'Core as one of the main field surveys: formalizes dataset distillation in a common algorithmic framework
+  with a systematic taxonomy and experiments.'
