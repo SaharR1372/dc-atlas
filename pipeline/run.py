@@ -101,6 +101,12 @@ def main() -> int:
             print(f"         · {r}")
 
     if args.dry_run:
+        for label, rows in (("Off-topic", dropped), ("Watchlist (not shown until an admission signal appears)", new_watch)):
+            if rows:
+                print(f"\n{label}:")
+                for rec, a in sorted(rows, key=lambda t: -t[1]["score"]):
+                    why = a["excluded_by"] or "; ".join(a["reasons"][-2:])
+                    print(f"  [{a['score']:4.1f}] {rec['arxiv']}  {rec['title'][:78]}  ({why})")
         pending = store.curatable(queue, today)
         pending_ids = {i["arxiv"] for i in pending}
         ranked = [(float((i.get("assessment") or {}).get("score", 0)), i["arxiv"], i["meta"]["title"]) for i in pending]
