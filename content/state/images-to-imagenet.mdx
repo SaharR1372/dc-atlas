@@ -1,0 +1,104 @@
+---
+title: "From tiny sets to ImageNet"
+order: 1
+question: "How did condensation get from ten images of CIFAR-10 to ImageNet-1K?"
+dek: "Four questions organize every paper; five paradigms answer the \"how\". The small-scale era traded fidelity for cost until two papers broke the ImageNet barrier in 2023."
+---
+
+## Four questions, five paradigms
+
+Every condensation paper answers four questions, and the atlas's [taxonomy](/taxonomy) keeps them separate.
+**What** is condensed (images, image–text pairs, graphs, video…)? **How** is the synthetic set obtained? **What is
+stored**, and what is the label? And **what kind** of contribution is the paper?
+
+The "how" is best read as a ladder of five paradigms, ordered by how much of the learner sits inside the synthesis loop:
+
+| | Paradigm | What is in the loop | Representative papers |
+|---|---|---|---|
+| P0 | Selection | nothing is synthesized | [herding](/papers/herding-2009), [k-center](/papers/kcenter-coreset-2018), [forgetting](/papers/forgetting-2019), [DQ](/papers/dq-2023) |
+| P1 | Bi-level | the full inner training, unrolled or in closed form | [DD](/papers/dd-2018), [KIP](/papers/kip-2021), [FRePo](/papers/frepo-2022), [RCIG](/papers/rcig-2023) |
+| P2 | Surrogate matching | one network's gradients, trajectories or features | [DC](/papers/dc-2021), [MTT](/papers/mtt-2022), [DM](/papers/dm-2023) |
+| P3 | Decoupled synthesis | a frozen teacher only | [SRe2L](/papers/sre2l-2023), [RDED](/papers/rded-2024) |
+| P4 | Generative priors | a frozen (or lightly tuned) generator | [GLaD](/papers/glad-2023), [D4M](/papers/d4m-2024), [Minimax](/papers/minimax-2024), [CoDA](/papers/coda-2026) |
+
+Moving down the ladder, cost fell and scale rose. The central argument of this essay is that the same move relocated
+where the information lives.
+
+## The small-scale era: fidelity versus cost
+
+[Dataset Distillation](/papers/dd-2018) posed the task by backpropagating through training, and showed that ten
+synthetic MNIST images could train a network from a fixed initialization. The next five years were a search for
+surrogates that kept enough of that objective while getting rid of its cost.
+
+- **Closed-form inner solvers** replaced training with kernel ridge regression. [KIP](/papers/kip-2021) used neural
+  tangent kernels; [FRePo](/papers/frepo-2022) used features from a pool of trained networks, matching MTT's accuracy
+  on CIFAR-100 at one image per class about 100× faster and with roughly 10× less memory. [RCIG](/papers/rcig-2023) pushed
+  low-budget accuracy furthest (39.3% on CIFAR-100 at 1 IPC). The advantage of this family shrinks as budgets grow.
+- **Gradient matching** ([DC](/papers/dc-2021), [DSA](/papers/dsa-2021)) matched one training step at a time. It was
+  cheap, but short-sighted, and [DCC](/papers/dcc-2022) proved that class-wise gradient matching can fall below random
+  selection when much of the data is task-irrelevant.
+- **Trajectory matching** ([MTT](/papers/mtt-2022)) matched long stretches of expert training. Each successor fixed a
+  named weakness:
+  - accumulated error ([FTD](/papers/ftd-2023))
+  - memory, with an exact constant-memory gradient that reached ImageNet-1K, where soft labels alone added 7–13 points
+    ([TESLA](/papers/tesla-2023))
+  - failure at larger budgets, with difficulty-aligned segments that gave the first lossless results at 500+ images per
+    class ([DATM](/papers/datm-2024))
+  - misaligned information ([PAD](/papers/pad-2024))
+
+  The price was memory and a large up-front investment in expert trajectories. The 2023 TPAMI review records MTT needing
+  47 GB to unroll 30 steps on CIFAR-10 at 50 IPC ([Yu et al.](/papers/survey-yu-2023)). PAD's own table shows the most
+  refined trajectory matcher losing to decoupled [RDED](/papers/rded-2024) on CIFAR-100 at 1 IPC and Tiny-ImageNet at 1
+  and 10 IPC.
+
+The accuracy progression of this era is clearest when label regimes are separated. On CIFAR-10 with a ConvNet, full-data
+accuracy is 84.8% (each paper's own table):
+
+| Labels | Method | 1 IPC | 10 IPC | 50 IPC |
+|---|---|---|---|---|
+| hard | [DC](/papers/dc-2021) | 28.3 | 44.9 | 53.9 |
+| hard | [DSA](/papers/dsa-2021) | 28.8 | 52.1 | 60.6 |
+| hard | [MTT](/papers/mtt-2022) | 46.3 | 65.3 | 71.6 |
+| hard | [FTD](/papers/ftd-2023) | 46.8 | 66.6 | 73.8 |
+| hard | [RaT-BPTT](/papers/rat-bptt-2024) | 53.2 | 69.4 | 75.3 |
+| learned | [RCIG](/papers/rcig-2023) | 53.9 | 69.1 | 73.5 |
+| learned soft | [DATM](/papers/datm-2024) | 46.9 | 66.8 | 76.1 |
+| learned soft | [PAD](/papers/pad-2024) | 47.2 | 67.4 | 77.0 |
+
+RCIG reports its results with a wider evaluation ConvNet than the other rows; re-evaluated on the narrow ConvNet
+([RaT-BPTT](/papers/rat-bptt-2024)) it scores lower, so its row is not directly comparable.
+
+With hard labels, the strongest result belongs not to a surrogate but to [RaT-BPTT](/papers/rat-bptt-2024). It returns to
+the original bi-level objective and stabilizes it with randomly placed truncation windows, which suggests the faithful
+objective was under-engineered rather than wrong. The best numbers overall add learned labels, which foreshadows the
+label question that came to dominate the field.
+- **Distribution matching** ([DM](/papers/dm-2023)) dropped the inner loop, matching class-mean features in random
+  networks. It was far cheaper and initially weaker. Its successors added back what the mean leaves free: all moments
+  ([M3D](/papers/m3d-2024)), characteristic functions ([NCFM](/papers/ncfm-2025)), Wasserstein barycenters
+  ([WMDD](/papers/wmdd-2025)), and style statistics with intra-class diversity ([DDM](/papers/ddm-2025)). NCFM reports 71.8%
+  on CIFAR-10 at 10 IPC, ahead of the trajectory-matching results in its table, though that table does not separate the
+  metric from an optional soft-label step. Later members replaced random networks with pretrained ones, quietly moving
+  toward the decoupled paradigm.
+- **What is stored** turned out to be independent of all of this. Parameterizations ([IDC](/papers/idc-2022),
+  [HaBa](/papers/haba-2022), [FreD](/papers/fred-2023), [DDiF](/papers/ddif-2025)) work with gradient, distribution and
+  trajectory matching, and their gains hold under explicit equal-storage accounting.
+
+Two findings from this era matter more in hindsight than the leaderboards did. [DC-BENCH](/papers/dc-bench-2022) showed in
+2022 that augmentation alone moved results by 6–10 points. With the best augmentation, k-center selection beat
+gradient matching on CIFAR-10 at 10 IPC. Condensation's edge over random selection appeared only below about 200 images
+per class. And none of the synthesis methods preserved architecture rankings for neural architecture search, one of the
+applications they were promoted for. [What is dataset distillation learning?](/papers/what-is-dd-learning-2024) found
+that bi-level and matching methods store something closer to *early training dynamics* than a representative sample of
+the data. Distilled images stop helping, and can even hurt, once they are mixed with real data.
+
+## The scale break of 2023
+
+In early 2023 the reviews treated ImageNet-1K as barely reachable. TESLA's 27.9% at 50 IPC was the best entry in the
+TPAMI review's table. Two answers appeared within months. [TESLA](/papers/tesla-2023) kept trajectory matching and
+removed its memory bottleneck. [SRe2L](/papers/sre2l-2023) removed the bi-level loop entirely: train a teacher once,
+synthesize images against its batch-norm statistics with no student in the loop, and train students on the teacher's
+per-crop soft labels. It reported 46.8% at 50 IPC with ResNet-18 and 60.8% with ResNet-101, with synthesis 16–52× faster
+than MTT. No survey written before it had anticipated abandoning the loop, and the field followed it.
+
+Both answers introduced soft labels into the headline number. In hindsight, that shared choice mattered more than
+the difference between them.

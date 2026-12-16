@@ -1,57 +1,66 @@
 ---
 // The synthesis essay's main findings, each with the evidence it rests on and a link to its section.
-// Every claim and number here is argued in content/pages/state-of-the-field.mdx; numbers keep their protocol (D007).
+// Every claim and number here is argued in the essay's chapters (content/state/*.mdx); numbers keep their
+// protocol (D007). `section` is "<chapter>#<heading id>". On the essay's own overview page (inEssay) the
+// heading and the link back to the essay are dropped.
 import { papers } from "../../lib/atlas";
+import { ESSAY, ESSAY_TITLE } from "../../lib/state";
+interface Props { inEssay?: boolean }
+const { inEssay = false } = Astro.props;
 const byId = new Map(papers().map((p) => [p.id, p]));
-const essay = "/state-of-the-field";
+const essay = ESSAY;
 
 const findings = [
   {
     claim: "Scale came from taking the learner out of the synthesis loop.",
     evidence: "First a frozen teacher replaced the inner training run, then a frozen generator replaced pixel optimization. That is how condensation reached ImageNet-1K.",
     papers: ["sre2l-2023", "d4m-2024", "minimax-2024"],
-    section: "22-the-scale-break-two-answers-to-imagenet-1k-2023",
+    section: "images-to-imagenet#the-scale-break-of-2023",
   },
   {
     claim: "At ImageNet scale, the teacher and the training recipe set most of the accuracy.",
     evidence: "With teacher relabeling (ImageNet-1K, 50 IPC), every method and coreset tested lands between 52% and 59%, against 62.5% for the full data. Random real images reach 58.1%.",
     papers: ["label-worth-2024", "hard-truths-soft-labels-2026", "rd3-2026"],
-    section: "25-the-reckoning-what-the-numbers-were-measuring-20242026",
+    section: "the-reckoning#four-lines-of-evidence",
   },
   {
     claim: "Under hard labels, well-chosen real images often beat synthetic ones.",
     evidence: "On ImageNet-1K with hard labels, a diversity-aware coreset beats all seven recent distilled sets tested (43.5% vs 39.3% at 50 IPC), at lower cost.",
     papers: ["dd-vs-coresets-2026", "dd-ranking-2025"],
-    section: "25-the-reckoning-what-the-numbers-were-measuring-20242026",
+    section: "the-reckoning#four-lines-of-evidence",
   },
   {
     claim: "Synthesis still pays off where it stays close to real data.",
     evidence: "It helps most at small scale, on small and easy datasets, and when it starts from real content. Nearly every strong 2025–2026 method starts from real images, patches or latents.",
     papers: ["rded-2024", "cim-2026", "datm-2024"],
-    section: "26-where-unimodal-condensation-ended-up",
+    section: "the-reckoning#where-unimodal-condensation-ended-up",
   },
   {
     claim: "Multimodal condensation is younger and has not scaled.",
     evidence: "No image–text method has been shown beyond about a thousand pairs, recall stays far below full-data training, and papers share no evaluation protocol.",
     papers: ["mtt-vl-2024", "edge-2025"],
-    section: "34-where-multimodal-condensation-ended-up",
+    section: "multimodal#where-multimodal-condensation-ended-up",
   },
 ];
 ---
-<section class="home-section findings">
-  <div class="findings-head">
-    <div>
-      <p class="eyebrow">From the essay <em>Where dataset condensation stands</em></p>
-      <h2 class="home-h2">What the evidence says</h2>
+<section class:list={["findings", { "home-section": !inEssay }]}>
+  {inEssay ? (
+    <h2 class="home-h2">Five findings</h2>
+  ) : (
+    <div class="findings-head">
+      <div>
+        <p class="eyebrow">From the essay <em>{ESSAY_TITLE}</em></p>
+        <h2 class="home-h2">What the evidence says</h2>
+      </div>
+      <a class="findings-all" href={essay}>Read the full argument &rarr;</a>
     </div>
-    <a class="findings-all" href={essay}>Read the full argument &rarr;</a>
-  </div>
+  )}
   <ol class="findings-list">
     {findings.map((f, i) => (
       <li class="finding">
         <span class="mono finding-n">{String(i + 1).padStart(2, "0")}</span>
         <div class="finding-body">
-          <a class="finding-claim" href={`${essay}#${f.section}`}>{f.claim}</a>
+          <a class="finding-claim" href={`${essay}/${f.section}`}>{f.claim}</a>
           <p class="finding-evidence">{f.evidence}</p>
           <p class="finding-papers">
             {f.papers.filter((id) => byId.has(id)).map((id) => (

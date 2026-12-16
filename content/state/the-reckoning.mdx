@@ -1,0 +1,63 @@
+---
+title: "What the numbers were measuring"
+order: 3
+question: "How much of the reported progress came from the images?"
+dek: "Four lines of evidence show that labels, recipe and baselines explain most of the ImageNet-scale gains, and where synthesis still earns its keep."
+---
+
+## Four lines of evidence
+
+Four lines of evidence appeared within two years, from different groups using different method sets.
+
+**Labels.** Random real images given teacher soft labels match state-of-the-art synthetic images
+([A label is worth a thousand images](/papers/label-worth-2024)). Evaluating the *same* ImageNet-1K subsets at 50 IPC under
+three regimes gives this ([Hard truths about soft labels](/papers/hard-truths-soft-labels-2026)):
+
+| Images | Hard labels | Fixed soft labels | Teacher relabeling |
+|---|---|---|---|
+| SRe2L synthetic | 9.8% | 27.6% | 52.6% |
+| Random real | 28.5% | 48.5% | 58.1% |
+
+With relabeling, every method and coreset tested falls between 52% and 59%, against 62.5% for the full training set.
+RDED's own images score 42.0% with soft labels and 16.3% with one-hot labels ([NRR-DD](/papers/nrr-dd-2025)).
+
+**Recipe.** SRe2L at ImageNet-1K, 10 IPC and ResNet-18 is reported as 21.3%, 31.1%, 41.9% and 43.1% by four
+papers. Unifying batch size and learning-rate schedule shrinks the published spread across eight methods from 27.3
+to 6.7 points ([RD³](/papers/rd3-2026)). Changing only the loss used with soft labels moves the same images and labels from 1.9% to
+53.4% (RDED, 10 IPC, SGD; [GIFT](/papers/gift-2025)).
+
+**Baselines.** Under each method's own recipe, several soft-label methods score *below* random real images
+([DD-Ranking](/papers/dd-ranking-2025)). On ImageNet-1K with hard labels, a diversity-aware coreset beats all seven recent
+distilled sets tested, at 10 IPC (18.9% vs 15.6%) and at 50 IPC (43.5% vs 39.3%)
+([Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026)). Coresets are also cheaper, and their cost does not
+grow with the budget.
+
+**Storage.** Soft labels exceed the images by more than 30× ([LPLD](/papers/lpld-2024)), and the generators many methods
+rely on cost thousands of accelerator-days to train ([CoDA](/papers/coda-2026)). Neither cost is counted in images-per-class.
+
+## Where unimodal condensation ended up
+
+**Convergence.** At ImageNet-1K with 50 IPC, ResNet-18 students and teacher relabeling, the best decoupled methods
+report about 58–61%, the best diffusion methods about 60–63%, and random real images with the same relabeling
+58.1%. The paradigms have converged on a ceiling set largely by the teacher and the recipe. (This compares figures from
+different papers, all using teacher relabeling on the same benchmark, so treat it as a band, not a ranking.)
+
+**What survives.** Synthesis still earns its keep:
+
+- **At small scale with hard labels.** DATM beats k-center on Tiny-ImageNet, 29.5% vs 22.0%, though the gap disappears
+  with soft labels.
+- **On small, easy datasets.** Diffusion synthesis beats coresets on ImageNette even with hard labels.
+- **When it stays anchored to real data.** RDED and CIM are what survive hard-label evaluation.
+- **In compressed label regimes.** Two scalars per crop recover about 70% of the soft-vs-hard gap
+  ([NRR-DD](/papers/nrr-dd-2025)), and a storage-free hard-label phase beats pruned labels at equal storage
+  ([HALD](/papers/hald-2026)).
+
+**Selection and synthesis are merging.** Nearly every strong 2025–2026 method starts from real content: real-image
+initialization, patch selection, prototypes or inverted latents. In the atlas's judgment, the useful question is no
+longer "distillation or coresets?" but how much synthetic refinement to add on top of a well-chosen real subset, and
+how that should be evaluated.
+
+**For a practitioner (judgment).** If the goal is a small ImageNet-scale training set, start from a diversity-aware
+coreset or a realistic-selection method, evaluate with hard labels as well as soft, and count label storage. Use
+diffusion synthesis when real data cannot be shared or the dataset is small and easy, and check how much depends on a
+generator trained on your target domain.

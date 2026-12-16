@@ -1,0 +1,41 @@
+---
+title: "Lessons and open bets"
+order: 6
+question: "What carries across settings, and what should 2026–2027 test?"
+dek: "The lessons that hold in every setting, and the open bets worth working on next."
+---
+
+## Cross-cutting lessons
+
+1. **The coupling ladder is also a map of where information moved.** Each paradigm removed part of the learner from
+   synthesis and moved information into something needed at evaluation time: expert trajectories, a relabeling teacher,
+   a pretrained generator. Scale was bought partly by relocating information, not only by compressing it.
+2. **Realism is functional.** It began as a side benefit (GLaD, RDED) and became a requirement: relabeling is reliable
+   only near the real distribution, inverted images collapse without soft labels, and methods anchored in real content
+   survive hard-label evaluation.
+3. **The set is the unit, not the sample.** Diversity failures were rediscovered in every paradigm: mean matching, look-alike
+   recovered images, redundant diffusion samples, and trajectory matching at high budgets. Methods that treat samples
+   independently keep hitting the same wall.
+4. **Budgets are counted in the wrong unit.** Images-per-class leaves out soft labels, decoders, generators and teachers,
+   along with their pre-training. Synthesis cost grows with the budget; selection cost does not.
+5. **The reviews predicted scale; the field got a reckoning.** Every survey predicted more scale, more modalities and
+   better theory ([Liu & Du](/papers/survey-liu-2025), [Lei & Tao](/papers/survey-lei-2023),
+   [Sachdeva & McAuley](/papers/survey-sachdeva-2023)). What dominated 2025–2026 was evidence about how much of the
+   previous gains lived in labels and recipes.
+6. **Trust has not caught up.** Condensation's privacy benefit is disputed ([Privacy for free](/papers/privacy-for-free-2022)
+   versus [No free lunch](/papers/no-free-lunch-privacy-2022)); soft labels can leak what a teacher memorized
+   ([soft-label leakage](/papers/soft-label-leakage-2026)); and condensation tends to worsen fairness toward minority groups
+   ([FairDD](/papers/fairdd-2025)). See [Open problems](/problems).
+
+## Open bets for 2026–2027
+
+*These are the atlas's judgments, each tied to the evidence above, and will be revisited.*
+
+- **Hard-label, compute-matched evaluation becomes standard, and reorders the leaderboard.** The tools exist
+  ([DD-Ranking](/papers/dd-ranking-2025), [RD³](/papers/rd3-2026)); real-anchored methods and strong coresets are best placed.
+- **Condensation and selection become one design space:** a well-chosen real subset plus a small synthetic or refined
+  residual, as in [CIM](/papers/cim-2026), [NRR-DD](/papers/nrr-dd-2025) and [pushforward quantization](/papers/ddoq-2026).
+- **Generative condensation moves to set-level objectives** and starts pricing in the pre-training of its generators.
+- **Labels become explicit, compact and audited artifacts,** counted in the budget and checked for leakage.
+- **Multimodal condensation gets a shared benchmark before it gets a leaderboard,** and a decoupled or generative method
+  finally pushes it beyond Flickr30K and COCO scale. This is the field's clearest open opportunity.

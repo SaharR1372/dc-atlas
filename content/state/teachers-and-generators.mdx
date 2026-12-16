@@ -1,0 +1,54 @@
+---
+title: "Teachers and generators"
+order: 2
+question: "Once the learner left the loop, what took its place?"
+dek: "Decoupled synthesis split between adding teacher signal and adding realism; generative priors moved from searching latents to choosing samples."
+---
+
+## Decoupled synthesis: more teacher signal, or more realism?
+
+After SRe2L the family agreed on a diagnosis: independently recovered images of one class, matched against the same
+global statistics, look alike. It split on the cure.
+
+- **Inversion** added teacher signal: augmentation curricula ([CDA](/papers/cda-2024)), several backbones
+  ([G-VBSM](/papers/g-vbsm-2024)), performance-weighted committees ([CV-DD](/papers/cv-dd-2025)), architecturally split
+  teachers ([PRISM](/papers/prism-2026)), directed teacher perturbation ([DWA](/papers/dwa-2024)), staggered optimization
+  ([DELT](/papers/delt-2025)), audited schedules ([EDC](/papers/edc-2024)) and real-pixel residuals
+  ([FADRM](/papers/fadrm-2025)).
+- **Realistic selection** stopped inverting: [RDED](/papers/rded-2024) composes images from teacher-scored real
+  patches, [NRR-DD](/papers/nrr-dd-2025) refines only non-critical regions, and [CIM](/papers/cim-2026) anchors a feature
+  objective on real images.
+
+With teacher relabeling, the tuned inversion methods now edge past RDED, clustering at 46–50% on ImageNet-1K at 10
+IPC with ResNet-18. **Without relabeling, the ranking inverts.** SRe2L falls to 1.1% and G-VBSM to 0.8%, while RDED
+keeps 19.7% and CIM 22.0% ([CIM](/papers/cim-2026), Table 7). CIM's explanation is the most useful idea the family has
+produced. Relabeling is reliable only when synthetic images stay close enough to the real distribution that the
+teacher's predictions on them still mean something. Realism is not cosmetic: it is what makes the teacher's labels valid.
+
+## Generative priors: from searching latents to choosing samples
+
+Generative condensation went through three spending choices.
+
+1. **Optimizing GAN latents** ([IT-GAN](/papers/it-gan-2022), [GLaD](/papers/glad-2023), [H-GLaD](/papers/h-glad-2025))
+   bought cross-architecture generalization. GLaD's ablation shows the benefit comes from any structured generator
+   manifold: generators trained on unrelated data, or even randomly initialized, keep most of it. It still paid the full
+   matching cost.
+2. **Storing a generator** ([DiM](/papers/dim-2023), [D2M](/papers/d2m-2024)) made redeploying at a new budget nearly
+   free, but stayed at 128×128.
+3. **Sampling a diffusion model** broke the scale ceiling. [Minimax](/papers/minimax-2024) fine-tuned for
+   representativeness and diversity, [D4M](/papers/d4m-2024) used latent prototypes, and training-free guidance followed
+   ([MGD³](/papers/mgd3-2025), [D3HR](/papers/d3hr-2025), [CaO₂](/papers/cao2-2025), [IGD](/papers/igd-2025)).
+
+The 2026 papers are mostly critiques of the 2025 ones, which is a sign of a maturing family.
+[ManifoldGD](/papers/manifoldgd-2026) shows that Euclidean mode guidance leaves the data manifold.
+[CoDA](/papers/coda-2026) argues guidance methods owe their success to a diffusion model already trained on the target
+dataset, and reaches 60.4% on ImageNet-1K at 50 IPC with an off-the-shelf SDXL instead.
+[Learnability-guided diffusion](/papers/learnability-gd-2026) measures 80–90% overlap between successively generated
+increments, showing that good samples do not make a good set. [IMS3](/papers/ims3-2026) names the underlying tension: a
+model trained for likelihood over-represents dense regions and under-covers the class boundaries a classifier needs.
+Visual autoregressive and flow priors ([HIERAMP](/papers/hieramp-2026), [path-guided flow matching](/papers/path-guided-fm-2026))
+bring cheaper sampling and new control points, but have not yet been compared head-to-head with the strongest diffusion methods.
+
+Under matched soft labels, diffusion methods consistently beat decoupled baselines in their own tables. Under matched
+**hard** labels at very low budgets, GAN-latent optimization beats them decisively (ImageNette at 1 IPC: 45.4% for H-GLaD
+against 22.8% for Minimax and 15.2% for D4M).

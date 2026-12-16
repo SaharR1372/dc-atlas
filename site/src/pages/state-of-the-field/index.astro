@@ -1,0 +1,73 @@
+---
+// "State of the field": the overview of the synthesis essay. The short answer, the five findings and the
+// chapters as a reading path; the chapters themselves are pages under /state-of-the-field/<chapter>.
+import Base from "../../layouts/Base.astro";
+import Findings from "../../components/home/Findings.astro";
+import { getCollection, render } from "astro:content";
+import { stats } from "../../lib/atlas";
+import { chapters, chapterHref, readingMinutes, citedPapers, ESSAY, ESSAY_TITLE, OLD_ANCHORS } from "../../lib/state";
+import "../../styles/home.css";
+import "../../styles/state.css";
+
+const st = stats();
+const pages = await getCollection("pages");
+const short = pages.find((e) => e.id === "state-of-the-field");
+const method = pages.find((e) => e.id === "state-of-the-field-method");
+const Short = short ? (await render(short)).Content : null;
+const Method = method ? (await render(method)).Content : null;
+const chs = await chapters();
+const total = chs.reduce((s, c) => s + readingMinutes(c), 0);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Base title={ESSAY_TITLE} description="The atlas's synthesis of dataset condensation: the short answer, five findings and six chapters, argued from papers read in full.">
+  <header class="essay-head">
+    <p class="eyebrow">State of the field</p>
+    <h1 class="essay-title">{ESSAY_TITLE}</h1>
+    <p class="essay-dek muted">
+      Eight years of dataset condensation in six chapters, argued from {st.full_text} papers read in full.
+      Every claim links to its paper; numbers carry the protocol that produced them. About {total} minutes in all.
+    </p>
+  </header>
+
+  {Short && (
+    <section class="short-answer" aria-labelledby="short-answer">
+      <h2 id="short-answer" class="eyebrow">The short answer</h2>
+      <div class="short-answer-text"><Short /></div>
+    </section>
+  )}
+
+  <section class="essay-section" aria-labelledby="chapters">
+    <h2 id="chapters" class="home-h2">Read by chapter</h2>
+    <ol class="chapter-grid">
+      {chs.map((c) => (
+        <li>
+          <a class="card chapter-card" href={chapterHref(c)}>
+            <span class="mono chapter-n">{String(c.data.order).padStart(2, "0")}</span>
+            <h3 class="chapter-title">{c.data.title}</h3>
+            <p class="chapter-q">{c.data.question}</p>
+            <p class="chapter-dek muted">{c.data.dek}</p>
+            <p class="chapter-meta muted">
+              <span>{readingMinutes(c)} min</span>
+              <span class="chapter-papers">{citedPapers(c, 3).map((x) => x.label).join(" · ")}</span>
+            </p>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="essay-section"><Findings inEssay /></div>
+
+  {Method && (
+    <section class="essay-method muted" aria-labelledby="method">
+      <h2 id="method" class="eyebrow">How this essay was written</h2>
+      <Method />
+    </section>
+  )}
+
+  <script is:inline define:vars={{ OLD_ANCHORS, base, ESSAY }}>
+    // Links into the essay from before it was split into chapters (#22-the-scale-break-...) still land.
+    const to = OLD_ANCHORS[decodeURIComponent(location.hash.slice(1))];
+    if (to) location.replace(`${base}${ESSAY}/${to}`);
+  </script>
+</Base>

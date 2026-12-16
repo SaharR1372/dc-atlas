@@ -9,4 +9,10 @@ const families = defineCollection({ loader: glob({ pattern: "**/*.mdx", base: ".
 const settings = defineCollection({ loader: glob({ pattern: "**/*.mdx", base: "../content/settings" }), schema: mdx });
 const pages = defineCollection({ loader: glob({ pattern: "**/*.mdx", base: "../content/pages" }), schema: mdx });
 
-export const collections = { families, settings, pages };
+// The synthesis essay, one file per chapter (content/state/*.mdx), read in `order`.
+const state = defineCollection({
+  loader: glob({ pattern: "*.mdx", base: "../content/state" }),
+  schema: z.object({ title: z.string(), order: z.number(), question: z.string(), dek: z.string() }),
+});
+
+export const collections = { families, settings, pages, state };

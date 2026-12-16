@@ -1,0 +1,57 @@
+---
+title: "Multimodal: a different problem"
+order: 4
+question: "What changes when there are no classes and the learner is contrastive?"
+dek: "Image–text condensation made four bets on cost, but has not scaled past about a thousand pairs, and its numbers cannot be pooled."
+---
+
+## What changes
+
+An image–caption corpus has no classes, so the per-class structure that powers image condensation disappears. The
+target is a joint distribution, the learner is contrastive (a pair's value depends on the pairs it is contrasted with),
+and the correspondence between images and captions is itself information that condensation can lose. Text is distilled as
+continuous embeddings rather than readable sentences. See the [vision–language setting](/settings/vision-language) for
+details.
+
+## Four bets
+
+**Trajectory matching** (2023–2026).
+- [MTT-VL](/papers/mtt-vl-2024) matched image- and text-encoder trajectories jointly under a contrastive loss.
+- [LoRS](/papers/lors-2024) recognized that a caption can describe many images and learned a low-rank similarity matrix.
+- [RepBlend](/papers/repblend-2025) named *modality collapse*: under heavy compression, contrastive supervision
+  concentrates each modality's representations while widening the gap between them. It fixed this while cutting
+  per-iteration time about 6.7×.
+- [PTM-ST](/papers/ptm-st-2026) replaced a single unstable trajectory with phase-specific teachers.
+
+**Distribution matching** (2025–2026) argued that trajectory replay, not optimization, was the cost.
+- [CovMatch](/papers/covmatch-2025) matches image–text cross-covariance without expert trajectories, which makes a
+  trainable text encoder affordable. Its ablation shows freezing BERT alone drops Flickr30K mean recall at 500 pairs from
+  38.4 to 29.4.
+- [MDM](/papers/mdm-2026) reports 93–98% less distillation time than LoRS.
+- [RAHA](/papers/raha-2026) aligns a low-rank shared subspace in hyperbolic space.
+
+**Generative.** [EDGE](/papers/edge-2025) builds correspondence into a fine-tuned diffusion model. It is about 20× cheaper
+than LoRS but does not consistently beat it on recall.
+
+**Training-free.** [PDS](/papers/pds-2026) clusters CLIP image and text embeddings, matches the prototypes, and decodes with
+unCLIP, with no optimization at all.
+
+**Audio–visual and omnimodal** work compressed the same arc into four papers. [AVDD](/papers/avdd-2024) used explicit
+cross-modal losses on random networks; [DAVDD](/papers/davdd-2025) moved to pretrained encoders;
+[ImageBindDC](/papers/imagebinddc-2026) condensed inside an already aligned joint space, beating its predecessor on accuracy
+and speed together; and [HoPA](/papers/hopa-2026) reached three modalities at once.
+
+## Why the numbers cannot be pooled
+
+There are at least three evaluation recipes: NFNet with frozen BERT (LoRS, RepBlend, EDGE, PTM-ST), NFNet with trainable
+BERT (CovMatch, RAHA), and a CLIP text tower (PDS). Even within one recipe, two re-runs of LoRS at 500 pairs disagree
+(RepBlend reproduces LoRS's published text→image R@1 of 10.0; PTM-ST reports 12.7), and no paper documents why.
+
+## Where multimodal condensation ended up
+
+Cost has collapsed: expert trajectories no longer look necessary, and generative and training-free methods remove
+optimization almost entirely. **Accuracy and scale have not moved in the same way.** No image–text method has been shown
+beyond roughly a thousand pairs of Flickr30K or COCO, and EDGE's CC3M result at 1,000 pairs sits near the random floor.
+Recall stays far below full-data training at every budget; MTT-VL reports a full-data image→text R@1 of 33.9 on
+Flickr30K against 13.3 for its best distilled set. Multimodal condensation has not had its SRe2L moment. None of the
+2024–2026 evaluation studies that reshaped image condensation has yet been run for it.

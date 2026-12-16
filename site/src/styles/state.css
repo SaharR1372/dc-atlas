@@ -1,0 +1,70 @@
+/* The synthesis essay: overview (pages/state-of-the-field/index.astro) and chapters ([chapter].astro). */
+
+.essay-head { margin: 0.5rem 0 2rem; }
+.essay-title { font-size: 2.5rem; line-height: 1.12; margin: 0 0 0.7rem; max-width: 28ch; }
+.essay-dek { font-size: 1.08rem; max-width: var(--measure); margin: 0; }
+.essay-section { margin: 0 0 3rem; }
+
+/* The short answer: the essay's thesis, set as a lead. */
+.short-answer {
+  margin: 0 0 3rem; padding: 1.4rem 1.6rem;
+  border-left: 4px solid var(--p-generative); background: var(--bg-raised); border-radius: 0 10px 10px 0;
+}
+.short-answer .eyebrow { color: var(--p-generative); }
+.short-answer-text p { font-size: 1.12rem; line-height: 1.65; margin: 0 0 0.9rem; max-width: 72ch; }
+.short-answer-text p:last-child { margin-bottom: 0; }
+.short-answer-text p:first-child { font-weight: 500; }
+
+/* Chapter cards. */
+.chapter-grid {
+  list-style: none; margin: 0.8rem 0 0; padding: 0;
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.chapter-grid > li { display: flex; }
+.chapter-card {
+  display: flex; flex-direction: column; gap: 0.35rem; width: 100%;
+  color: var(--text); text-decoration: none; transition: border-color 0.15s, transform 0.15s;
+}
+.chapter-card:hover { border-color: var(--text-muted); transform: translateY(-1px); text-decoration: none; }
+.chapter-card:hover .chapter-title { text-decoration: underline; }
+.chapter-n { color: var(--p-generative); font-size: 0.85rem; }
+.chapter-title { font-size: 1.2rem; margin: 0; line-height: 1.3; }
+.chapter-q { margin: 0; font-style: italic; }
+.chapter-dek { margin: 0; font-size: 0.92rem; flex: 1; }
+.chapter-meta { display: flex; gap: 0.8rem; font-size: 0.8rem; margin: 0.4rem 0 0; flex-wrap: wrap; }
+.chapter-papers { opacity: 0.85; flex-basis: 100%; }
+
+.essay-method { font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 1.2rem; max-width: var(--measure); }
+.essay-method p { margin: 0.3rem 0 0; }
+
+/* A chapter. */
+.crumbs { font-size: 0.85rem; color: var(--text-muted); margin: 0.4rem 0 0.8rem; }
+.crumbs span[aria-hidden] { margin: 0 0.35rem; }
+.chapter-lede { font-size: 1.2rem; font-style: italic; margin: 0 0 0.4rem; max-width: 60ch; }
+.chapter-time { font-size: 0.85rem; margin: 0; }
+
+.chapter-layout { display: block; }
+.chapter-layout.has-toc { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 2.5rem; align-items: start; }
+.chapter-layout.has-toc .chapter-toc { order: 2; }
+.chapter-toc { position: sticky; top: 1.2rem; font-size: 0.88rem; border-left: 2px solid var(--border); padding-left: 1rem; }
+.chapter-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.chapter-toc a { color: var(--text-muted); text-decoration: none; line-height: 1.35; display: block; }
+.chapter-toc a:hover { color: var(--text); }
+
+.state h2 { font-size: 1.55rem; margin: 2.6rem 0 0.8rem; padding-top: 0.6rem; border-top: 1px solid var(--border); scroll-margin-top: 1rem; }
+.state > h2:first-child { border-top: 0; padding-top: 0; margin-top: 0.4rem; }
+.state h3 { font-size: 1.15rem; margin: 1.6rem 0 0.5rem; }
+.state table { font-size: 0.88rem; display: block; overflow-x: auto; }
+
+.chapter-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 3.5rem 0 1rem; }
+.pager-link { display: flex; flex-direction: column; gap: 0.25rem; color: var(--text); text-decoration: none; }
+.pager-link:hover { border-color: var(--text-muted); text-decoration: none; }
+.pager-link.next { text-align: right; }
+.pager-title { font-weight: 600; }
+
+@media (max-width: 900px) {
+  .chapter-layout.has-toc { display: block; }
+  .chapter-toc { position: static; margin: 0 0 1.5rem; }
+  .essay-title { font-size: 2rem; }
+}
+@media (max-width: 560px) { .chapter-pager { grid-template-columns: 1fr; } .pager-link.next { text-align: left; } }
