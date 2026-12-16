@@ -159,10 +159,15 @@ def revise(ctx: dict, block: str, draft: dict, rev: dict) -> dict:
     return _claude(ctx["system"], block, prompt, ctx["schema"], config.WRITER_MODEL)
 
 
-def judge(block: str, draft: dict, rev: dict | None, confirm_reject: str | None = None) -> dict:
+def judge(block: str, draft: dict, rev: dict | None, confirm_reject: str | None = None,
+          after_revision: bool = False) -> dict:
     if confirm_reject:
         task = ("Confirm a rejection. The writer (or the reviewer) proposes to reject this paper from the atlas "
                 f"for this reason:\n<reason>\n{confirm_reject}\n</reason>\n")
+    elif after_revision:
+        task = ("Final approval of the entry below. The review was of the previous draft; the writer has since "
+                "revised the entry to answer it, and every quote was re-checked against the paper text by code. "
+                "Check whether each review issue that points to a real error is now fixed.\n")
     else:
         task = "Final approval of the entry below.\n"
     payload = (f"{block}\n\n{task}\n<entry>\n{json.dumps(entry_view(draft), indent=2, ensure_ascii=False)}\n"
@@ -504,8 +509,21 @@ def curate_one(item: dict, ctx: dict) -> dict:
                         f"{f['field']}={f['value']}" for f in fails[:5])
                     break
             else:
-                reason = f"still disputed after {config.REVIEW_ROUNDS} reviews: " + "; ".join(
-                    i["problem"] for i in rev.get("issues", [])[:3])
+                # Last round: the writer answers the final review once more, the quotes are re-checked by code,
+                # and the judge (Claude) decides on the revised entry with that review in view. The judge holds
+                # only for real errors, not for which sentence is quoted as evidence of a correct value.
+                draft = revise(wctx, block, draft, rev)
+                log["rounds"].append({"step": f"writer-revise-{rnd}", "output": draft})
+                draft, fails = _quotes_ok(wctx, block, hay, draft, log, f"revision-{rnd}")
+                if fails:
+                    outcome, reason = "held", "quotes not found after revision: " + "; ".join(
+                        f"{f['field']}={f['value']}" for f in fails[:5])
+                    break
+                j = judge(block, draft, rev, after_revision=True)
+                log["rounds"].append({"step": "judge", "output": j})
+                outcome, reason = {"approve": ("approved", f"approved by the judge after {rnd} reviews and a final revision"),
+                                   "reject": ("rejected", f"judge: {j['reason']}"),
+                                   "hold": ("held", f"judge, after {rnd} reviews: {j['reason']}")}[j["decision"]]
 
     for s in draft.get("suggestions") or []:
         store.add_suggestion(cid, s, f"writer ({config.WRITER_MODEL})")
