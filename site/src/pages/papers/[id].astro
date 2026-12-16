@@ -35,10 +35,6 @@ const linkIds = (s: string) =>
     const q = paper(m);
     return q ? `<a href="/papers/${q.id}" title="${esc(q.title)}">${esc(label(q))}</a>` : m;
   });
-// Plain-language reason the admission rule (DECISIONS D013) shows this paper.
-const why = p.admitted_because
-  ? p.admitted_because.replace(/^tier ([ABC]) venue$/, (_m, t) => `published at a tier ${t} venue`)
-  : null;
 const prior = (p.builds_on ?? []).map((b) => paper(b)).filter(Boolean);
 // BibTeX: entry type follows the venue status; the year is the venue's year when its name has one.
 const bibYear = p.venue.name.match(/\b(?:19|20)\d{2}\b/)?.[0] ?? p.date.slice(0, 4);
@@ -115,7 +111,6 @@ const bib = `@${bibType}{${bibKey},\n${bibFields.map(([k, v]) => `  ${k.padEnd(b
           <li>Studies: <a href={`/families/${f!.id}`}>{f!.name}</a> <span class="muted" style="font-size:0.8rem;">({paradigm(f!.paradigm)?.name})</span></li>
         ))}
       </ul>
-      {why && <p class="muted paper-why">Why it is listed: {why} (<a href="/about#admission">admission rule</a>).</p>}
     </div>
     {facets.length > 0 && (
       <div>
