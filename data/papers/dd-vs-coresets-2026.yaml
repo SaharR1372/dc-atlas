@@ -1,7 +1,7 @@
 id: dd-vs-coresets-2026
 type: paper
 title: 'Rethinking Dataset Distillation for Classification: Do Distilled Sets Outperform Coresets?'
-short: Do distilled sets beat coresets?
+short: Do distilled sets outperform coresets?
 arxiv: '2606.18209'
 url: null
 date: '2026-06-16'

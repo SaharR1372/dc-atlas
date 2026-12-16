@@ -54,3 +54,5 @@ awesome_sections:
 - Applications / Federated Learning
 notes: 'families left empty: the "meta knowledge" representation is not one of the atlas mechanism families.'
 short: FedMK
+studies:
+- meta-learning-bptt

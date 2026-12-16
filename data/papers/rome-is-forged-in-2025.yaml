@@ -4,12 +4,17 @@ title: 'ROME is Forged in Adversity: Robust Distilled Datasets via Information B
 short: ROME
 arxiv: null
 url: https://openreview.net/forum?id=agtwOsnLUB
-date: '2025-01-01'
+date: '2025-07-13'
 venue:
   name: ICML 2025
   status: conference
 authors:
 - Zheng Zhou
+- Wenquan Feng
+- Qiaosheng Zhang
+- Shuchang Lyu
+- Qi Zhao
+- Guangliang Cheng
 kind: trustworthy
 settings:
 - image-classification
@@ -35,6 +40,9 @@ summary: >-
 abstract: null
 awesome_sections:
 - Applications / Robustness
-notes: 'Full author list not confirmed beyond the first author (Zheng Zhou).'
+notes: 'Full author list not confirmed beyond the first author (Zheng Zhou).
+
+  Authors corrected from the PMLR 267 proceedings page. Date is the conference start (no preprint found); the earlier
+  placeholder 01-01 was removed 2026-12-16.'
 facets:
   regime: single-level

@@ -5,16 +5,16 @@ short: Generative training
 group: beyond-classification
 order: 11
 one_line: >-
-  Condense or select a training set on which a generative model (a class-conditional diffusion or flow
-  transformer) learns nearly what it learns from the full data, judged by sample quality rather than accuracy.
-sample: A real image with its class label, chosen for a generator to train on.
-evaluation: Train a generator (e.g. DiT or SiT) on the condensed set and report FID / IS against the full-data model at a fixed number of training steps.
+  Condense or select a small training set on which a generative model (so far, a diffusion model) can be trained
+  well under small data and compute budgets, judged by sample quality and distributional coverage rather than accuracy.
+sample: A real image selected from the full training set, in one method enriched with additional semantic and visual conditioning signals.
+evaluation: Train a diffusion model (e.g. SiT-XL/2) on the condensed set and report FID, or fidelity and distributional-coverage metrics, at a stated number of training steps, compared with training on the full data.
 budget_unit: number of images (often a fraction of ImageNet-1K)
-benchmarks: [ImageNet-1K 256x256 class-conditional generation]
+benchmarks: [ImageNet-1K 256x256 generation]
 what_is_different:
   - The learner is a generator, so the condensed set must preserve the data distribution itself, not only class-discriminative features.
-  - Selection of real images dominates; synthesized images would feed a generator its own artifacts.
+  - Selection of real images dominates; synthetic data generation often yields low-fidelity samples unsuitable for training a generator (GADC).
 pitfalls:
-  - FID depends on the generator, its training length and the guidance scale; compare only at matched training budgets.
+  - FID depends on the generator, its training length, resolution and sampling settings; compare only at matched generator, steps and resolution.
 key_papers: [diffusion-training-condensation-2026, gadc-2026]
 explanation: null

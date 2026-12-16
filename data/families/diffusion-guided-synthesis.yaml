@@ -14,29 +14,62 @@ formulation_note: >-
   or mode, a text prototype, an image–text mode), in the guidance G (representativeness, diversity,
   influence, learnability, manifold or set-level terms), and in whether the diffusion model is
   fine-tuned for the purpose.
-since: 2024
+since: 2023
 status: ascendant
 branches:
-  - id: prototype-mode
-    name: Prototypes and modes
-    description: Find dense regions (clusters, modes) of the data in a latent or embedding space and generate one sample per region.
-    papers: [d4m-2024, mgd3-2025, coda-2026]
-  - id: fine-tuned-prior
-    name: Fine-tuned diffusion priors
-    description: Fine-tune the diffusion model with representativeness and diversity objectives, or with cross-modal contrastive objectives.
-    papers: [minimax-2024, ims3-2026]
-  - id: training-free-guidance
-    name: Training-free guidance
-    description: Leave the model untouched and add guidance terms at sampling time toward informative, learnable or diverse samples.
-    papers: [manifoldgd-2026, mgd3-2025]
-  - id: inversion-latent-statistics
-    name: Inversion and latent statistics
-    description: Invert real images into the diffusion latent space and select or match latents by their statistics.
-    papers: [d3hr-2025, cao2-2025]
-  - id: vision-language-conditioned
-    name: Vision–language conditioning
-    description: Use text prototypes, captions or text-to-image models to condition generation with richer semantics than class names.
-    papers: [vlcp-2025, coda-2026]
+- id: prototype-mode
+  name: Prototypes and modes
+  description: Find dense regions (clusters, modes) of the data in a latent or embedding space and generate one
+    sample per region.
+  papers:
+  - d4m-2024
+  - mgd3-2025
+  - coda-2026
+- id: fine-tuned-prior
+  name: Fine-tuned diffusion priors
+  description: Fine-tune the diffusion model with representativeness and diversity objectives, or with cross-modal
+    contrastive objectives.
+  papers:
+  - minimax-2024
+  - ims3-2026
+- id: training-free-guidance
+  name: Training-free guidance
+  description: Leave the model untouched and add guidance terms at sampling time toward informative, learnable or
+    diverse samples.
+  papers:
+  - manifoldgd-2026
+  - mgd3-2025
+  - igd-2025
+  - dap-2026
+- id: inversion-latent-statistics
+  name: Inversion and latent statistics
+  description: Invert real images into the diffusion latent space and select or match latents by their statistics.
+  papers:
+  - d3hr-2025
+  - cao2-2025
+- id: vision-language-conditioned
+  name: Vision–language conditioning
+  description: Use text prototypes, captions or text-to-image models to condition generation with richer semantics
+    than class names.
+  papers:
+  - vlcp-2025
+  - coda-2026
+  - evlf-2026
+- id: set-level
+  name: From samples to sets
+  description: Objectives over the whole generated set (redundancy-aware curricula, optimal-transport matching)
+    instead of per-sample guidance.
+  papers:
+  - learnability-gd-2026
+  - dmgd-2026
+  - ddoq-2026
+- id: image-text-pairs
+  name: Generating image–text pairs
+  description: Synthesize paired data for the vision–language setting itself, as opposed to conditioning a unimodal
+    set on language.
+  papers:
+  - edge-2025
+  - pds-2026
 strengths:
   - Cheap relative to matching-based synthesis, often training-free, and it produces realistic high-resolution images.
   - Scales to ImageNet-1K and is flexible in the budget, since samples are generated, not optimized.

@@ -21,16 +21,27 @@ weaknesses:
 competes_with: [kernel-closed-form, gradient-matching, trajectory-matching]
 explanation: null
 arc:
-  - paper: dd-2018
-    role: origin
-    note: >-
-      Poses the task. Synthetic points need not come from the data distribution; they only have to
-      reproduce, through a few gradient steps from a fixed initialization, the model trained on the
-      full data. MNIST's 60,000 training images are compressed into 10 synthetic images.
-  - paper: rat-bptt-2024
-    role: improvement
-    note: >-
-      Returns to backpropagation through time, traces its difficulty to gradient variance, compute
-      and long-range dependencies, and stabilizes it with randomly placed truncation windows. Also
-      finds that subsets of a distilled set perform much worse than a set distilled directly at the
-      smaller size.
+- paper: dd-2018
+  role: origin
+  note: Poses the task. Synthetic points need not come from the data distribution; they only have to reproduce,
+    through a few gradient steps from a fixed initialization, the model trained on the full data. MNIST's 60,000
+    training images are compressed into 10 synthetic images.
+- paper: sldd-2021
+  role: improvement
+  note: Learns soft labels jointly with the synthetic images and extends distillation to text (per its abstract).
+- paper: rat-bptt-2024
+  role: improvement
+  note: Returns to backpropagation through time, traces its difficulty to gradient variance, compute and long-range
+    dependencies, and stabilizes it with randomly placed truncation windows. Also finds that subsets of a distilled
+    set perform much worse than a set distilled directly at the smaller size.
+- paper: beyond-random-automatic-inner-2025
+  role: improvement
+  note: Chooses truncation windows from stage-aware gradient statistics instead of at random (per its abstract).
+branches:
+- id: beyond-images
+  name: Beyond images
+  description: Backpropagation through training applied to reinforcement-learning and tensor data.
+  papers:
+  - behaviour-distillation-2024
+  - offline-behavior-distillation-2024
+  - td3-2025

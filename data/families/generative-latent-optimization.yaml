@@ -21,23 +21,19 @@ weaknesses:
 competes_with: [parameterization, diffusion-guided-synthesis]
 explanation: null
 arc:
-  - paper: it-gan-2022
-    role: origin
-    note: >-
-      Freezes a pretrained GAN and learns latent vectors whose images are informative for training
-      rather than realistic, presented as a route to dataset condensation.
-  - paper: glad-2023
-    role: evidence
-    note: >-
-      Distills into intermediate feature vectors of a pretrained generator and, added to existing
-      matching objectives, improves cross-architecture generalization in every setting tested.
-  - paper: h-glad-2025
-    role: improvement
-    note: >-
-      Optimizes across a hierarchy of GAN layers rather than one fixed latent space, with a class-relevant
-      feature distance to reduce evaluation cost.
-  - paper: ld3m-2025
-    role: extension
-    note: >-
-      Backpropagates through a pretrained latent diffusion model to learn distilled latents and class
-      embeddings; a decaying skip connection from the initial noise keeps gradients alive across steps.
+- paper: it-gan-2022
+  role: origin
+  note: Freezes a pretrained GAN and learns latent vectors whose images are informative for training rather than
+    realistic, presented as a route to dataset condensation.
+- paper: glad-2023
+  role: improvement
+  note: Distills into intermediate feature vectors of a pretrained generator and, added to existing matching objectives,
+    improves cross-architecture generalization in every setting tested.
+- paper: ld3m-2025
+  role: extension
+  note: Backpropagates through a pretrained latent diffusion model to learn distilled latents and class embeddings;
+    a decaying skip connection from the initial noise keeps gradients alive across steps.
+- paper: h-glad-2025
+  role: improvement
+  note: Optimizes across a hierarchy of GAN layers rather than one fixed latent space, with a class-relevant feature
+    distance to reduce evaluation cost.

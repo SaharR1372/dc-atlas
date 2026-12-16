@@ -29,5 +29,19 @@ pitfalls:
   - Comparing a result evaluated with soft labels from a pretrained teacher against one evaluated with hard labels.
   - Comparing numbers obtained with different evaluation networks, epochs or augmentation pipelines.
   - Reporting accuracy only on the architecture used during distillation.
-key_papers: [dd-2018, dc-2021, kip-2021, mtt-2022, dm-2023, idc-2022, sre2l-2023, rded-2024, glad-2023, d4m-2024, minimax-2024, label-worth-2024, dc-bench-2022]
+key_papers:
+- dd-2018
+- dc-2021
+- kip-2021
+- mtt-2022
+- dm-2023
+- idc-2022
+- sre2l-2023
+- rded-2024
+- glad-2023
+- d4m-2024
+- minimax-2024
+- label-worth-2024
+- dc-bench-2022
+- dsa-2021
 explanation: null

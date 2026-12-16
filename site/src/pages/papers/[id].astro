@@ -2,8 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import PaperRow from "../../components/PaperRow.astro";
 import {
-  papers, paper, family, setting, paradigm, paradigmColor, primaryUrl, papersCiting, label,
-  KIND_LABEL, DEPTH_LABEL, VENUE_TIER_LABEL,
+  papers, paper, family, setting, paradigm, paradigmColor, primaryUrl, papersCiting, label, shortName,
+  dateLabel, truncate, facetValue, KIND_LABEL, DEPTH_LABEL, VENUE_TIER_LABEL,
 } from "../../lib/atlas";
 
 export function getStaticPaths() {
@@ -40,15 +40,20 @@ const why = p.admitted_because
   ? p.admitted_because.replace(/^tier ([ABC]) venue$/, (_m, t) => `published at a tier ${t} venue`)
   : null;
 const prior = (p.builds_on ?? []).map((b) => paper(b)).filter(Boolean);
-const bibKey = `${(p.authors[0] ?? "anon").split(" ").slice(-1)[0].toLowerCase().replace(/[^a-z]/g, "")}${p.date.slice(0, 4)}${(p.title.match(/[A-Za-z]+/g) ?? [""]).find((w) => w.length > 3)?.toLowerCase() ?? ""}`;
-const bib = `@article{${bibKey},
-  title   = {${p.title}},
-  author  = {${p.authors.join(" and ")}},
-  journal = {${p.venue.status === "preprint" && p.arxiv ? `arXiv preprint arXiv:${p.arxiv}` : p.venue.name}},
-  year    = {${p.date.slice(0, 4)}}
-}`;
+// BibTeX: entry type follows the venue status; the year is the venue's year when its name has one.
+const bibYear = p.venue.name.match(/\b(?:19|20)\d{2}\b/)?.[0] ?? p.date.slice(0, 4);
+const bibKey = `${(p.authors[0] ?? "anon").split(" ").slice(-1)[0].toLowerCase().replace(/[^a-z]/g, "")}${bibYear}${(p.title.match(/[A-Za-z]+/g) ?? [""]).find((w) => w.length > 3)?.toLowerCase() ?? ""}`;
+const [bibType, bibField, bibWhere] =
+  p.venue.status === "conference" || p.venue.status === "workshop" ? ["inproceedings", "booktitle", p.venue.name]
+  : p.venue.status === "journal" ? ["article", "journal", p.venue.name]
+  : ["misc", "howpublished", p.arxiv ? `arXiv preprint arXiv:${p.arxiv}` : p.venue.name];
+const bibFields: [string, string][] = [
+  ["title", p.title], ["author", p.authors.join(" and ")], [bibField, bibWhere], ["year", bibYear],
+];
+const bibPad = Math.max(...bibFields.map(([k]) => k.length));
+const bib = `@${bibType}{${bibKey},\n${bibFields.map(([k, v]) => `  ${k.padEnd(bibPad)} = {${v}}`).join(",\n")}\n}`;
 ---
-<Base title={p.short ?? p.title} description={p.summary}>
+<Base title={p.short ? shortName(p) : p.title} description={truncate(p.summary, 155)}>
   <div style={`--pc:${pdc};`}>
     <p class="eyebrow">
       {KIND_LABEL[p.kind]}
@@ -62,8 +67,8 @@ const bib = `@article{${bibKey},
     )}
     <p class="muted" style="margin:0 0 1.2rem; font-size:0.92rem;">
       <strong style="color:var(--text); font-weight:600;">{p.venue.name}</strong>
-      {p.venue_tier && <span class={`vt-badge vt-${p.venue_tier}`} title={VENUE_TIER_LABEL[p.venue_tier]}>{p.venue_tier}</span>}
-      {" "}· first public {p.date}
+      {p.venue_tier && <span class={`vt-badge vt-${p.venue_tier}`} title={VENUE_TIER_LABEL[p.venue_tier]} data-pagefind-ignore>{p.venue_tier}</span>}
+      {" "}· first public {dateLabel(p.date)}
       {p.arxiv && <> · arXiv <a href={`https://arxiv.org/abs/${p.arxiv}`}>{p.arxiv}</a></>}
     </p>
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.8rem;">
@@ -118,7 +123,7 @@ const bib = `@article{${bibKey},
         <table style="font-size:0.88rem;">
           <tbody>
             {facets.map(([k, v]) => (
-              <tr><td class="muted" style="padding:0.25rem 0.6rem 0.25rem 0;">{FACET_LABEL[k] ?? k}</td><td style="padding:0.25rem 0;">{Array.isArray(v) ? v.join(", ") : v}</td></tr>
+              <tr><td class="muted" style="padding:0.25rem 0.6rem 0.25rem 0;">{FACET_LABEL[k] ?? k}</td><td style="padding:0.25rem 0;">{(Array.isArray(v) ? v : [v]).map((x) => facetValue(k, String(x))).join(", ")}</td></tr>
             ))}
           </tbody>
         </table>

@@ -40,5 +40,14 @@ pitfalls:
   - >-
     Recall at 100–1000 pairs remains far below full-data recall; gains over weak coreset baselines can
     overstate practical usefulness.
-key_papers: [mtt-vl-2024, lors-2024, repblend-2025, covmatch-2025, edge-2025, pds-2026, mdm-2026, raha-2026]
+key_papers:
+- mtt-vl-2024
+- lors-2024
+- repblend-2025
+- covmatch-2025
+- edge-2025
+- pds-2026
+- mdm-2026
+- raha-2026
+- ptm-st-2026
 explanation: null

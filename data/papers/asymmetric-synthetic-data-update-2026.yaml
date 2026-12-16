@@ -3,7 +3,7 @@ type: paper
 title: Asymmetric Synthetic Data Update for Domain Incremental Dataset Distillation
 arxiv: null
 url: https://openreview.net/forum?id=XcsaCHaoJh
-date: '2026-01-01'
+date: '2026-04-23'
 venue:
   name: ICLR 2026
   status: conference
@@ -34,6 +34,11 @@ summary: >-
 abstract: null
 awesome_sections:
 - Applications / Continual Learning
-notes: 'Second author name incomplete in available sources (given as "Sim" in search results); full
-  name not independently confirmed.'
+notes: 'Second author name incomplete in available sources (given as "Sim" in search results); full name not independently
+  confirmed.
+
+  Date is the conference start (no preprint found); the earlier placeholder 01-01 was removed 2026-12-16.'
 venue_checked_on: '2026-12-15'
+admit: false
+admit_reason: Author list incomplete in the record and the OpenReview page could not be fetched to verify it; hidden
+  until checked.

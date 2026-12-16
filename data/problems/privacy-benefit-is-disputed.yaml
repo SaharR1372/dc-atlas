@@ -4,7 +4,7 @@ statement: Whether condensed data offers any privacy protection is disputed.
 why: >-
   Condensation is often promoted as a way to share data safely, because synthetic images are not real
   records. The central claim of a privacy benefit and its rebuttal were published the same year and point
-  in opposite directions, and later benchmarking finds leakage reduced but not removed. Without formal
+  in opposite directions, and later benchmarking with membership-inference attacks finds that privacy risks remain. Without formal
   guarantees, a distilled dataset should not be treated as private.
 status: contested
 settings: [image-classification]
@@ -14,7 +14,7 @@ evidence:
   - paper: no-free-lunch-privacy-2022
     note: Argues that evaluation and analysis are flawed and do not show a statistically significant privacy benefit; DP-SGD gives both better accuracy and provably lower membership-attack success.
   - paper: a-comprehensive-study-on-2023
-    note: Reports that distillation reduces but does not eliminate privacy leakage under membership inference.
+    note: Membership-inference attacks show that privacy risks remain for models trained on distilled data.
   - paper: soft-label-leakage-2026
     note: Teacher soft labels can transfer memorized information about held-out examples to a student.
 attacked_by: []

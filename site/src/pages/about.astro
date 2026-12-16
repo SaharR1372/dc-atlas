@@ -14,7 +14,7 @@ const bib = `@misc{rahimimalakshan2026dcatlas,
   <h1 style="font-size:2.2rem; margin:0 0 0.8rem;">How this atlas is built</h1>
   <div class="prose">
     <p>
-      The Dataset Condensation Atlas is curated by
+      The Dataset Condensation Atlas is curated by{" "}
       <a href="https://saharr1372.github.io/">Sahar Rahimi Malakshan</a>, whose PhD research at West
       Virginia University is on dataset condensation, including distribution matching and generative
       multimodal distillation. It aims to be the reference she wanted when starting in the field: organized
@@ -27,14 +27,14 @@ const bib = `@misc{rahimimalakshan2026dcatlas,
       <li><strong>Abstracts only from arXiv.</strong> arXiv metadata is released under CC0, so arXiv abstracts are shown verbatim and labelled as such. Text from other venues is never copied.</li>
       <li><strong>No mixed-protocol leaderboards.</strong> Numbers produced under different label, backbone or budget protocols are never ranked against each other. See <a href="/evaluation">Evaluation</a>.</li>
       <li><strong>No work under review.</strong> Papers under double-blind review are not listed until they are public and de-anonymized.</li>
-      <li><strong>Discovery is mechanical, classification is judged.</strong> Candidates are harvested from the Awesome Dataset Distillation list and from targeted searches, then placed by hand into the <a href="/taxonomy">four facets</a>.</li>
+      <li><strong>Discovery is mechanical, classification is judged.</strong> Candidates are harvested from the Awesome Dataset Distillation list and from targeted searches, then placed into the <a href="/taxonomy">four facets</a>. New entries are drafted by a model under a fixed schema, every classification must quote the paper, a model from a second provider reviews the entry and a third pass judges it; the curator assigns landmark and core tiers and writes the essays.</li>
     </ol>
 
     <h2>Tiers and depth</h2>
     <p>
       <strong>Landmark</strong> papers originated a family or changed its direction. <strong>Core</strong> papers are needed to
-      understand a family today. <strong>Notable</strong> papers are meaningful steps inside a family.
-      <strong>Catalogued</strong> papers are verified and classified but not narrated. Of {st.papers} papers,
+      understand a family today. <strong>Notable</strong> papers are meaningful steps inside a family.{" "}
+      <strong>Catalogued</strong> papers are verified and classified but not narrated. Of {st.papers} papers,{" "}
       {st.verified} are verified against their source and {st.full_text} have been read in full.
     </p>
 
@@ -44,7 +44,7 @@ const bib = `@misc{rahimimalakshan2026dcatlas,
       venue (strong venues of neighbouring communities), is a preprint less than a year old from a lab listed in the data, is a landmark,
       core or notable paper, is a selection baseline, or is cited as evidence by a family, setting or open problem.
       Each paper page says which of these applies. The other {st.watchlist ?? 0} papers stay in the data on a
-      watchlist, are re-checked weekly, and appear here once a published version does.
+      watchlist, are re-checked every four weeks, and appear here once a published version or a listed affiliation does. Papers read only at metadata level are hidden unless cited as evidence, and the curator can admit or hide a paper by hand with a recorded reason.
     </p>
 
     <h2>Keeping it current</h2>
@@ -56,8 +56,8 @@ const bib = `@misc{rahimimalakshan2026dcatlas,
 
     <h2>Errors and contributions</h2>
     <p>
-      If a paper is misclassified, a summary overstates a result, or an important paper is missing, please
-      <a href="https://github.com/SaharR1372/dc-atlas/issues">open an issue</a>. All data is plain YAML in
+      If a paper is misclassified, a summary overstates a result, or an important paper is missing, please{" "}
+      <a href="https://github.com/SaharR1372/dc-atlas/issues">open an issue</a>. All data is plain YAML in{" "}
       <code>data/</code>; the whole atlas can be downloaded as <a href="/atlas.json">one JSON file</a>.
     </p>
 

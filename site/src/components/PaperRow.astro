@@ -1,5 +1,5 @@
 ---
-import { type Paper, setting, family, authorsShort, primaryUrl, shortName, VENUE_TIER_LABEL } from "../lib/atlas";
+import { type Paper, setting, family, authorsShort, primaryUrl, shortName, titleAfterShort, VENUE_TIER_LABEL } from "../lib/atlas";
 interface Props { p: Paper; showFamilies?: boolean; showSummary?: boolean }
 const { p, showFamilies = false, showSummary = true } = Astro.props;
 const url = primaryUrl(p);
@@ -9,11 +9,11 @@ const url = primaryUrl(p);
   <div>
     <p style="margin:0; line-height:1.4;">
       <a href={`/papers/${p.id}`} style="font-weight:600; color:var(--text);">{shortName(p)}</a>
-      {p.short && <span style="color:var(--text);"> — {p.title}</span>}
+      {p.short && <span style="color:var(--text);" title={titleAfterShort(p) !== p.title ? p.title : undefined}> — {titleAfterShort(p)}</span>}
     </p>
     <p class="muted" style="margin:0.15rem 0 0; font-size:0.84rem;">
       {authorsShort(p)} · {p.venue.name}
-      {p.venue_tier && <span class={`vt-badge vt-${p.venue_tier}`} title={VENUE_TIER_LABEL[p.venue_tier]}>{p.venue_tier}</span>}
+      {p.venue_tier && <span class={`vt-badge vt-${p.venue_tier}`} title={VENUE_TIER_LABEL[p.venue_tier]} data-pagefind-ignore>{p.venue_tier}</span>}
       {p.tier !== "catalogued" && (
         <span class="badge" style={`margin-left:0.35rem; border-color:var(--tier-${p.tier}); color:var(--tier-${p.tier});`}>{p.tier}</span>
       )}

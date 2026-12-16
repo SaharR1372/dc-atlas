@@ -1,0 +1,61 @@
+---
+title: Training data for generative models
+---
+
+## The same question, asked of a generator
+
+Almost all dataset condensation targets a discriminative learner: a classifier, a retrieval model, a graph network.
+This setting asks the question of a generative model instead. Given a large training set, construct a much smaller
+one that still supports training a strong diffusion model under small data and compute budgets. Success is judged by
+the quality and coverage of the generated samples, not by accuracy. [D2C](/papers/diffusion-training-condensation-2026)
+presents itself as the first framework to investigate dataset condensation for diffusion models systematically,
+noting that earlier condensation methods mainly targeted discriminative architectures.
+
+Both papers in the atlas have been read at abstract level only, so this page describes what they state, not how
+they work in detail.
+
+## Two papers, both selecting real images
+
+Neither method synthesizes images. Both choose a subset of the real data, the selection paradigm (P0) applied to a
+new learner, and differ in what they add to selection.
+
+1. **Select, then enrich.** [D2C](/papers/diffusion-training-condensation-2026) has two phases. *Select* scores real
+   images with a diffusion difficulty score and uses interval sampling to pick a compact, informative subset.
+   *Attach* augments each selected image with rich semantic and visual representations to strengthen the conditional
+   signal. Its experiments span 0.8–8% of ImageNet, several model architectures and image resolutions. On ImageNet
+   256×256 with SiT-XL/2 it reports an FID of 4.3 after 40k training steps using 0.8% of the training images, which
+   it describes as about 233× faster training than vanilla SiT-XL/2 and about 100× faster than SiT-XL/2 + REPA.
+2. **Select to preserve the distribution's geometry.** [GADC](/papers/gadc-2026) argues that both routes taken from
+   classifier condensation fall short here: synthetic data generation often yields low-fidelity samples unsuitable
+   for authentic modeling, and real-subset selection typically fails to preserve the distributional geometry that
+   diffusion likelihood objectives require. It recasts selection as geometry-aware distribution alignment with
+   one-sided partial optimal transport, which aligns the subset with the full data distribution while allowing
+   unmatched mass in low-density regions. Feature-statistics and semantic-consistency regularizers complement the
+   alignment, and a two-stage discrete optimization solves it. It reports better fidelity and distributional
+   coverage across diffusion variants, subset sizes, image resolutions and training rounds.
+
+## What the setting shows so far
+
+- **Selection, not synthesis.** Both methods keep real images. GADC gives the reason directly: synthetic data generation
+  often yields low-fidelity samples, unsuitable for a generator meant to model the real data.
+- **A different target for selection.** In GADC's framing, a subset for diffusion training must preserve the
+  geometry of the full data distribution, which existing real-subset selection typically does not.
+- **More than images may be stored.** D2C attaches semantic and visual representations to each selected image. The
+  abstract does not say how they are produced or whether they count against the budget, the same question the
+  [image-classification setting](/settings/image-classification) learned to ask about soft labels.
+
+## Reading results
+
+D2C reports FID at a fixed number of training steps and a speed-up over full-data training. GADC reports fidelity
+and distributional-coverage metrics. The two abstracts do not share a stated protocol, so their results are not
+placed side by side. FID depends on the generator, its training length, the resolution and the sampling settings,
+and comparisons hold only when those are matched.
+
+## Open questions
+
+- **Size of the evidence.** Two papers, from 2025 and 2026. Whether their conclusions hold for other generators,
+  datasets or text-to-image training is not yet shown.
+- **Synthesis versus selection.** GADC argues that synthetic data is ill-suited to training a generator. Neither
+  abstract reports a head-to-head comparison against a synthesis-based condensed set under the same protocol.
+- **Cost accounting.** Scoring, attaching representations and solving the transport problem all cost compute that a
+  training speed-up should be weighed against; at abstract depth, how much is not known.

@@ -4,7 +4,7 @@ title: 'MedSynth: Leveraging Generative Model for Healthcare Data Sharing'
 short: MedSynth
 arxiv: null
 url: https://link.springer.com/chapter/10.1007/978-3-031-72390-2_61
-date: '2024-01-01'
+date: '2024-10-06'
 venue:
   name: MICCAI 2024
   status: conference
@@ -42,7 +42,9 @@ summary: >-
 abstract: null
 awesome_sections:
 - Applications / Medical
-notes: 'Full author list not confirmed beyond the first author (Kanagavelu et al.).'
+notes: 'Full author list not confirmed beyond the first author (Kanagavelu et al.).
+
+  Date is the conference start (no preprint found); the earlier placeholder 01-01 was removed 2026-12-16.'
 facets:
   regime: generator-fine-tuning
   parameterization: [generator-weights]

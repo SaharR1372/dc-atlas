@@ -168,7 +168,7 @@ const maxY = Math.max(1, ...Object.values(byYear));
   <section>
     <h2 style="font-size:1.35rem; margin:0 0 0.3rem;">All papers in this family <span class="muted mono" style="font-size:0.9rem;">{members.length}</span></h2>
     <p class="muted" style="margin:0 0 1rem; font-size:0.9rem;">
-      {arc.length > 0 ? "Papers not already discussed above, " : ""}ordered by tier, then newest first.
+      {arc.length > 0 ? "Papers not already discussed above, " : ""}ordered by tier, then newest first.{" "}
       <a href={`/papers?family=${f.id}`}>Open in the explorer &rarr;</a>
     </p>
     <div>{(arc.length > 0 ? rest : members).map((p) => <PaperRow p={p} />)}</div>

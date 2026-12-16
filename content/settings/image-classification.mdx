@@ -27,15 +27,15 @@ history of the paradigms.
 
 ## Reported milestones, and why they are not a ranking
 
-Some of the numbers papers report, each taken from its own abstract:
+Some of the numbers papers report, each from its own paper, all with teacher soft labels. The evaluation network is given because the abstracts' headline figures often use a larger one than ResNet-18:
 
 | Paper | Reported result | Approach |
 |---|---|---|
-| [SRe2L](/papers/sre2l-2023) | 60.8% top-1, ImageNet-1K, 50 IPC | decoupled; relabels synthetic images with teacher soft labels |
-| [CDA](/papers/cda-2024) | 63.2% top-1, ImageNet-1K, 50 IPC | decoupled; builds on SRe2L |
+| [SRe2L](/papers/sre2l-2023) | 60.8% top-1 with ResNet-101 (46.8% with ResNet-18), ImageNet-1K, 50 IPC | decoupled; relabels synthetic images with teacher soft labels |
+| [CDA](/papers/cda-2024) | 63.2% top-1 with RegNet-Y-8GF (53.5% with ResNet-18), ImageNet-1K, 50 IPC | decoupled; builds on SRe2L |
 | [RDED](/papers/rded-2024) | 42% top-1 with ResNet-18, ImageNet-1K, 10 IPC | decoupled, realistic selection |
 | [EDC](/papers/edc-2024) | 48.6% top-1 with ResNet-18, ImageNet-1K, 10 IPC | decoupled; design-space study |
-| [CoDA](/papers/coda-2026) | 60.4% top-1, ImageNet-1K, 50 IPC | training-free text-to-image generation |
+| [CoDA](/papers/coda-2026) | 60.4% top-1 with ResNet-18, ImageNet-1K, 50 IPC | training-free text-to-image generation |
 
 Evaluation recipes differ across these papers; for decoupled methods in particular,
 [RD³](/papers/rd3-2026) documents inconsistent post-evaluation protocols. The rows show how the achievable

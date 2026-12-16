@@ -1,7 +1,13 @@
 ---
 // Papers shown per year of first public version, from 2018.
-import { stats } from "../../lib/atlas";
+import { stats, papers } from "../../lib/atlas";
 const years = Object.entries(stats().by_year as Record<string, number>).filter(([y]) => y >= "2018");
+// Papers before 2018 (the early selection baselines) get no bar; the caption says how many.
+const earlier = papers().filter((p) => p.date.slice(0, 4) < "2018");
+const allBaselines = earlier.length > 0 && earlier.every((p) => p.kind === "baseline");
+const earlierNote = earlier.length
+  ? ` From 2018; ${earlier.length} earlier ${allBaselines ? "selection baseline" : "paper"}${earlier.length === 1 ? " is" : "s are"} not shown.`
+  : "";
 const maxYear = Math.max(1, ...years.map(([, n]) => n));
 ---
 <div>
@@ -17,5 +23,5 @@ const maxYear = Math.max(1, ...years.map(([, n]) => n));
       ))}
     </div>
   </div>
-  <p class="muted home-note">Papers shown, by year of first public version. The current year is partial.</p>
+  <p class="muted home-note">Papers shown, by year of first public version.{earlierNote} The current year is partial.</p>
 </div>

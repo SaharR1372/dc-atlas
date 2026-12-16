@@ -10,7 +10,7 @@ core_bet: >-
   would, training on the synthetic set follows the real-data trajectory — without unrolling it.
 formulation: '\min_{\mathcal{S}}\;\mathbb{E}_{\theta_0\sim P_{\theta_0}}\Bigl[\sum_{t=0}^{T-1}\sum_{c=1}^{C} D\bigl(\nabla_{\theta}\ell(\theta_t;\mathcal{S}_c),\;\nabla_{\theta}\ell(\theta_t;\mathcal{T}_c)\bigr)\Bigr]'
 formulation_note: D is a layer-wise distance (e.g. cosine-based); the network is updated on the synthetic set between matching steps. DSA applies the same differentiable augmentation to both batches.
-since: 2021
+since: 2020
 status: mature
 strengths:
   - Avoids unrolling; each update needs only one forward–backward pass on each batch.
@@ -21,19 +21,55 @@ weaknesses:
 competes_with: [trajectory-matching, distribution-matching, kernel-closed-form]
 explanation: null
 arc:
-  - paper: dc-2021
-    role: origin
-    note: >-
-      Formulates condensation as matching the gradients of network weights computed on synthetic and
-      on real data, and demonstrates the condensed sets for continual learning and architecture search.
-  - paper: dsa-2021
-    role: improvement
-    note: >-
-      Applies the same differentiable augmentation to real and synthetic batches during matching, so
-      that synthetic images stay informative under the augmentation used to train on them.
-  - paper: dcc-2022
-    role: challenge
-    note: >-
-      Proves that class-wise gradient matching can do worse than random selection when task-irrelevant
-      information dominates the data, and restores contrastive signal between classes; the fix matters
-      most for fine-grained classification.
+- paper: dc-2021
+  role: origin
+  note: Formulates condensation as matching the gradients of network weights computed on synthetic and on real data,
+    and demonstrates the condensed sets for continual learning and architecture search.
+- paper: dsa-2021
+  role: improvement
+  note: Applies the same differentiable augmentation to real and synthetic batches during matching, so that synthetic
+    images stay informative under the augmentation used to train on them.
+- paper: gcond-2022
+  role: extension
+  note: Carries gradient matching to graphs, jointly condensing node features and structure; originated graph condensation.
+- paper: dcc-2022
+  role: challenge
+  note: Proves that class-wise gradient matching can do worse than random selection when task-irrelevant information
+    dominates the data, and restores contrastive signal between classes; the fix matters most for fine-grained classification.
+- paper: idc-2022
+  role: improvement
+  note: Stores several reduced-resolution images per budget unit (multi-formation) and strengthens the gradient-matching
+    optimization it is paired with; the origin of the parameterization line.
+- paper: acc-dd-2023
+  role: improvement
+  note: Replaces thousands of random initializations with early-stage and perturbed models, reporting up to 20 times
+    faster synthesis (per its abstract).
+- paper: linear-gradient-matching-2025
+  role: extension
+  note: Matches gradients of a linear probe on a frozen pretrained foundation model, distilling for self-supervised
+    representations.
+branches:
+- id: image-classification
+  name: Image classification
+  description: Gradient matching and its direct refinements on image benchmarks.
+  papers:
+  - dc-2021
+  - dsa-2021
+  - dcc-2022
+  - idc-2022
+  - acc-dd-2023
+- id: graphs
+  name: Graphs
+  description: 'Gradient matching carried to graphs: node features, structure, fairness.'
+  papers:
+  - gcond-2022
+  - doscond-2022
+  - fair-graph-distillation-2023
+- id: other-data
+  name: Text and other data
+  description: Gradient matching applied to text, multimodal data, point clouds and frozen foundation models.
+  papers:
+  - dilm-2024
+  - grad-mm-2025
+  - dd3d-2025
+  - linear-gradient-matching-2025

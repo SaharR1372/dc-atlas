@@ -18,8 +18,11 @@ weaknesses:
 competes_with: [coreset-selection]
 explanation: null
 arc:
-  - paper: dq-2023
-    role: origin
-    note: >-
-      Compresses large datasets into subsets usable by any architecture, reporting training with little or
-      no loss from 60% of ImageNet and 20% of Alpaca instruction data across vision and language tasks.
+- paper: dq-2023
+  role: origin
+  note: Compresses large datasets into subsets usable by any architecture, reporting training with little or no
+    loss from 60% of ImageNet and 20% of Alpaca instruction data across vision and language tasks.
+- paper: adq-2025
+  role: improvement
+  note: Replaces DQ's uniform bin sampling with adaptive sampling scored by representativeness, diversity and importance
+    (per its abstract).
