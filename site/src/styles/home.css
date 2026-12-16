@@ -19,11 +19,28 @@
 .home-stat-s { font-size: 0.76rem; }
 .home-stats-note { font-size: 0.82rem; margin: 0.6rem 0 2.6rem; }
 
-/* "The field in 2026". */
-.field-card { border-left: 4px solid var(--p-generative); padding: 1.3rem 1.5rem; }
-.field-card .eyebrow { color: var(--p-generative); }
-.field-card h2 { font-size: 1.45rem; margin: 0 0 0.4rem; }
-.field-card p.measure { margin: 0; color: var(--text-muted); }
+/* Findings from the synthesis essay. */
+.findings-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 0.9rem; }
+.findings-head .eyebrow { color: var(--p-generative); margin: 0 0 0.2rem; }
+.findings-all { font-size: 0.9rem; white-space: nowrap; }
+.findings-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.finding { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.4rem 0.8rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.finding-n { color: var(--p-generative); font-size: 0.95rem; padding-top: 0.15rem; }
+.finding-claim { display: block; color: var(--text); font-size: 1.12rem; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.finding-claim:hover { text-decoration: underline; }
+.finding-evidence { margin: 0.3rem 0 0.5rem; color: var(--text-muted); max-width: 78ch; font-size: 0.95rem; }
+.finding-papers { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; }
+.finding-paper { font-size: 0.78rem; padding: 0.12rem 0.55rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); text-decoration: none; }
+.finding-paper:hover { color: var(--text); border-color: var(--text-muted); }
+@media (min-width: 900px) {
+  .finding { grid-template-columns: 2.6rem minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
+  .finding-body { display: contents; }
+  .finding-claim { grid-column: 2; }
+  .finding-evidence, .finding-papers { grid-column: 3; }
+  .finding-evidence { margin-top: 0; }
+  .finding-papers { margin-top: -0.2rem; }
+}
+@media (max-width: 560px) { .findings-head { flex-direction: column; align-items: flex-start; } }
 
 /* Setting × paradigm matrix. */
 .matrix-wrap { padding: 0.6rem 0.4rem; }

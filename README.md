@@ -31,7 +31,7 @@ itself, and numbers are never ranked across incompatible evaluation protocols.
 
 | | |
 |---|---|
-| **The field in 2026** | A synthesis of where unimodal and multimodal condensation stand: the competing bets, where they converged, what the evidence does and does not support. |
+| **State of the field** | A synthesis argued from papers read in full: how condensation reached ImageNet scale, why the teacher and recipe now set most of the accuracy, what synthesis still adds, and why multimodal condensation has not scaled. |
 | **Method families** | Fifteen families in five paradigms, each with its defining objective, history, branches, strengths and weaknesses. |
 | **Settings** | Images, image–text, audio–visual, video, graphs, text, time series, pre-training, dense prediction: what changes in each. |
 | **Papers** | Peer-reviewed work from the main venues, each with a summary written from the paper; landmark and core papers explained from their full text. |
