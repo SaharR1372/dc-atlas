@@ -2394,6 +2394,23 @@
   "fetched_on": "2026-09-13",
   "fetched_from": "arxiv-abs"
  },
+ "2403.17329": {
+  "arxiv": "2403.17329",
+  "latest_version": "v3",
+  "title": "Deep Support Vectors",
+  "authors": [
+   "Junhoo Lee",
+   "Hyunho Lee",
+   "Kyomin Hwang",
+   "Nojun Kwak"
+  ],
+  "published": "2024-03-26",
+  "abstract": "Deep learning has achieved tremendous success. However, unlike SVMs, which provide direct decision criteria and can be trained with a small dataset, it still has significant weaknesses due to its requirement for massive datasets during training and the black-box characteristics on decision criteria. This paper addresses these issues by identifying support vectors in deep learning models. To this end, we propose the DeepKKT condition, an adaptation of the traditional Karush-Kuhn-Tucker (KKT) condition for deep learning models, and confirm that generated Deep Support Vectors (DSVs) using this condition exhibit properties similar to traditional support vectors. This allows us to apply our method to few-shot dataset distillation problems and alleviate the black-box characteristics of deep learning models. Additionally, we demonstrate that the DeepKKT condition can transform conventional classification models into generative models with high fidelity, particularly as latent generative models using class labels as latent variables. We validate the effectiveness of DSVs using common datasets (ImageNet, CIFAR10 and CIFAR100) on the general architectures (ResNet and ConvNet), proving their practical applicability.",
+  "comment": "Neurips 2024",
+  "journal_ref": "",
+  "fetched_on": "2026-12-16",
+  "fetched_from": "arxiv-api"
+ },
  "2404.00264": {
   "arxiv": "2404.00264",
   "latest_version": "v1",
@@ -3615,6 +3632,26 @@
   "journal_ref": "",
   "fetched_on": "2026-09-13",
   "fetched_from": "arxiv-abs"
+ },
+ "2412.09959": {
+  "arxiv": "2412.09959",
+  "latest_version": "v5",
+  "title": "Towards Consistent and Efficient Dataset Distillation via Diffusion-Driven Selection",
+  "authors": [
+   "Xinhao Zhong",
+   "Shuoyang Sun",
+   "Zhaoyang Xu",
+   "Xulin Gu",
+   "Bin Chen",
+   "Min Zhang",
+   "Yaowei Wang"
+  ],
+  "published": "2024-12-13",
+  "abstract": "Dataset distillation provides an effective approach to reduce memory and computational costs by optimizing a compact dataset that achieves performance comparable to the full original. However, for large-scale datasets and complex deep networks (e.g., ImageNet-1K with ResNet-101), the vast optimization space hinders distillation effectiveness, limiting practical applications. Recent methods leverage pre-trained diffusion models to directly generate informative images, thereby bypassing pixel-level optimization and achieving promising results. Nonetheless, these approaches often suffer from distribution shifts between the pre-trained diffusion prior and target datasets, as well as the need for multiple distillation steps under varying settings. To overcome these challenges, we propose a novel framework that is orthogonal to existing diffusion-based distillation techniques by utilizing the diffusion prior for patch selection rather than generation. Our method predicts noise from the diffusion model conditioned on input images and optional text prompts (with or without label information), and computes the associated loss for each image-patch pair. Based on the loss differences, we identify distinctive regions within the original images. Furthermore, we apply intra-class clustering and ranking on the selected patches to enforce diversity constraints. This streamlined pipeline enables a one-step distillation process. Extensive experiments demonstrate that our approach consistently outperforms state-of-the-art methods across various metrics and settings.",
+  "comment": "Accepted by ECCV 2026",
+  "journal_ref": "",
+  "fetched_on": "2026-12-16",
+  "fetched_from": "arxiv-api"
  },
  "2412.16895": {
   "arxiv": "2412.16895",
@@ -6193,6 +6230,49 @@
   "journal_ref": "",
   "fetched_on": "2026-09-13",
   "fetched_from": "arxiv-abs"
+ },
+ "2608.25480": {
+  "arxiv": "2608.25480",
+  "latest_version": "v2",
+  "title": "DeCO: Discriminative Evidence Composition for Fine-Grained Dataset Distillation",
+  "authors": [
+   "Chuixuan Fan",
+   "Guang Li",
+   "Shijie Wang",
+   "Dongzhan Zhou",
+   "Baoli Sun",
+   "Takahiro Ogawa",
+   "Miki Haseyama",
+   "Zhihui Wang"
+  ],
+  "published": "2026-08-26",
+  "abstract": "Dataset distillation compresses a large training set into a compact synthetic set while preserving its downstream utility. However, existing methods primarily preserve global image statistics and may overlook the localized evidence essential for fine-grained visual classification (FGVC), such as object parts, subtle textures, and region-specific structures. We formulate fine-grained dataset distillation as budgeted discriminative-evidence preservation and propose Discriminative Evidence Composition (DeCO). DeCO uses attention rollout from a pretrained TransFG teacher to identify informative patches, applies spatial diversification to reduce redundant coverage, and organizes the resulting regions into class-wise evidence banks. Multiple same-class regions are then packed into compact grid-composed images. The teacher is used only for dataset construction, whereas downstream students are trained with standard hard-label supervision without teacher logits. Experiments on CUB-200-2011, FGVC-Aircraft, and Stanford Cars show that DeCO consistently outperforms representative coreset and dataset-distillation baselines under different IPC budgets.",
+  "comment": "NeurIPS 2026 Workshop on Foundations of Efficient Deep Learning",
+  "journal_ref": "",
+  "fetched_on": "2026-12-16",
+  "fetched_from": "arxiv-api"
+ },
+ "2609.34299": {
+  "arxiv": "2609.34299",
+  "latest_version": "v2",
+  "title": "Difficulty-Aware Statistical Matching for Dataset Distillation",
+  "authors": [
+   "Hongxu Ma",
+   "Guang Li",
+   "Shijie Wang",
+   "Dongzhan Zhou",
+   "Suorong Yang",
+   "Baoli Sun",
+   "Takahiro Ogawa",
+   "Miki Haseyama",
+   "Zhihui Wang"
+  ],
+  "published": "2026-09-28",
+  "abstract": "Dataset distillation (DD) condenses a large original set into a small distilled set with high training utility. Decoupled statistical matching methods substantially reduce distillation time and memory overhead while achieving strong performance. However, they typically supervise all distilled data with running statistics estimated from the entire original set. These statistics mainly capture the average feature distribution while ignoring the difficulty differences among original data, making them insufficient for characterizing the difficulty structure of the original data. To address this issue, we propose Difficulty-aware Statistical Matching (DSM) for Dataset Distillation. After pretraining, DSM uses the Global Difficulty Score (GDS) to evaluate image difficulty, sorts the original data according to the scores, and then partitions it into IPC (Images per Class of distilled data) difficulty groups. During distillation, Statistics Updated Again (SUA) updates the teacher's BN running statistics using original data from each group via forward passes, providing difficulty-specific supervision for each corresponding distilled batch. Meanwhile, Initial Sample Screening (ISS) initializes distilled data with original images from the corresponding group, providing an effective starting point for precise matching. Experiments across multiple datasets and model architectures demonstrate the effectiveness of DSM, showing that it broadens the difficulty range of distilled samples and further improves the final performance. Code will be released.",
+  "comment": "",
+  "journal_ref": "",
+  "fetched_on": "2026-12-16",
+  "fetched_from": "arxiv-api"
  },
  "2610.35491": {
   "arxiv": "2610.35491",

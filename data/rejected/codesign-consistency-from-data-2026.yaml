@@ -1,0 +1,16 @@
+id: codesign-consistency-from-data-2026
+type: paper
+title: 'CODesign: Consistency from Data to Trajectory in All-Atom Protein Binder Co-Design'
+arxiv: '2610.01773'
+date: '2026-10-01'
+authors:
+- Yuanle Mo
+- Bo Qiang
+- Haitao Lin
+- Qinghan Wang
+- Gang Du
+- Odin Zhang
+- Pheng Ann Heng
+notes: 'Rejected 2026-12-16 by the weekly pipeline (Claude opus confirmed): writer: The paper is about all-atom
+  protein binder co-design with a multimodal flow model, and its "consistency-distilled" dimer set is filtered synthetic
+  training data for protein design, not a compressed version of an existing training set.'

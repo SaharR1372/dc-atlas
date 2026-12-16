@@ -1,0 +1,104 @@
+id: deepkkt-2024
+type: paper
+title: Deep Support Vectors
+short: DeepKKT
+arxiv: '2403.17329'
+url: null
+date: '2024-03-26'
+venue:
+  name: NeurIPS 2024
+  status: conference
+authors:
+- Junhoo Lee
+- Hyunho Lee
+- Kyomin Hwang
+- Nojun Kwak
+kind: method
+settings:
+- image-classification
+families:
+- decoupled-synthesis
+facets:
+  labels: hard
+  regime: decoupled
+  prior:
+  - pretrained-classifier
+  parameterization:
+  - pixels
+  scale:
+  - mnist-cifar
+applications:
+- privacy
+- model-inversion
+- explainability
+tier: catalogued
+links:
+  code: null
+  project: null
+  pdf: https://arxiv.org/pdf/2403.17329
+status:
+  verified: true
+  verified_on: '2026-12-16'
+  source: arxiv-api
+  depth: full-text
+summary: DeepKKT synthesizes images by optimizing inputs and per-sample Lagrange multipliers against a frozen pretrained
+  classifier, so that the classifier's weights approach the negative multiplier-weighted sum of per-sample loss
+  gradients (an l1 stationarity distance in Section 4.2; Appendix H's Algorithm 1 writes a squared L2 form). On
+  CIFAR-10 few-shot distillation with a ConvNet pretrained on SVHN, the generated images exceed DC, DSA and DM in
+  the rows where all report results, for example 37.90% against 29.77% for DM at 10 images per class with 10 shots
+  per class (0.2% of training data seen), and the zero-shot rows report 21.68%, 30.35% and 39.35% at 1, 10 and 50
+  images per class. Ranking real images by multiplier also gives a coreset selection result on CIFAR-10, and the
+  same objective supports model inversion and label-conditioned generation on ImageNet.
+abstract: Deep learning has achieved tremendous success. However, unlike SVMs, which provide direct decision criteria
+  and can be trained with a small dataset, it still has significant weaknesses due to its requirement for massive
+  datasets during training and the black-box characteristics on decision criteria. This paper addresses these issues
+  by identifying support vectors in deep learning models. To this end, we propose the DeepKKT condition, an adaptation
+  of the traditional Karush-Kuhn-Tucker (KKT) condition for deep learning models, and confirm that generated Deep
+  Support Vectors (DSVs) using this condition exhibit properties similar to traditional support vectors. This allows
+  us to apply our method to few-shot dataset distillation problems and alleviate the black-box characteristics of
+  deep learning models. Additionally, we demonstrate that the DeepKKT condition can transform conventional classification
+  models into generative models with high fidelity, particularly as latent generative models using class labels
+  as latent variables. We validate the effectiveness of DSVs using common datasets (ImageNet, CIFAR10 and CIFAR100)
+  on the general architectures (ResNet and ConvNet), proving their practical applicability.
+explained:
+  before: The paper describes dataset distillation as typically addressed with access to the entire dataset for
+    gradient matching and snapshots from all stages of training, usually with Hessian computation, which it calls
+    impractical. Earlier KKT-based model inversion worked on SVM-like networks and low-dimensional data with few
+    classes.
+  problem: The paper wants a distilled set that can stand in for the training data in the way support vectors stand
+    in for an SVM. It wants this to work for deep multi-class networks, with little or no access to the training
+    data and without Hessians.
+  idea: The stationarity condition of the SVM is rewritten for a deep network, so the trained weights should equal
+    the negative multiplier-weighted sum of per-sample loss gradients. Inputs and multipliers are optimized to satisfy
+    this condition on a frozen classifier, with regularizers that encourage natural-looking images. The synthesized
+    samples are called Deep Support Vectors and act as a small training set.
+  method: The classifier is frozen. Each candidate is assigned a fixed class label by the synthesis algorithm, and
+    the optimized variables are the image tensors and their multipliers, not the network parameters. The general
+    objective combines a stationarity loss (an l1 distance in Section 4.2, written as a squared L2 norm in Algorithm
+    1 of Appendix H), a primal-feasibility loss that penalizes misclassification, augmentation, and total-variation
+    and norm priors, but in the CIFAR-10 distillation runs of Table 2 the weights of the last two are set to zero.
+    Candidates whose multiplier turns negative are removed. The algorithm returns the set of image variables, initialized
+    from noise, from a real sample, or from other datasets in the zero-shot case. Mixed soft labels are used only
+    in the separate ImageNet generative demonstration, which has a panel of images generated with a fixed soft-label
+    mixture and a panel of latent interpolations, while editing assigns the desired class and aligns the image with
+    the DeepKKT loss; none of these is part of the distillation experiments. The multipliers can also rank real
+    training images for coreset selection.
+  evidence: 'In Table 2 on CIFAR-10, the synthesis classifier is a ConvNet pretrained on SVHN, according to Appendix
+    D, with fixed class targets. DC, DSA, DM and DSVs are compared where all report results: at 1 image per class
+    with 1 shot per class (0.02%), DSVs reach 22.69% against 16.48%, 15.41% and 13.03%. At 10 images per class with
+    10 shots (0.2%), they reach 37.90% against 25.06%, 26.67% and 29.77%. At 50 images per class with 50 shots (1%),
+    they reach 53.56% against 41.22%, 41.29% and 48.93%. DSV results are reported only at those matched shots and
+    at zero shots. The zero-shot DSV results are 21.68%, 30.35% and 39.35% at 1, 10 and 50 images per class; the
+    table has no zero-shot scores for the baselines, and the authors say they cannot run zero-shot. In Table 1 on
+    CIFAR-10, selecting the highest-multiplier real images gives 48.91% against 46.16% for random selection at 50
+    images per class (1%), 33.69% against 30.08% at 10 (0.2%), and 16.83% against 14.26% at 1 (0.02%).'
+  limitations: The authors state that the equivalence between DSVs and SVM support vectors is described only intuitively,
+    not rigorously. Complementary slackness is not enforced explicitly, because it would need a distance between
+    functions and second-order computation, and they argue that DSVs satisfy it implicitly.
+affiliations:
+- Seoul National University
+venue_checked_on: '2026-12-16'
+notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
+  (Codex CLI), approved by Claude opus.
+
+  Curator check 2026-12-16: coreset-selection removed (the paper ranks its own synthetic images, not real data).'

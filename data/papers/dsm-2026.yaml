@@ -1,0 +1,113 @@
+id: dsm-2026
+type: paper
+title: Difficulty-Aware Statistical Matching for Dataset Distillation
+short: DSM
+arxiv: '2609.34299'
+url: null
+date: '2026-09-28'
+venue:
+  name: arXiv 2026
+  status: preprint
+authors:
+- Hongxu Ma
+- Guang Li
+- Shijie Wang
+- Dongzhan Zhou
+- Suorong Yang
+- Baoli Sun
+- Takahiro Ogawa
+- Miki Haseyama
+- Zhihui Wang
+kind: method
+settings:
+- image-classification
+families:
+- decoupled-synthesis
+facets:
+  labels: soft-relabel
+  regime: decoupled
+  prior:
+  - pretrained-classifier
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-subsets
+  - imagenet-1k
+tier: catalogued
+links:
+  code: null
+  project: null
+  pdf: https://arxiv.org/pdf/2609.34299
+status:
+  verified: true
+  verified_on: '2026-12-16'
+  source: arxiv-api
+  depth: full-text
+summary: DSM extends FADRM-style decoupled distillation by ranking original images per class with a BN-statistics
+  difficulty score and splitting them into IPC difficulty groups. For each distilled batch it refreshes the frozen
+  teacher's BN running statistics on the matching group and initializes with real images from that group. It reports,
+  for example, 54.5% top-1 on CIFAR-10 at 10 IPC with a ResNet18 teacher and student under teacher-generated soft
+  labels, against 48.2% for FADRM.
+abstract: Dataset distillation (DD) condenses a large original set into a small distilled set with high training
+  utility. Decoupled statistical matching methods substantially reduce distillation time and memory overhead while
+  achieving strong performance. However, they typically supervise all distilled data with running statistics estimated
+  from the entire original set. These statistics mainly capture the average feature distribution while ignoring
+  the difficulty differences among original data, making them insufficient for characterizing the difficulty structure
+  of the original data. To address this issue, we propose Difficulty-aware Statistical Matching (DSM) for Dataset
+  Distillation. After pretraining, DSM uses the Global Difficulty Score (GDS) to evaluate image difficulty, sorts
+  the original data according to the scores, and then partitions it into IPC (Images per Class of distilled data)
+  difficulty groups. During distillation, Statistics Updated Again (SUA) updates the teacher's BN running statistics
+  using original data from each group via forward passes, providing difficulty-specific supervision for each corresponding
+  distilled batch. Meanwhile, Initial Sample Screening (ISS) initializes distilled data with original images from
+  the corresponding group, providing an effective starting point for precise matching. Experiments across multiple
+  datasets and model architectures demonstrate the effectiveness of DSM, showing that it broadens the difficulty
+  range of distilled samples and further improves the final performance. Code will be released.
+explained:
+  before: Decoupled distillation methods such as SRe2L and FADRM pretrain a teacher once and then optimize distilled
+    images against the teacher's global BN running statistics, estimated from the whole original set, and train
+    students on teacher soft labels.
+  problem: Global statistics mainly characterize the average feature distribution. Every distilled batch gets the
+    same target, so the statistical target is independent of the batch index and cannot explicitly provide batch-specific
+    difficulty supervision. Initialization and optimization may introduce some variation, but it is not controlled
+    by the supervision signal. In the reported plots FADRM's distilled images stay at nearly constant difficulty
+    and do not follow the easy-to-hard range of the original data.
+  idea: Rank the original images by how far their BN-input statistics deviate from the teacher's running statistics,
+    and split each class into IPC difficulty groups. Give each distilled batch its own statistical target, computed
+    from its group, and start it from real images of that group.
+  method: After teacher pretraining, the Global Difficulty Score computes, per BN layer, the distance between an
+    image's per-channel mean and variance and the running statistics. The mean distance is an L2 norm and the variance
+    term is an L2 norm of a log ratio weighted by beta. The sum is divided by the square root of the layer's channel
+    count, the layer distances are averaged, and the result is ranked within each class (rankings are averaged over
+    teachers when several are used). Statistics Updated Again keeps the teacher frozen and runs floor(r_fwd times
+    the teacher's pretraining epochs) forward epochs over group g, updating only BN running statistics, and uses
+    them as the target for distilled batch g. Initial Sample Screening initializes the distilled images with real
+    images from the same group, and the distilled data are then optimized. Soft labels come from the pretrained
+    teachers before the SUA updates. The paper does not state the storage representation explicitly.
+  evidence: With a ResNet18 teacher and student at 10 IPC, DSM reports top-1 accuracy of 54.5% on CIFAR-10, 66.7%
+    on CIFAR-100, 67.1% on ImageNette and 44.5% on ImageWoof, against 48.2%, 64.7%, 64.0% and 43.8% for FADRM, with
+    teacher-generated soft labels. On ImageNet-1k with ResNet18 as the student (ResNet18 teacher in the comparison
+    table) and the same teacher-generated soft labels, it reports 48.8% at 10 IPC and 61.3% at 50 IPC, against 47.8%
+    and 60.9% for FADRM. Difficulty plots on ImageNette/ImageWoof under GDS and EL2N show DSM following the original
+    difficulty trend while FADRM remains nearly constant. The ablations were run on CIFAR-10, CIFAR-100, ImageNette
+    and ImageWoof at 10 IPC with ResNet18 as both teacher and student. They show GDS beating forgetting, confidence
+    and logit difficulty scores, and SUA plus ISS together beating either alone.
+  limitations: At IPC=1 there is a single group, so SUA gives no differentiated supervision and DSM and FADRM perform
+    similarly on most datasets, though some settings gain and some drop. Results drop on ImageWoof with a ResNet50
+    student at IPC 1 and 10. SUA and ISS each hurt ImageWoof when used alone. The best forward-epoch ratio and screening
+    method depend on the dataset. Screening methods were not studied on Tiny-ImageNet or ImageNet-1K for lack of
+    compute.
+builds_on:
+- fadrm-2025
+- sre2l-2023
+- selmatch-2024
+- edc-2024
+affiliations:
+- Dalian University of Technology
+- Hokkaido University
+- National University of Singapore
+- Shanghai Artificial Intelligence Laboratory
+- The University of Queensland
+- Zhejiang University
+venue_checked_on: '2026-12-16'
+notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
+  (Codex CLI), approved by Claude opus.'
