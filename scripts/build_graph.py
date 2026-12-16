@@ -73,7 +73,7 @@ def main() -> int:
     paradigms = yaml.safe_load((DATA / "paradigms.yaml").read_text())
     papers.sort(key=lambda p: (str(p.get("date", "")), p["id"]), reverse=True)
 
-    # Admission rule (DECISIONS D013): papers that fail it stay in data/ but get no page.
+    # Admission rule: papers that fail it stay in data/ but get no page.
     evidence = cited_as_evidence({f["id"]: f for f in families}, {s["id"]: s for s in settings},
                                  {p["id"]: p for p in problems})
     shown, watchlist = [], 0

@@ -39,3 +39,4 @@ site/src/data/redirects.json
 
 # Weekly update working state (queue, watchlist, model logs): kept on the weekly-update/queue branch
 data/monitor/
+DECISIONS.md

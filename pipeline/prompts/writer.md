@@ -25,7 +25,7 @@ compression, or any paper whose distilled dataset is not a compression of an exi
    every quote against the text; a quote that is not found sends the entry back.
 3. Omit a facet rather than guess. Every facet list may be empty. Give `labels` and `regime` at most
    one value each.
-4. Numbers carry their protocol (D007). A number in `summary` or `explained` names its dataset, its
+4. Numbers carry their protocol. A number in `summary` or `explained` names its dataset, its
    budget (images per class, pairs, ratio), and the label regime or backbone when the paper states
    it ("reports 60.8% on CIFAR-10 at 10 IPC with soft labels"). Never compare numbers from different
    protocols as if ranked.

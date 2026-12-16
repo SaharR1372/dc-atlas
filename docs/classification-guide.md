@@ -4,7 +4,7 @@ This is the contract every person or agent follows when turning a draft in `data
 atlas entry in `data/papers/`. Read `docs/taxonomy.md` first, then every file in `data/families/`
 (the `one_line`, `core_bet` and `branches` define membership) and `data/settings/`.
 
-## 1. Verify (D004)
+## 1. Verify
 - **arXiv drafts** already carry metadata fetched from arxiv.org (`data/cache/arxiv.json`). If
   `notes` says `TITLE MISMATCH`, open both the arXiv page and the listed landing page and decide:
   same paper renamed → keep the arXiv title; different paper → correct `arxiv` (search arXiv) or set
@@ -66,7 +66,7 @@ atlas entry in `data/papers/`. Read `docs/taxonomy.md` first, then every file in
 - For `analysis-theory` / `evaluation-benchmark` / `survey`: state the finding or scope, not only
   the topic.
 
-## 4. Pre-assigned tiers (DECISIONS D008)
+## 4. Pre-assigned tiers
 - **landmark:** dd-2018, dc-2021, dsa-2021, kip-2021, mtt-2022, dm-2023, glad-2023, sre2l-2023,
   d4m-2024, mtt-vl-2024, label-worth-2024, gcond-2022
 - **core:** frepo-2022, idc-2022, haba-2022, cafe-2022, it-gan-2022, dc-bench-2022, tesla-2023,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Validate every YAML entity under data/ against its JSON Schema, then check referential
-integrity and the atlas's evidence rules (D004, D006, D007).
+integrity and the atlas's evidence rules.
 
 Usage:
     python scripts/validate.py            # errors fail (exit 1), warnings print
@@ -38,7 +38,7 @@ DIRS = {
     "problems": "problem.schema.json",
 }
 
-# Work under double-blind review must never appear (D006). Distinctive title fragments live in an
+# Work under double-blind review must never appear. Distinctive title fragments live in an
 # untracked file, one per line, so that the list itself does not reveal anything.
 EMBARGO_FILE = ROOT / "embargo.local.txt"
 VENUE_STALE_DAYS = 60
@@ -118,7 +118,7 @@ def run(data_dir: Path = DATA_DIR, root: Path = ROOT, embargo: list[str] | None 
             need(papers, b, where, "paper in builds_on")
         st = p.get("status", {})
         if p.get("explained") and st.get("depth") != "full-text":
-            errors.append(f"{where}: 'explained' requires status.depth: full-text (D004)")
+            errors.append(f"{where}: 'explained' requires status.depth: full-text")
         if p.get("abstract") and not p.get("arxiv"):
             errors.append(f"{where}: verbatim abstracts may only come from arXiv (CC0)")
         if not st.get("verified"):
@@ -145,7 +145,7 @@ def run(data_dir: Path = DATA_DIR, root: Path = ROOT, embargo: list[str] | None 
             if not chk or chk < (today - timedelta(days=VENUE_STALE_DAYS)).isoformat():
                 warns.append(f"{where}: preprint venue not re-checked in {VENUE_STALE_DAYS} days (scripts/check_venues.py)")
         if any(frag in p["title"].lower() for frag in embargo):
-            errors.append(f"{where}: embargoed work under double-blind review (D006)")
+            errors.append(f"{where}: embargoed work under double-blind review")
         ax = p.get("arxiv")
         if ax:
             if ax in arxiv_seen:
@@ -161,7 +161,7 @@ def run(data_dir: Path = DATA_DIR, root: Path = ROOT, embargo: list[str] | None 
                 if p.get("abstract") and norm_title(p["abstract"]) != norm_title(c["abstract"]):
                     errors.append(f"{where}: abstract differs from the fetched arXiv abstract")
         if p.get("tier") in ("landmark", "core") and not p.get("explained") and p.get("kind") != "survey":
-            warns.append(f"{where}: {p['tier']} paper without an 'explained' block (D008)")
+            warns.append(f"{where}: {p['tier']} paper without an 'explained' block")
 
     shorts = Counter((p.get("short") or "").lower() for p in papers.values() if p.get("short"))
     for pid, p in papers.items():

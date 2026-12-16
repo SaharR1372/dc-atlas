@@ -1,12 +1,12 @@
 """
 Stage 2: filter and rank, with no LLM.
 
-1. Embargo (D006): a title matching an embargo fragment is dropped silently, never recorded.
+1. Embargo: a title matching an embargo fragment is dropped silently, never recorded.
 2. Topic gate: the title or abstract must name dataset condensation / distillation (or the paper is
    on the Awesome Dataset Distillation list); vocabulary shared with other fields (LLM data
    synthesis, diffusion step distillation, model compression) excludes a paper whose title does not
    name the topic.
-3. Admission signals, computed with the validator's own rule (scripts/atlas_lib.py, D013): venue
+3. Admission signals, computed with the validator's own rule (scripts/atlas_lib.py): venue
    tier from the arXiv comment / journal_ref, OpenAlex, or the Awesome listing, and a strong
    organization from OpenAlex institutions.
 4. A score that ranks the queue: venue, organization, topic in the title, code, atlas papers named.

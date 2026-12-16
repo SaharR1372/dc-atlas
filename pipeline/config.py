@@ -93,7 +93,7 @@ HELD_RETRY_DAYS = 6               # a held candidate is retried once, the follow
 WRITE_EXPLAINED = os.environ.get("WRITE_EXPLAINED", "1") != "0"
 MIN_QUOTE_CHARS = 12              # normalized characters; shorter quotes prove nothing
 
-# Unattended runs may assign only these tiers. landmark/core stay with the curator (D008).
+# Unattended runs may assign only these tiers. landmark/core stay with the curator.
 AUTO_TIERS = ["notable", "catalogued"]
 # `notable` needs a major venue (docs/classification-guide.md §2) and full text.
 NOTABLE_VENUES = {"CVPR", "ICCV", "ECCV", "NeurIPS", "ICML", "ICLR", "TPAMI", "AAAI"}

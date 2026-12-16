@@ -1,5 +1,5 @@
 """
-Fetch what the atlas may write from (D004): a candidate's full text, or its arXiv metadata.
+Fetch what the atlas may write from: a candidate's full text, or its arXiv metadata.
 
 Full text, in order of preference: arXiv's HTML rendering (arxiv.org/html/<id>), then the PDF
 through pypdf, then the abstract alone. `Source.depth` says which one was used and becomes the

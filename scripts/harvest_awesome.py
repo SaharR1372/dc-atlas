@@ -3,7 +3,7 @@
 Parse the community-maintained Awesome-Dataset-Distillation README into structured
 candidate records, so coverage can be checked mechanically instead of by memory.
 
-This is a discovery tool, not a source of truth (D004): a record produced here is a
+This is a discovery tool, not a source of truth: a record produced here is a
 *candidate*. It becomes an atlas entry only after its metadata is fetched from the
 primary source (scripts/fetch_arxiv.py) and it is classified by a person or model.
 

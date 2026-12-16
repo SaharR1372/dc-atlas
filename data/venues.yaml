@@ -1,4 +1,4 @@
-# Venue tiers used by the admission rule (DECISIONS D013).
+# Venue tiers used by the admission rule.
 #   A: the field's main venues.  B: strong venues of neighbouring communities.
 #   Any other series, any workshop, arXiv and theses are tier C.
 # `aliases` are names bibliographic databases (OpenAlex, arXiv comments) use for the series; they are

@@ -15,7 +15,7 @@ const redirects = Object.fromEntries(
   Object.entries(existsSync(redirectsFile) ? JSON.parse(readFileSync(redirectsFile, "utf8")) : {})
     .map(([from, to]) => [from, to.startsWith(prefix + "/") ? to : prefix + to]));
 
-// Published as a GitHub Pages project site (DECISIONS D009), which serves from a sub-path.
+// Published as a GitHub Pages project site, which serves from a sub-path.
 // Source files write root-absolute links; `baseHref` prefixes them in the emitted HTML.
 // For a custom domain set SITE_URL to the domain and SITE_BASE to "/".
 export default defineConfig({

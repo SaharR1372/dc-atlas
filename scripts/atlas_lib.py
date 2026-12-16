@@ -1,4 +1,4 @@
-"""Shared helpers: venue parsing, venue tiers and the admission rule (DECISIONS D013).
+"""Shared helpers: venue parsing, venue tiers and the admission rule.
 
 A paper is *shown* on the site when any of these holds; otherwise it stays in data/ on the
 watchlist (validated, searchable by the pipeline, no page built):
