@@ -1,0 +1,102 @@
+id: mades-2026
+type: paper
+title: Two-Axis Event Dataset Distillation with Maturity-Decoupled Supervision
+short: MaDeS
+arxiv: '2611.35662'
+url: null
+date: '2026-11-26'
+venue:
+  name: arXiv 2026
+  status: preprint
+authors:
+- Mingzhuo Li
+- Guang Li
+- Linfeng Ye
+- Jiafeng Mao
+- Takahiro Ogawa
+- Konstantinos N. Plataniotis
+- Miki Haseyama
+kind: method
+settings:
+- other-data
+families:
+- distribution-matching
+facets:
+  regime: single-level
+  prior:
+  - random-networks
+  parameterization:
+  - other
+applications:
+- event-camera
+tier: catalogued
+links:
+  code: null
+  project: null
+  pdf: https://arxiv.org/pdf/2611.35662
+status:
+  verified: true
+  verified_on: '2026-12-16'
+  source: arxiv-api
+  depth: full-text
+summary: MaDeS distills event-camera datasets in raw (x, y, t, polarity) format, shrinking both samples per class
+  and events per sample. It matches rank-sorted multi-stage features of freshly initialized encoders and adds cross-entropy
+  from a pool of classifier checkpoints chosen by maturity. Among the compared selection and distillation methods,
+  it reports the best mean accuracy in most Table 1 settings on DVS128 Gesture and N-MNIST, and at all four budgets
+  of Table 2 on THU-EACT-50 and N-Caltech101.
+abstract: Event cameras record asynchronous brightness changes as streams of events, enabling efficient visual recognition
+  at high temporal resolution. However, event streams often contain large numbers of redundant events, increasing
+  unnecessary storage and computational costs. Dataset distillation (DD) addresses this redundancy by synthesizing
+  a compact dataset that retains the downstream utility of the original dataset. DD has been widely studied on image,
+  text, and point cloud datasets, but relatively little work has explored event datasets. In this paper, we propose
+  MaDeS, an event DD framework that distills raw event data by reducing both the number of samples per class and
+  the number of events per sample. MaDeS decouples model maturity across two objectives. It uses randomly initialized
+  encoders to match the feature distributions of real and synthetic events, and classifiers at different levels
+  of maturity to strengthen class discrimination in the distilled samples. These complementary signals help retain
+  training utility under aggressive compression along both axes. Extensive experiments on various datasets and distillation
+  budgets demonstrate that MaDeS generally outperforms representative selection and distillation baselines and that
+  the distilled data transfer well to unseen architectures.
+explained:
+  before: The paper says dataset distillation had been widely studied on image, text and point cloud datasets, with
+    relatively little work on event datasets. It describes PACE as synthesizing integer event frames for spiking
+    networks, reducing only samples per class, with a frame format that point-based methods cannot use directly.
+    Distribution matching variants used random models, trained models, or combinations such as DANCE, which uses
+    trained experts for class calibration and interpolates initial and trained weights for matching.
+  problem: 'Event datasets hold many redundant events, and an event dataset can be compressed along two axes: samples
+    per class (SPC) and events per sample (EPS). MaDeS aims to compress both while keeping the raw event format,
+    and the result must work across input representations and architectures.'
+  idea: Use different models for the two objectives, matched to their maturity. Freshly initialized encoders re-drawn
+    at every step preserve feature diversity for distribution matching. Trained classifiers of varying maturity
+    add class discrimination through cross-entropy.
+  method: Each synthetic event is optimized as an unconstrained vector that is mapped to coordinates, timestamp
+    and polarity through sigmoid and tanh; the stored distilled dataset is the mapped raw event tuples. Classifiers
+    are first trained on real samples subsampled to the target EPS, and checkpoints at chosen maturity fractions
+    form a state pool. During event optimization, a new random encoder is drawn each step and a classifier is sampled
+    from the pool. The preservation loss is a multi-stage MMD on rank-sorted per-channel responses plus a top-1
+    response term, following SADM. The discrimination loss is cross-entropy from the sampled classifier, weighted
+    by a dataset-specific lambda. SECNet is the default distillation network, and Appendix D also runs the method
+    with EventMamba.
+  evidence: Table 1 and Table 2 use SECNet as both distillation backbone and evaluator, with evaluation training
+    using label smoothing of 0.2. On 10-class DVS128 Gesture at 10x128 SPC x EPS, MaDeS scores 73.4% against 69.7%
+    for IDM. IDM leads at SPC=1 on DVS128 Gesture and at 1x128 on N-MNIST. On THU-EACT-50 and N-Caltech101 (Table
+    2), MaDeS has the best mean at all four budgets on both datasets, for example 39.6% against 30.0% for IDM on
+    THU-EACT-50 at 10x256. In Table 3, which compares Random, Herding, DM, IDM and SADM, SECNet-distilled sets at
+    10x128 on DVS128 Gesture give MaDeS the highest mean on EventMamba, ResNet-18 voxel and VGG-SNN. Ablations show
+    both loss terms help. The state pool is a one-time cost that can be reused across SPC budgets for the same dataset
+    and EPS.
+  limitations: The paper concedes that the discrimination weight is dataset-specific, that every synthetic sample
+    gets the same number of events, and that state pools are built separately for each EPS. In the SECNet benchmark
+    results of Table 1, IDM beats it at SPC=1 on DVS128 Gesture and at 1x128 on N-MNIST, and individual evaluators
+    sometimes favor other methods even where the mean follows SECNet. Accuracy sometimes falls as EPS increases
+    at low SPC, and in the wider budget grid Herding can slightly outperform it when both SPC and EPS are high,
+    as on N-MNIST and THU-EACT-50.
+builds_on:
+- dm-2023
+- dd3d-2025
+affiliations:
+- Hokkaido University
+- The University of Tokyo
+- University of Toronto
+venue_checked_on: '2026-12-16'
+notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
+  (Codex CLI), approved by Claude opus.'
