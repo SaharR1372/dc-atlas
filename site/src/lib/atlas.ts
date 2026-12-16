@@ -4,7 +4,7 @@ import raw from "../data/atlas.json";
 import katex from "katex";
 
 export type Paper = {
-  id: string; title: string; short?: string; arxiv?: string | null; url?: string | null; date: string;
+  id: string; title: string; title_tex?: string; short?: string; arxiv?: string | null; url?: string | null; date: string;
   venue: { name: string; status: string }; authors: string[]; kind: string; settings: string[];
   families: string[]; facets?: Record<string, any>; applications?: string[]; tier: string;
   links?: Record<string, string | null>; status: { verified: boolean; verified_on?: string | null; source?: string; depth: string };
@@ -33,7 +33,7 @@ export type Problem = {
 
 const A = raw as unknown as {
   stats: Record<string, any>; paradigms: Paradigm[]; settings: Setting[]; families: Family[];
-  problems: Problem[]; papers: Paper[];
+  problems: Problem[]; papers: Paper[]; names: Record<string, string>;
 };
 
 export const stats = () => A.stats;
@@ -46,6 +46,50 @@ export const papers = () => A.papers;
 const byId = <T extends { id: string }>(xs: T[]) => new Map(xs.map((x) => [x.id, x]));
 const P = byId(A.papers), F = byId(A.families), S = byId(A.settings), PR = byId(A.problems), PD = byId(A.paradigms);
 export const paper = (id: string) => P.get(id);
+
+// Prose (summaries, explanations) names other papers by atlas id, e.g. "dd-2018". Show each as its
+// name: a link when the paper has a page, plain text otherwise. Returns HTML (input is escaped).
+const escHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const ID_RE = /\b([a-z0-9]+(?:-[a-z0-9]+)*-(?:19|20)\d{2}(?:-\d)?)\b/g;
+const linkText = (s: string) =>
+  escHtml(s).replace(ID_RE, (m) => {
+    const q = P.get(m);
+    if (q) return `<a href="/papers/${q.id}" title="${escHtml(q.title)}">${escHtml(q.short ?? q.title)}</a>`;
+    return A.names[m] ? escHtml(A.names[m]) : m;
+  });
+// Inline math written as $...$ is rendered with KaTeX; a span that fails to parse stays as text.
+const MATH_RE = /\$([^$\n]+?)\$/g;
+export const linkIds = (s: string) => withMath(s, linkText);
+/** Text with $...$ math rendered and everything else escaped (verbatim abstracts: no id linking). */
+export const mathText = (s: string) => withMath(s, latexText);
+// Text-mode LaTeX found in arXiv abstracts (\textbf{..}, \emph{..}, \url{..}) as HTML; applied
+// innermost-first so nested commands work. An unknown one-argument macro keeps its argument.
+const TEXT_CMDS: [RegExp, string][] = [
+  [/\\(?:textbf|mathbf|bf)\{([^{}]*)\}/g, "<strong>$1</strong>"],
+  [/\\(?:emph|textit|it)\{([^{}]*)\}/g, "<em>$1</em>"],
+  [/\\texttt\{([^{}]*)\}/g, "<code>$1</code>"],
+  [/\\textsuperscript\{([^{}]*)\}/g, "<sup>$1</sup>"],
+  [/\\(?:url|href)\{([^{}]*)\}(?:\{([^{}]*)\})?/g, "$1"],
+  [/\\[a-zA-Z]+\{([^{}]+)\}/g, "$1"],
+];
+function latexText(x: string) {
+  let s = escHtml(x), prev = "";
+  while (s !== prev) { prev = s; for (const [re, to] of TEXT_CMDS) s = s.replace(re, to); }
+  return s.replace(/~/g, "&nbsp;").replace(/\\%/g, "%");
+}
+function withMath(s: string, text: (x: string) => string) {
+  let out = "", last = 0;
+  for (const m of s.matchAll(MATH_RE)) {
+    let math: string | null = null;
+    try { math = katex.renderToString(m[1], { throwOnError: true, output: "html" }); } catch { math = null; }
+    if (math === null) continue;
+    out += text(s.slice(last, m.index)) + math;
+    last = m.index! + m[0].length;
+  }
+  return out + text(s.slice(last));
+}
+/** The same, as plain text (feeds, meta descriptions). */
+export const nameIds = (s: string) => s.replace(ID_RE, (m) => (P.get(m)?.short ?? P.get(m)?.title ?? A.names[m] ?? m));
 export const family = (id: string) => F.get(id);
 export const setting = (id: string) => S.get(id);
 export const problem = (id: string) => PR.get(id);

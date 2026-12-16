@@ -6,7 +6,7 @@ const years = Object.entries(stats().by_year as Record<string, number>).filter((
 const earlier = papers().filter((p) => p.date.slice(0, 4) < "2018");
 const allBaselines = earlier.length > 0 && earlier.every((p) => p.kind === "baseline");
 const earlierNote = earlier.length
-  ? ` From 2018; ${earlier.length} earlier ${allBaselines ? "selection baseline" : "paper"}${earlier.length === 1 ? " is" : "s are"} not shown.`
+  ? ` From 2018; ${earlier.length} earlier ${allBaselines ? "selection baseline" : "paper"}${earlier.length === 1 ? " is" : "s are"} left out of the chart.`
   : "";
 const maxYear = Math.max(1, ...years.map(([, n]) => n));
 ---

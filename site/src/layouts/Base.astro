@@ -14,17 +14,16 @@ const SITE = "Dataset Condensation Atlas";
 const { title, noindex = false, description = "A living, citation-accurate research atlas of dataset condensation and dataset distillation." } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? "http://localhost:4321").href;
 const s = stats();
-const NAV = [
-  ["/state-of-the-field", "State of the field"],
-  ["/taxonomy", "Taxonomy"],
-  ["/families", "Families"],
-  ["/settings", "Settings"],
-  ["/papers", "Papers"],
-  ["/timeline", "Timeline"],
-  ["/evaluation", "Evaluation"],
-  ["/problems", "Open problems"],
-  ["/resources", "Resources"],
-  ["/search", "Search"],
+// Main menu. Taxonomy, Timeline and Resources are reached from the pages they belong to (Families,
+// Papers) and from the footer; the third entry lists other paths that mark the item as current.
+const NAV: [string, string, string[]][] = [
+  ["/state-of-the-field", "State of the field", []],
+  ["/families", "Families", ["/taxonomy"]],
+  ["/settings", "Settings", []],
+  ["/papers", "Papers", ["/timeline"]],
+  ["/evaluation", "Evaluation", []],
+  ["/problems", "Open problems", []],
+  ["/search", "Search", []],
 ];
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "");
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -100,8 +99,8 @@ const fullTitle = title === "Home" ? SITE : `${title} · ${SITE}`;
           </button>
         </div>
         <nav id="site-nav" class="site-nav" aria-label="Main">
-          {NAV.map(([href, label]) => (
-            <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>
+          {NAV.map(([href, label, also]) => (
+            <a href={href} aria-current={[href, ...also].some((h) => path.startsWith(h)) ? "page" : undefined}>{label}</a>
           ))}
         </nav>
       </div>
@@ -132,6 +131,9 @@ const fullTitle = title === "Home" ? SITE : `${title} · ${SITE}`;
             <a href={reportUrl}>Report a mistake on this page</a>
             <a href={suggestUrl}>Suggest a paper</a>
             <a href="/about">About &amp; method</a>
+            <a href="/taxonomy">Taxonomy</a>
+            <a href="/timeline">Timeline</a>
+            <a href="/resources">Surveys &amp; resources</a>
             <a href="/about#cite">Cite</a>
             <a href="/atlas.json">Data (JSON)</a>
             <a href="/feed.xml">RSS feed</a>

@@ -5,7 +5,6 @@ import Hero from "../components/home/Hero.astro";
 import Stats from "../components/home/Stats.astro";
 import Findings from "../components/home/Findings.astro";
 import Matrix from "../components/home/Matrix.astro";
-import ParadigmCards from "../components/home/ParadigmCards.astro";
 import StartHere from "../components/home/StartHere.astro";
 import YearBars from "../components/home/YearBars.astro";
 import { papers } from "../lib/atlas";
@@ -19,7 +18,6 @@ const recent = papers().filter((p) => p.kind === "method").slice(0, 8);
   <Stats />
   <Findings />
   <Matrix />
-  <ParadigmCards />
 
   <section class="grid home-pair">
     <YearBars />
