@@ -1,0 +1,70 @@
+---
+title: "A dataset small enough to hold"
+order: 1
+part: start
+question: "Can a handful of examples stand in for thousands?"
+answer: "Dataset condensation builds a very small training set, often a few examples per class, so that a model trained on it alone performs close to a model trained on all the data."
+---
+
+## Try it before reading
+
+The small dots are a training set: 200 points in two classes. The six large points are a second, tiny training set.
+The shaded background is what a small network predicts after it has been trained on **the six large points only**.
+
+Drag the large points. Try to beat six points picked at random. Then let the algorithm place them.
+
+<Playground mode="hand" methods={["bilevel"]} dataset="moons" ipc={3} caption="A toy in two dimensions. Real methods do the same thing with images and deep networks; the next lessons show how." />
+
+## What you just did
+
+You searched for a few training examples that teach a model as much as the whole set does. That search is
+**dataset condensation**. The same field is also called **dataset distillation**; the two names mean the same thing.
+
+Three things in the figure hold for the real field too.
+
+- **The small set is judged by training on it.** Nobody scores the six points by how they look. The score is the
+  accuracy of a model that has seen nothing else.
+- **The points are free.** They do not have to be real examples. Good positions are often places where no real point
+  sits, because each one has to speak for many.
+- **The budget is tiny and fixed.** Here it is three points per class. For images the usual budgets are 1, 10 or 50
+  **images per class**, written IPC.
+
+## The same idea with images
+
+The paper that named the field, [Dataset Distillation](/papers/dd-2018) (Wang, Zhu, Torralba and Efros, 2018),
+compressed the 60,000 training images of MNIST into **10 synthetic images**, one per digit. A network that started
+from one known set of weights and trained on those ten images went from 12.9% to 93.8% test accuracy. Training on all
+60,000 gave 99%.
+
+The ten images do not look like handwritten digits. They are not meant to. They are whatever pixels teach that
+network best.
+
+When the starting weights were random instead of known in advance, 100 synthetic images gave 79.5% on MNIST. That
+gap between one known network and any network is a first hint of what the rest of the field had to solve.
+
+## What it is not
+
+- **Not picking a subset.** Choosing the best real examples is called coreset selection. It is cheaper, and it is
+  the baseline every condensation method is compared with. Condensation *makes* new examples.
+- **Not shrinking the model.** Model distillation compresses a trained network into a smaller network. Dataset
+  condensation compresses the training data and leaves the model alone.
+
+<div class="remember">
+
+## Remember
+
+- Condensation makes a tiny synthetic training set; the test is to train on it and nothing else.
+- Budgets are counted in images per class (IPC): 1, 10 and 50 are the usual ones.
+- "Condensation" and "distillation" of datasets are two names for one idea.
+
+</div>
+
+<div class="deeper">
+
+## Go deeper in the atlas
+
+- [Dataset Distillation (2018)](/papers/dd-2018): the paper, explained step by step.
+- [Coreset selection](/families/coreset-selection): the family that picks real examples instead of making new ones.
+- [Image classification](/settings/image-classification): the setting where most of this work has been done.
+
+</div>

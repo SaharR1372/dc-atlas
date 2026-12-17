@@ -1,0 +1,64 @@
+---
+// The visual course: its outline in three parts. A lesson is a link once its page exists.
+import Base from "../../layouts/Base.astro";
+import { lessons, lessonHref, minutes, PARTS, OUTLINE, COURSE_TITLE, PREVIEW } from "../../lib/learn";
+import "../../styles/learn.css";
+
+const ready = new Map((await lessons()).map((l) => [l.id, l]));
+const first = OUTLINE.find((o) => ready.has(o.id));
+const total = [...ready.values()].reduce((s, l) => s + minutes(l), 0);
+const allReady = ready.size === OUTLINE.length;
+---
+<Base title={COURSE_TITLE} noindex={PREVIEW} description="A short visual course on dataset condensation for images and for image and text pairs: one idea per lesson, each with a figure you can play with.">
+  <header class="learn-head">
+    <p class="eyebrow">Learn</p>
+    <h1 class="learn-title">{COURSE_TITLE}</h1>
+    <p class="learn-dek muted">
+      A short visual course for people new to the field. Each lesson takes one idea, shows it in a figure you can
+      play with, and points to the papers behind it. No background beyond how a neural network is trained.
+    </p>
+    <div class="learn-cta">
+      {first && <a class="btn-go" href={lessonHref(first.id)}>Start with lesson 1</a>}
+      <span class="learn-meta muted">
+        {OUTLINE.length} lessons{allReady ? ` · about ${total} minutes in all` : ""}
+      </span>
+    </div>
+  </header>
+
+  {PARTS.map((part) => (
+    <section class:list={["learn-part", `part-${part.id}`]} aria-labelledby={`part-${part.id}`}>
+      <div class="learn-part-head">
+        <h2 id={`part-${part.id}`}>{part.name}</h2>
+        <p class="muted">{part.blurb}</p>
+      </div>
+      <ol class="lesson-list">
+        {OUTLINE.map((o, i) => ({ o, n: i + 1 })).filter((x) => x.o.part === part.id).map(({ o, n }) => {
+          const l = ready.get(o.id);
+          return (
+            <li>
+              {l ? (
+                <a class="card lesson-card" href={lessonHref(o.id)}>
+                  <span class="lesson-n">{n}</span>
+                  <h3 class="lesson-name">{l.data.title}</h3>
+                  <p class="lesson-q muted">{l.data.question} <span class="lesson-soon">· {minutes(l)} min</span></p>
+                </a>
+              ) : (
+                <div class="card lesson-card soon">
+                  <span class="lesson-n">{n}</span>
+                  <h3 class="lesson-name">{o.title}</h3>
+                  <p class="lesson-q muted">{o.question} <span class="lesson-soon">· coming soon</span></p>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  ))}
+
+  <p class="learn-foot muted">
+    The course is the front door; the rest of the atlas is the reference. Every lesson ends with links to the{" "}
+    <a href="/families">method families</a>, <a href="/settings">settings</a> and <a href="/papers">papers</a> it draws on.
+    The figures are small models that run in your browser; where a number comes from a paper, the paper is named.
+  </p>
+</Base>

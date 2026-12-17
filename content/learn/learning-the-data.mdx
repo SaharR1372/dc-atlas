@@ -1,0 +1,79 @@
+---
+title: "Learning the data instead of the model"
+order: 2
+part: start
+question: "How can training examples themselves be learned?"
+answer: "Treat the synthetic examples as the numbers being optimized: train a model on them, test that model on real data, and move the examples in the direction that lowers the test loss."
+---
+
+## Two loops
+
+Ordinary training keeps the data fixed and changes the model. Condensation turns this around. The model is
+disposable, and the **data** are what is learned.
+
+That takes two loops, one inside the other.
+
+1. **Inner loop: train.** Start a fresh network and train it for a few steps on the synthetic examples only.
+2. **Outer loop: test and correct.** Measure that network's loss on real data. Then move each synthetic example a
+   little in the direction that would have made the loss smaller.
+
+Press Start. Each step of the counter is one turn of the outer loop: a new network is trained on the large points,
+tested on the real ones, and the large points move.
+
+<Playground mode="learn" methods={["bilevel"]} dataset="moons" ipc={3} caption="The six large points start as noise near the centre. The lines show where each one has been." />
+
+In symbols, with $S$ the synthetic set and $\theta_T(S)$ the weights after $T$ training steps on it:
+
+$$
+\min_{S}\; \mathcal{L}_{\text{real}}\bigl(\theta_T(S)\bigr)
+$$
+
+This is called a **bi-level** problem: the outer loss depends on the result of an inner optimization.
+
+## Why this was hard to scale
+
+To know which way to move a pixel, the method has to trace its effect through every inner training step. In
+[Dataset Distillation](/papers/dd-2018) this is done by backpropagating through the training itself, which needs
+second-order computation, and its memory and time grow with the number of inner steps.
+
+The cost showed in what the paper could reach: MNIST and CIFAR-10 at low resolution, with one distillation run
+taking 1 to 4 hours on a GPU, and results that depend on how the network is initialized.
+
+The toy above avoids the issue by brute force. With only twelve numbers to learn, it nudges each one and measures
+the change. An image has thousands of pixels, so real methods cannot.
+
+## Two ways out
+
+The rest of the early field is two answers to this cost.
+
+- **Solve the inner loop exactly.** If the learner is replaced by kernel ridge regression, the result of training
+  has a closed formula and nothing needs to be unrolled. This is the idea of
+  [KIP](/papers/kip-2021) and the [kernel family](/families/kernel-closed-form).
+- **Stop training to the end.** Replace "performs like the real data" with something cheaper that a small set can
+  copy from a big one. That is the next lesson.
+
+## Try this
+
+Set the data to **A ring around a core** and the budget to **1** point per class, then press Start. No position
+works: one point cannot describe a ring. Raise the budget to 3, then 5, and the score climbs. A budget can simply be
+too small for the shape of the data, whatever the method.
+
+<div class="remember">
+
+## Remember
+
+- In condensation the data are the parameters. The model is trained and thrown away at every step.
+- The original recipe is bi-level: train on synthetic data inside, test on real data outside.
+- Its cost comes from differentiating through training. Later methods exist to avoid that.
+
+</div>
+
+<div class="deeper">
+
+## Go deeper in the atlas
+
+- [Meta-learning through unrolled training](/families/meta-learning-bptt): the family this lesson describes.
+- [Kernel and closed-form inner solvers](/families/kernel-closed-form): the exact-solution route.
+- [Dataset Distillation (2018)](/papers/dd-2018): method, evidence and limits.
+
+</div>

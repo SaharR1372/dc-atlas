@@ -15,4 +15,16 @@ const state = defineCollection({
   schema: z.object({ title: z.string(), order: z.number(), question: z.string(), dek: z.string() }),
 });
 
-export const collections = { families, settings, pages, state };
+// The visual course (content/learn/*.mdx): one idea per lesson, read in `order` within three parts.
+const learn = defineCollection({
+  loader: glob({ pattern: "*.mdx", base: "../content/learn" }),
+  schema: z.object({
+    title: z.string(),
+    order: z.number(),
+    part: z.enum(["start", "images", "image-text"]),
+    question: z.string(),
+    answer: z.string(),
+  }),
+});
+
+export const collections = { families, settings, pages, state, learn };

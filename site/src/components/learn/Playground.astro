@@ -1,0 +1,268 @@
+---
+// The condensation playground: real points in the plane, a few synthetic points, and a tiny network
+// trained live on the synthetic ones. Used by several lessons with different controls.
+//   mode "hand"    - the reader drags the points; one button lets the algorithm place them
+//   mode "learn"   - one method, play and watch
+//   mode "methods" - the reader switches between objectives
+import { METHODS, DATASETS } from "../../scripts/learn/toy.js";
+
+interface Props {
+  mode?: "hand" | "learn" | "methods";
+  methods?: (keyof typeof METHODS)[];
+  dataset?: keyof typeof DATASETS;
+  ipc?: number;
+  caption?: string;
+}
+const { mode = "learn", methods = ["bilevel"], dataset = "moons", ipc = 3, caption } = Astro.props;
+const uid = "toy-" + Math.random().toString(36).slice(2, 8);
+---
+<figure class="toy" data-toy data-mode={mode} data-methods={methods.join(",")} data-dataset={dataset} data-ipc={ipc}>
+  <div class="toy-stage">
+    <canvas class="toy-canvas" width="560" height="560" role="img" aria-label="Real data points in two dimensions, coloured by class, with a few large synthetic points. The shaded regions show what a small network predicts after training on the synthetic points only."></canvas>
+    <p class="toy-hint muted" data-hint>{mode === "hand" ? "Drag the large points." : "Press Start. You can also drag the large points."}</p>
+  </div>
+
+  <div class="toy-side">
+    <div class="toy-control">
+      <span class="toy-label" id={`${uid}-d`}>Data</span>
+      <div class="seg" role="group" aria-labelledby={`${uid}-d`}>
+        {Object.entries(DATASETS).map(([k, d]) => (
+          <button type="button" data-set={k} aria-pressed={k === dataset ? "true" : "false"}>{d.label}</button>
+        ))}
+      </div>
+    </div>
+    <div class="toy-control">
+      <span class="toy-label" id={`${uid}-k`}>Synthetic points per class</span>
+      <div class="seg" role="group" aria-labelledby={`${uid}-k`}>
+        {[1, 3, 5].map((k) => <button type="button" data-ipc={k} aria-pressed={k === ipc ? "true" : "false"}>{k}</button>)}
+      </div>
+    </div>
+    {methods.length > 1 && (
+      <div class="toy-control">
+        <span class="toy-label" id={`${uid}-m`}>What the points try to copy</span>
+        <div class="seg seg-col" role="group" aria-labelledby={`${uid}-m`}>
+          {methods.map((m, i) => <button type="button" data-method={m} aria-pressed={i === 0 ? "true" : "false"}>{METHODS[m].label}</button>)}
+        </div>
+        <p class="toy-explain" data-explain aria-live="polite">{METHODS[methods[0]].what}</p>
+      </div>
+    )}
+
+    <div class="toy-actions">
+      {mode === "hand" ? (
+        <>
+          <button type="button" class="toy-btn primary" data-play>Let the algorithm try</button>
+          <button type="button" class="toy-btn" data-shuffle>Pick at random</button>
+        </>
+      ) : (
+        <>
+          <button type="button" class="toy-btn primary" data-play>Start</button>
+          <button type="button" class="toy-btn" data-reset>Start over</button>
+        </>
+      )}
+      <span class="toy-step muted mono" data-step aria-live="off"></span>
+    </div>
+
+    <dl class="toy-score">
+      <div>
+        <dt>Trained on all <span data-n-real></span> real points</dt>
+        <dd><span class="meter"><i data-bar="full"></i></span><b data-acc="full"></b></dd>
+      </div>
+      <div>
+        <dt><span data-n-syn></span> real points picked at random <span class="muted">(average of 20 picks)</span></dt>
+        <dd><span class="meter"><i data-bar="rand"></i></span><b data-acc="rand"></b></dd>
+      </div>
+      <div class="toy-score-live">
+        <dt>The <span data-n-syn></span> large points on the left</dt>
+        <dd><span class="meter"><i data-bar="syn"></i></span><b data-acc="syn" aria-live="off"></b></dd>
+      </div>
+    </dl>
+    <p class="toy-note muted">
+      Each score is the accuracy, on 300 or more unseen points, of a small network trained only on the points named.
+    </p>
+  </div>
+  {caption && <figcaption class="toy-caption muted">{caption}</figcaption>}
+</figure>
+
+<script>
+  import * as T from "../../scripts/learn/toy.js";
+
+  const WORLD = 1.25, GRID = 46, MAX_STEPS = 240;
+
+  function setup(root: HTMLElement) {
+    const canvas = root.querySelector("canvas")!, ctx = canvas.getContext("2d")!;
+    const q = <E extends HTMLElement>(s: string) => root.querySelector<E>(s)!;
+    const all = (s: string) => [...root.querySelectorAll<HTMLElement>(s)];
+    const mode = root.dataset.mode!, methods = root.dataset.methods!.split(",");
+    const st = {
+      kind: root.dataset.dataset!, ipc: Number(root.dataset.ipc), method: methods[0],
+      real: null as any, test: null as any, syn: null as any, ctx: {} as any,
+      trails: [] as number[][][], net: null as Float64Array | null,
+      full: 0, rand: 0, acc: 0, playing: false, raf: 0, drag: -1, seed: 5,
+    };
+
+    const css = (v: string) => getComputedStyle(root).getPropertyValue(v).trim();
+    let colors: string[] = [], ink = "#000", paper = "#fff";
+    const readColors = () => {
+      colors = [css("--toy-c0"), css("--toy-c1"), css("--toy-c2")];
+      ink = css("--text"); paper = css("--bg-raised");
+    };
+
+    const px = (v: number) => ((v + WORLD) / (2 * WORLD)) * canvas.width;
+    const py = (v: number) => ((WORLD - v) / (2 * WORLD)) * canvas.height;
+    const wx = (p: number) => (p / canvas.width) * 2 * WORLD - WORLD;
+    const wy = (p: number) => WORLD - (p / canvas.height) * 2 * WORLD;
+
+    function draw() {
+      const W = canvas.width, cell = W / GRID;
+      ctx.clearRect(0, 0, W, W);
+      ctx.fillStyle = paper; ctx.fillRect(0, 0, W, W);
+      if (st.net) {
+        for (let i = 0; i < GRID; i++) for (let j = 0; j < GRID; j++) {
+          const p = T.predict(st.net, st.real.C, [wx((i + 0.5) * cell), wy((j + 0.5) * cell)]);
+          ctx.globalAlpha = 0.06 + 0.2 * Math.max(0, (p.conf - 1 / st.real.C) / (1 - 1 / st.real.C));
+          ctx.fillStyle = colors[p.cls];
+          ctx.fillRect(i * cell, j * cell, cell + 0.5, cell + 0.5);
+        }
+      }
+      ctx.globalAlpha = 0.6;
+      st.real.X.forEach((x: number[], i: number) => {
+        ctx.fillStyle = colors[st.real.Y[i]];
+        ctx.beginPath(); ctx.arc(px(x[0]), py(x[1]), 2.6, 0, 6.3); ctx.fill();
+      });
+      ctx.lineWidth = 2; ctx.lineJoin = "round";
+      st.trails.forEach((tr, i) => {
+        if (tr.length < 2) return;
+        ctx.globalAlpha = 0.55; ctx.strokeStyle = colors[st.syn.Y[i]];
+        ctx.beginPath();
+        tr.forEach((p, k) => (k ? ctx.lineTo(px(p[0]), py(p[1])) : ctx.moveTo(px(p[0]), py(p[1]))));
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+      st.syn.X.forEach((x: number[], i: number) => {
+        ctx.beginPath(); ctx.arc(px(x[0]), py(x[1]), 13, 0, 6.3); ctx.fillStyle = ink; ctx.fill();
+        ctx.beginPath(); ctx.arc(px(x[0]), py(x[1]), 10.5, 0, 6.3); ctx.fillStyle = paper; ctx.fill();
+        ctx.beginPath(); ctx.arc(px(x[0]), py(x[1]), 7.5, 0, 6.3); ctx.fillStyle = colors[st.syn.Y[i]]; ctx.fill();
+      });
+    }
+
+    const pct = (v: number) => Math.round(v * 100) + "%";
+    function show(key: string, v: number) {
+      q(`[data-acc="${key}"]`).textContent = pct(v);
+      q(`[data-bar="${key}"]`).style.width = pct(v);
+    }
+
+    function score() {
+      const e = T.evaluate(st.real.C, st.syn.X, st.syn.Y, st.test);
+      st.acc = e.acc; st.net = e.net;
+      show("syn", st.acc);
+      const live = q(".toy-score-live");
+      live.classList.toggle("ahead", st.acc > st.rand + 0.005);
+    }
+
+    function stepLabel() {
+      q("[data-step]").textContent = st.syn.t ? `step ${st.syn.t}` : "";
+    }
+
+    function newSyn(from: "noise" | "real") {
+      st.syn = T.initSyn(st.real, st.ipc, st.seed, from);
+      st.trails = st.syn.X.map((x: number[]) => [x.slice()]);
+      score(); stepLabel(); draw();
+    }
+
+    function build() {
+      stop();
+      st.real = T.makeData(st.kind, 100, 1);
+      st.test = T.makeData(st.kind, 150, 2);
+      st.ctx = {};
+      st.full = T.evaluate(st.real.C, st.real.X, st.real.Y, st.test).acc;
+      let r = 0;
+      for (let s = 0; s < 20; s++) {
+        const pick = T.initSyn(st.real, st.ipc, 40 + s, "real");
+        r += T.evaluate(st.real.C, pick.X, pick.Y, st.test).acc / 20;
+      }
+      st.rand = r;
+      all("[data-n-real]").forEach((e) => (e.textContent = String(st.real.X.length)));
+      all("[data-n-syn]").forEach((e) => (e.textContent = String(st.ipc * st.real.C)));
+      show("full", st.full); show("rand", st.rand);
+      newSyn(mode === "hand" ? "real" : "noise");
+    }
+
+    const playBtn = q<HTMLButtonElement>("[data-play]");
+    const idle = mode === "hand" ? "Let the algorithm try" : "Start";
+    function stop() {
+      st.playing = false; cancelAnimationFrame(st.raf);
+      playBtn.textContent = st.syn && st.syn.t > 0 && st.syn.t < MAX_STEPS ? "Continue" : idle;
+    }
+    function tick() {
+      if (!st.playing) return;
+      T.stepSyn(st.method, st.real, st.syn, st.ctx);
+      st.syn.X.forEach((x: number[], i: number) => st.trails[i].push(x.slice()));
+      score(); stepLabel(); draw();
+      if (st.syn.t >= MAX_STEPS) { stop(); playBtn.textContent = idle; q("[data-step]").textContent = `done after ${MAX_STEPS} steps`; return; }
+      st.raf = requestAnimationFrame(tick);
+    }
+    function play() {
+      if (st.syn.t >= MAX_STEPS) newSyn(mode === "hand" ? "real" : "noise");
+      st.playing = true; playBtn.textContent = "Pause";
+      q("[data-hint]").hidden = true;
+      st.raf = requestAnimationFrame(tick);
+    }
+
+    playBtn.addEventListener("click", () => (st.playing ? stop() : play()));
+    root.querySelector("[data-reset]")?.addEventListener("click", () => { stop(); st.seed++; newSyn("noise"); playBtn.textContent = idle; });
+    root.querySelector("[data-shuffle]")?.addEventListener("click", () => { stop(); st.seed++; newSyn("real"); playBtn.textContent = idle; });
+
+    const press = (sel: string, on: HTMLElement) => all(sel).forEach((b) => b.setAttribute("aria-pressed", String(b === on)));
+    all("[data-set]").forEach((b) => b.addEventListener("click", () => { st.kind = b.dataset.set!; press("[data-set]", b); build(); playBtn.textContent = idle; }));
+    all("[data-ipc]").forEach((b) => b.addEventListener("click", () => { st.ipc = Number(b.dataset.ipc); press("[data-ipc]", b); build(); playBtn.textContent = idle; }));
+    all("[data-method]").forEach((b) => b.addEventListener("click", () => {
+      const was = st.playing;
+      stop(); st.method = b.dataset.method!; press("[data-method]", b);
+      newSyn("noise"); playBtn.textContent = idle;
+      q("[data-explain]").textContent = (T.METHODS as any)[st.method].what;
+      if (was) play();
+    }));
+
+    // Dragging a synthetic point by hand.
+    const at = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect(), k = canvas.width / r.width;
+      return [(e.clientX - r.left) * k, (e.clientY - r.top) * k];
+    };
+    canvas.addEventListener("pointerdown", (e) => {
+      const [x, y] = at(e);
+      let best = -1, bd = 26 * 26;
+      st.syn.X.forEach((p: number[], i: number) => {
+        const d = (px(p[0]) - x) ** 2 + (py(p[1]) - y) ** 2;
+        if (d < bd) { bd = d; best = i; }
+      });
+      if (best < 0) return;
+      stop(); st.drag = best; canvas.setPointerCapture(e.pointerId); e.preventDefault();
+      q("[data-hint]").hidden = true;
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      const [x, y] = at(e);
+      if (st.drag < 0) {
+        canvas.style.cursor = st.syn.X.some((p: number[]) => (px(p[0]) - x) ** 2 + (py(p[1]) - y) ** 2 < 26 * 26) ? "grab" : "";
+        return;
+      }
+      const lim = WORLD - 0.08, c = (v: number) => Math.max(-lim, Math.min(lim, v));
+      st.syn.X[st.drag] = [c(wx(x)), c(wy(y))];
+      st.trails[st.drag] = [st.syn.X[st.drag].slice()];
+      st.syn.m.fill(0); st.syn.v.fill(0); st.syn.t = 0;
+      score(); stepLabel(); draw();
+    });
+    const drop = () => { st.drag = -1; };
+    canvas.addEventListener("pointerup", drop);
+    canvas.addEventListener("pointercancel", drop);
+
+    new MutationObserver(() => { readColors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); draw(); });
+    // Stop working when the figure scrolls out of view.
+    new IntersectionObserver((es) => { if (!es[0].isIntersecting && st.playing) stop(); }).observe(root);
+
+    readColors();
+    build();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-toy]").forEach(setup);
+</script>
