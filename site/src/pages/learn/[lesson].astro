@@ -1,0 +1,69 @@
+---
+// One lesson of the visual course: the question, the answer in one sentence, the lesson, previous / next.
+import Base from "../../layouts/Base.astro";
+import { render } from "astro:content";
+import { lessons, lessonHref, minutes, partOf, OUTLINE, LEARN, COURSE_TITLE, PREVIEW, type Lesson } from "../../lib/learn";
+import Playground from "../../components/learn/Playground.astro";
+import "../../styles/state.css";
+import "../../styles/learn.css";
+
+export async function getStaticPaths() {
+  const ls = await lessons();
+  return ls.map((l, i) => ({ params: { lesson: l.id }, props: { l, prev: ls[i - 1], next: ls[i + 1] } }));
+}
+interface Props { l: Lesson; prev?: Lesson; next?: Lesson }
+const { l, prev, next } = Astro.props;
+const { Content } = await render(l);
+const n = OUTLINE.findIndex((o) => o.id === l.id) + 1;
+const part = partOf(l.data.part);
+const upcoming = OUTLINE[n];
+---
+<Base title={`${l.data.title} · Learn`} noindex={PREVIEW} description={`${l.data.question} ${l.data.answer}`}>
+  <div class={`part-${part.id}`}>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={LEARN}>Learn</a> <span aria-hidden="true">/</span> <span>{part.name}</span>
+      <span aria-hidden="true">/</span> <span>Lesson {n} of {OUTLINE.length}</span>
+    </nav>
+    <div class="lesson-progress" aria-hidden="true">
+      {OUTLINE.map((_, i) => <i class={i + 1 < n ? "done" : i + 1 === n ? "here" : ""} />)}
+    </div>
+    <header class="lesson-head">
+      <h1 class="lesson-title">{l.data.title}</h1>
+      <p class="lesson-question">{l.data.question}</p>
+      <div class="lesson-answer">
+        <p class="eyebrow">In one sentence</p>
+        {l.data.answer}
+      </div>
+      <p class="muted chapter-time" style="margin-top:0.8rem">{minutes(l)} min, with a figure to play with</p>
+    </header>
+
+    <article class="prose lesson-body">
+      <Content components={{ Playground }} />
+    </article>
+
+    <nav class="chapter-pager" aria-label="Lessons">
+      {prev ? (
+        <a class="card pager-link" href={lessonHref(prev.id)}>
+          <span class="eyebrow">&larr; Previous lesson</span>
+          <span class="pager-title">{prev.data.title}</span>
+        </a>
+      ) : (
+        <a class="card pager-link" href={LEARN}>
+          <span class="eyebrow">&larr; All lessons</span>
+          <span class="pager-title">{COURSE_TITLE}</span>
+        </a>
+      )}
+      {next ? (
+        <a class="card pager-link next" href={lessonHref(next.id)}>
+          <span class="eyebrow">Next lesson &rarr;</span>
+          <span class="pager-title">{next.data.title}</span>
+        </a>
+      ) : (
+        <a class="card pager-link next" href={LEARN}>
+          <span class="eyebrow">{upcoming ? "Next lesson · coming soon" : "All lessons"} &rarr;</span>
+          <span class="pager-title">{upcoming ? upcoming.title : COURSE_TITLE}</span>
+        </a>
+      )}
+    </nav>
+  </div>
+</Base>

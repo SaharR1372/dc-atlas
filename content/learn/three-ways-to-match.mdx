@@ -1,0 +1,89 @@
+---
+title: "Three ways to match"
+order: 3
+part: images
+question: "What can a small set copy from a big one, if not the final accuracy?"
+answer: "Instead of training to the end and testing, make the small set imitate something cheap to measure in the big one: the gradients it gives a network, the features it produces, or the path that training takes."
+---
+
+## One figure, four objectives
+
+The last lesson's recipe is the fourth button below. The other three replace it with a cheaper target. Switch
+between them and watch how differently the points travel.
+
+<Playground mode="methods" methods={["gradient", "distribution", "trajectory", "bilevel"]} dataset="moons" ipc={3} caption="In two dimensions all four are cheap and all beat a random pick. On images they differ mainly in memory and time, described below." />
+
+## Match gradients
+
+**Idea.** If the small set and the big set push a network's weights in the same direction at every step, training
+on either one follows a similar path.
+
+**In the loop.** One network, one step at a time. No unrolling through training.
+
+**Paper.** [Dataset Condensation with Gradient Matching](/papers/dc-2021) (ICLR 2021). With a small ConvNet and
+hard labels it reports 44.9% on CIFAR-10 at 10 images per class, against 84.8% for the full data, and it needed
+less memory and time than the bi-level method before it.
+
+**Weak spot.** It matches one step at a time. Small disagreements add up over a long training run.
+
+## Match distributions
+
+**Idea.** Skip training altogether. Pass real and synthetic images through many randomly initialized networks and
+make their average features agree, class by class.
+
+**In the loop.** Forward passes only. No network is ever trained.
+
+**Paper.** [Dataset Condensation with Distribution Matching](/papers/dm-2023) (WACV 2023). It condenses CIFAR-10 at
+50 images per class in under 20 minutes, where the gradient-matching method it compares with took about 15 hours,
+and reaches 63.0% against that method's 60.6%.
+
+**Weak spot.** It matches only the average. Two sets can share a mean and still differ in spread, which later
+methods in this family go on to match.
+
+## Match trajectories
+
+**Idea.** First train networks on the real data and record how their weights move. These recordings are the
+**expert trajectories**. Then ask that a few steps on the synthetic set carry a network as far along the
+expert's path as many steps on real data did.
+
+**In the loop.** A short stretch of training, unrolled, starting from a point on an expert's path.
+
+**Paper.** [Matching Training Trajectories](/papers/mtt-2022) (CVPR 2022). With a ConvNet, ZCA whitening and hard
+labels it reports 65.3% on CIFAR-10 at 10 images per class.
+
+**Weak spot.** The experts must be trained and stored first, and unrolling the student's steps is heavy on memory:
+the largest runs in the paper used up to 144 GB of GPU memory.
+
+## The trade
+
+| | What the small set copies | What it costs | Long-range signal |
+|---|---|---|---|
+| Gradients | one training step | a network in the loop | no |
+| Distributions | average features | forward passes only | no |
+| Trajectories | a stretch of training | stored experts, unrolled steps | yes |
+
+The three percentages above come from three papers with different training recipes, so they are not a ranking.
+[How to compare them](/evaluation) is its own topic.
+
+All three share a limit that the next lesson is about: they were built for small images, and none of them reached
+full-size ImageNet in this form.
+
+<div class="remember">
+
+## Remember
+
+- Matching methods swap "performs like the real data" for a cheaper thing to copy.
+- Gradients: cheap per step, short-sighted. Distributions: cheapest, coarse. Trajectories: far-sighted, heavy.
+- These are the three families of the **surrogate matching** paradigm.
+
+</div>
+
+<div class="deeper">
+
+## Go deeper in the atlas
+
+- [Gradient matching](/families/gradient-matching), [distribution and feature matching](/families/distribution-matching)
+  and [trajectory matching](/families/trajectory-matching): each family with its full line of papers.
+- [The taxonomy](/taxonomy): where matching sits among the five paradigms.
+
+</div>
