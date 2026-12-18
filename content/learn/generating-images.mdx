@@ -1,0 +1,178 @@
+---
+title: "Generating instead of optimizing"
+order: 5
+part: images
+question: "What does a diffusion model add to condensation?"
+answer: "A pretrained diffusion model already makes pictures of every class, so no pixels need to be optimized. The problem changes from which pixels to which few samples: they must be typical of the class and different from each other."
+---
+
+## A different question
+
+Every method so far starts from some pixels and changes them, update after update, until a network is satisfied.
+The recording in lesson 4 took 4,000 updates.
+
+A **diffusion model** is a network trained to turn noise into pictures. One trained on ImageNet can be asked for
+class "goldfish" and returns a new picture of a goldfish in a few dozen steps. If such a model exists, condensing
+a dataset could be as simple as asking it for ten pictures per class.
+
+Below is a recording of exactly that, with the published code and weights of DiT, a diffusion model that three of
+the four methods in this lesson build on. It is asked for one picture of each of the same 100 classes as in
+lesson 4. Every picture in this lesson is generated. None is a photo.
+
+*Guess before you press play: will 50 steps be enough for a second network to name the pictures?*
+
+<MethodFilm method="dit">
+The authors' sampler and weights (DiT-XL/2, 256×256 pixels, trained on ImageNet-1K), with the guidance strength of
+their script (4.0) and 50 sampling steps (the script's own default is 250). The model is given a class number, not
+a text prompt, and works on a compressed form of the picture that a second published network turns into pixels.
+One picture for each of the first 100 classes. The networks that judge are a ResNet-18 and a MobileNet-V2 with
+standard published ImageNet weights; they see the middle 224×224 pixels of each picture.
+</MethodFilm>
+
+### What to notice
+
+- **Drag through the first half.** For about twenty steps the model's guess is a coloured blur, and the networks
+  name almost none of the 100 (between 0 and 4). The subject appears in the middle of the run.
+- **Compare with lesson 4.** The same second network named 94 of the striped pictures there and names all 100
+  here. But a step here is not an update there: the model is far larger, and it was trained for far longer than
+  anything in lesson 4.
+- **Be suspicious of the perfect score.** The model and the judging networks all learned from the same ImageNet
+  photos, and these networks get only about 70 of 100 real photos right. Scoring 96 or 100 means the samples are
+  easier than real photos. Nothing here says what accuracy a network reaches when it is trained on them.
+
+## The catch: many pictures, one idea
+
+Ask the same model for sixteen pictures of one class. The figure does it twice, from the same sixteen starting
+noises: once with lower guidance and once with higher guidance. **Guidance** is a dial on the sampling: how hard
+each step is pushed towards the requested class. The higher value, 4.0, is the one in the recording above.
+
+<SampleGrid>
+The same sampler and weights as above, 50 steps, sixteen samples per class from the same sixteen starting noises
+at both strengths. The DiT paper reports its best overall sample quality score at 1.5 and uses 4.0 for the
+pictures it shows. "How alike" is measured here and is not a number from a paper: each picture is turned into a
+list of features by a standard network (ResNet-18), and the value is the average similarity (cosine) between all
+pairs of the sixteen. The bar starts at the value for pictures of different classes (0.55), not at zero. Over the
+ten classes the sixteen average 0.75 at lower guidance and 0.82 at higher guidance. The same network names 151 of
+the 160 pictures correctly at lower guidance and all 160 at higher guidance. No real photos are shown or measured.
+</SampleGrid>
+
+### What to notice
+
+- **Look at the higher side first.** The pictures are clean and the subject fills the frame, often in a similar
+  pose. A network names all sixteen.
+- **Now the lower side.** More variety in pose, distance and background. The pictures with a dashed outline are
+  the ones the network gets wrong.
+- **Read the two numbers together.** Typical here means the network names the picture. Alike is the bar. Turning
+  the dial up buys the first and pays with the second.
+
+A tiny training set needs both. Each picture has to be typical of its class, and the ten or fifty pictures
+together have to cover the different ways the class can look. This one dial cannot give both.
+
+The figure compares generated pictures with each other. [Minimax diffusion](/papers/minimax-2024), one of the two
+CVPR 2024 papers that opened this line of work, compared them with real photos. It reports that samples from a
+plain diffusion model gather where the class is most common and miss the rest, while randomly chosen real photos
+are varied but do not favour the common look.
+
+So the question of this family is: **which samples should the model be made to draw?**
+
+## Three answers
+
+**Change the model.** [Minimax diffusion](/papers/minimax-2024) trains the diffusion model a little further with
+two extra goals. One pulls each generated picture towards the real photos it resembles least, so that no part of
+the class is left out. The other pushes it away from the pictures already generated. After that, plain sampling
+gives a better set.
+
+**Choose the targets first.** [D⁴M](/papers/d4m-2024) (CVPR 2024) leaves the model untouched. It sorts the real
+photos of a class into groups of similar photos and takes the average of each group as a prototype. A general
+text-to-image model (Stable Diffusion) then generates pictures starting from each prototype and the class name.
+[MGD³](/papers/mgd3-2025) (ICML 2025) also groups the real photos, and then steers each sample towards its own
+group. It steers for the first half of the steps only, and lets the model finish the picture freely.
+
+**Steer by usefulness.** [IGD](/papers/igd-2025) (ICLR 2025) adds two pushes during part of the sampling. One is
+towards pictures that would help a classifier train, estimated with a small network trained on the real data. The
+other is away from pictures already made.
+
+The answers can be combined: the IGD result below runs on top of Minimax.
+
+What each paper reports, with the conditions that the number depends on:
+
+| Method | Data, budget, network | Labels | Result | Compared with |
+|---|---|---|---|---|
+| Minimax | ImageWoof (ten dog breeds), 100 per class, ResNet-18 | hard | **65.7%** | 58.9% plain DiT samples |
+| MGD³ | ImageNette (ten easy classes), 10 per class, ResNetAP-10 (a small ResNet) | hard | **66.4%** | 62.0% Minimax, 59.1% plain DiT samples |
+| D⁴M | ImageNet-1K, 100 per class, ResNet-18 | soft | **59.3%** | 52.8% SRe²L |
+| IGD + Minimax | ImageNet-1K, 50 per class, ResNet-18 | soft | **60.3%** | 56.5% RDED, 52.9% plain DiT samples |
+
+The rows are not a ranking: data, budgets, networks and labels differ. Read each row on its own. For scale, a
+ResNet-18 trained on all 1.28 million ImageNet-1K photos reaches 69.8%.
+
+**So can you just sample and train?** Yes, and that is the "plain DiT samples" entry in three of the rows. Against
+it, choosing what to draw adds between 4 and 7 points in these experiments.
+
+## An earlier route: keep optimizing, inside a generator
+
+Generators entered condensation before diffusion did, mostly on small images
+([IT-GAN](/papers/it-gan-2022), [DiM](/papers/dim-2023)).
+[GLaD](/papers/glad-2023) (CVPR 2023) kept the matching methods of lesson 3 and changed only what they optimize.
+The synthetic image is no longer a grid of free pixels. It is the output of a frozen, pretrained image generator,
+and the method optimizes an internal code of that generator. The pictures stay closer to real images and work
+better on network types they were not made with. On ImageNet-A, one of the paper's ten-class ImageNet subsets, at
+128×128 pixels, one image per class and hard labels, the average over four other network types rises from 33.4%
+to 39.9% for trajectory matching. This is the subset the paper gives as its example.
+
+## Where the cost went
+
+The cost has not disappeared. It has moved.
+
+- **The generator has seen the data.** DiT was trained on ImageNet-1K itself and is then used to condense
+  ImageNet or a part of it. The same holds for GLaD's generator. D⁴M differs: it uses a general text-to-image model, not a
+  class model trained on ImageNet.
+- **Training the generator is not counted**, just as the teacher's training was not counted in lesson 4.
+  Training a diffusion model of this size takes far more computing than any method in lessons 3 and 4. Sampling a
+  full ImageNet-1K set is cheap next to that, but it is still tens of thousands of pictures.
+- **Real photos are still needed.** Grouping them, comparing with them, or training a small network on them:
+  each of the three answers reads the real dataset.
+- **Soft labels are back.** The ImageNet-1K rows use a teacher's soft labels, with everything lesson 4 said about
+  them. With soft labels, real crops stay close: at 10 images per class on ImageNet-1K, Minimax reports 44.3%
+  for its own images and 42.0% for RDED.
+
+Four rows, four sets of conditions. The next lesson is about reading tables like this one.
+
+<div class="remember">
+
+## Remember
+
+- With a pretrained diffusion model, pictures come from sampling, not from optimizing pixels.
+- Plain samples at high guidance are typical but too alike. The methods differ in how they get variety without
+  losing the class: change the model, choose targets first, or steer each sample.
+- The generator has usually seen the whole dataset, and its training cost is not counted.
+- A result means little without its dataset, budget, network and label type.
+
+</div>
+
+<details class="check">
+<summary>Check yourself: you ask a diffusion model for ten pictures of "rooster" with high guidance and train on them. What is likely to go wrong?</summary>
+
+The ten pictures will be clean and typical but close to each other: similar pose, framing and background. A
+network trained on them sees one way a rooster can look and may fail on the others. Turning the guidance down is
+not the fix either: some pictures stop looking like the class. The methods in this lesson exist to spread the ten
+over the class without losing it.
+
+</details>
+
+<details class="check">
+<summary>Check yourself: a paper reports 60.3% on ImageNet-1K with 50 generated images per class. Name three things outside the images that this number depends on.</summary>
+
+The teacher's soft labels. The generator, which was trained on ImageNet. The network that is trained on the
+images, and how it is trained.
+
+</details>
+
+<div class="deeper">
+
+## Go deeper in the atlas
+
+- [Diffusion-based synthesis](/families/diffusion-guided-synthesis): the family, with its branches and papers.
+- [How to compare methods](/evaluation): why the label type has to travel with every number.
+
+</div>
