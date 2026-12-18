@@ -23,32 +23,33 @@ const VIEW = {
     title: "What the method compares",
     real: "real photos of this class (16 of the 256 used)",
     syn: "the one synthetic image",
-    note: "Both are shown to the same untrained network. Each gives a gradient: the direction it would push the network's weights. The number is the cosine similarity that this method's loss is built from, averaged over the network's units and over three networks.",
+    note: "Both are shown to the same untrained network. Each gives a gradient. A gradient has hundreds of thousands of numbers; the two arrows only show the angle between them. The number is the agreement score the method itself tries to raise (the cosine similarity, which can also go below 0), averaged over three networks.",
     kind: "angle",
   },
   dm: {
     title: "What the method compares",
     real: "real photos of this class (16 of the 5,000)",
-    syn: ipc === 1 ? "the one synthetic image" : `one of this class's ${ipc} synthetic images`,
-    note: `An untrained network turns every image into a list of 2,048 numbers. Here are 24 of them, the same 24 throughout. ${ipc === 1 ? "" : `Each dot is the average over the class's ${ipc} synthetic images. `}The percentage counts all 2,048, on three networks.`,
+    syn: ipc === 1 ? "the one synthetic image" : `one of this class's ${ipc === 10 ? "ten" : ipc} synthetic images`,
+    note: `An untrained network turns every image into a list of 2,048 numbers. Here are 24 of them, the same 24 throughout. ${ipc === 1 ? "" : `Each dot is the average over the class's ${ipc === 10 ? "ten" : ipc} synthetic images. `}The percentage counts all 2,048, on three networks.`,
     kind: "space",
   },
   mtt: {
     title: "What the method compares",
     real: "real photos of this class (16 of the 5,000)",
     syn: "one of the ten synthetic images",
-    note: "A network's weights are one point in a space with hundreds of thousands of dimensions. This is a 2-D picture of it for one expert. Only the last moment of the run is drawn exactly; earlier moments are shadows, so the dashed line can differ from the number.",
+    note: "A network's weights are one point in a space with hundreds of thousands of dimensions. This is a flat picture of it for one expert and one starting point. It is exact only at the end of the run. Trust the number, not the drawing.",
     kind: "path",
   },
   dd: {
-    title: "One turn of the loop",
+    title: "One step of the loop",
     real: "real digits of this kind (16 of about 6,000)",
     syn: "the one synthetic image",
-    note: "Each turn: train the same untrained network on the ten images, check it on a batch of real training digits, then change the ten images so that check would have gone better.",
+    note: "Each step: train the same untrained network on the ten images, check it on a batch of real training digits, then change the ten images so that check would have gone better.",
     kind: "loop",
   },
 }[method];
 const fmt = (n: number) => n.toLocaleString("en-US");
+const CODE = { dc: "https://github.com/VICO-UoE/DatasetCondensation", dm: "https://github.com/VICO-UoE/DatasetCondensation", mtt: "https://github.com/GeorgeCazenavette/mtt-distillation", dd: "https://github.com/SsnL/dataset-distillation" }[method];
 const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc === 1 ? "The ten synthetic images, one per class" : `Ten of the ${total} synthetic images: the first of each class`;
 ---
 <figure class="film" data-film data-method={method} data-tile={T} data-unit={unit} data-sprite={method === "dd" ? `${base}/learn/lesson-2/dd-frames.png` : `${base}/learn/lesson-3/${method}.png`} data-kind={VIEW.kind} data-real={method === "dd" ? `${base}/learn/lesson-2/dd-real.png` : `${base}/learn/lesson-3/${method === "dc" ? "real" : method + "-real"}.png`}>
@@ -97,9 +98,9 @@ const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc
             <text x="176" y="145" text-anchor="end">real photos</text>
             <text class="g-syn-label" x="24" y="20">synthetic image</text>
           </svg>
-          <p class="film-value"><b data-match>0.00</b> <span class="muted">agreement between the two pushes</span></p>
+          <p class="film-value"><b data-match>0.00</b> <span class="muted">agreement between the two gradients</span></p>
           <div class="film-meter" aria-hidden="true"><span data-meter></span></div>
-          <p class="film-ends muted" aria-hidden="true"><span>0 · unrelated</span><span>1 · same direction</span></p>
+          <p class="film-ends muted" aria-hidden="true"><span>0 · at right angles</span><span>1 · same direction</span></p>
         </div>
         )}
         {VIEW.kind === "space" && (
@@ -130,7 +131,7 @@ const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc
         )}
         {VIEW.kind === "path" && (
         <div class="film-angle film-path">
-          <svg viewBox="0 0 200 150" role="img" aria-label="Grey line: how far a network's weights move in two epochs of training on the real data. Coloured line: where 50 steps on the ten synthetic images take the same network. The dashed line is the gap between the two end points.">
+          <svg viewBox="0 0 200 150" role="img" aria-label="Grey line: how far a network's weights move in two passes of training on the real data. Coloured line: where 50 steps on the ten synthetic images take the same network. The dashed line is the gap between the two end points.">
             <path class="expert" d="" fill="none" />
             <path class="gap" d="" fill="none" />
             <path class="student" d="" fill="none" />
@@ -138,7 +139,7 @@ const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc
             <circle class="target" r="5" />
             <circle class="g-syn-head" r="5" />
             <text class="t-start">start</text>
-            <text class="t-target" text-anchor="end">after 2 epochs of real data</text>
+            <text class="t-target" text-anchor="end">after 2 passes over the real data</text>
             <text class="g-syn-label">after 50 steps on the ten images</text>
           </svg>
           <p class="film-value"><b data-match>0%</b> <span class="muted">of the starting distance closed</span></p>
@@ -151,7 +152,7 @@ const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc
     </section>
 
     <section class="film-panel" aria-labelledby={`${uid}-a`}>
-      <h3 id={`${uid}-a`} class="film-h">Does it work?</h3>
+      <h3 id={`${uid}-a`} class="film-h">Does it work? <span class="film-h-sub">test accuracy</span></h3>
       <svg class="film-chart" viewBox="0 0 360 210" role="img" aria-label={method === "dd" ? `Test accuracy of the fixed network after training on the ten synthetic images, at each recorded moment. It rises from ${d.acc[0]}% to ${d.final}%. Before training the network scores ${d.random}%.` : `Test accuracy of a new network trained only on the ${total} synthetic images, at each recorded moment. It rises from ${d.acc[0]}% to about ${d.final}%. The same number of random real photos gives ${d.random}%.`}>
         <g class="grid"></g>
         <line class="ref" x1="44" x2="350" />
@@ -160,16 +161,18 @@ const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc
         <line class="cursor" y1="12" y2="176" />
         <circle class="dot" r="5" />
         <text class="now" text-anchor="middle"></text>
-        <text class="axis" x="197" y="206" text-anchor="middle">{unit === "pass" ? "passes over the real digits" : "step of the run"} (each tick is ten times the last)</text>
+        <text class="axis" x="197" y="206" text-anchor="middle">{unit === "pass" ? "passes over the real digits (log scale)" : "step of the run (log scale: each tick is ten times the last)"}</text>
       </svg>
 {method === "dd" ? (
       <p class="film-note muted">
         Accuracy on the 10,000 MNIST test digits of the one fixed network, after three passes over the ten images above.
+        This is the easy case: the network always starts from the same weights.
       </p>
       ) : (
       <p class="film-note muted">
         Accuracy on the 10,000 CIFAR-10 test images of a new network trained only on the {total === 10 ? "ten images above" : `${total} synthetic images`},
-        averaged over three networks.
+        averaged over three networks per point, so the last point can differ a little from the final evaluation below.
+        Dashed line: random real photos scored with this method's own test recipe, so it differs between figures.
       </p>
       )}
     </section>
@@ -177,7 +180,7 @@ const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc
 
   <figcaption class="film-caption">
     <p class="film-result">
-      Recorded with the authors' code: <b>{d.final}%</b> accuracy at the end here, <b>{d.paper}%</b> in the paper.
+      Final evaluation with the <a href={CODE}>authors' code</a>: <b>{d.final}%</b> here with {total === 10 ? "ten" : total} images{ipc > 1 ? ` (${ipc === 10 ? "ten" : ipc} per class)` : ""}, <b>{d.paper}%</b> in the paper.
     </p>
     <details class="film-recipe muted">
       <summary>How this was recorded</summary>
@@ -217,8 +220,8 @@ const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc
       t.setAttribute("x", String(X0 - 6)); t.setAttribute("y", String(y(v) + 4)); t.setAttribute("text-anchor", "end"); t.textContent = v + "%";
       grid.append(l, t);
     }
-    for (const s of [1, 10, 100, 1000, 10000]) {
-      if (s > d.total) continue;
+    for (const s of [...new Set([1, 10, 100, 1000, 10000, d.total])]) {
+      if (s > d.total || (s !== d.total && d.total / s < 3)) continue;   // the run's last step is always labelled; a round tick too close to it is dropped
       // position of a round step number between the two recorded moments around it
       const k = d.steps.findIndex((v) => v >= s);
       if (k < 0) continue;
@@ -231,7 +234,7 @@ const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc
     q<SVGPathElement>(".line").setAttribute("d", d.acc.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(""));
     const ref = q<SVGLineElement>(".ref");
     ref.setAttribute("y1", String(y(d.random))); ref.setAttribute("y2", String(y(d.random)));
-    q<SVGTextElement>(".ref-label").setAttribute("y", String(y(d.random) + 14));
+    q<SVGTextElement>(".ref-label").setAttribute("y", String(d.random / YMAX < 0.15 ? y(d.random) - 6 : y(d.random) + 14));   // a low line gets its label above, clear of the axis
 
     const pix = (c: HTMLCanvasElement) => { const g = c.getContext("2d")!; g.imageSmoothingEnabled = false; return g; };
     const cloud = root.querySelector<SVGGElement>(".bars")!, dots = root.querySelector<SVGGElement>(".dots")!;
@@ -248,11 +251,12 @@ const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc
       tiles.forEach((t, c) => pix(t.querySelector("canvas")!).drawImage(sprite, c * T, i * T, T, T, 0, 0, T, T));
       synCtx.drawImage(sprite, cls * T, i * T, T, T, 0, 0, T, T);
       out.textContent = `${unit} ${d.steps[i].toLocaleString("en-US")} of ${d.total.toLocaleString("en-US")}`;
+      range.setAttribute("aria-valuetext", out.textContent);
 
       if (root.dataset.kind === "loop") {
         const L = d as unknown as { before: number; full: number };
         const bar = (k: string, v: number) => {
-          const w = 1.55 * v;
+          const w = 1.3 * v;
           q(`.b-${k}`).setAttribute("width", w.toFixed(1));
           const t = q(`.v-${k}`); t.setAttribute("x", (w + 5).toFixed(1)); t.textContent = v.toFixed(1) + "%";
         };
@@ -312,7 +316,8 @@ const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc
       const dot = q<SVGCircleElement>(".dot");
       dot.setAttribute("cx", String(cx)); dot.setAttribute("cy", String(cy));
       const now = q<SVGTextElement>(".now");
-      now.setAttribute("x", String(Math.max(X0 + 26, Math.min(X1 - 22, cx)))); now.setAttribute("y", String(i < 3 ? cy + 22 : cy - 12));   // early points: label below, clear of the rising line
+      const low = i < 3 && cy + 24 > Y0 - 8;   // an early point near the axis: label to its right, not under it
+      now.setAttribute("x", String(Math.max(X0 + 26, Math.min(X1 - 22, low ? cx + 34 : cx)))); now.setAttribute("y", String(low ? cy - 10 : i < 3 ? cy + 24 : cy - 14));   // early points: label below, clear of the rising line
       now.textContent = d.acc[i].toFixed(1) + "%";
     }
 
@@ -324,7 +329,7 @@ const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc
       timer = window.setInterval(() => {
         range.value = String(Number(range.value) + 1); render();
         if (Number(range.value) >= n - 1) stop();
-      }, 220);
+      }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 500 : 220);
     });
     range.addEventListener("input", () => { if (timer) stop(); render(); });
     tiles.forEach((t, c) => t.addEventListener("click", () => {
@@ -332,9 +337,8 @@ const kicker = method === "dd" ? "The ten synthetic images, one per digit" : ipc
       drawClass(); render();
     }));
 
-    range.value = String(n - 1);
+    range.value = "0";   // open on the start of the run: the reader guesses, then plays
     drawClass(); render();
-    play.textContent = "Play from the start";
   }
 
   document.querySelectorAll<HTMLElement>("[data-film]").forEach((r) => setup(r));

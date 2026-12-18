@@ -61,8 +61,8 @@ const upcoming = OUTLINE[n];
         </a>
       ) : (
         <a class="card pager-link next" href={LEARN}>
-          <span class="eyebrow">{upcoming ? "Next lesson · coming soon" : "All lessons"} &rarr;</span>
-          <span class="pager-title">{upcoming ? upcoming.title : COURSE_TITLE}</span>
+          <span class="eyebrow">All lessons &rarr;</span>
+          <span class="pager-title">{upcoming ? `Lesson ${n + 1}, "${upcoming.title}", is being written` : COURSE_TITLE}</span>
         </a>
       )}
     </nav>

@@ -11,18 +11,21 @@ answer: "Treat the synthetic examples as the numbers being optimized: train a mo
 Ordinary training keeps the data fixed and changes the model. Condensation turns this around. The model is
 disposable, and the **data** are what is learned.
 
-That takes two loops, one inside the other.
+The first method did this with two loops, one inside the other.
 
 1. **Inner loop: train.** Reset the network to its starting weights and train it for a few steps on the synthetic
    examples only.
 2. **Outer loop: check and correct.** Measure that network's loss on a batch of real training data. Then move
    each synthetic example a little in the direction that would have made the loss smaller.
 
-The 10,000 test digits are never used for this. They are kept aside to score the result.
+One round of the outer loop is one **step** of the method. A **pass** is one trip through a whole dataset. The
+10,000 test digits are never used inside the loops. They are kept aside to score the result.
 
 Below is a recording of exactly this, made with the code of the paper that started the field,
 [Dataset Distillation](/papers/dd-2018) (2018). The data are MNIST: 60,000 handwritten digits. The ten synthetic
-images start as noise. Press play.
+images start as noise.
+
+*Guess before you press play: will the ten images end up looking like digits?*
 
 <MethodFilm method="dd">
 The authors' code with the settings from their instructions: MNIST, a LeNet network whose starting weights are
@@ -34,16 +37,20 @@ point or two between runs. Each image is shown stretched to its own brightness r
 the full data is the paper's number.
 </MethodFilm>
 
-**What to notice**
+### What to notice
 
-- **The images are what is being trained.** The network is reset to the same starting weights at every turn.
-  Only the ten images, and how big a step to take on each pass, are kept and improved.
-- **They never turn into digits.** To a person the final images still look like noise. They are whatever pixels
-  teach this one network best.
-- **It is bumpy.** Accuracy jumps up and down from one moment to the next. The search is noisy; the trend is
+- **Watch the tiles, not the network.** The network is reset to the same starting weights at every step. Only
+  the ten images are kept and improved.
+- **Compare an image at the start and at the end.** To a person the final images still look like noise. They are
+  the pixels the search found for this one network. This is special to the fixed-network case: the condensed
+  images in the next lesson keep their subject.
+- **Follow the curve.** Accuracy jumps up and down from one moment to the next. The search is noisy; the trend is
   what matters.
 
-In symbols, with $S$ the synthetic set and $\theta_T(S)$ the weights after $T$ training steps on it:
+The same thing in symbols. $S$ is the synthetic set. $\theta_T(S)$ is the network after $T$ training steps on
+$S$: the inner loop. $\mathcal{L}_{\text{real}}$ is its loss on real training data. The outer loop changes $S$ to
+make that loss small. (This is the short form. The paper's method also learns the size of each training step,
+and for random starting weights it averages over many of them.)
 
 $$
 \min_{S}\; \mathcal{L}_{\text{real}}\bigl(\theta_T(S)\bigr)
@@ -54,21 +61,22 @@ This is called a **bi-level** problem: the outer loss depends on the result of a
 ## Why this was hard to scale
 
 To know which way to move a pixel, the method has to trace its effect through every inner training step. In
-[Dataset Distillation](/papers/dd-2018) this is done by backpropagating through the training itself. This needs
-second-order computation, and the cost grows with every extra inner step.
+[Dataset Distillation](/papers/dd-2018) this is done by backpropagating through the training itself. This means
+taking gradients of gradients (second-order computation), and the cost grows with every extra inner step.
 
 The cost showed in what the paper could reach. For networks trained from scratch it shows only MNIST and
 CIFAR-10, with 10 to 100 images, and its results depend on how the network is initialized.
 
 The recording above is the easy case: one network whose starting weights are known in advance. When the weights
-are random instead, the same paper reaches 79.5% on MNIST with 100 images.
+are random instead, the same paper reaches 79.5% (± 8) on MNIST with 100 images, against 96.6% with fixed weights.
 
 ## Two ways out
 
 The rest of the early field is two answers to this cost.
 
-- **Solve the inner loop exactly.** Replace the network by a simpler model, kernel ridge regression, whose
-  trained result is one formula. Then nothing needs to be traced back through training steps. This is the idea of
+- **Solve the inner loop exactly.** Replace the network by a simpler model, kernel ridge regression, a classic
+  model whose trained result is one formula. Then nothing needs to be traced back through training steps. The
+  formula is exact for that simpler model; how well the images then teach a real network has to be tested. This is the idea of
   [KIP](/papers/kip-2021) and the [kernel family](/families/kernel-closed-form).
 - **Do not train to the end.** Replace "performs like the real data" with something cheaper that a small set can
   copy from a big one. That is the next lesson.
@@ -77,11 +85,19 @@ The rest of the early field is two answers to this cost.
 
 ## Remember
 
-- In condensation the data are the parameters. The model is trained and thrown away at every step.
+- In condensation the data are the parameters. In the original recipe the model is trained and thrown away at every step.
 - The original recipe is bi-level: train on synthetic data inside, check on real training data outside.
 - Its cost comes from differentiating through training. Later methods exist to avoid that.
 
 </div>
+
+<details class="check">
+<summary>Check yourself: which is kept from one step to the next, the network, the images, or both?</summary>
+
+Only the images (and, in this method, the learned step sizes). The network goes back to its starting weights
+every time. That is the sense in which the data are learned and the model is disposable.
+
+</details>
 
 <div class="deeper">
 
