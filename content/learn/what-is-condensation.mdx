@@ -8,28 +8,43 @@ answer: "Dataset condensation builds a very small training set, often a few exam
 
 ## Try it before reading
 
-The small dots are a training set: 200 points in two classes. The six large points are a second, tiny training set.
-The shaded background is what a small network predicts after it has been trained on **the six large points only**.
+CIFAR-10 is a classic set of 60,000 small photos in ten classes (planes, cars, birds, cats and so on): 50,000 to
+train on and 10,000 to test on. Below are
+three training sets for it. Under each is the test accuracy of a network that was trained on that set and nothing
+else.
 
-Drag the large points. Try to beat six points picked at random. Then let the algorithm place them.
+Press **Draw another ten** a few times and try to get a lucky draw.
 
-<Playground mode="hand" methods={["bilevel"]} dataset="moons" ipc={3} caption="A toy in two dimensions. Real methods do the same thing with images and deep networks; the next lessons show how." />
+<DrawCompare>
+Each draw takes one random photo from each class. The random draws and the condensed images are scored with the
+same recipe: a small convolutional network is trained from scratch on the ten images, with the training recipe of
+the method that made the condensed images (trajectory matching, lesson 3), and tested on the 10,000 CIFAR-10 test
+photos. One difference: the condensed set is trained with the step size the method learned (0.014 instead of
+0.01), as in the authors' evaluation. Each random draw is the average of three networks; the condensed set is the
+average of five. The condensed images come from a run of the authors' code, which reached 44.3% ± 0.6 (the paper
+reports 46.3%). The 84.8% for the full data was not measured here: it is the number reported in that method's
+paper, without the whitening step used for the other two.
+</DrawCompare>
 
-## What you just did
+## What you just saw
 
-You searched for a few training examples that teach a model as much as the whole set does. That search is
-**dataset condensation**. The same field is also called **dataset distillation**; the two names mean the same thing.
+No draw of ten real photos gets close to the ten condensed images. Those ten images were not picked. They were
+**made**: a method searched for the pixels that teach a network the most. That search is **dataset
+condensation**. The same field is also called **dataset distillation**; the two names mean the same thing.
 
-Three things in the figure hold for the real field too.
+Three things in the figure hold for most of the field.
 
-- **The small set is judged by training on it.** Nobody scores the six points by how they look. The score is the
+- **The small set is judged by training on it.** Nobody scores the images by how they look. The score is the
   accuracy of a model that has seen nothing else.
-- **The points are free.** They do not have to be real examples. Good positions are often places where no real point
-  sits, because each one has to speak for many.
-- **The budget is tiny and fixed.** Here it is three points per class. For images the usual budgets are 1, 10 or 50
+- **The images can be anything.** They do not have to be real photos, and usually they are not: each one has to
+  speak for thousands of photos.
+- **The budget is tiny and fixed.** Here it is one image per class. The usual budgets are 1, 10 or 50
   **images per class**, written IPC.
 
-## The same idea with images
+There is still a wide gap to the full data. Closing it, with more images per class and better methods, is what
+the rest of this course is about.
+
+## Where it started
 
 The paper that named the field, [Dataset Distillation](/papers/dd-2018) (Wang, Zhu, Torralba and Efros, 2018),
 compressed the 60,000 training images of MNIST into **10 synthetic images**, one per digit. A network that started
@@ -39,13 +54,14 @@ from one known set of weights and trained on those ten images went from 12.9% to
 The ten images do not look like handwritten digits. They are not meant to. They are whatever pixels teach that
 network best.
 
-When the starting weights were random instead of known in advance, 100 synthetic images gave 79.5% on MNIST. That
-gap between one known network and any network is a first hint of what the rest of the field had to solve.
+With 100 synthetic images the same paper reports 96.6% for a network with known starting weights, and 79.5% on
+average (± 8) when the starting weights are random. That gap between one known network and a randomly
+initialized one is a first hint of what the rest of the field had to solve.
 
 ## What it is not
 
 - **Not picking a subset.** Choosing the best real examples is called coreset selection. It is cheaper, and it is
-  the baseline every condensation method is compared with. Condensation *makes* new examples.
+  the usual baseline that condensation methods are compared with. Condensation *makes* new examples.
 - **Not shrinking the model.** Model distillation compresses a trained network into a smaller network. Dataset
   condensation compresses the training data and leaves the model alone.
 

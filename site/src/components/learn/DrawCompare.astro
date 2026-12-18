@@ -1,0 +1,111 @@
+---
+// Lesson 1: three training sets for CIFAR-10 and what a network learns from each. The ten random real
+// photos can be re-drawn (precomputed draws, each scored by training networks on those ten photos).
+import draws from "../../data/learn/draws.json";
+import mtt from "../../data/learn/mtt.json";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const d = { acc: draws.acc, condensed: mtt.final, full: draws.full, last: mtt.steps.length - 1 };
+const lo = Math.min(...d.acc), hi = Math.max(...d.acc);
+---
+<figure class="draw" data-draw data-draws={`${base}/learn/lesson-1/draws.png`} data-real={`${base}/learn/lesson-3/mtt-real.png`} data-syn={`${base}/learn/lesson-3/mtt.png`}>
+  <script type="application/json" set:html={JSON.stringify(d)} />
+
+  <div class="draw-sets">
+    <section class="draw-set">
+      <h3 class="film-h">All 50,000 real photos</h3>
+      <canvas class="draw-all" width="256" height="160" aria-hidden="true"></canvas>
+      <p class="draw-acc"><b>{d.full}%</b></p>
+      <p class="muted">160 of them shown. Accuracy as reported by the method's authors, not measured here.</p>
+    </section>
+
+    <section class="draw-set">
+      <h3 class="film-h">Ten random real photos</h3>
+      <canvas class="draw-ten" data-random width="160" height="64" aria-hidden="true"></canvas>
+      <p class="draw-acc"><b data-acc>0%</b></p>
+      <p><button type="button" class="toy-btn primary" data-again>Draw another ten</button></p>
+      <p class="muted" data-count>One draw so far.</p>
+    </section>
+
+    <section class="draw-set">
+      <h3 class="film-h">Ten condensed images</h3>
+      <canvas class="draw-ten" data-syn width="160" height="64" aria-hidden="true"></canvas>
+      <p class="draw-acc"><b>{d.condensed}%</b></p>
+      <p class="muted">Made by a condensation method. Lesson 3 shows how.</p>
+    </section>
+  </div>
+
+  <svg class="draw-axis" viewBox="0 0 720 104" role="img" aria-label={`Test accuracy of a network trained on each set. Ten random real photos: between ${lo.toFixed(1)}% and ${hi.toFixed(1)}% over ${d.acc.length} draws. Ten condensed images: ${d.condensed}%. All 50,000 photos: ${d.full}%.`}>
+    <line class="base" x1="20" x2="700" y1="56" y2="56" />
+    <g class="ticks"></g>
+    <g class="dots"></g>
+    <circle class="now" r="6" cy="56" />
+    <g class="mark" data-mark="condensed"><line y1="30" y2="56" /><circle r="6" cy="56" /><text y="22" text-anchor="middle">ten condensed images</text></g>
+    <g class="mark" data-mark="full"><line y1="30" y2="56" /><circle r="6" cy="56" /><text y="22" text-anchor="middle">all 50,000 photos (reported)</text></g>
+    <text class="lab-random" y="100" text-anchor="middle">ten random real photos, one dot per draw</text>
+  </svg>
+
+  <figcaption class="film-caption">
+    <p class="film-result">
+      Accuracy on the 10,000 CIFAR-10 test photos of a new network trained on that set and nothing else.
+    </p>
+    <details class="film-recipe muted">
+      <summary>How this was measured</summary>
+      <p><slot /></p>
+    </details>
+  </figcaption>
+</figure>
+
+<script>
+  function load(src: string) {
+    return new Promise<HTMLImageElement>((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  }
+  async function setup(root: HTMLElement) {
+    const d: { acc: number[]; condensed: number; full: number; last: number } = JSON.parse(root.querySelector("script[type='application/json']")!.textContent!);
+    const q = <E extends Element>(s: string) => root.querySelector<E>(s)!;
+    const [draws, real, syn] = await Promise.all([load(root.dataset.draws!), load(root.dataset.real!), load(root.dataset.syn!)]);
+    const pix = (c: HTMLCanvasElement) => { const g = c.getContext("2d")!; g.imageSmoothingEnabled = false; return g; };
+    const NS = "http://www.w3.org/2000/svg";
+    const x = (v: number) => 20 + (680 * v) / 100;
+
+    // All data: 16 photos for each of the ten classes, as a 16 x 10 wall (drawn at half size).
+    const all = pix(q<HTMLCanvasElement>(".draw-all"));
+    for (let c = 0; c < 10; c++) for (let k = 0; k < 16; k++) all.drawImage(real, k * 32, c * 32, 32, 32, k * 16, c * 16, 16, 16);
+    // Condensed: the last recorded moment of the lesson-3 run, 5 x 2.
+    const sy = pix(q<HTMLCanvasElement>("[data-syn]"));
+    for (let c = 0; c < 10; c++) sy.drawImage(syn, c * 32, d.last * 32, 32, 32, (c % 5) * 32, Math.floor(c / 5) * 32, 32, 32);
+
+    const ticks = q<SVGGElement>(".ticks");
+    for (let v = 0; v <= 100; v += 20) {
+      const l = document.createElementNS(NS, "line"), t = document.createElementNS(NS, "text");
+      l.setAttribute("x1", String(x(v))); l.setAttribute("x2", String(x(v))); l.setAttribute("y1", "56"); l.setAttribute("y2", "62");
+      t.setAttribute("x", String(x(v))); t.setAttribute("y", "78"); t.setAttribute("text-anchor", "middle"); t.textContent = v + "%";
+      ticks.append(l, t);
+    }
+    for (const [k, v] of [["condensed", d.condensed], ["full", d.full]] as const)
+      q<SVGGElement>(`[data-mark=${k}]`).setAttribute("transform", `translate(${x(v)} 0)`);
+    q<SVGTextElement>(".lab-random").setAttribute("x", String(Math.max(130, x(d.acc.reduce((a, b) => a + b, 0) / d.acc.length))));
+
+    const dots = q<SVGGElement>(".dots"), now = q<SVGCircleElement>(".now");
+    const rnd = pix(q<HTMLCanvasElement>("[data-random]"));
+    const seen: number[] = [];
+    let i = -1;
+    function draw() {
+      i = (i + 1) % d.acc.length;
+      for (let c = 0; c < 10; c++) rnd.drawImage(draws, c * 32, i * 32, 32, 32, (c % 5) * 32, Math.floor(c / 5) * 32, 32, 32);
+      q("[data-acc]").textContent = d.acc[i].toFixed(1) + "%";
+      if (!seen.includes(i)) {
+        seen.push(i);
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", x(d.acc[i]).toFixed(1)); c.setAttribute("cy", "56"); c.setAttribute("r", "4");
+        dots.append(c);
+      }
+      now.setAttribute("cx", x(d.acc[i]).toFixed(1));
+      const best = Math.max(...seen.map((k) => d.acc[k]));
+      q("[data-count]").textContent = seen.length === 1 ? "One draw so far." : `${seen.length} draws so far. Best: ${best.toFixed(1)}%.`;
+    }
+    q<HTMLButtonElement>("[data-again]").addEventListener("click", draw);
+    draw();
+  }
+  document.querySelectorAll<HTMLElement>("[data-draw]").forEach((r) => setup(r));
+</script>

@@ -162,6 +162,11 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
 .film-path .target { fill: var(--text-muted); stroke: var(--bg-raised); stroke-width: 2; }
 .film-path text { font-size: 9.5px; }
 .film-compare-path { grid-template-columns: 1fr 1fr 2.2fr; }
+.film-loop rect { fill: var(--text-muted); opacity: 0.45; }
+.film-loop .b-after { fill: var(--p-surrogate-matching); opacity: 1; transition: width 0.18s linear; }
+.film-loop text { font-size: 9.5px; }
+.film-loop .v-before, .film-loop .v-after, .film-loop .v-full { fill: var(--text); font-family: var(--font-mono); font-size: 11px; }
+.film-compare-loop { grid-template-columns: 1fr 1fr 2.2fr; }
 .film-value { margin: 0.2rem 0 0; font-size: 0.8rem; max-width: none; }
 .film-value b { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 500; color: var(--text); margin-right: 0.2rem; }
 .film-note { font-size: 0.78rem; line-height: 1.45; margin: 0; max-width: none; }
@@ -185,7 +190,33 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
   .film { padding: 0.8rem; }
   .film-images { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .film-panels { grid-template-columns: 1fr; }
-  .film-compare-space, .film-compare-path { grid-template-columns: 1fr 1fr; }
-  .film-compare-space .film-angle, .film-compare-path .film-angle { grid-column: 1 / -1; }
+  .film-compare-space, .film-compare-path, .film-compare-loop { grid-template-columns: 1fr 1fr; }
+  .film-compare-space .film-angle, .film-compare-path .film-angle, .film-compare-loop .film-angle { grid-column: 1 / -1; }
   .film-step { min-width: 0; text-align: left; }
+}
+
+/* Lesson 1: three training sets compared. */
+.draw { border: 1px solid var(--border); border-radius: 14px; background: var(--bg-raised); padding: 1.1rem 1.25rem; margin: 1.6rem 0; display: grid; gap: 1rem; }
+.draw canvas { image-rendering: pixelated; display: block; width: 100%; height: auto; border-radius: 6px; }
+.draw-sets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.draw-set { border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; display: grid; gap: 0.55rem; align-content: start; }
+.draw .film-h { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 0; }
+.draw .draw-all { aspect-ratio: 256 / 160; }
+.draw .draw-ten { aspect-ratio: 160 / 64; }
+.draw .draw-acc { margin: 0; max-width: none; }
+.draw-acc b { font-family: var(--font-mono); font-size: 1.7rem; font-weight: 500; }
+.draw .draw-set p.muted { font-size: 0.8rem; margin: 0; max-width: none; line-height: 1.45; }
+.draw .draw-set p { margin: 0; max-width: none; }
+.draw-axis { width: 100%; height: auto; display: block; overflow: visible; }
+.draw-axis text { font-family: var(--font-body); font-size: 12px; fill: var(--text-muted); }
+.draw-axis .base, .draw-axis .ticks line { stroke: var(--border-strong); stroke-width: 1; }
+.draw-axis .dots circle { fill: var(--text-muted); opacity: 0.45; }
+.draw-axis .now { fill: var(--text); stroke: var(--bg-raised); stroke-width: 2; }
+.draw-axis .mark line { stroke: var(--border-strong); stroke-width: 1; }
+.draw-axis .mark circle { fill: var(--p-surrogate-matching); stroke: var(--bg-raised); stroke-width: 2; }
+.draw-axis .mark text { fill: var(--text); }
+.draw .film-caption, .draw .film-result, .draw .film-recipe p { max-width: none; }
+@media (max-width: 720px) {
+  .draw-sets { grid-template-columns: 1fr; }
+  .draw-axis text { font-size: 18px; }
 }
