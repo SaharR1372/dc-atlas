@@ -65,14 +65,14 @@ always started from the same fixed weights and trained on those ten images went 
 
 Those ten images do not look like handwritten digits. They are the pixels the search found for that one network.
 
-Next: how can a method search for pixels at all?
-
 ## What it is not
 
 - **Not picking a subset.** Choosing the best real examples is called coreset selection. It is cheaper, and it is
   the usual baseline that condensation methods are compared with. Condensation *makes* new examples.
 - **Not shrinking the model.** Model distillation compresses a trained network into a smaller network. Dataset
   condensation compresses the training data and leaves the model alone.
+
+Next: how can a method search for pixels at all?
 
 <div class="remember">
 

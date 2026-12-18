@@ -94,8 +94,8 @@ methods in this family go on to match.
 ## Match trajectories
 
 **Idea.** First train networks on the real data and record how their weights move. These recordings are the
-**expert trajectories**. Then start a student network at a point on an expert's path and let it take a few steps
-on the synthetic images. Measure how far the student's final weights are from where the expert was after many
+**expert trajectories**. Then start a fresh network at a point on an expert's path and let it take a few steps
+on the synthetic images. Measure how far its final weights are from where the expert was after many
 more steps on real data. Change the images to shrink that distance.
 
 *Guess before you press play: can 50 steps on ten images reach where an expert got in two passes over 50,000?*
@@ -116,7 +116,7 @@ afterwards for one expert and one starting point; averaged over ten such stretch
   50 steps move it two thirds as far as the expert moved in two passes over the 50,000 real photos. Part of this
   comes from the images and part from the step size, which the method also learns (one number, 0.010 at the
   start and 0.014 at the end).
-- **Look at the dashed gap.** The student's path bends away from the expert's: it covers under half of the way
+- **Look at the dashed gap.** The fresh network's path bends away from the expert's: it covers under half of the way
   towards the expert's end point, and the rest of its movement goes sideways. Only about a quarter of the starting
   distance gets closed. The match is far from exact, and the images still teach well.
 - **Compare an image at step 0 and at the end.** Each image keeps its subject and loses its detail: a soft plane,
@@ -127,9 +127,15 @@ afterwards for one expert and one starting point; averaged over ten such stretch
 **Strong spot.** It looks many training steps ahead. In the paper's own table it is well ahead of the other two
 at one image per class on CIFAR-10 (46.3% against 28.3% and 26.0%), with its own preprocessing.
 
-**Weak spot.** The experts must be trained and stored first. And to learn from the student's 50 steps, the
+**Weak spot.** The experts must be trained and stored first. And to learn from the fresh network's 50 steps, the
 authors' code keeps all of them in memory at once (this is called unrolling): the largest runs in the paper used
 up to 144 GB of GPU memory.
+
+**What came next.** Trajectory matching became the strongest of the three on small images.
+[FTD](/papers/ftd-2023) made the expert paths easier to follow. [DATM](/papers/datm-2024) chose which part of
+the path to match by the size of the budget and learned soft labels as well. With 1,000 images per class on
+CIFAR-10, a fifth of the dataset, it reports 85.5% where the full data gives 84.8%. Gradient matching on its
+own is no longer competitive.
 
 ## The trade
 
@@ -137,13 +143,19 @@ up to 144 GB of GPU memory.
 |---|---|---|---|
 | Gradients | the gradient of a training step | one step | gradients of gradients; with more images, a network trained alongside |
 | Distributions | average features | none | the least: no network is trained |
-| Trajectories | where a stretch of training ends | many steps | stored experts, all student steps in memory |
+| Trajectories | where a stretch of training ends | many steps | stored experts, every step on the synthetic images kept in memory |
 
 **Why the final numbers are not a ranking.** The three recordings use three different recipes: different starting
 images, different preprocessing, different training for the test network. The second also uses ten times as many
 images. [How to compare methods](/evaluation) is its own topic, and lesson 6 comes back to it. Lesson 6 also
 takes up a question left out here: every network on this page is the same small ConvNet, and images made with one
-kind of network do not always teach another kind as well.
+kind of network do not always teach another kind as well. Testing with a different kind of network than the one
+that made the images is called a **cross-architecture** test. Lessons 4 and 5 show one in every recording.
+
+**What is stored can change too.** All three methods store plain images. [IDC](/papers/idc-2022) stores
+smaller images and enlarges them before use, so more of them fit into the same number of pixels. At the storage
+of 50 images per class on CIFAR-10 it reports 74.5% against 60.6% for gradient matching with augmentation. So
+"images per class" can hide several images packed into one. Lesson 4 meets this again.
 
 **How the images look** depends on the method and on where they start: noise for the first, real photos for the
 other two. Looks do not predict accuracy.
