@@ -6,67 +6,121 @@ question: "What can a small set copy from a big one, if not the final accuracy?"
 answer: "Instead of training to the end and testing, make the small set imitate something cheap to measure in the big one: the gradients it gives a network, the features it produces, or the path that training takes."
 ---
 
-## One figure, four objectives
+Each method below comes with a recording of a real run: the authors' own code, squeezing the 50,000 photos of
+CIFAR-10 into **ten images, one per class** (a hundred, ten per class, for the second method). Every recording
+has the same three parts.
 
-The last lesson's recipe is the fourth button below. The other three replace it with a cheaper target. Switch
-between them and watch how differently the points travel.
-
-<Playground mode="methods" methods={["gradient", "distribution", "trajectory", "bilevel"]} dataset="moons" ipc={3} caption="In two dimensions all four are cheap and all beat a random pick. On images they differ mainly in memory and time, described below." />
+1. **The ten images.** Drag the slider or press play to watch them change. Select one to follow its class.
+2. **What the method compares.** The one quantity this method tries to make equal between real and synthetic data.
+3. **Does it work?** A new network is trained on the synthetic images alone and tested on 10,000 real photos.
 
 ## Match gradients
 
-**Idea.** If the small set and the big set push a network's weights in the same direction at every step, training
-on either one follows a similar path.
+**Idea.** Show a network some real photos of a class and it gets a push: a gradient, the direction its weights
+should move. Show it the synthetic image and it gets another push. Change the synthetic image until the two pushes
+point the same way. If they agree at every step, training on either set follows a similar path.
 
-**In the loop.** One network, one step at a time. No unrolling through training.
+<MethodFilm method="dc">
+The authors' code, a small convolutional network (ConvNet), 1,000 steps, starting from random noise. Twenty new networks trained on the
+final ten images reach 27.9% ± 0.6 here; the paper reports 28.3% ± 0.5. Training on all 50,000 photos gives 84.8%
+in the paper.
+</MethodFilm>
 
-**Paper.** [Dataset Condensation with Gradient Matching](/papers/dc-2021) (ICLR 2021). With a small ConvNet and
-hard labels it reports 44.9% on CIFAR-10 at 10 images per class, against 84.8% for the full data, and it needed
-less memory and time than the bi-level method before it.
+**What to notice**
+
+- **Noise that teaches.** Stop at step 17. To your eye the images are still noise, yet a network trained on them
+  already reaches about 25%. Condensed images are made for networks, not for people.
+- **The arrows never line up.** The agreement number is 1 when the two pushes point the same way and 0 when they
+  are unrelated. Averaged over the ten classes it climbs from 0.2 to about 0.5 and then barely moves. Cat ends at
+  0.36, truck at 0.66. One image cannot reproduce the push of hundreds of photos.
+- **Most of the gain is early.** The curve passes ten random real photos within the first few steps.
+
+**Paper.** [Dataset Condensation with Gradient Matching](/papers/dc-2021) (ICLR 2021).
 
 **Weak spot.** It matches one step at a time. Small disagreements add up over a long training run.
 
 ## Match distributions
 
-**Idea.** Skip training altogether. Pass real and synthetic images through many randomly initialized networks and
-make their average features agree, class by class.
+**Idea.** Skip the gradients. A network that has never been trained still turns every image into a list of
+numbers, its features. Average those lists over a batch of real photos of a class, and move the synthetic images
+until their own average equals it. Repeat with a fresh random network at every step.
 
-**In the loop.** Forward passes only. No network is ever trained.
+<MethodFilm method="dm">
+The authors' code, a small ConvNet, 20,000 steps, ten images per class. This method starts from 100 real photos
+instead of noise. Twenty new networks trained on the final 100 images reach 48.4% ± 0.5 here; the paper reports
+48.9% ± 0.6. The dashed line is measured here, with this method's own test recipe; the paper's table lists 26.0%
+for random photos. The bars and dots are measured afterwards on one fixed untrained network.
+</MethodFilm>
 
-**Paper.** [Dataset Condensation with Distribution Matching](/papers/dm-2023) (WACV 2023). It condenses CIFAR-10 at
-50 images per class in under 20 minutes, where the gradient-matching method it compares with took about 15 hours,
-and reaches 63.0% against that method's 60.6%.
+**What to notice**
 
-**Weak spot.** It matches only the average. Two sets can share a mean and still differ in spread, which later
+- **The dots settle onto the bars.** Each bar is the class average of one feature over 5,000 real photos; each dot
+  is the average over the class's ten synthetic images. About two thirds of the starting distance between the
+  two gets closed.
+- **Photos dissolve.** Every image starts as a real photo and ends as a blotchy picture that keeps little more
+  than the colours of its class. Each one now stands in for hundreds of photos, not for itself.
+- **The curve goes flat while the distance keeps closing.** After about 1,000 steps accuracy stops rising, although
+  the features go on getting closer. Matching the average better is not the same as teaching better.
+- **Fewer images, stranger images.** With one image per class the same code drives the pixels far outside the
+  range a screen can show, and the images turn into regular patterns. They still train a network to 25.8% here,
+  with this method's own test recipe (26.0% in the paper).
+
+**Paper.** [Dataset Condensation with Distribution Matching](/papers/dm-2023) (WACV 2023). No network is trained
+while condensing, so it is fast: at 50 images per class on CIFAR-10, the paper reaches in under 20 minutes the
+accuracy that DSA, a later gradient-matching method, needed 15 hours for.
+
+**Weak spot.** It matches only the average. Two sets can share an average and still differ in spread, which later
 methods in this family go on to match.
 
 ## Match trajectories
 
 **Idea.** First train networks on the real data and record how their weights move. These recordings are the
-**expert trajectories**. Then ask that a few steps on the synthetic set carry a network as far along the
-expert's path as many steps on real data did.
+**expert trajectories**. Then start a student network at a point on an expert's path, let it take a few steps on
+the synthetic images, and ask that it lands where the expert was after many more steps on real data.
 
-**In the loop.** A short stretch of training, unrolled, starting from a point on an expert's path.
+<MethodFilm method="mtt">
+The authors' code, a small ConvNet, 5,000 steps, one image per class, starting from ten real photos. Settings are
+the ones the authors list for this case, with 100 expert networks as in their instructions (the paper used 200),
+each trained for 6 epochs instead of 50, because this setting only reads the first three. Five new networks
+trained on the final ten images reach 44.3% ± 0.6 here, and 46.2% at the best moment of the run; the paper reports
+46.3% ± 0.8. This method first whitens the images (ZCA, a standard step that removes the correlation between
+neighbouring pixels), and each picture is stretched to its own brightness range, as in the authors' code. The
+weight picture is measured afterwards on one expert.
+</MethodFilm>
 
-**Paper.** [Matching Training Trajectories](/papers/mtt-2022) (CVPR 2022). With a ConvNet, ZCA whitening and hard
-labels it reports 65.3% on CIFAR-10 at 10 images per class.
+**What to notice**
 
-**Weak spot.** The experts must be trained and stored first, and unrolling the student's steps is heavy on memory:
-the largest runs in the paper used up to 144 GB of GPU memory.
+- **A longer reach.** At the start, 50 steps on ten real photos barely move the network. By the end, 50 steps move
+  it two thirds as far as the expert moved in two full passes over the 50,000 real photos. The method also learns
+  how big each step should be.
+- **Close, not there.** The student's path bends away from the expert's: it covers under half of the way towards
+  the expert's end point, and the rest of its movement goes sideways. Only about a quarter of the starting
+  distance gets closed. (At step 0 the readout is slightly below zero: the student ends a little farther from the
+  target than where it began.)
+- **Photos turn into paintings.** Each image keeps its subject and loses its detail: a soft plane, a dog's face,
+  a ship on blue.
+
+**Paper.** [Matching Training Trajectories](/papers/mtt-2022) (CVPR 2022).
+
+**Weak spot.** The experts must be trained and stored first. And to learn from the student's 50 steps, all of them
+must be kept in memory at once (this is called unrolling): the largest runs in the paper used up to 144 GB of GPU
+memory.
 
 ## The trade
 
-| | What the small set copies | What it costs | Long-range signal |
+| | What the small set copies | What it costs | Looks beyond one step |
 |---|---|---|---|
 | Gradients | one training step | a network in the loop | no |
-| Distributions | average features | forward passes only | no |
+| Distributions | average features | no network is trained | no |
 | Trajectories | a stretch of training | stored experts, unrolled steps | yes |
 
-The three percentages above come from three papers with different training recipes, so they are not a ranking.
-[How to compare them](/evaluation) is its own topic.
+The three recordings use three different recipes: different starting images, different preprocessing, different
+training for the test network. Their final percentages are not a ranking. [How to compare
+methods](/evaluation) is its own topic, and lesson 6 comes back to it.
 
-All three share a limit that the next lesson is about: they were built for small images, and none of them reached
-full-size ImageNet in this form.
+All three share a limit that the next lesson is about: they were built for small images. Gradient and trajectory
+matching stayed on small images or small subsets. Distribution matching was run on all 1,000 ImageNet classes,
+but only at 64×64 pixels, where it reached 11.4% with 50 images per class.
 
 <div class="remember">
 
@@ -74,7 +128,9 @@ full-size ImageNet in this form.
 
 - Matching methods swap "performs like the real data" for a cheaper thing to copy.
 - Gradients: cheap per step, short-sighted. Distributions: cheapest, coarse. Trajectories: far-sighted, heavy.
-- These are the three families of the **surrogate matching** paradigm.
+- A condensed image does not have to look like anything to a person. It has to teach a network.
+- In the atlas these three families sit together under the name **surrogate matching**: matching a stand-in
+  quantity instead of the final accuracy.
 
 </div>
 

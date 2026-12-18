@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import { render } from "astro:content";
 import { lessons, lessonHref, minutes, partOf, OUTLINE, LEARN, COURSE_TITLE, PREVIEW, type Lesson } from "../../lib/learn";
 import Playground from "../../components/learn/Playground.astro";
+import MethodFilm from "../../components/learn/MethodFilm.astro";
 import "../../styles/state.css";
 import "../../styles/learn.css";
 
@@ -34,11 +35,11 @@ const upcoming = OUTLINE[n];
         <p class="eyebrow">In one sentence</p>
         {l.data.answer}
       </div>
-      <p class="muted chapter-time" style="margin-top:0.8rem">{minutes(l)} min, with a figure to play with</p>
+      <p class="muted chapter-time" style="margin-top:0.8rem">{minutes(l)} min read, plus figures to play with</p>
     </header>
 
     <article class="prose lesson-body">
-      <Content components={{ Playground }} />
+      <Content components={{ Playground, MethodFilm }} />
     </article>
 
     <nav class="chapter-pager" aria-label="Lessons">
