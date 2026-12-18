@@ -2,7 +2,7 @@
 title: "Multimodal: a different problem"
 order: 4
 question: "What changes when there are no classes and the learner is contrastive?"
-dek: "Image–text condensation made four bets on cost, but has not scaled past about a thousand pairs, and its numbers cannot be pooled."
+dek: "Image–text condensation made four bets on cost, but has barely scaled past a thousand pairs, and its numbers cannot be pooled."
 ---
 
 ## What changes
@@ -50,8 +50,10 @@ BERT (CovMatch, RAHA), and a CLIP text tower (PDS). Even within one recipe, two 
 ## Where multimodal condensation ended up
 
 Cost has collapsed: expert trajectories no longer look necessary, and generative and training-free methods remove
-optimization almost entirely. **Accuracy and scale have not moved in the same way.** No image–text method has been shown
-beyond roughly a thousand pairs of Flickr30K or COCO, and EDGE's CC3M result at 1,000 pairs sits near the random floor.
+optimization almost entirely. **Accuracy and scale have not moved in the same way.** Almost every image–text method is shown
+at no more than about a thousand pairs of Flickr30K or COCO, and EDGE's CC3M result at 1,000 pairs sits near the random
+floor. One 2026 paper goes further on Flickr30K: at 5,000 pairs [MDA-DD](/papers/mda-dd-2026) reports a mean recall of
+60.9 against 54.8 for an equally sized real subset.
 Recall stays far below full-data training at every budget; MTT-VL reports a full-data image→text R@1 of 33.9 on
 Flickr30K against 13.3 for its best distilled set. Multimodal condensation has not had its SRe2L moment. None of the
 2024–2026 evaluation studies that reshaped image condensation has yet been run for it.

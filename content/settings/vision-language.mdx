@@ -82,8 +82,9 @@ consistent but cannot be placed next to the others.
 - **Cost.** Expert-trajectory replay no longer looks necessary. CovMatch and MDM remove most of it while matching or
   beating LoRS, and EDGE and PDS remove optimization almost entirely, at an accuracy cost that current protocols
   cannot measure cleanly.
-- **Scale.** No image–text method has condensed beyond roughly a thousand pairs of Flickr30K or COCO in a way that
-  holds up. EDGE's CC3M result at 1,000 pairs sits near the random floor. Multimodal condensation has not yet had the
+- **Scale.** Almost every image–text method is evaluated at no more than about a thousand pairs of Flickr30K or COCO.
+  EDGE's CC3M result at 1,000 pairs sits near the random floor. One 2026 paper, [MDA-DD](/papers/mda-dd-2026), reports
+  5,000 pairs on Flickr30K (mean recall 60.9 against 54.8 for an equally sized real subset); it has not been reproduced. Multimodal condensation has not yet had the
   decoupling moment that took image classification to ImageNet-1K.
 
 The open problems on [incompatible protocols](/problems#multimodal-protocols-are-incompatible) and

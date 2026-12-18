@@ -1,9 +1,9 @@
 id: multimodal-condensation-has-not-scaled
 type: problem
-statement: Multimodal condensation has not scaled beyond about a thousand image–text pairs, and recall stays far below full-data training.
+statement: Multimodal condensation has barely scaled beyond about a thousand image–text pairs, and recall stays far below full-data training.
 why: >-
   Image classification reached ImageNet-1K and 21K once synthesis was decoupled from the learner. Image–text
-  condensation is still evaluated on Flickr30K and COCO at 100–1,000 pairs, where retrieval recall remains a
+  condensation is still evaluated almost only on Flickr30K and COCO at 100–1,000 pairs (one 2026 paper reports 5,000), where retrieval recall remains a
   fraction of what full-data training achieves, and the one attempt at a larger corpus sits near the random floor. Cost-reducing methods (CovMatch, MDM, PDS) make
   larger corpora affordable but have not been evaluated on them.
   The setting has not had its scale-breaking moment.
