@@ -1,0 +1,91 @@
+---
+// Lesson 7: what retrieval means. A gallery of real COCO photos with one caption each; a public pretrained
+// image-text model (CLIP ViT-B/32) ranks them. Pick a pair and a direction; see the top five and where the right partner landed.
+import d from "../../data/learn/pairs.json";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const PRESET = [15, 41, 16, 33, 2, 9, 21, 30, 38, 46];
+const T = d.tile, N = d.items.length;
+const bg = (n: number, size: number) => `background-image:url(${base}/learn/lesson-7/gallery.jpg);background-size:${d.cols * size}px auto;background-position:-${(n % d.cols) * size}px -${Math.floor(n / d.cols) * size}px;width:${size}px;height:${size}px`;
+---
+<figure class="mix pairsearch" data-pairsearch data-n={N}>
+  <script type="application/json" set:html={JSON.stringify({ items: d.items, cols: d.cols, recall: d.recall })} />
+  <div class="film-head"><p class="film-kicker">{N} real photos, each with one caption. A pretrained model has to find the partner.</p></div>
+  <div class="sgrid-pick" role="group" aria-label="Direction of the search">
+    <button type="button" class="toy-btn" data-dir="t2i" aria-pressed="true">Caption → find the photo</button>
+    <button type="button" class="toy-btn" data-dir="i2t" aria-pressed="false">Photo → find the caption</button>
+  </div>
+  <p class="onechange-lab muted">Pick a pair (ten of the 48, chosen to include four misses):</p>
+  <div class="pairsearch-presets" role="group" aria-label="Ten pairs to try">
+    {PRESET.map((n, i) => (
+      <button type="button" class="pairsearch-tile" data-q={n} aria-pressed={i === 0 ? "true" : "false"} aria-label={"Pair: " + d.items[n].caption}>
+        <span style={bg(n, 64)}></span>
+      </button>
+    ))}
+  </div>
+  <div class="pairsearch-main">
+    <div class="pairsearch-query">
+      <h3 class="film-h">The question</h3>
+      <div data-query></div>
+    </div>
+    <div class="pairsearch-results">
+      <h3 class="film-h">The model's top five, best first</h3>
+      <ol data-results></ol>
+      <p class="pairsearch-verdict" data-verdict aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="mix-note muted">
+    Over all {N} pairs, the right photo is first for {d.recall.t2i[0].toFixed(0)}% of the captions, and the right caption is first for {d.recall.i2t[0].toFixed(0)}% of the photos.
+  </p>
+  <figcaption class="film-caption">
+    <details class="film-recipe muted">
+      <summary>How this was made, and photo credits</summary>
+      <p><slot /></p>
+      <p class="pairsearch-credits">
+        Photos from the COCO dataset, shown cropped and reduced; the cropped versions are offered under the same licence as each original
+        (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a> or <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">CC BY-SA 2.0</a>).
+        In reading order of the gallery, by Flickr account:
+        {d.items.map((p, i) => <span>{i ? "; " : " "}<a href={p.page} rel="noopener">{/^\d+@N\d+$/.test(p.by) ? "user " + p.by : p.by}</a> ({p.licence})</span>)}.
+        Captions are from the COCO annotations by the COCO Consortium (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>), shown unchanged.
+      </p>
+    </details>
+  </figcaption>
+</figure>
+
+<script>
+  type Item = { caption: string; t2i: number[]; t2i_rank: number; i2t: number[]; i2t_rank: number };
+  function setup(root: HTMLElement) {
+    const d: { items: Item[]; cols: number } = JSON.parse(root.querySelector("script[type='application/json']")!.textContent!);
+    const src = getComputedStyle(root.querySelector<HTMLElement>(".pairsearch-tile span")!).backgroundImage;
+    const tile = (n: number, size: number) => {
+      const s = document.createElement("span"); s.className = "pairsearch-img";
+      s.style.cssText = `background-image:${src};background-size:${d.cols * size}px auto;background-position:-${(n % d.cols) * size}px -${Math.floor(n / d.cols) * size}px;width:${size}px;height:${size}px`;
+      s.setAttribute("role", "img"); s.setAttribute("aria-label", "Photo: " + d.items[n].caption); return s;
+    };
+    let dir = "t2i", q = Number(root.querySelector<HTMLElement>("[data-q]")!.dataset.q);
+    const Q = root.querySelector<HTMLElement>("[data-query]")!, R = root.querySelector<HTMLElement>("[data-results]")!, V = root.querySelector<HTMLElement>("[data-verdict]")!;
+    function render() {
+      const it = d.items[q]; Q.replaceChildren(); R.replaceChildren();
+      const top = dir === "t2i" ? it.t2i : it.i2t, rank = dir === "t2i" ? it.t2i_rank : it.i2t_rank;
+      if (dir === "t2i") { const p = document.createElement("p"); p.className = "pairsearch-cap"; p.textContent = "“" + it.caption + "”"; Q.append(p); }
+      else Q.append(tile(q, 128));
+      top.forEach((n) => {
+        const li = document.createElement("li"); if (n === q) li.className = "is-right";
+        if (dir === "t2i") li.append(tile(n, 112)); else { const s = document.createElement("span"); s.textContent = d.items[n].caption; li.append(s); }
+        if (n === q) { const m = document.createElement("b"); m.textContent = dir === "t2i" ? "the right photo" : "the right caption"; li.append(m); }
+        else if (rank > 1 && n === top[0]) { const m = document.createElement("b"); m.className = "is-pick"; m.textContent = "the model's pick"; li.append(m); }
+        R.append(li);
+      });
+      const what = dir === "t2i" ? "photo" : "caption";
+      V.textContent = rank === 1 ? `The right ${what} is first. This search counts as a hit at 1, at 5 and at 10.`
+        : `The right ${what} is at place ${rank}. This search is a miss at 1, and a hit at 5 and at 10.`;
+    }
+    root.querySelectorAll<HTMLButtonElement>("[data-dir]").forEach((b) => b.addEventListener("click", () => {
+      dir = b.dataset.dir!; root.dataset.dir = dir; root.querySelectorAll("[data-dir]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); render();
+    }));
+    root.querySelectorAll<HTMLButtonElement>("[data-q]").forEach((b) => b.addEventListener("click", () => {
+      q = Number(b.dataset.q); root.querySelectorAll("[data-q]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); render();
+    }));
+    render();
+  }
+  document.querySelectorAll<HTMLElement>("[data-pairsearch]").forEach(setup);
+</script>
