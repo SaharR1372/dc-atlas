@@ -1,0 +1,90 @@
+---
+// Lesson 4: what the teacher says about a picture made of two synthetic images, next to the label that
+// simple bookkeeping would give it. All answers are precomputed with the same teacher that made the images.
+import mix from "../../data/learn/mix.json";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const names = mix.map((r) => r[0].a);
+---
+<figure class="mix" data-mix data-src={`${base}/learn/lesson-4/mix.jpg`}>
+  <script type="application/json" set:html={JSON.stringify(mix)} />
+  <div class="film-head"><p class="film-kicker">Pick an image. Part of a second image is pasted over its centre.</p><p class="film-pick muted">Each image has a fixed partner.</p></div>
+  <div class="mix-pick" role="group" aria-label="Ten synthetic images. Select one.">
+    {names.map((n, i) => (
+      <button type="button" class="film-tile" data-i={i} aria-pressed={i === 8 ? "true" : "false"}>
+        <canvas width="160" height="160" aria-hidden="true"></canvas><span>{n}</span>
+      </button>
+    ))}
+  </div>
+  <div class="mix-keep" role="group" aria-label="Part of the picture taken by the second image">
+    <span class="muted">Part of the picture taken by the second image:</span>
+    {[["none", 0], ["a quarter", 1], ["a half", 2], ["three quarters", 3]].map(([t, k]) => (
+      <button type="button" class="toy-btn" data-k={k} aria-pressed={k === 0 ? "true" : "false"}>{t}</button>
+    ))}
+  </div>
+  <div class="mix-main">
+    <div>
+      <canvas class="mix-img" width="160" height="160" role="img" aria-label="The mixed picture"></canvas>
+      <p class="mix-note muted" data-what></p>
+    </div>
+    <section class="mix-col">
+      <h3 class="film-h">Label by area</h3>
+      <div data-area></div>
+      <p class="mix-note muted">The usual rule for pasted pictures (it is called CutMix): each class gets the share of the picture it covers.</p>
+    </section>
+    <section class="mix-col">
+      <h3 class="film-h">The teacher's label</h3>
+      <p class="mix-verdict" data-verdict aria-live="polite"></p>
+      <div data-teacher></div>
+      <p class="mix-note muted">The teacher's four strongest answers for this exact picture, out of 1,000 classes. Names in italics with grey bars are classes that are in neither image.</p>
+    </section>
+  </div>
+  <figcaption class="film-caption">
+    <details class="film-recipe muted">
+      <summary>How this was made</summary>
+      <p><slot /></p>
+    </details>
+  </figcaption>
+</figure>
+
+<script>
+  type Row = { keep: number; a: string; b: string; top: [string, number][] };
+  function setup(root: HTMLElement) {
+    const d: Row[][] = JSON.parse(root.querySelector("script[type='application/json']")!.textContent!);
+    const q = <E extends Element>(s: string) => root.querySelector<E>(s)!;
+    const tiles = [...root.querySelectorAll<HTMLButtonElement>(".film-tile")], keeps = [...root.querySelectorAll<HTMLButtonElement>("[data-k]")];
+    const im = new Image();
+    let i = 8, k = 0;
+    const rows = (el: Element, items: [string, number][], r: Row) => {
+      el.replaceChildren(...items.map(([n, v]) => {
+        const row = document.createElement("div"); row.className = "mix-row" + (n === r.a || n === r.b ? "" : " other");
+        const name = document.createElement("span"); name.textContent = n;
+        const bar = document.createElement("i"); bar.style.width = (100 * v).toFixed(1) + "%";
+        const wrap = document.createElement("span"); wrap.append(bar);
+        const val = document.createElement("b"); val.textContent = Math.round(100 * v) + "%";
+        row.append(name, wrap, val); return row;
+      }));
+    };
+    function render() {
+      const r = d[i][k];
+      q<HTMLCanvasElement>(".mix-img").getContext("2d")!.drawImage(im, k * 160, i * 160, 160, 160, 0, 0, 160, 160);
+      q("[data-what]").textContent = k === 0 ? `The ${r.a} image, unchanged.` : `The ${r.a} image with a box from the ${r.b} image pasted over its centre.`;
+      rows(q("[data-area]"), k === 0 ? [[r.a, 1]] : [[r.a, r.keep], [r.b, 1 - r.keep]], r);
+      rows(q("[data-teacher]"), r.top, r);
+      const rest = Math.max(0, 1 - r.top.reduce((s, t) => s + t[1], 0));
+      const last = document.createElement("div"); last.className = "mix-row rest";
+      last.innerHTML = `<span>all other classes</span><span><i style="width:${(100 * rest).toFixed(1)}%"></i></span><b>${Math.round(100 * rest)}%</b>`;
+      q("[data-teacher]").append(last);
+      const [tn, tv] = r.top[0];
+      q("[data-verdict]").textContent = tv >= 0.9 ? `The teacher is sure: ${tn}.` : tv >= 0.5 ? `The teacher leans to ${tn}.` : `The teacher is unsure: its strongest answer, ${tn}, gets ${Math.round(100 * tv)}%.`;
+      q<HTMLCanvasElement>(".mix-img").setAttribute("aria-label", q("[data-what]").textContent!);
+    }
+    im.onload = () => {
+      tiles.forEach((t, c) => t.querySelector("canvas")!.getContext("2d")!.drawImage(im, 0, c * 160, 160, 160, 0, 0, 160, 160));
+      render();
+    };
+    im.src = root.dataset.src!;
+    tiles.forEach((t, c) => t.addEventListener("click", () => { i = c; tiles.forEach((o) => o.setAttribute("aria-pressed", String(o === t))); render(); }));
+    keeps.forEach((b) => b.addEventListener("click", () => { k = Number(b.dataset.k); keeps.forEach((o) => o.setAttribute("aria-pressed", String(o === b))); render(); }));
+  }
+  document.querySelectorAll<HTMLElement>("[data-mix]").forEach((r) => setup(r));
+</script>
