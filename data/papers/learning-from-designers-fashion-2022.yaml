@@ -36,3 +36,7 @@ awesome_sections:
 notes: 'Full author list not confirmed beyond the first author; IEEE Xplore abstract page returned only
   a partial description via search, not the full text (families left empty: the "distillation" here is
   a designer-knowledge-transfer mechanism specific to this paper, not one of the atlas condensation families).'
+affiliations:
+- Beijing National Research Center for Information Science and Technology
+- Tsinghua University
+venue_checked_on: '2026-12-18'

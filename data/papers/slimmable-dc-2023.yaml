@@ -40,3 +40,6 @@ awesome_sections:
 - Main / Distilled Dataset Parametrization
 builds_on:
 - frepo-2022
+affiliations:
+- National University of Singapore
+venue_checked_on: '2026-12-18'

@@ -49,3 +49,6 @@ builds_on:
 - dm-2023
 facets:
   regime: single-level
+affiliations:
+- Chongqing University of Posts and Telecommunications
+venue_checked_on: '2026-12-18'

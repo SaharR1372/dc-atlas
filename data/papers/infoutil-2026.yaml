@@ -55,3 +55,9 @@ facets:
   regime: selection
   parameterization: [pixels]
   scale: [imagenet-1k]
+affiliations:
+- Duke University
+- National University of Singapore
+- Shanghai Jiao Tong University
+- University of Chicago
+venue_checked_on: '2026-12-18'

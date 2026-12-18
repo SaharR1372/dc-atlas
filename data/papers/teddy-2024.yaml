@@ -53,3 +53,6 @@ facets:
   labels: soft-relabel
   prior: [pretrained-classifier]
   scale: [tiny-imagenet, imagenet-1k]
+affiliations:
+- National University of Singapore
+venue_checked_on: '2026-12-18'

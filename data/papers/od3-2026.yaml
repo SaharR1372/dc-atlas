@@ -117,3 +117,7 @@ facets:
   scale: [large-scale-other]
 tier_reason: 'A notable step in detection condensation: replaces inversion with training-free copy-paste-and-filter
   for object detection.'
+affiliations:
+- Mohamed bin Zayed University of Artificial Intelligence
+- The Hong Kong University of Science and Technology (Guangzhou)
+venue_checked_on: '2026-12-18'

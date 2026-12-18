@@ -47,3 +47,6 @@ notes: >-
   were recoverable from the code alone. Title, authors and method description otherwise sourced from
   indexed search snippets, not a directly fetched primary abstract. Flag for re-verification once the
   paper PDF or proceedings volume is accessible.
+affiliations:
+- Beijing Normal University
+venue_checked_on: '2026-12-18'

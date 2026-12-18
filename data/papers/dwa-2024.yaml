@@ -112,3 +112,10 @@ awesome_sections:
 - Main / Decoupled Distillation
 tier_reason: 'A notable step in decoupled synthesis: perturbs teacher weights in directed ways so independently
   synthesized batches reflect different subsets, raising diversity.'
+affiliations:
+- Agency for Science, Technology and Research
+- Hubei University
+- Institute of High Performance Computing
+- National University of Singapore
+- Xidian University
+venue_checked_on: '2026-12-18'

@@ -115,3 +115,6 @@ awesome_sections:
 - Main / Distilled Dataset Parametrization
 tier_reason: 'Core to parameterization: factorizes a dataset into bases and hallucination networks whose combinations
   reconstruct images, plug-and-play with existing objectives.'
+affiliations:
+- National University of Singapore
+venue_checked_on: '2026-12-18'

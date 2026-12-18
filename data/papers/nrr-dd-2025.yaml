@@ -132,3 +132,7 @@ awesome_sections:
 tier_reason: 'A notable step in decoupled synthesis and label compression: refines only non-critical regions of
   real images and stores two scalars per crop instead of a probability vector; its one-hot re-evaluation of RDED
   is a key piece of label evidence.'
+affiliations:
+- Monash University
+- The University of Melbourne
+venue_checked_on: '2026-12-18'

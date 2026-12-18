@@ -45,3 +45,7 @@ abstract: Traditional dataset distillation primarily focuses on image representa
   of the distilled dataset, which is important in the application scenario.
 awesome_sections:
 - Main / Label Distillation
+affiliations:
+- Korea Advanced Institute of Science and Technology
+- Yonsei University
+venue_checked_on: '2026-12-18'

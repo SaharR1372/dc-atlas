@@ -40,3 +40,6 @@ awesome_sections:
 notes: Reclassified from parameterization to generator-as-dataset per docs/taxonomy.md, which explicitly
   names MGDD as a generator-as-dataset example. Abstract could not be fetched from OpenReview directly
   (browser-verification block); content sourced from the official NeurIPS proceedings abstract page.
+affiliations:
+- National University of Singapore
+venue_checked_on: '2026-12-18'

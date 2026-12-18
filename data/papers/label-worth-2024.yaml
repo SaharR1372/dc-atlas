@@ -116,3 +116,7 @@ studies:
 tier_reason: 'Changed the direction of label distillation and of ImageNet-scale evaluation: ablations show soft
   labels, not the image-synthesis technique, are the main factor behind state-of-the-art accuracy, and random real
   images with teacher labels match synthesized ones.'
+affiliations:
+- Google (United States)
+- Harvard University
+venue_checked_on: '2026-12-18'

@@ -51,3 +51,6 @@ awesome_sections:
 - Main / Generative Distillation / GAN
 notes: Reclassified from generative-latent-optimization to generator-as-dataset, consistent with the closely
   related generative-dataset-distillation-balancing-2024 by an overlapping author team.
+affiliations:
+- Hokkaido University
+venue_checked_on: '2026-12-18'

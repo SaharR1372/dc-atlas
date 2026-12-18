@@ -95,3 +95,6 @@ facets:
   scale: [mnist-cifar, tiny-imagenet, imagenet-1k]
 tier_reason: 'A notable step in decoupled synthesis: splits each class''s budget into subtasks optimized for different
   numbers of iterations to break uniformity among recovered images.'
+affiliations:
+- Mohamed bin Zayed University of Artificial Intelligence
+venue_checked_on: '2026-12-18'

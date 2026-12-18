@@ -50,3 +50,7 @@ facets:
   regime: bilevel
 tier_reason: 'A notable step in the kernel/closed-form family: per its abstract, replaces KIP''s exact kernel with
   a random-feature NNGP approximation that scales linearly in the support-set size.'
+affiliations:
+- MIT Computer Science and Artificial Intelligence Laboratory
+- Massachusetts Institute of Technology
+venue_checked_on: '2026-12-18'

@@ -55,3 +55,7 @@ awesome_sections:
 notes: ''
 tier_reason: 'A notable step in recommender-data condensation: per its abstract, builds Distill-CF on an infinite-width
   autoencoder''s closed form to synthesize small summaries of user-item matrices.'
+affiliations:
+- Meta (United States)
+- University of California San Diego
+venue_checked_on: '2026-12-18'

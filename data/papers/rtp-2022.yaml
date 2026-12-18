@@ -116,3 +116,6 @@ awesome_sections:
 - Main / Distilled Dataset Parametrization
 tier_reason: 'A notable step in parameterization: learns bases shared across classes combined by learned addressing,
   so storage need not grow linearly with classes.'
+affiliations:
+- Princeton University
+venue_checked_on: '2026-12-18'

@@ -120,3 +120,7 @@ explained:
     benchmarks up to Tiny-ImageNet scale; no ImageNet-1K result and no soft-label/teacher-relabeling scheme.
 tier_reason: 'Core to the meta-learning/BPTT family today: returns to backpropagation through time and stabilizes
   it with randomly placed truncation windows, giving the strongest hard-label CIFAR-10 results in the essay''s table.'
+affiliations:
+- Courant Institute School of Mathematics, Computing, and Data Science
+- New York University
+venue_checked_on: '2026-12-18'

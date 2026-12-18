@@ -133,3 +133,8 @@ explained:
 notes: ''
 tier_reason: 'Core to vision-language condensation: the setting''s generative approach, building image-text correspondence
   into a fine-tuned diffusion model at about 20x lower cost than LoRS but without consistently beating it on recall.'
+affiliations:
+- Cisco Systems (United States)
+- University of Central Florida
+- University of Illinois Chicago
+venue_checked_on: '2026-12-18'

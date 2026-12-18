@@ -119,3 +119,7 @@ abstract: Convolutional neural networks (CNNs) have been successfully applied to
 notes: ''
 tier_reason: 'A notable step in coreset selection and the standard covering baseline: casts selection as k-center
   covering in feature space.'
+affiliations:
+- Intel (United States)
+- Stanford University
+venue_checked_on: '2026-12-18'

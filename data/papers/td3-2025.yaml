@@ -63,3 +63,9 @@ abstract: 'In the era of data-centric AI, the focus of recommender systems has s
 builds_on:
 - rat-bptt-2024
 notes: ''
+affiliations:
+- Beijing University of Posts and Telecommunications
+- Rutgers, The State University of New Jersey
+- Sun Yat-sen University
+- University of Science and Technology of China
+venue_checked_on: '2026-12-18'

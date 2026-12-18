@@ -143,3 +143,6 @@ studies:
 tier_reason: 'Core to the evaluation lens and label distillation: evaluates the same subsets under hard labels,
   fixed soft labels and teacher relabeling, showing that under relabeling all methods and coresets fall in a narrow
   band.'
+affiliations:
+- Indian Institute of Science Bangalore
+venue_checked_on: '2026-12-18'

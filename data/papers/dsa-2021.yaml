@@ -102,3 +102,6 @@ explained:
     fix is not a uniform win at the smallest budgets. No GPU-hour or memory figure is reported.
 tier_reason: 'Changed the direction of the matching families: differentiable Siamese augmentation of real and synthetic
   batches became the standard protocol that later trajectory and distribution matching methods adopted.'
+affiliations:
+- University of Edinburgh
+venue_checked_on: '2026-12-18'

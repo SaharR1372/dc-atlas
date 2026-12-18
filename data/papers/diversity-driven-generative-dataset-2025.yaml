@@ -44,3 +44,7 @@ notes: ''
 facets:
   prior: [diffusion]
   regime: generator-fine-tuning
+affiliations:
+- Hokkaido University
+- The University of Tokyo
+venue_checked_on: '2026-12-18'

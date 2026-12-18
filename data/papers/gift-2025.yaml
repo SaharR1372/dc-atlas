@@ -114,3 +114,8 @@ awesome_sections:
 - Main / Label Distillation
 tier_reason: 'A notable step in label distillation: shows students are highly sensitive to the loss applied to soft
   labels and refines labels with a cosine-similarity loss.'
+affiliations:
+- University College London
+- Westlake University
+- Zhejiang University
+venue_checked_on: '2026-12-18'

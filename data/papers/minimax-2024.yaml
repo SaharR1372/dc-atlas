@@ -126,3 +126,9 @@ explained:
     protocol by reference without the paper independently confirming its own label regime there.
 tier_reason: 'Co-origin of diffusion-guided synthesis: fine-tunes a diffusion model with minimax representativeness
   and diversity criteria and samples the distilled set from it; listed with D4M as the family''s origin.'
+affiliations:
+- Czech Technical University in Prague
+- Duke University
+- National University of Singapore
+- Zhejiang University
+venue_checked_on: '2026-12-18'

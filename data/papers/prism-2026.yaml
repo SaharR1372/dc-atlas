@@ -132,3 +132,7 @@ builds_on:
 awesome_sections:
 - Main / Decoupled Distillation
 tier_reason: 'A notable step in decoupled synthesis: splits teachers by architecture to diversify recovered images.'
+affiliations:
+- German Research Centre for Artificial Intelligence
+- Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau
+venue_checked_on: '2026-12-18'

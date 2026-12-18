@@ -120,3 +120,9 @@ builds_on:
 - idc-2022
 tier_reason: 'A notable step in distribution matching: recasts matching as a min-max problem over a neural characteristic-function
   discrepancy.'
+affiliations:
+- Hong Kong University of Science and Technology
+- Shanghai Artificial Intelligence Laboratory
+- Shanghai Jiao Tong University
+- The Hong Kong University of Science and Technology (Guangzhou)
+venue_checked_on: '2026-12-18'

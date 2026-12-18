@@ -56,3 +56,10 @@ abstract: Dataset distillation (DD) compresses a large training set into a small
 awesome_sections:
 - Applications / Fine-grained
 notes: ''
+affiliations:
+- Dalian University of Technology
+- Hokkaido University
+- Shanghai Artificial Intelligence Laboratory
+- The University of Queensland
+- Zhejiang University
+venue_checked_on: '2026-12-18'

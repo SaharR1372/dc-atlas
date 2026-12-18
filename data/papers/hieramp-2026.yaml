@@ -119,3 +119,8 @@ explained:
 tier_reason: 'A notable step and atlas-listed origin of autoregressive/flow synthesis: injects class tokens at each
   scale of a visual autoregressive model to amplify discriminative structure; too recent to have changed the family''s
   direction.'
+affiliations:
+- Northeastern University
+- The Ohio State University
+- University of Alabama at Birmingham
+venue_checked_on: '2026-12-18'

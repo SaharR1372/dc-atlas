@@ -51,3 +51,6 @@ abstract: 'GNNs, like other deep learning models, are data and computation hungr
   efficiency when compared to state-of-the-art baselines.'
 notes: No P1-P4 matching objective is used; classified under dataset-quantization as the closest fit
   (frequency/coverage-based summarization with no bi-level optimization).
+affiliations:
+- Indian Institute of Technology Delhi
+venue_checked_on: '2026-12-18'

@@ -38,3 +38,9 @@ awesome_sections:
 - Applications / Medical
 notes: 'kind: evaluation-benchmark — the paper is a preliminary quality-assessment study rather than
   a new method; families left empty since no mechanism is central to its contribution.'
+affiliations:
+- Comprehensive Health Research Centre
+- Fraunhofer Portugal Research
+- LIBPhys-UL
+- LIBPhys-UNL
+venue_checked_on: '2026-12-18'

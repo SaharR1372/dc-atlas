@@ -122,3 +122,8 @@ explained:
     fixed hyperparameters not shown to transfer across datasets without retuning.
 tier_reason: 'A notable step in diffusion-guided synthesis: training-free semantic-distribution matching inside
   a diffusion model.'
+affiliations:
+- Shanghai Advanced Research Institute
+- Shanghai Institute for Mathematics and Interdisciplinary Sciences
+- Zhejiang University
+venue_checked_on: '2026-12-18'

@@ -55,3 +55,6 @@ facets:
   prior: [pretrained-classifier]
   parameterization: [pixels]
   scale: [mnist-cifar, tiny-imagenet, imagenet-subsets, imagenet-1k]
+affiliations:
+- University of Electronic Science and Technology of China
+venue_checked_on: '2026-12-18'

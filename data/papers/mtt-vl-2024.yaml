@@ -111,3 +111,7 @@ explained:
 notes: ''
 tier_reason: 'Originated vision-language dataset distillation: matches image- and text-encoder expert trajectories
   jointly under a contrastive loss; every later image-text method is positioned against it.'
+affiliations:
+- Google DeepMind (United Kingdom)
+- Princeton University
+venue_checked_on: '2026-12-18'

@@ -55,3 +55,8 @@ abstract: Modern machine learning models heavily rely on large datasets that oft
 awesome_sections:
 - Applications / Privacy
 notes: ''
+affiliations:
+- Carnegie Mellon University
+- Pennsylvania State University
+- University of Illinois Urbana-Champaign
+venue_checked_on: '2026-12-18'

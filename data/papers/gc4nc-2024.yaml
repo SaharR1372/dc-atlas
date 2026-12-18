@@ -51,3 +51,8 @@ studies:
 - trajectory-matching
 tier_reason: 'A notable graph-condensation benchmark: per its abstract, evaluates node-classification condensation
   across performance, efficiency, privacy, denoising, NAS and transferability.'
+affiliations:
+- Emory University
+- Emory and Henry College
+- Google DeepMind (United Kingdom)
+venue_checked_on: '2026-12-18'

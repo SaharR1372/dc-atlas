@@ -39,3 +39,7 @@ summary: 'Identifies two distribution shifts in diffusion-based distillation: an
 abstract: null
 awesome_sections:
 - Main / Generative Distillation / Diffusion
+affiliations:
+- Shanghai Innovation Institute
+- Shanghai Jiao Tong University
+venue_checked_on: '2026-12-18'

@@ -62,3 +62,6 @@ notes: >-
   correspondence, requiring a workaround for multi-caption datasets like COCO. None of these secondary
   numbers should be treated as confirmed; they are recorded only to help a future re-attempt know what
   to verify.
+affiliations:
+- National University of Singapore
+venue_checked_on: '2026-12-18'

@@ -43,3 +43,9 @@ facets:
   labels: soft-relabel
   regime: decoupled
   prior: [pretrained-classifier]
+affiliations:
+- Chinese Academy of Sciences
+- Institute of Information Engineering
+- Tianjin University
+- University of Chinese Academy of Sciences
+venue_checked_on: '2026-12-18'

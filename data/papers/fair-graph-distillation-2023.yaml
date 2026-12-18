@@ -41,3 +41,9 @@ awesome_sections:
 notes: Date is the conference start (no preprint found); the earlier placeholder 01-01 was removed 2026-12-16.
 tier_reason: 'A notable trustworthiness step in graph condensation: per its abstract, shows GNNs trained on condensed
   graphs can be less fair than on the original and proposes fair graph distillation.'
+affiliations:
+- Rice University
+- Texas A&M University
+- University of Florida
+- University of Science and Technology of China
+venue_checked_on: '2026-12-18'

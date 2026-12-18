@@ -129,3 +129,10 @@ explained:
     given in the main text.
 tier_reason: 'A notable step in diffusion-guided synthesis: argues likelihood-trained diffusion over-concentrates
   in dense regions and widens coverage with inversion-guided fine-tuning.'
+affiliations:
+- Agency for Science, Technology and Research
+- Eindhoven University of Technology
+- Institute of High Performance Computing
+- Jinan University
+- Westlake University
+venue_checked_on: '2026-12-18'

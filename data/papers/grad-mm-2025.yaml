@@ -112,3 +112,8 @@ explained:
 facets:
   regime: single-level
 tier_reason: 'A notable step in text condensation: constrains gradient-matching synthesis to readable tokens.'
+affiliations:
+- Google (United States)
+- University of California, Los Angeles
+- University of Southern California
+venue_checked_on: '2026-12-18'

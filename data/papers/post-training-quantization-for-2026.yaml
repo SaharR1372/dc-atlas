@@ -53,3 +53,6 @@ abstract: Dataset Condensation (DC) distills knowledge from large datasets into 
   while operating directly on 2-bit images without additional distillation.
 awesome_sections:
 - Main / Distilled Dataset Parametrization
+affiliations:
+- Kyung Hee University
+venue_checked_on: '2026-12-18'

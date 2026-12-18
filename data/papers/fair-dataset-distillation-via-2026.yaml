@@ -57,3 +57,9 @@ facets:
   regime: single-level
 tier_reason: 'A notable trustworthiness step: per its abstract, attributes fairness gaps in distilled data to subgroup
   predictive-pattern mismatch and distills toward a group-agnostic barycenter.'
+affiliations:
+- IE University
+- Ivey Business School
+- Vector Institute
+- Western University
+venue_checked_on: '2026-12-18'

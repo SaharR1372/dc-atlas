@@ -40,3 +40,7 @@ facets:
   scale: [mnist-cifar]
 tier_reason: 'A notable theoretical step in the kernel/closed-form family: per its abstract, proves when one point
   per class suffices to exactly recover a kernel ridge regression model.'
+affiliations:
+- RIKEN Center for Advanced Intelligence Project
+- University of California San Diego
+venue_checked_on: '2026-12-18'

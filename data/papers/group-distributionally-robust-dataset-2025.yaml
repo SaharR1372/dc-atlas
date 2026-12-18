@@ -60,3 +60,9 @@ notes: ''
 builds_on:
 - glad-2023
 - idc-2022
+affiliations:
+- Czech Technical University in Prague
+- Duke University
+- The Ohio State University
+- Zhejiang University
+venue_checked_on: '2026-12-18'

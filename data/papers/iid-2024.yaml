@@ -54,3 +54,10 @@ awesome_sections:
 builds_on:
 - dm-2023
 - idm-2023
+affiliations:
+- Microsoft (United States)
+- National University of Defense Technology
+- PLA Academy of Military Science
+- State Key Laboratory of New Technology of Computer Software
+- University of Wollongong
+venue_checked_on: '2026-12-18'

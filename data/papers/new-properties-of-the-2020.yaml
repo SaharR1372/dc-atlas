@@ -37,3 +37,6 @@ abstract: Data distillation is the problem of reducing the volume oftraining dat
 notes: ''
 studies:
 - meta-learning-bptt
+affiliations:
+- Lomonosov Moscow State University
+venue_checked_on: '2026-12-18'

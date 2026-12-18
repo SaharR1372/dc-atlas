@@ -117,3 +117,8 @@ awesome_sections:
 - Main / Decoupled Distillation
 tier_reason: 'Core to decoupled synthesis: maps the family''s design space (soft category-aware matching, learning-rate
   schedule and other choices) and is the reference configuration later inversion methods tune against.'
+affiliations:
+- Mohamed bin Zayed University of Artificial Intelligence
+- The Hong Kong University of Science and Technology (Guangzhou)
+- Tsinghua University
+venue_checked_on: '2026-12-18'

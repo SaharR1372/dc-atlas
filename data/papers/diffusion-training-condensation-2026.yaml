@@ -63,3 +63,4 @@ facets:
   scale: [imagenet-1k]
 tier_reason: 'A notable step in condensation for generative-model training: per its abstract, selects and enriches
   a compact real subset to train diffusion models under small budgets.'
+venue_checked_on: '2026-12-18'

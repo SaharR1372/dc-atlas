@@ -41,3 +41,6 @@ summary: GSDD distills a low-resolution/high-resolution image-pair dataset for s
 abstract: null
 notes: Non-arXiv (AAAI OJS); author list and abstract content read from the landing page, abstract left
   null per policy.
+affiliations:
+- Northwestern Polytechnical University
+venue_checked_on: '2026-12-18'

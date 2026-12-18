@@ -53,3 +53,6 @@ builds_on:
 notes: Family assigned from secondary sources (paper text/GitHub description via search), since the
   abstract alone does not name the matching mechanism.
 short: GCSR
+affiliations:
+- Shanghai Jiao Tong University
+venue_checked_on: '2026-12-18'

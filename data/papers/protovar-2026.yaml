@@ -40,3 +40,7 @@ facets:
   prior: [autoregressive]
   parameterization: [pixels]
   scale: [imagenet-subsets, imagenet-1k]
+affiliations:
+- Zhejiang University
+- Zhejiang University of Water Resource and Electric Power
+venue_checked_on: '2026-12-18'

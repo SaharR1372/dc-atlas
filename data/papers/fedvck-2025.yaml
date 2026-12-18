@@ -58,3 +58,7 @@ abstract: 'Federated learning has become a promising solution for collaboration 
 awesome_sections:
 - Applications / Federated Learning
 notes: ''
+affiliations:
+- Peking University
+- The University of Queensland
+venue_checked_on: '2026-12-18'

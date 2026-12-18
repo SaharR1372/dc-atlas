@@ -134,3 +134,10 @@ explained:
     CIFAR-10 (Table 4).
 tier_reason: 'A notable step in generative-latent optimization: optimizes across a hierarchy of GAN layers rather
   than one latent space.'
+affiliations:
+- Augusta University
+- Harbin Institute of Technology
+- Peng Cheng Laboratory
+- Tsinghua Shenzhen International Graduate School
+- Tsinghua University
+venue_checked_on: '2026-12-18'

@@ -118,3 +118,8 @@ awesome_sections:
 - Main / Decoupled Distillation
 tier_reason: 'A notable step in decoupled synthesis and label compression: one static label per instance on real
   images plus a learned inter-class compensator, reported to cut label storage by up to 99%.'
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of High Performance Computing
+- University of Nevada, Reno
+venue_checked_on: '2026-12-18'

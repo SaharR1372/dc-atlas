@@ -129,3 +129,9 @@ studies:
 - label-distillation
 tier_reason: 'A notable evaluation study: unifies batch size and learning-rate schedule across decoupled and generative
   methods and shows the published spread shrinks substantially.'
+affiliations:
+- Harbin Institute of Technology
+- Peng Cheng Laboratory
+- Tsinghua Shenzhen International Graduate School
+- Tsinghua University
+venue_checked_on: '2026-12-18'

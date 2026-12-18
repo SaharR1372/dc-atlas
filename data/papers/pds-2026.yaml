@@ -132,3 +132,6 @@ explained:
 notes: ''
 tier_reason: 'Core to vision-language condensation: the setting''s training-free approach, clustering CLIP image
   and text embeddings, matching prototypes and decoding with unCLIP with no optimization.'
+affiliations:
+- Pohang University of Science and Technology
+venue_checked_on: '2026-12-18'

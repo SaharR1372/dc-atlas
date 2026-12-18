@@ -59,3 +59,8 @@ studies:
 - meta-learning-bptt
 tier_reason: 'A notable setting survey: per its abstract, organizes graph-condensation research by evaluation criteria
   and compares representative methods; not a main field survey, so notable rather than core.'
+affiliations:
+- Beijing University of Posts and Telecommunications
+- Peking University
+- The University of Queensland
+venue_checked_on: '2026-12-18'

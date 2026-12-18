@@ -46,3 +46,9 @@ notes: 'Full author list not confirmed beyond the first author (Zheng Zhou).
   placeholder 01-01 was removed 2026-12-16.'
 facets:
   regime: single-level
+affiliations:
+- Beihang University
+- Shanghai Artificial Intelligence Laboratory
+- Shanghai Innovation Institute
+- University of Liverpool
+venue_checked_on: '2026-12-18'

@@ -49,3 +49,6 @@ builds_on:
 tier_reason: 'A notable step bridging trajectory matching and coreset selection: per its abstract, trajectory matching
   fails to cover hard samples as images per class grow, so it initializes from selected real images and updates
   only part of the set.'
+affiliations:
+- Korea Advanced Institute of Science and Technology
+venue_checked_on: '2026-12-18'

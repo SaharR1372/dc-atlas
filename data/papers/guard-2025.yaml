@@ -55,3 +55,8 @@ facets:
   scale: [imagenet-subsets, tiny-imagenet, imagenet-1k]
 builds_on:
 - sre2l-2023
+affiliations:
+- University of California San Diego
+- University of Illinois Urbana-Champaign
+- University of Toronto
+venue_checked_on: '2026-12-18'

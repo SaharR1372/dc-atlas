@@ -58,3 +58,8 @@ notes: 'families left empty: abstract does not name the client-side distillation
 studies:
 - coreset-selection
 - kernel-closed-form
+affiliations:
+- Fraunhofer Institute for Transportation and Infrastructure Systems
+- Technical University of Munich
+- Technische Hochschule Ingolstadt
+venue_checked_on: '2026-12-18'

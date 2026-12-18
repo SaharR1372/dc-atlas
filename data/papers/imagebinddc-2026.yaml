@@ -144,3 +144,8 @@ notes: 'Setting corrected from the draft''s vision-language to audio-visual-omni
   the setting file already lists this id as a key paper for audio-visual-omni.'
 tier_reason: 'A notable step in audio-visual and omnimodal condensation: condenses inside an already aligned joint
   embedding space.'
+affiliations:
+- Alibaba Group (China)
+- Hong Kong University of Science and Technology
+- Shanghai Jiao Tong University
+venue_checked_on: '2026-12-18'

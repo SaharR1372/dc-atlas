@@ -55,3 +55,6 @@ builds_on:
 - dm-2023
 facets:
   regime: single-level
+affiliations:
+- Hokkaido University
+venue_checked_on: '2026-12-18'

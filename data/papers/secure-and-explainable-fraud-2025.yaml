@@ -61,3 +61,8 @@ awesome_sections:
 - Applications / Finance
 notes: 'families left empty: the mechanism (sampling within decision-tree leaf hyperrectangles) is not
   one of the atlas condensation families.'
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of High Performance Computing
+- Xi’an Jiaotong-Liverpool University
+venue_checked_on: '2026-12-18'

@@ -119,3 +119,7 @@ facets:
   parameterization: [pixels]
 tier_reason: 'Core to self-supervised condensation: with no labels, recasts matching as kernel ridge regression
   on representations for transfer learning.'
+affiliations:
+- Korea Advanced Institute of Science and Technology
+- National University of Singapore
+venue_checked_on: '2026-12-18'

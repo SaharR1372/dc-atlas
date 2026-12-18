@@ -110,3 +110,7 @@ awesome_sections:
 - Main / Decoupled Distillation
 tier_reason: 'A notable step in decoupled synthesis: matches statistics across several backbones, layer sets and
   statistics instead of one.'
+affiliations:
+- Hong Kong Polytechnic University
+- Mohamed bin Zayed University of Artificial Intelligence
+venue_checked_on: '2026-12-18'

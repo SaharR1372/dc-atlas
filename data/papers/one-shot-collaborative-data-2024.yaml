@@ -50,3 +50,6 @@ abstract: >-
 awesome_sections:
 - Applications / Federated Learning
 notes: ''
+affiliations:
+- Data61
+venue_checked_on: '2026-12-18'

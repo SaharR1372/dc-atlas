@@ -49,3 +49,7 @@ abstract: Massive reinforcement learning (RL) data are typically collected to tr
   Av-PBC offers significant improvements in OBD performance, fast distillation convergence speed, and
   robust cross-architecture/optimizer generalization.
 notes: ''
+affiliations:
+- Nanyang Technological University
+- The University of Sydney
+venue_checked_on: '2026-12-18'

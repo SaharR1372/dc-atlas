@@ -60,3 +60,7 @@ facets:
   scale: [mnist-cifar, tiny-imagenet]
 builds_on:
 - mtt-2022
+affiliations:
+- Education and Research Center for Mathematical and Data Science, Hokkaido University
+- Hokkaido University
+venue_checked_on: '2026-12-18'

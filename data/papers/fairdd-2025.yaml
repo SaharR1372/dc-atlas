@@ -61,3 +61,6 @@ facets:
   regime: single-level
 tier_reason: 'A notable trustworthiness step: per its abstract, shows distillation typically worsens unfairness
   toward minority groups and matches synthetic data to each protected group separately.'
+affiliations:
+- Zhejiang University
+venue_checked_on: '2026-12-18'

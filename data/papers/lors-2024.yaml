@@ -106,3 +106,6 @@ explained:
 notes: ''
 tier_reason: 'Core to vision-language condensation: recognizes that a caption can describe many images and learns
   a low-rank similarity matrix alongside the pairs; the common baseline of the setting.'
+affiliations:
+- Shanghai Jiao Tong University
+venue_checked_on: '2026-12-18'

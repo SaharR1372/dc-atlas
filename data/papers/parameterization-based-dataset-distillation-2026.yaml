@@ -37,3 +37,6 @@ summary: This method extends parameterization-based dataset distillation to 3D p
 abstract: null
 notes: Non-arXiv (OpenReview access was blocked for direct fetch); title, mechanism and benchmarks confirmed
   via independent search excerpts of the paper.
+affiliations:
+- Ulsan National Institute of Science and Technology
+venue_checked_on: '2026-12-18'

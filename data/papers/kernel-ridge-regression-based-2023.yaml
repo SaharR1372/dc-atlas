@@ -34,3 +34,7 @@ summary: KIDD (Kernel ridge regression-based graph Dataset Distillation) replace
 abstract: null
 notes: 'Non-arXiv (ACM DL, paywalled); title, mechanism and results confirmed via search excerpts of the
   paper and its ACM listing. Author list may be incomplete (source noted "and others").'
+affiliations:
+- University of Illinois Urbana-Champaign
+- Visa (United States)
+venue_checked_on: '2026-12-18'

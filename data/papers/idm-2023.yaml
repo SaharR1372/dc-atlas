@@ -96,3 +96,8 @@ builds_on:
 - dm-2023
 tier_reason: 'Core to distribution matching: diagnoses imbalanced feature numbers and unvalidated embeddings in
   naive distribution matching and adds partition-and-expand augmentation and trained embedding models.'
+affiliations:
+- Cardiff University
+- Sun Yat-sen University
+- University of Hong Kong
+venue_checked_on: '2026-12-18'

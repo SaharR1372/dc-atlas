@@ -123,3 +123,8 @@ explained:
     ConvNet-family evaluation (an "acceptable trade-off" the paper accepts for the cross-architecture gain);
     still depends on a large pretrained DiT-XL/VAE at inference time for every image.
 
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of High Performance Computing
+- University of Electronic Science and Technology of China
+venue_checked_on: '2026-12-18'

@@ -54,3 +54,7 @@ abstract: While Federated Learning (FL) is gaining popularity for training machi
 awesome_sections:
 - Applications / Federated Learning
 notes: ''
+affiliations:
+- Nvidia (United States)
+- University of British Columbia
+venue_checked_on: '2026-12-18'

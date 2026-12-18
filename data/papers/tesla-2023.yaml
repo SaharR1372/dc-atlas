@@ -117,3 +117,7 @@ explained:
     than reducing wall-clock cost.
 tier_reason: 'Core to trajectory matching: computes the unrolled gradient exactly with constant memory and adds
   soft-label assignment, taking trajectory matching to ImageNet-1K.'
+affiliations:
+- Google (United States)
+- University of California, Los Angeles
+venue_checked_on: '2026-12-18'
