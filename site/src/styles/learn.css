@@ -175,7 +175,7 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
 .film-loop text { font-size: 9.5px; }
 .film-loop .v-before, .film-loop .v-after, .film-loop .v-full { fill: var(--text); font-family: var(--font-mono); font-size: 11px; }
 .film-compare-loop { grid-template-columns: 1fr 1fr 2.2fr; }
-.film-compare-teacher { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+.film-compare-teacher, .film-compare-sampler { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
 .pager-soon { font-size: 0.82rem; }
 .lesson-body > table { max-width: 46rem; }
 .film[data-smooth] canvas { image-rendering: auto; }
@@ -204,6 +204,13 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
 .mix .film-caption { margin: 0; max-width: none; color: var(--text-muted); }
 .mix .film-recipe p { font-size: 0.82rem; margin: 0.5rem 0 0; max-width: 46rem; }
 .mix .mix-note { margin-top: 0.4rem; }
+.sgrid-pick { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sgrid-pick button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.sgrid-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.sgrid canvas { aspect-ratio: 1; max-width: 384px; margin-inline: auto; border-radius: 0; }
+.sgrid .film-value { margin: 0.2rem 0 0; font-size: 0.8rem; max-width: none; }
+.sgrid .film-ends { display: flex; justify-content: space-between; font-size: 0.75rem; margin: 0.2rem 0 0; max-width: none; }
+@media (max-width: 720px) { .sgrid-main { grid-template-columns: 1fr; } .sgrid-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .sgrid-pick button { min-height: 44px; } }
 .mix :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 @media (max-width: 820px) {
   .mix-pick { grid-template-columns: repeat(5, minmax(0, 1fr)); }

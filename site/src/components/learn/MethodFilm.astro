@@ -7,10 +7,12 @@ import dm from "../../data/learn/dm.json";
 import mtt from "../../data/learn/mtt.json";
 import dd from "../../data/learn/dd.json";
 import sre2l from "../../data/learn/sre2l.json";
+import dit from "../../data/learn/dit.json";
 
-interface Props { method: "dc" | "dm" | "mtt" | "dd" | "sre2l" }
+interface Props { method: "dc" | "dm" | "mtt" | "dd" | "sre2l" | "dit" }
 const { method } = Astro.props;
-const RUNS = { dc, dm, mtt, dd, sre2l } as const;
+const RUNS = { dc, dm, mtt, dd, sre2l, dit } as const;
+const gen = method === "sre2l" || method === "dit";   // full-size ImageNet pictures, judged by a second network
 const d = RUNS[method];
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const uid = `film-${method}`;
@@ -18,8 +20,8 @@ const ipc = (d as { ipc?: number }).ipc ?? 1;
 const total = ipc * d.classes.length;
 const X = d as { tile?: number; unit?: string; before?: number; full?: number };
 const T = X.tile ?? 32, unit = X.unit ?? "step";
-const sprite = { dd: "lesson-2/dd-frames.png", sre2l: "lesson-4/sre2l.jpg" }[method as string] ?? `lesson-3/${method}.png`;
-const realSrc = method === "sre2l" ? "" : method === "dd" ? "lesson-2/dd-real.png" : `lesson-3/${method === "dc" ? "real" : method + "-real"}.png`;
+const sprite = { dd: "lesson-2/dd-frames.png", sre2l: "lesson-4/sre2l.jpg", dit: "lesson-5/dit.jpg" }[method as string] ?? `lesson-3/${method}.png`;
+const realSrc = gen ? "" : method === "dd" ? "lesson-2/dd-real.png" : `lesson-3/${method === "dc" ? "real" : method + "-real"}.png`;
 const VIEW = {
   dc: {
     title: "What the method compares",
@@ -49,6 +51,13 @@ const VIEW = {
     note: "No real photo is used at this stage. The image is changed until the frozen teacher names the right class, and until the statistics inside the teacher look like the ones it stored while it was trained on real photos. Both numbers are measured afterwards on the whole image; the second is for all 100 images together.",
     kind: "teacher",
   },
+  dit: {
+    title: "What the model has so far",
+    real: "",
+    syn: "one of the 100 generated images",
+    note: "Sampling starts from pure noise. At every step the model makes a guess at the finished picture and removes a little noise; the guess is what is shown here. The number is how sure a standard ImageNet network (ResNet-18), which took no part, is of the class.",
+    kind: "sampler",
+  },
   dd: {
     title: "One step of the loop",
     real: "real digits of this kind (16 of about 6,000)",
@@ -58,10 +67,10 @@ const VIEW = {
   },
 }[method];
 const fmt = (n: number) => n.toLocaleString("en-US");
-const CODE = { sre2l: "https://github.com/VILA-Lab/SRe2L", dc: "https://github.com/VICO-UoE/DatasetCondensation", dm: "https://github.com/VICO-UoE/DatasetCondensation", mtt: "https://github.com/GeorgeCazenavette/mtt-distillation", dd: "https://github.com/SsnL/dataset-distillation" }[method];
-const kicker = method === "sre2l" ? "Ten of the 100 synthetic images, one per class" : method === "dd" ? "The ten synthetic images, one per digit" : ipc === 1 ? "The ten synthetic images, one per class" : `Ten of the ${total} synthetic images: the first of each class`;
+const CODE = { dit: "https://github.com/facebookresearch/DiT", sre2l: "https://github.com/VILA-Lab/SRe2L", dc: "https://github.com/VICO-UoE/DatasetCondensation", dm: "https://github.com/VICO-UoE/DatasetCondensation", mtt: "https://github.com/GeorgeCazenavette/mtt-distillation", dd: "https://github.com/SsnL/dataset-distillation" }[method];
+const kicker = method === "dit" ? "Ten of the 100 generated images, one per class" : method === "sre2l" ? "Ten of the 100 synthetic images, one per class" : method === "dd" ? "The ten synthetic images, one per digit" : ipc === 1 ? "The ten synthetic images, one per class" : `Ten of the ${total} synthetic images: the first of each class`;
 ---
-<figure class="film" data-film data-method={method} data-tile={T} data-unit={unit} data-sprite={`${base}/learn/${sprite}`} data-kind={VIEW.kind} data-real={realSrc ? `${base}/learn/${realSrc}` : ""} data-smooth={method === "sre2l" ? "1" : undefined}>
+<figure class="film" data-film data-method={method} data-tile={T} data-unit={unit} data-sprite={`${base}/learn/${sprite}`} data-kind={VIEW.kind} data-real={realSrc ? `${base}/learn/${realSrc}` : ""} data-smooth={gen ? "1" : undefined}>
   <script type="application/json" set:html={JSON.stringify(d)} />
 
   <div class="film-head">
@@ -138,6 +147,13 @@ const kicker = method === "sre2l" ? "Ten of the 100 synthetic images, one per cl
           <p class="film-ends muted" aria-hidden="true"><span>where it started</span><span>same as real photos</span></p>
         </div>
         )}
+        {VIEW.kind === "sampler" && (
+        <div class="film-angle film-teacher">
+          <p class="film-value"><b data-match>0%</b> <span class="muted">how sure a ResNet-18 is that this is a <span data-cls></span></span></p>
+          <div class="film-meter" aria-hidden="true"><span data-meter></span></div>
+          <p class="film-ends muted" aria-hidden="true"><span>0%</span><span>100%</span></p>
+        </div>
+        )}
         {VIEW.kind === "loop" && (
         <div class="film-angle film-loop">
           <svg viewBox="0 0 200 150" role="img" aria-label="Three bars: the accuracy of the network before training, after training on the ten synthetic images, and after training on all 60,000 real digits.">
@@ -173,20 +189,27 @@ const kicker = method === "sre2l" ? "Ten of the 100 synthetic images, one per cl
     </section>
 
     <section class="film-panel" aria-labelledby={`${uid}-a`}>
-      <h3 id={`${uid}-a`} class="film-h">{method === "sre2l" ? "Does another network agree?" : "Does it work?"} <span class="film-h-sub">{method === "sre2l" ? "share named correctly" : "test accuracy"}</span></h3>
-      <svg class="film-chart" viewBox="0 0 360 210" role="img" aria-label={method === "sre2l" ? `Share of the 100 synthetic images that a second network, which did not make them, names correctly, at each recorded moment. It rises from 0% to ${d.final}%.` : method === "dd" ? `Test accuracy of the fixed network after training on the ten synthetic images, at each recorded moment. It rises from ${d.acc[0]}% to ${d.final}%. Before training the network scores ${d.random}%.` : `Test accuracy of a new network trained only on the ${total} synthetic images, at each recorded moment. It rises from ${d.acc[0]}% to about ${d.final}%. The same number of random real photos gives ${d.random}%.`}>
+      <h3 id={`${uid}-a`} class="film-h">{gen ? "Does another network agree?" : "Does it work?"} <span class="film-h-sub">{gen ? "share named correctly" : "test accuracy"}</span></h3>
+      <svg class="film-chart" viewBox="0 0 360 210" role="img" aria-label={gen ? `Share of the 100 ${method === "dit" ? "generated" : "synthetic"} images that a second network, which did not make them, names correctly, at each recorded moment. It rises from 0% to ${d.final}%.` : method === "dd" ? `Test accuracy of the fixed network after training on the ten synthetic images, at each recorded moment. It rises from ${d.acc[0]}% to ${d.final}%. Before training the network scores ${d.random}%.` : `Test accuracy of a new network trained only on the ${total} synthetic images, at each recorded moment. It rises from ${d.acc[0]}% to about ${d.final}%. The same number of random real photos gives ${d.random}%.`}>
         <g class="grid"></g>
-        <line class="ref" x1="44" x2="350" />
-        <text class="ref-label" x="350" text-anchor="end">{method === "sre2l" ? "guessing among 1,000 classes" : method === "dd" ? "the network before training" : `${total === 10 ? "ten" : total} random real photos`}: {d.random.toFixed(1)}%</text>
+        <line class="ref" x1="44" x2="350" style={gen ? "display:none" : undefined} />
+        <text class="ref-label" x="350" text-anchor="end" style={gen ? "display:none" : undefined}>{method === "dit" ? "pure guessing" : gen ? "guessing among 1,000 classes" : method === "dd" ? "the network before training" : `${total === 10 ? "ten" : total} random real photos`}: {d.random.toFixed(1)}%</text>
         <path class="line" fill="none" d="" />
         <line class="cursor" y1="12" y2="176" />
         <circle class="dot" r="5" />
         <text class="now" text-anchor="middle"></text>
-        <text class="axis" x="197" y="206" text-anchor="middle">{unit === "pass" ? "passes over the real digits (log scale)" : "step of the run (log scale)"}</text>
+        <text class="axis" x="197" y="206" text-anchor="middle">{method === "dit" ? "sampling step" : unit === "pass" ? "passes over the real digits (log scale)" : "step of the run (log scale)"}</text>
       </svg>
-{method === "sre2l" ? (
+{method === "dit" ? (
+      <p class="film-note muted">
+        A standard ImageNet network (MobileNet-V2) that took no part is shown the model's current guess for all 100
+        classes and asked what they are. Pure guessing would give 0.1%. This is not the accuracy of a network trained on the images: that needs
+        ImageNet itself and is not measured here.
+      </p>
+      ) : method === "sre2l" ? (
       <p class="film-note muted">
         A second network (MobileNet-V2) that took no part in making the images is shown all 100 and asked what they are.
+        Pure guessing would give 0.1%.
         This is the check built into the authors' script. It is not the accuracy of a network trained on the images:
         that needs ImageNet itself and is not measured here. The count is unsteady in the middle of the run: this is one
         run, and 100 images is a small sample.
@@ -207,7 +230,11 @@ const kicker = method === "sre2l" ? "Ten of the 100 synthetic images, one per cl
   </div>
 
   <figcaption class="film-caption">
-    {method === "sre2l" ? (
+    {method === "dit" ? (
+    <p class="film-result">
+      Recorded with the <a href={CODE}>authors' code and weights</a>: at the end a ResNet-18 names {(d as any).final2} and a MobileNet-V2 names {d.final} of the 100 images correctly.
+    </p>
+    ) : method === "sre2l" ? (
     <p class="film-result">
       Recorded with the <a href={CODE}>authors' code</a>: at the end a second network names <b>{d.final}</b> of the 100 images correctly.
     </p>
@@ -255,8 +282,9 @@ const kicker = method === "sre2l" ? "Ten of the 100 synthetic images, one per cl
       t.setAttribute("x", String(X0 - 6)); t.setAttribute("y", String(y(v) + 4)); t.setAttribute("text-anchor", "end"); t.textContent = v + "%";
       grid.append(l, t);
     }
-    for (const s of [...new Set([1, 10, 100, 1000, 10000, d.total])]) {
-      if (s > d.total || (s !== d.total && d.total / s < 3)) continue;   // the run's last step is always labelled; a round tick too close to it is dropped
+    const linear = !!(d as any).linear;   // every step recorded: evenly spaced ticks
+    for (const s of linear ? [1, 10, 20, 30, 40, 50].filter((v) => v <= d.total) : [...new Set([1, 10, 100, 1000, 10000, d.total])]) {
+      if (s > d.total || (!linear && s !== d.total && d.total / s < 3)) continue;   // the run's last step is always labelled; a round tick too close to it is dropped
       // position of a round step number between the two recorded moments around it
       const k = d.steps.findIndex((v) => v >= s);
       if (k < 0) continue;
@@ -288,7 +316,11 @@ const kicker = method === "sre2l" ? "Ten of the 100 synthetic images, one per cl
       out.textContent = `${unit} ${d.steps[i].toLocaleString("en-US")} of ${d.total.toLocaleString("en-US")}`;
       range.setAttribute("aria-valuetext", out.textContent);
 
-      if (root.dataset.kind === "teacher") {
+      if (root.dataset.kind === "sampler") {
+        const c = d.match_class[i][cls];
+        q("[data-cls]").textContent = d.classes[cls];
+        q("[data-match]").textContent = Math.round(c * 100) + "%"; meter(c);
+      } else if (root.dataset.kind === "teacher") {
         const c = d.match_class[i][cls], closed = Math.max(0, 1 - d.match[i]);
         q("[data-cls]").textContent = d.classes[cls];
         q("[data-match]").textContent = Math.round(c * 100) + "%"; meter(c);
@@ -361,8 +393,8 @@ const kicker = method === "sre2l" ? "Ten of the 100 synthetic images, one per cl
       const now = q<SVGTextElement>(".now");
       const low = i < 3 && cy + 24 > Y0 - 8;   // an early point near the axis: label above it, and to the right when the line climbs steeply there
       const steep = (d.acc[Math.min(n - 1, i + 2)] - d.acc[i]) / YMAX > 0.15;
-      now.setAttribute("x", String(Math.max(X0 + 26, Math.min(X1 - 22, low && steep ? cx + 34 : cx)))); now.setAttribute("y", String(low ? cy - (root.dataset.kind === "teacher" ? 24 : 10) : i < 3 ? cy + 24 : cy - 14));   // early points: label below, clear of the rising line
-      now.textContent = (root.dataset.kind === "teacher" ? Math.round(d.acc[i]) : d.acc[i].toFixed(1)) + "%";
+      now.setAttribute("x", String(Math.max(X0 + 26, Math.min(X1 - 22, low && steep ? cx + 34 : cx)))); now.setAttribute("y", String(low ? cy - 10 : i < 3 ? cy + 24 : cy - 14));   // early points: label below, clear of the rising line
+      now.textContent = (smooth ? Math.round(d.acc[i]) : d.acc[i].toFixed(1)) + "%";
     }
 
     function stop() { clearInterval(timer); timer = 0; play.textContent = Number(range.value) >= n - 1 ? "Play again" : "Play"; }

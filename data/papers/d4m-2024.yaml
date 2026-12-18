@@ -92,8 +92,8 @@ explained:
     divergence to these soft predictions rather than hard one-hot labels — this soft-relabeling (TTM) is
     presented as itself a distribution-matching mechanism, distinct from the synthesis step.
   evidence: >-
-    ImageNet-1K, IPC=100, ResNet-18 teacher/student, soft-relabel TTM (Table 2): D4M 66.5% vs. SRe2L 52.8%
-    vs. full-dataset ceiling 69.8%; IPC=10: D4M 27.9% vs. SRe2L 21.3% vs. TESLA (STM, ConvNetD4 teacher)
+    ImageNet-1K, IPC=100, soft-relabel TTM (Table 2): ResNet-18 D4M 59.3% vs. SRe2L 52.8% (full-dataset
+    ceiling 69.8%); ResNet-101 D4M 66.5% vs. SRe2L 65.8%; IPC=10: D4M 27.9% vs. SRe2L 21.3% vs. TESLA (STM, ConvNetD4 teacher)
     7.7%. Tiny-ImageNet IPC=100: D4M 51.4% vs. SRe2L 50.8% (R18); a "D4M-G" variant, built by simply
     extracting 200 of the already-distilled ImageNet-1K classes rather than distilling Tiny-ImageNet from
     scratch, nearly matches or exceeds dedicated D4M (53.3% R18), evidencing the claimed architecture/
