@@ -75,7 +75,7 @@ explained:
     of a frozen pretrained encoder rather than its full trajectory.
   method: >-
     Images (pixels) and text (768-d BERT embeddings) are both directly optimized parameters. A
-    pretrained NFNet (or ViT) image encoder plus a trainable linear projection, and a frozen
+    pretrained, trainable NFNet (or ViT) image encoder (the released code uses no image-side projection for NFNet), and a frozen
     pretrained BERT text encoder plus a trainable linear projection, produce embeddings trained with a
     bidirectional (image-to-text and text-to-image) contrastive loss. Expert trajectories are pairs of
     (image-tower, text-tower) parameter checkpoints obtained by training on real data for several
