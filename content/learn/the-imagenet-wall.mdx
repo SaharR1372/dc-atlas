@@ -26,9 +26,18 @@ every step in memory. Memory no longer grows with the number of steps. This took
 classes with up to 50 images per class. The images are still shrunk to 64×64.
 
 That alone was not enough. With 1,000 classes the images still trained poorly. The second change was to the
-**labels**. A **hard label** is one class name: "rooster". A **soft label** is a list of 1,000 numbers: how much
-the picture looks like each class to a network. TESLA lets one of its expert networks (from lesson 3), taken
-part-way through its training, write a soft label for every synthetic image.
+**labels**, and it shapes everything that follows, so here it is slowly.
+
+- A **hard label** is one class name: "rooster". Every image so far in this course had one.
+- A **teacher** is an ordinary network that was already trained on the full real dataset.
+- A **soft label** is the teacher's whole answer for one image: a list of 1,000 numbers, one per class, such as
+  "90% rooster, 6% hen, almost nothing for truck".
+
+The network trained on the small set is then asked to copy the teacher's answer, not to name the class. The idea
+is older than condensation and is called knowledge distillation.
+
+TESLA lets one of its expert networks (from lesson 3), taken part-way through its training, be the teacher and
+write a soft label for every synthetic image.
 
 The paper's own comparison, on ImageNet-1K shrunk to 64×64, with 50 images per class and a small ConvNet (which is
 why even the full data gives only 33.8% here):
@@ -56,7 +65,7 @@ has three stages.
 The networks in this lesson are mostly ResNet-18, a standard 18-layer image network.
 
 1. **Squeeze.** Train an ordinary network on the real data, or take one that is already trained. This is the
-   **teacher**. From here on it is frozen: its weights no longer change. An expert in lesson 3 was the same
+   teacher. From here on it is frozen: its weights no longer change. An expert in lesson 3 was the same
    thing: a network trained on the real data.
 2. **Recover.** Start from noise and change the pixels until the teacher accepts them (the figure shows what
    that means). No real photo is used.
