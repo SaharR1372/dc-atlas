@@ -175,6 +175,41 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
 .film-loop text { font-size: 9.5px; }
 .film-loop .v-before, .film-loop .v-after, .film-loop .v-full { fill: var(--text); font-family: var(--font-mono); font-size: 11px; }
 .film-compare-loop { grid-template-columns: 1fr 1fr 2.2fr; }
+.film-compare-teacher { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+.pager-soon { font-size: 0.82rem; }
+.lesson-body > table { max-width: 46rem; }
+.film[data-smooth] canvas { image-rendering: auto; }
+.film-teacher .film-value + .film-meter { margin-top: 0.3rem; }
+.film-teacher .film-ends { margin-bottom: 0.9rem; }
+/* Lesson 4: the teacher's label for a mixed image (components/learn/MixLabel.astro). */
+.mix { border: 1px solid var(--border); border-radius: 14px; background: var(--bg-raised); padding: 1.1rem 1.25rem; margin: 1.6rem 0; display: grid; gap: 1rem; }
+.mix-pick { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.45rem; }
+.mix canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; }
+.mix-main { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; align-items: stretch; }
+.mix-keep { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; font-size: 0.85rem; }
+.mix-keep button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.mix-col { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem; display: grid; gap: 0.5rem; align-content: start; }
+.mix .film-h { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 0; }
+.mix-row { display: grid; grid-template-columns: minmax(0, 8rem) 1fr 3.2rem; gap: 0.5rem; align-items: center; font-size: 0.85rem; }
+.mix-row > span:nth-child(2) { display: block; background: var(--bg-sunk); border-radius: 3px; }
+.mix-row.other > span:first-child { font-style: italic; }
+.mix-row.rest { color: var(--text-muted); }
+.mix-row.rest i { background: var(--border-strong); }
+.mix .mix-verdict { font-size: 0.9rem; font-weight: 600; margin: 0; }
+.mix-keep > span { flex-basis: 100%; }
+.mix-row i { display: block; height: 10px; border-radius: 3px; background: var(--p-surrogate-matching); min-width: 2px; }
+.mix-row.other i { background: var(--text-muted); }
+.mix-row b { font-family: var(--font-mono); font-weight: 500; text-align: right; }
+.mix .mix-note, .mix .film-result { font-size: 0.82rem; margin: 0; max-width: 46rem; }
+.mix .film-caption { margin: 0; max-width: none; color: var(--text-muted); }
+.mix .film-recipe p { font-size: 0.82rem; margin: 0.5rem 0 0; max-width: 46rem; }
+.mix .mix-note { margin-top: 0.4rem; }
+.mix :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (max-width: 820px) {
+  .mix-pick { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mix-main { grid-template-columns: 1fr; }
+  .mix-main > div:first-child { max-width: 220px; margin-inline: auto; }
+}
 .film-value { margin: 0.2rem 0 0; font-size: 0.8rem; max-width: none; }
 .film-value b { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 500; color: var(--text); margin-right: 0.2rem; }
 .film-note { font-size: 0.78rem; line-height: 1.45; margin: 0; max-width: none; }

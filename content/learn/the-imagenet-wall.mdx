@@ -1,0 +1,187 @@
+---
+title: "The ImageNet wall and the teacher"
+order: 4
+part: images
+question: "Why did matching stop at small images, and what got past it?"
+answer: "The matching methods grew too costly, each in its own way, long before full-size ImageNet. The way past was to train one teacher network first, freeze it, make the images against it, and let it write the labels."
+---
+
+## The wall
+
+ImageNet-1K has 1.28 million photos in 1,000 classes, usually used at 224×224 pixels. A CIFAR-10 image has
+about 3,000 numbers. An ImageNet image has about 150,000.
+
+The methods of lesson 3 did not get there in their own papers. Each hit a different limit. Trajectory matching
+keeps every step of its student network in memory, and needed up to 144 GB for its largest runs. Gradient
+matching needs gradients of gradients, class by class. Distribution matching avoids both and did run on all 1,000
+classes, but only on images shrunk to 64×64 pixels, and it reached 11.4% with 50 images per class.
+
+Before 2023, results on all 1,000 classes existed only on such shrunken images, and they were low. Two papers of
+2023 moved this, in two different ways.
+
+## First way: keep matching, fix the memory
+
+[TESLA](/papers/tesla-2023) (ICML 2023) keeps trajectory matching and computes the same update without keeping
+every step in memory. Memory no longer grows with the number of steps. This took trajectory matching to all 1,000
+classes with up to 50 images per class. The images are still shrunk to 64×64.
+
+That alone was not enough. With 1,000 classes the images still trained poorly. The second change was to the
+**labels**. A **hard label** is one class name: "rooster". A **soft label** is a list of 1,000 numbers: how much
+the picture looks like each class to a network. TESLA lets one of its expert networks (from lesson 3), taken
+part-way through its training, write a soft label for every synthetic image.
+
+The paper's own comparison, on ImageNet-1K shrunk to 64×64, with 50 images per class and a small ConvNet (which is
+why even the full data gives only 33.8% here):
+
+| Labels | Accuracy |
+|---|---|
+| the same method run with hard labels (one class name) | 18.1% |
+| with soft labels from an expert network | 27.9% |
+| all 1.28 million photos | 33.8% |
+
+Same method, same image budget. The labels added ten points. At smaller budgets hard labels gave almost nothing:
+0.7% at one image per class, against 7.7% with soft labels.
+
+## Second way: stop training a network while making images
+
+[SRe²L](/papers/sre2l-2023) (NeurIPS 2023) drops the network that is trained while the images are made. Images
+and network are no longer optimized together; this is what **decoupled** means in the name of the family. It has
+three stages, each done once.
+
+1. **Squeeze.** Train an ordinary network on the real data, or take one that is already trained. This is the
+   **teacher**. From here on it is frozen: its weights no longer change.
+2. **Recover.** Start from noise and change the pixels until the teacher accepts them (the figure shows what
+   that means). No real photo is used.
+3. **Relabel.** Later a new network, the **student**, will be trained on the finished images. Let the teacher
+   write a soft label for every picture the student will see.
+
+This works at the full 224×224 size. Below is a recording of stage 2, made with the authors' code and settings:
+one image for each of 100 ImageNet classes, ten of them shown.
+
+*Guess before you press play: the method never sees a real photo at this stage. Will the images look like
+anything?*
+
+<MethodFilm method="sre2l">
+The authors' recover script with the settings of their instructions: a ResNet-18 teacher (a standard 18-layer
+network) trained on ImageNet-1K, with the standard published weights that the paper also uses, 4,000 updates,
+starting from noise, one image per class for the first 100 classes (the paper makes up to 200 per class, for all
+1,000). The two meters and the curve are measured afterwards on the whole images; during the run the method works
+on a random cut-out of each image at every update. The second network is MobileNet-V2, a different standard
+network trained on the same photos.
+</MethodFilm>
+
+### What to notice
+
+- **Drag to the middle of the run.** Shapes and colours come first, then a recognisable subject: a rooster, an
+  eagle over water, a frog. The pictures come out of the teacher alone. The stripes and repeats are normal for
+  this method; these are not meant to pass as photos.
+- **Watch the two meters.** The image is asked for two things. The teacher must name the right class. Over the
+  100 images that happens early, with dips for single images, because every update sees a different cut-out. And
+  the statistics inside the teacher must look like those it stored from real photos. That gap gets worse for the
+  first few dozen updates, then keeps shrinking to the end, where about a tenth of it is left.
+- **Follow the curve.** A second network that took no part in the run cannot name any image at first. At the end
+  it names 94 of the 100. So a second convolutional network, trained on the same photos, reads them too. That is
+  one check, with one kind of network, on one run.
+
+The stored statistics are worth a few more sentences. While a network trains, each of its layers keeps a running
+average and spread of the values passing through it (in the layers called batch normalization). They are a
+compact record of what real photos look like inside the network, one average and one spread per channel, for all
+classes together. Recover uses that record in place of the photos, so the teacher must be a network that has
+such layers. What makes an image a rooster and not a frog
+comes only from the first demand, that the teacher names the class.
+
+**What this buys.** Memory no longer grows with training steps, so full-size images and standard networks become
+practical. On ImageNet-1K at 224×224 with 50 images per class, the paper reports 46.8% for a ResNet-18 student
+trained with the teacher's soft labels. The teacher itself, trained on all the photos, scores 69.8%. The paper
+reports no result with hard labels.
+
+**What the recording does not show.** That 46.8% needs ImageNet itself to check. The recording shows that the
+images form and that a second network recognises them. It does not show how well they teach.
+
+## What the teacher writes down
+
+In stage 3 the student never gets a class name. At every training step each image is cut out at random (a
+random crop, as in ordinary training), and part of another image is pasted into it. The teacher is shown exactly
+that picture, and its whole answer is stored as the label. The student trains for 300 passes, each with new
+cut-outs, so there are a great many labels.
+
+Try the pasting on the images from the recording.
+
+<MixLabel>
+The images are the final ones from the recording above. The teacher is the same ResNet-18. In the authors' code
+the image is first cropped at random (between 8% and 100% of it), and the pasted box has a random place and size.
+Here there is no crop, and the box is centred with three fixed sizes, so it always covers the middle of the
+picture, where the subject usually is. That makes the effect stronger than with a random box. The answers shown
+are the teacher's raw ones. For training, the authors' settings divide the teacher's scores by a temperature of
+20, which flattens the answer: on these 100 images the right class then gets 0.25% on average, where a plain
+guess would give 0.1%. The student's own scores are divided by 20 too, so it still learns which classes the teacher
+ranks high.
+</MixLabel>
+
+### What to notice
+
+- **Start with nothing pasted.** The teacher is almost certain: at least 98.8% on the right class for all ten
+  images. On its own images, the teacher's raw label is close to a hard label.
+- **Paste a quarter of another image.** The label by area still says three quarters of the first class. The
+  teacher keeps the first class on top for only three of the ten images. For the other seven its strongest answer
+  is a third class that is in neither image, often with a low score. Try the rooster.
+- **Go on to a half.** For nine of the ten images the teacher now names the pasted class first, although by area
+  the two are equal.
+
+The teacher's answer is not the truth about the picture. It is what the student will be asked to copy. A stored
+label is the teacher's opinion of one exact picture, and that is why a new one is made for every cut-out.
+
+## The price of the labels
+
+A soft label is 1,000 numbers, and a new one is stored for every cut-out in every pass of training.
+[A later study](/papers/lpld-2024) (NeurIPS 2024) counted: for ImageNet-1K the stored labels take over 30 times
+more space than the images themselves. It shows that most can be dropped if the images are made more varied
+first. With its own images and 40 times fewer labels it reaches 59.6% at 200 images per class. SRe²L reaches
+57.0% with all its labels, and 51.9% with the same 40 times fewer. Storage is not the only price: the student
+also trains for 300 passes.
+
+The labels also change what a result means. [RDED](/papers/rded-2024) (CVPR 2024) does not optimize pixels at
+all. It takes crops of real photos that a trained network classifies most confidently, puts four of them
+into one image, and stores soft labels for them. On ImageNet-1K with ten images per class and a ResNet-18 it
+reports 42.0% against 21.3% for SRe²L, and it builds the set in 7 minutes where SRe²L takes 6 hours, with a
+network that was already trained. Note what "ten images per class" means here: each image holds four real crops.
+
+If real crops with a teacher's labels do that well, how much of the accuracy comes from the images, and how much
+from the teacher? That question is [open](/problems#soft-labels-transfer-teacher-knowledge), and lesson 6 is
+about reading result tables with it in mind.
+
+RDED stopped optimizing pixels. Lesson 5 goes one step further: methods that make the images with a generative
+model.
+
+<div class="remember">
+
+## Remember
+
+- The matching methods of lesson 3 each grew too costly before full-size ImageNet. For trajectory matching the
+  limit was memory that grew with every step.
+- One way past keeps matching and fixes the memory, on 64×64 images (TESLA). The other trains a teacher once and
+  makes full-size images against it, frozen (SRe²L).
+- Both rely on soft labels written by a trained network. On ImageNet the labels are a large part of the result,
+  and of the storage.
+- Do not rank a soft-label number against a hard-label number as if only the method differed.
+
+</div>
+
+<details class="check">
+<summary>Check yourself: one paper reports 46.8% on ImageNet-1K with 50 images per class. Another method, run with hard labels, gets 18.1%. Can you say which images are better?</summary>
+
+Not from these numbers. The first uses 224×224 images and a ResNet-18 student with a teacher's soft labels. The
+second uses 64×64 images and a small ConvNet with hard labels. The image size, the labels, the network and the
+training all differ, so the difference cannot be credited to the images.
+
+</details>
+
+<div class="deeper">
+
+## Go deeper in the atlas
+
+- [Decoupled synthesis](/families/decoupled-synthesis): the family that grew from squeeze, recover, relabel.
+- [Label distillation](/families/label-distillation): methods that treat the labels as the thing to compress.
+- [How to compare methods](/evaluation): hard labels, stored soft labels and relabeling side by side.
+
+</div>
