@@ -3,7 +3,7 @@ title: "Learning the data instead of the model"
 order: 2
 part: start
 question: "How can training examples themselves be learned?"
-answer: "Treat the synthetic examples as the numbers being optimized: train a model on them, test that model on real data, and move the examples in the direction that lowers the test loss."
+answer: "Treat the synthetic examples as the numbers being optimized: train a model on them, check that model on real training data, and move the examples in the direction that lowers its loss there."
 ---
 
 ## Two loops
@@ -13,14 +13,35 @@ disposable, and the **data** are what is learned.
 
 That takes two loops, one inside the other.
 
-1. **Inner loop: train.** Start a fresh network and train it for a few steps on the synthetic examples only.
-2. **Outer loop: test and correct.** Measure that network's loss on real data. Then move each synthetic example a
-   little in the direction that would have made the loss smaller.
+1. **Inner loop: train.** Reset the network to its starting weights and train it for a few steps on the synthetic
+   examples only.
+2. **Outer loop: check and correct.** Measure that network's loss on a batch of real training data. Then move
+   each synthetic example a little in the direction that would have made the loss smaller.
 
-Press Start. Each step of the counter is one turn of the outer loop: a new network is trained on the large points,
-tested on the real ones, and the large points move.
+The 10,000 test digits are never used for this. They are kept aside to score the result.
 
-<Playground mode="learn" methods={["bilevel"]} dataset="moons" ipc={3} caption="The six large points start as noise near the centre. The lines show where each one has been." />
+Below is a recording of exactly this, made with the code of the paper that started the field,
+[Dataset Distillation](/papers/dd-2018) (2018). The data are MNIST: 60,000 handwritten digits. The ten synthetic
+images start as noise. Press play.
+
+<MethodFilm method="dd">
+The authors' code with the settings from their instructions: MNIST, a LeNet network whose starting weights are
+fixed and known in advance, ten synthetic images, three passes over them, 400 passes over the real digits. The
+network scores 10.4% before training and 89.7% after training on the final ten images here. The paper reports
+12.9% and 93.8% for its own fixed network. A second run here with a different fixed network went from 9.2% to
+91.2%. That run used a different seed, so another fixed network and other starting noise. Results vary by a
+point or two between runs. Each image is shown stretched to its own brightness range, as in the authors' code. The 99% for
+the full data is the paper's number.
+</MethodFilm>
+
+**What to notice**
+
+- **The images are what is being trained.** The network is reset to the same starting weights at every turn.
+  Only the ten images, and how big a step to take on each pass, are kept and improved.
+- **They never turn into digits.** To a person the final images still look like noise. They are whatever pixels
+  teach this one network best.
+- **It is bumpy.** Accuracy jumps up and down from one moment to the next. The search is noisy; the trend is
+  what matters.
 
 In symbols, with $S$ the synthetic set and $\theta_T(S)$ the weights after $T$ training steps on it:
 
@@ -33,37 +54,31 @@ This is called a **bi-level** problem: the outer loss depends on the result of a
 ## Why this was hard to scale
 
 To know which way to move a pixel, the method has to trace its effect through every inner training step. In
-[Dataset Distillation](/papers/dd-2018) this is done by backpropagating through the training itself, which needs
-second-order computation, and its memory and time grow with the number of inner steps.
+[Dataset Distillation](/papers/dd-2018) this is done by backpropagating through the training itself. This needs
+second-order computation, and the cost grows with every extra inner step.
 
-The cost showed in what the paper could reach: MNIST and CIFAR-10 at low resolution, with one distillation run
-taking 1 to 4 hours on a GPU, and results that depend on how the network is initialized.
+The cost showed in what the paper could reach. For networks trained from scratch it shows only MNIST and
+CIFAR-10, with 10 to 100 images, and its results depend on how the network is initialized.
 
-The toy above avoids the issue by brute force. With only twelve numbers to learn, it nudges each one and measures
-the change. An image has thousands of pixels, so real methods cannot.
+The recording above is the easy case: one network whose starting weights are known in advance. When the weights
+are random instead, the same paper reaches 79.5% on MNIST with 100 images.
 
 ## Two ways out
 
 The rest of the early field is two answers to this cost.
 
-- **Solve the inner loop exactly.** If the learner is replaced by kernel ridge regression, the result of training
-  has a closed formula and nothing needs to be unrolled. This is the idea of
+- **Solve the inner loop exactly.** Replace the network by a simpler model, kernel ridge regression, whose
+  trained result is one formula. Then nothing needs to be traced back through training steps. This is the idea of
   [KIP](/papers/kip-2021) and the [kernel family](/families/kernel-closed-form).
-- **Stop training to the end.** Replace "performs like the real data" with something cheaper that a small set can
+- **Do not train to the end.** Replace "performs like the real data" with something cheaper that a small set can
   copy from a big one. That is the next lesson.
-
-## Try this
-
-Set the data to **A ring around a core** and the budget to **1** point per class, then press Start. No position
-works: one point cannot describe a ring. Raise the budget to 3, then 5, and the score climbs. A budget can simply be
-too small for the shape of the data, whatever the method.
 
 <div class="remember">
 
 ## Remember
 
 - In condensation the data are the parameters. The model is trained and thrown away at every step.
-- The original recipe is bi-level: train on synthetic data inside, test on real data outside.
+- The original recipe is bi-level: train on synthetic data inside, check on real training data outside.
 - Its cost comes from differentiating through training. Later methods exist to avoid that.
 
 </div>

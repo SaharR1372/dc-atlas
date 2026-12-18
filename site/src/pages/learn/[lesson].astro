@@ -3,8 +3,8 @@
 import Base from "../../layouts/Base.astro";
 import { render } from "astro:content";
 import { lessons, lessonHref, minutes, partOf, OUTLINE, LEARN, COURSE_TITLE, PREVIEW, type Lesson } from "../../lib/learn";
-import Playground from "../../components/learn/Playground.astro";
 import MethodFilm from "../../components/learn/MethodFilm.astro";
+import DrawCompare from "../../components/learn/DrawCompare.astro";
 import "../../styles/state.css";
 import "../../styles/learn.css";
 
@@ -39,7 +39,7 @@ const upcoming = OUTLINE[n];
     </header>
 
     <article class="prose lesson-body">
-      <Content components={{ Playground, MethodFilm }} />
+      <Content components={{ MethodFilm, DrawCompare }} />
     </article>
 
     <nav class="chapter-pager" aria-label="Lessons">
