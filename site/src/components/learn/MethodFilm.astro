@@ -1,0 +1,303 @@
+---
+// A recorded run of one condensation method on CIFAR-10 at one image per class, made with the
+// authors' own code. Three linked views driven by one slider: the ten synthetic images, the quantity
+// the method matches, and the accuracy of a network trained on the ten images at that moment.
+import dc from "../../data/learn/dc.json";
+import dm from "../../data/learn/dm.json";
+import mtt from "../../data/learn/mtt.json";
+
+interface Props { method: "dc" | "dm" | "mtt" }
+const { method } = Astro.props;
+const RUNS = { dc, dm, mtt } as const;
+const d = RUNS[method];
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const uid = `film-${method}`;
+const ipc = (d as { ipc?: number }).ipc ?? 1;
+const total = ipc * d.classes.length;
+const VIEW = {
+  dc: {
+    title: "What the method compares",
+    real: "real photos of this class (16 of the 256 used)",
+    syn: "the one synthetic image",
+    note: "Both are shown to the same untrained network. Each gives a gradient: the direction it would push the network's weights. The number is the cosine similarity that this method's loss is built from, averaged over the network's units and over three networks.",
+    kind: "angle",
+  },
+  dm: {
+    title: "What the method compares",
+    real: "real photos of this class (16 of the 5,000)",
+    syn: ipc === 1 ? "the one synthetic image" : `one of this class's ${ipc} synthetic images`,
+    note: `An untrained network turns every image into a list of 2,048 numbers. Here are 24 of them, the same 24 throughout. ${ipc === 1 ? "" : `Each dot is the average over the class's ${ipc} synthetic images. `}The percentage counts all 2,048, on three networks.`,
+    kind: "space",
+  },
+  mtt: {
+    title: "What the method compares",
+    real: "real photos of this class (16 of the 5,000)",
+    syn: "one of the ten synthetic images",
+    note: "A network's weights are one point in a space with hundreds of thousands of dimensions. This is a 2-D picture of it for one expert. Only the last moment of the run is drawn exactly; earlier moments are shadows, so the dashed line can differ from the number.",
+    kind: "path",
+  },
+}[method];
+const fmt = (n: number) => n.toLocaleString("en-US");
+const kicker = ipc === 1 ? "The ten synthetic images, one per class" : `Ten of the ${total} synthetic images: the first of each class`;
+---
+<figure class="film" data-film data-method={method} data-sprite={`${base}/learn/lesson-3/${method}.png`} data-kind={VIEW.kind} data-real={`${base}/learn/lesson-3/${method === "dc" ? "real" : method + "-real"}.png`}>
+  <script type="application/json" set:html={JSON.stringify(d)} />
+
+  <div class="film-head">
+    <p class="film-kicker">{kicker}</p>
+    <p class="film-pick muted">Select an image to follow that class below.</p>
+  </div>
+  <div class="film-images" role="group" aria-label="The ten synthetic images. Select one to follow its class.">
+    {d.classes.map((c, i) => (
+      <button type="button" class="film-tile" data-class={i} aria-pressed={i === 3 ? "true" : "false"}>
+        <canvas width="32" height="32" aria-hidden="true"></canvas>
+        <span>{c}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="film-bar">
+    <button type="button" class="toy-btn primary" data-play>Play</button>
+    <label class="sr-only" for={`${uid}-range`}>Moment of the run</label>
+    <input id={`${uid}-range`} type="range" min="0" max={d.steps.length - 1} value="0" step="1" />
+    <output class="mono film-step" for={`${uid}-range`}>step 0 of {fmt(d.total)}</output>
+  </div>
+
+  <div class="film-panels">
+    <section class="film-panel" aria-labelledby={`${uid}-v`}>
+      <h3 id={`${uid}-v`} class="film-h">{VIEW.title}</h3>
+      <div class={`film-compare film-compare-${VIEW.kind}`}>
+        <div class="film-side">
+          <canvas class="film-real" width="128" height="128" aria-hidden="true"></canvas>
+          <p class="muted">{VIEW.real}</p>
+        </div>
+        <div class="film-side">
+          <canvas class="film-syn" width="32" height="32" aria-hidden="true"></canvas>
+          <p class="muted">{VIEW.syn}</p>
+        </div>
+{VIEW.kind === "angle" && (
+        <div class="film-angle">
+          <svg viewBox="0 0 200 150" role="img" aria-label="Two arrows: the gradient from the real photos and the gradient from the synthetic image. The angle between them shows how well they agree.">
+            <path class="arc" d="" fill="none" />
+            <line class="g-real" x1="24" y1="128" x2="176" y2="128" />
+            <path class="g-real-head" d="M176 128 l-10 -5 v10 z" />
+            <line class="g-syn" x1="24" y1="128" x2="24" y2="128" />
+            <circle class="g-syn-head" r="5" cx="24" cy="128" />
+            <text x="176" y="145" text-anchor="end">real photos</text>
+            <text class="g-syn-label" x="24" y="20">synthetic image</text>
+          </svg>
+          <p class="film-value"><b data-match>0.00</b> <span class="muted">agreement between the two pushes</span></p>
+          <div class="film-meter" aria-hidden="true"><span data-meter></span></div>
+          <p class="film-ends muted" aria-hidden="true"><span>0 · unrelated</span><span>1 · same direction</span></p>
+        </div>
+        )}
+        {VIEW.kind === "space" && (
+        <div class="film-angle film-space">
+          <svg viewBox="0 0 200 150" role="img" aria-label="Bars: the average of all real photos of the class, for 24 of the numbers the network produces. Dots: the same 24 numbers for the synthetic images of the class. During the run the dots move towards the tops of the bars.">
+            <g class="bars"></g>
+            <g class="dots"></g>
+            <line class="base" x1="6" x2="196" y1="132" y2="132" />
+            <rect class="key-bar" x="6" y="140" width="8" height="8" /><text x="18" y="148">average of real photos</text>
+            <circle class="key-dot" cx="146" cy="144" r="3.5" /><text x="153" y="148">synthetic</text>
+          </svg>
+          <p class="film-value"><b data-match>0%</b> <span class="muted">of the starting distance closed</span></p>
+          <div class="film-meter" aria-hidden="true"><span data-meter></span></div>
+          <p class="film-ends muted" aria-hidden="true"><span>where it started</span><span>exact match</span></p>
+        </div>
+        )}
+        {VIEW.kind === "path" && (
+        <div class="film-angle film-path">
+          <svg viewBox="0 0 200 150" role="img" aria-label="Grey line: how far a network's weights move in two epochs of training on the real data. Coloured line: where 50 steps on the ten synthetic images take the same network. The dashed line is the gap between the two end points.">
+            <path class="expert" d="" fill="none" />
+            <path class="gap" d="" fill="none" />
+            <path class="student" d="" fill="none" />
+            <circle class="start" r="4" />
+            <circle class="target" r="5" />
+            <circle class="g-syn-head" r="5" />
+            <text class="t-start">start</text>
+            <text class="t-target" text-anchor="end">after 2 epochs of real data</text>
+            <text class="g-syn-label">after 50 steps on the ten images</text>
+          </svg>
+          <p class="film-value"><b data-match>0%</b> <span class="muted">of the starting distance closed</span></p>
+          <div class="film-meter" aria-hidden="true"><span data-meter></span></div>
+          <p class="film-ends muted" aria-hidden="true"><span>where it started</span><span>exact match</span></p>
+        </div>
+        )}
+      </div>
+      <p class="film-note muted">{VIEW.note}</p>
+    </section>
+
+    <section class="film-panel" aria-labelledby={`${uid}-a`}>
+      <h3 id={`${uid}-a`} class="film-h">Does it work?</h3>
+      <svg class="film-chart" viewBox="0 0 360 210" role="img" aria-label={`Test accuracy of a new network trained only on the ${total} synthetic images, at each recorded moment. It rises from ${d.acc[0]}% to about ${d.final}%. The same number of random real photos gives ${d.random}%.`}>
+        <g class="grid"></g>
+        <line class="ref" x1="44" x2="350" />
+        <text class="ref-label" x="350" text-anchor="end">{total === 10 ? "ten" : total} random real photos: {d.random.toFixed(1)}%</text>
+        <path class="line" fill="none" d="" />
+        <line class="cursor" y1="12" y2="176" />
+        <circle class="dot" r="5" />
+        <text class="now" text-anchor="middle"></text>
+        <text class="axis" x="197" y="206" text-anchor="middle">step of the run (each tick is ten times the last)</text>
+      </svg>
+      <p class="film-note muted">
+        Accuracy on the 10,000 CIFAR-10 test images of a new network trained only on the {total === 10 ? "ten images above" : `${total} synthetic images`},
+        averaged over three networks.
+      </p>
+    </section>
+  </div>
+
+  <figcaption class="film-caption">
+    <p class="film-result">
+      Recorded with the authors' code: <b>{d.final}%</b> accuracy at the end here, <b>{d.paper}%</b> in the paper.
+    </p>
+    <details class="film-recipe muted">
+      <summary>How this was recorded</summary>
+      <p><slot /></p>
+    </details>
+  </figcaption>
+</figure>
+
+<script>
+  type Run = { classes: string[]; steps: number[]; acc: number[]; match: number[]; match_class: number[][]; random: number; total: number;
+    view?: any };
+
+  function load(src: string) {
+    return new Promise<HTMLImageElement>((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  }
+
+  async function setup(root: HTMLElement) {
+    const d: Run = JSON.parse(root.querySelector("script[type='application/json']")!.textContent!);
+    const q = <E extends Element>(s: string) => root.querySelector<E>(s)!;
+    const tiles = [...root.querySelectorAll<HTMLButtonElement>(".film-tile")];
+    const range = q<HTMLInputElement>("input[type=range]"), out = q<HTMLOutputElement>("output");
+    const play = q<HTMLButtonElement>("[data-play]");
+    const [sprite, real] = await Promise.all([load(root.dataset.sprite!), load(root.dataset.real!)]);
+    let cls = 3, timer = 0;
+    const n = d.steps.length;
+
+    // Accuracy chart geometry (fixed once).
+    const X0 = 44, X1 = 350, Y0 = 176, Y1 = 12, YMAX = Math.ceil(Math.max(...d.acc) / 10) * 10 + 5;
+    const x = (i: number) => X0 + ((X1 - X0) * i) / (n - 1), y = (v: number) => Y0 - ((Y0 - Y1) * v) / YMAX;
+    const NS = "http://www.w3.org/2000/svg";
+    const grid = q<SVGGElement>(".grid");
+    for (let v = 0; v < YMAX; v += 10) {
+      const l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", String(X0)); l.setAttribute("x2", String(X1)); l.setAttribute("y1", String(y(v))); l.setAttribute("y2", String(y(v)));
+      const t = document.createElementNS(NS, "text");
+      t.setAttribute("x", String(X0 - 6)); t.setAttribute("y", String(y(v) + 4)); t.setAttribute("text-anchor", "end"); t.textContent = v + "%";
+      grid.append(l, t);
+    }
+    for (const s of [1, 10, 100, 1000, 10000]) {
+      if (s > d.total) continue;
+      // position of a round step number between the two recorded moments around it
+      const k = d.steps.findIndex((v) => v >= s);
+      if (k < 0) continue;
+      const lg = (v: number) => Math.log(v + 1);
+      const i = d.steps[k] === s ? k : k - 1 + (lg(s) - lg(d.steps[k - 1])) / (lg(d.steps[k]) - lg(d.steps[k - 1]));
+      const t = document.createElementNS(NS, "text");
+      t.setAttribute("x", String(x(i))); t.setAttribute("y", String(Y0 + 15)); t.setAttribute("text-anchor", "middle"); t.textContent = s.toLocaleString("en-US");
+      grid.append(t);
+    }
+    q<SVGPathElement>(".line").setAttribute("d", d.acc.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(""));
+    const ref = q<SVGLineElement>(".ref");
+    ref.setAttribute("y1", String(y(d.random))); ref.setAttribute("y2", String(y(d.random)));
+    q<SVGTextElement>(".ref-label").setAttribute("y", String(y(d.random) + 14));
+
+    const pix = (c: HTMLCanvasElement) => { const g = c.getContext("2d")!; g.imageSmoothingEnabled = false; return g; };
+    const cloud = root.querySelector<SVGGElement>(".bars")!, dots = root.querySelector<SVGGElement>(".dots")!;
+    const realCtx = pix(q<HTMLCanvasElement>(".film-real")), synCtx = pix(q<HTMLCanvasElement>(".film-syn"));
+
+    function drawClass() {
+      for (let k = 0; k < 16; k++) realCtx.drawImage(real, k * 32, cls * 32, 32, 32, (k % 4) * 32, Math.floor(k / 4) * 32, 32, 32);
+    }
+
+    const meter = (v: number) => { q<HTMLElement>("[data-meter]").style.width = (100 * Math.max(0, Math.min(1, v))).toFixed(1) + "%"; };
+
+    function render() {
+      const i = Number(range.value);
+      tiles.forEach((t, c) => pix(t.querySelector("canvas")!).drawImage(sprite, c * 32, i * 32, 32, 32, 0, 0, 32, 32));
+      synCtx.drawImage(sprite, cls * 32, i * 32, 32, 32, 0, 0, 32, 32);
+      out.textContent = `step ${d.steps[i].toLocaleString("en-US")} of ${d.total.toLocaleString("en-US")}`;
+
+      if (root.dataset.kind === "angle") {
+        // The method's own view: the angle between the two gradients for the selected class.
+        const m = d.match_class[i][cls], a = Math.acos(Math.max(-1, Math.min(1, m))), L = 152;
+        const ex = 24 + L * Math.cos(a), ey = 128 - L * Math.sin(a);
+        const syn = q<SVGLineElement>(".g-syn");
+        syn.setAttribute("x2", ex.toFixed(1)); syn.setAttribute("y2", ey.toFixed(1));
+        const head = q<SVGCircleElement>(".g-syn-head");
+        head.setAttribute("cx", ex.toFixed(1)); head.setAttribute("cy", ey.toFixed(1));
+        const lab = q<SVGTextElement>(".g-syn-label");
+        lab.setAttribute("x", Math.min(120, ex + 8).toFixed(1)); lab.setAttribute("y", Math.max(12, ey - 8).toFixed(1));
+        const r = 40;
+        q<SVGPathElement>(".arc").setAttribute("d", `M${24 + r} 128 A${r} ${r} 0 0 0 ${(24 + r * Math.cos(a)).toFixed(1)} ${(128 - r * Math.sin(a)).toFixed(1)}`);
+        q("[data-match]").textContent = m.toFixed(2); meter(m);
+      } else if (root.dataset.kind === "path") {
+        // Weight-space view: the expert's two epochs (grey), the student's 50 steps on the synthetic images (colour).
+        const v = d.view as { expert: number[][]; paths: number[][][] };
+        const px = (p: number[]) => [22 + 150 * p[0], 118 - 150 * p[1]];
+        const line = (pts: number[][]) => pts.map((p, k) => `${k ? "L" : "M"}${px(p).map((n) => n.toFixed(1)).join(" ")}`).join("");
+        const P = v.paths[i], end = px(P[P.length - 1]), st = px(v.expert[0]), tg = px(v.expert[v.expert.length - 1]);
+        q<SVGPathElement>(".expert").setAttribute("d", line(v.expert));
+        q<SVGPathElement>(".student").setAttribute("d", line(P));
+        q<SVGPathElement>(".gap").setAttribute("d", `M${end[0].toFixed(1)} ${end[1].toFixed(1)}L${tg[0]} ${tg[1]}`);
+        const put = (sel: string, x: number, y: number, ax = "cx", ay = "cy") => { const e = q(sel); e.setAttribute(ax, x.toFixed(1)); e.setAttribute(ay, y.toFixed(1)); };
+        put(".start", st[0], st[1]); put(".target", tg[0], tg[1]); put(".g-syn-head", end[0], end[1]);
+        put(".t-start", st[0] - 4, st[1] + 16, "x", "y"); put(".t-target", 198, tg[1] + 16, "x", "y");
+        put(".g-syn-label", Math.min(40, end[0] - 20), Math.max(10, end[1] - 10), "x", "y");
+        q("[data-match]").textContent = Math.round((1 - d.match[i]) * 100) + "%"; meter(1 - d.match[i]);
+      } else if (d.view) {
+        // Fingerprint view: 24 feature numbers. Bars = average over the class's real photos, dots = the synthetic image.
+        const v = (d.view as { mean: number[]; syn: number[][] }[])[cls], W = 190 / v.mean.length, top = Math.max(...v.mean) * 2.1;
+        const yy = (val: number) => 132 - 122 * Math.min(val, top) / top;
+        if (cloud.dataset.cls !== String(cls)) {
+          cloud.dataset.cls = String(cls);
+          cloud.replaceChildren(...v.mean.map((m, k) => {
+            const r = document.createElementNS(NS, "rect");
+            r.setAttribute("x", (6 + k * W + 1).toFixed(1)); r.setAttribute("width", (W - 2).toFixed(1));
+            r.setAttribute("y", yy(m).toFixed(1)); r.setAttribute("height", (132 - yy(m)).toFixed(1));
+            return r;
+          }));
+          dots.replaceChildren(...v.mean.map((_, k) => {
+            const c = document.createElementNS(NS, "circle");
+            c.setAttribute("cx", (6 + k * W + W / 2).toFixed(1)); c.setAttribute("r", "3.5");
+            return c;
+          }));
+        }
+        [...dots.children].forEach((c, k) => c.setAttribute("cy", yy(v.syn[i][k]).toFixed(1)));
+        q("[data-match]").textContent = Math.round((1 - d.match_class[i][cls]) * 100) + "%"; meter(1 - d.match_class[i][cls]);
+      }
+
+      const cx = x(i), cy = y(d.acc[i]);
+      const cur = q<SVGLineElement>(".cursor");
+      cur.setAttribute("x1", String(cx)); cur.setAttribute("x2", String(cx));
+      const dot = q<SVGCircleElement>(".dot");
+      dot.setAttribute("cx", String(cx)); dot.setAttribute("cy", String(cy));
+      const now = q<SVGTextElement>(".now");
+      now.setAttribute("x", String(Math.max(X0 + 26, Math.min(X1 - 22, cx)))); now.setAttribute("y", String(i < 3 ? cy + 22 : cy - 12));   // early points: label below, clear of the rising line
+      now.textContent = d.acc[i].toFixed(1) + "%";
+    }
+
+    function stop() { clearInterval(timer); timer = 0; play.textContent = Number(range.value) >= n - 1 ? "Play again" : "Play"; }
+    play.addEventListener("click", () => {
+      if (timer) return stop();
+      if (Number(range.value) >= n - 1) range.value = "0";
+      play.textContent = "Pause";
+      timer = window.setInterval(() => {
+        range.value = String(Number(range.value) + 1); render();
+        if (Number(range.value) >= n - 1) stop();
+      }, 220);
+    });
+    range.addEventListener("input", () => { if (timer) stop(); render(); });
+    tiles.forEach((t, c) => t.addEventListener("click", () => {
+      cls = c; tiles.forEach((o) => o.setAttribute("aria-pressed", String(o === t)));
+      drawClass(); render();
+    }));
+
+    range.value = String(n - 1);
+    drawClass(); render();
+    play.textContent = "Play from the start";
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-film]").forEach((r) => setup(r));
+</script>
