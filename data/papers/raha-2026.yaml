@@ -137,3 +137,7 @@ explained:
 notes: ''
 tier_reason: 'A notable step in vision-language condensation: aligns a low-rank shared image-text subspace in hyperbolic
   space.'
+affiliations:
+- Electronics and Telecommunications Research Institute
+- Korea Advanced Institute of Science and Technology
+venue_checked_on: '2026-12-18'

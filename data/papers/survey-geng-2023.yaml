@@ -46,3 +46,9 @@ abstract: >-
 notes: ''
 tier_reason: 'Core as one of the main 2023 field surveys: proposes a taxonomy of dataset-distillation approaches
   and reviews methods, modalities and applications.'
+affiliations:
+- Fraunhofer Institute for Open Communication Systems
+- Technical University of Munich
+- University of Amsterdam
+- University of Stavanger
+venue_checked_on: '2026-12-18'

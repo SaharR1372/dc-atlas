@@ -44,3 +44,6 @@ abstract: Recent success of deep learning is largely attributed to the sheer amo
 notes: ''
 tier_reason: 'Core as one of the main field surveys: formalizes dataset distillation in a common algorithmic framework
   with a systematic taxonomy and experiments.'
+affiliations:
+- National University of Singapore
+venue_checked_on: '2026-12-18'

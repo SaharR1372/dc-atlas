@@ -57,3 +57,8 @@ awesome_sections:
 - Main / Distilled Dataset Parametrization
 builds_on:
 - idc-2022
+affiliations:
+- Lawrence Livermore National Laboratory
+- University of Michigan
+- University of Wisconsin–Madison
+venue_checked_on: '2026-12-18'

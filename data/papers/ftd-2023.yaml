@@ -119,3 +119,10 @@ explained:
     directly comparable to tesla-2023's ImageNet-1K numbers.
 tier_reason: 'A notable step in trajectory matching: attributes part of the distillation-evaluation gap to accumulated
   trajectory error and regularizes toward flat trajectories.'
+affiliations:
+- Agency for Science, Technology and Research
+- Chinese University of Hong Kong, Shenzhen
+- Institute of High Performance Computing
+- National University of Singapore
+- Shenzhen Research Institute of Big Data
+venue_checked_on: '2026-12-18'

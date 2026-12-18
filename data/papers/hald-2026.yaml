@@ -134,3 +134,6 @@ awesome_sections:
 - Main / Decoupled Distillation
 tier_reason: 'A notable step in label distillation: inserts a storage-free hard-label phase between soft-label phases
   to reduce label storage.'
+affiliations:
+- Mohamed bin Zayed University of Artificial Intelligence
+venue_checked_on: '2026-12-18'

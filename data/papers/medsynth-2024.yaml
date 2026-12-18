@@ -49,3 +49,8 @@ facets:
   regime: generator-fine-tuning
   parameterization: [generator-weights]
   prior: [gan]
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of High Performance Computing
+- SRM University, Andhra Pradesh
+venue_checked_on: '2026-12-18'

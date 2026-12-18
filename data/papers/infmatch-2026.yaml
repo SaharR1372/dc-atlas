@@ -57,3 +57,8 @@ notes: Influence Matching does not cleanly fit any single P1-P2 family; classifi
   new mechanism.
 builds_on:
 - ncfm-2025
+affiliations:
+- Chinese University of Hong Kong
+- Stanford University
+- University of Hong Kong
+venue_checked_on: '2026-12-18'

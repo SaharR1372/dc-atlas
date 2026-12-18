@@ -40,3 +40,6 @@ notes: >-
 facets:
   prior: [llm]
   regime: training-free
+affiliations:
+- Amazon (United States)
+venue_checked_on: '2026-12-18'

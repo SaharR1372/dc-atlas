@@ -50,3 +50,9 @@ abstract: >-
 notes: >-
   Families left empty: the synthetic text is produced via contrastive decoding, not a P1-P4 matching
   objective stated in the abstract.
+affiliations:
+- National Institute of Informatics
+- RIKEN Center for Advanced Intelligence Project
+- The University of Tokyo
+- University of Edinburgh
+venue_checked_on: '2026-12-18'

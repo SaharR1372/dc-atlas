@@ -130,3 +130,6 @@ studies:
 - label-distillation
 tier_reason: 'A notable trustworthiness step in label distillation: shows students trained on a memorizing teacher''s
   soft labels recover information about examples they never saw.'
+affiliations:
+- École Polytechnique Fédérale de Lausanne
+venue_checked_on: '2026-12-18'

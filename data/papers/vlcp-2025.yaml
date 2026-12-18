@@ -114,3 +114,9 @@ explained:
     so it does not address the target-trained-generator dependency later papers (CoDA, IMS3) raise.
 tier_reason: 'A notable step in diffusion-guided synthesis: adds text prototypes from language-model descriptions
   to image prototypes when conditioning synthesis.'
+affiliations:
+- Hokkaido University
+- Niigata University
+- Tsinghua University
+- University of Toyama
+venue_checked_on: '2026-12-18'

@@ -47,3 +47,6 @@ facets:
 builds_on:
 - acc-dd-2023
 - idm-2023
+affiliations:
+- Korea Advanced Institute of Science and Technology
+venue_checked_on: '2026-12-18'

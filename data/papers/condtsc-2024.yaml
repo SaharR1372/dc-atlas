@@ -121,3 +121,7 @@ explained:
     computation's overhead.
 tier_reason: 'A notable step in time-series classification condensation: dual-domain matching in which the frequency
   domain matters.'
+affiliations:
+- Ocean University of China
+- Shanghai Jiao Tong University
+venue_checked_on: '2026-12-18'

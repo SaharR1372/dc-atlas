@@ -52,3 +52,7 @@ notes: Mechanism is unusual for this atlas's four families (it accelerates repre
   doubts).
 tier_reason: 'A notable step in self-supervised condensation: per its abstract, uses a public prior model to produce
   transportable representation targets that accelerate representation learning.'
+affiliations:
+- Westlake University
+- Zhejiang University
+venue_checked_on: '2026-12-18'

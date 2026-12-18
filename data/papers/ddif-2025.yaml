@@ -121,3 +121,6 @@ awesome_sections:
 tier_reason: 'A meaningful step in parameterization: stores each instance as a neural field over coordinates, extending
   parameterization to video, audio and 3D voxels; an extension of the family on a par with FreD rather than a paper
   needed to understand it.'
+affiliations:
+- Korea Advanced Institute of Science and Technology
+venue_checked_on: '2026-12-18'

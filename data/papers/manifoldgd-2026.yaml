@@ -139,3 +139,7 @@ explained:
     $T_{STOP}$) are tuned per dataset.
 tier_reason: 'A notable step in diffusion-guided synthesis: training-free guidance that projects mode-alignment
   onto a local tangent space so guidance stays on the data manifold.'
+affiliations:
+- Lawrence Livermore National Laboratory
+- University at Buffalo, State University of New York
+venue_checked_on: '2026-12-18'

@@ -110,3 +110,7 @@ explained:
     the closed-form-KRR proxy scales past very low IPC on datasets with 1,000 classes.
 tier_reason: 'Core to the kernel/closed-form family: neural feature regression with a pool of models, a truncated
   alternative to differentiating through the whole inner loop.'
+affiliations:
+- LG (United States)
+- University of Toronto
+venue_checked_on: '2026-12-18'

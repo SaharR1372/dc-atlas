@@ -49,3 +49,7 @@ abstract: >-
 awesome_sections:
 - Applications / Continual Learning
 notes: 'families left empty: abstract does not name the underlying condensation mechanism.'
+affiliations:
+- Scuola Normale Superiore
+- University of Pisa
+venue_checked_on: '2026-12-18'

@@ -104,3 +104,10 @@ builds_on:
 - g-vbsm-2024
 tier_reason: 'A notable step in distribution matching: matches the Wasserstein barycenter of pretrained-classifier
   features with per-class BatchNorm statistics.'
+affiliations:
+- National University of Singapore
+- Sri Aurobindo International Centre of Education
+- University of California San Diego
+- University of California, Los Angeles
+- University of Illinois Urbana-Champaign
+venue_checked_on: '2026-12-18'

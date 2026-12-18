@@ -128,3 +128,6 @@ explained:
     weighting $\omega$ between current-model and reference-model loss.
 tier_reason: 'A notable step in diffusion-guided synthesis: measures high overlap between successively generated
   increments and guides sampling by learnability so the set, not the sample, improves.'
+affiliations:
+- University of Central Florida
+venue_checked_on: '2026-12-18'

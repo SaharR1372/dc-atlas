@@ -113,3 +113,9 @@ explained:
 tier_reason: 'Originated graph condensation: carries gradient matching to graphs, jointly condensing node features
   and structure for GNN training; the setting''s later trajectory-matching and structure-free methods respond to
   it.'
+affiliations:
+- Carnegie Mellon University
+- Michigan State University
+- Snap (United States)
+- University of California, Los Angeles
+venue_checked_on: '2026-12-18'

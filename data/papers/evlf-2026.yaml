@@ -127,3 +127,8 @@ explained:
     stage.
 tier_reason: 'A notable step in diffusion-guided synthesis: fuses vision-language conditioning early in generative
   distillation.'
+affiliations:
+- Hokkaido University
+- University of Fukui
+- University of Toyama
+venue_checked_on: '2026-12-18'

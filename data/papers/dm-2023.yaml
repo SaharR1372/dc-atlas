@@ -93,3 +93,6 @@ awesome_sections:
 - Main / Distribution/Feature Matching Surrogate Objective
 tier_reason: 'Originated distribution matching as the atlas defines it: removes bi-level optimization by matching
   synthetic and real feature distributions in many randomly sampled embedding spaces.'
+affiliations:
+- University of Edinburgh
+venue_checked_on: '2026-12-18'

@@ -50,3 +50,6 @@ facets:
   parameterization: [downsampled-multiformation]
 builds_on:
 - idc-2022
+affiliations:
+- Kyung Hee University
+venue_checked_on: '2026-12-18'

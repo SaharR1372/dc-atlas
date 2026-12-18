@@ -94,3 +94,9 @@ awesome_sections:
 - Main / Distribution/Feature Matching Surrogate Objective
 tier_reason: 'A notable step in distribution matching: minimizes maximum mean discrepancy so that all moments, not
   only means, are aligned.'
+affiliations:
+- Chinese Academy of Sciences
+- Institute of Information Engineering
+- Shanghai University
+- University of Chinese Academy of Sciences
+venue_checked_on: '2026-12-18'

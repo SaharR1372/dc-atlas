@@ -69,3 +69,7 @@ facets:
   parameterization: [generative-latent]
 builds_on:
 - mtt-2022
+affiliations:
+- Czech Technical University in Prague
+- Duke University
+venue_checked_on: '2026-12-18'

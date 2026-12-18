@@ -53,3 +53,10 @@ facets:
   prior: [diffusion, pretrained-classifier, vision-language-model]
   regime: training-free
   scale: [imagenet-1k, large-scale-other]
+affiliations:
+- Nanjing University
+- Shanghai Jiao Tong University
+- Tencent (China)
+- Tongji University
+- Zhejiang University
+venue_checked_on: '2026-12-18'

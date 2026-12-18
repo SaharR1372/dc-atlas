@@ -56,3 +56,9 @@ abstract: Dataset distillation (DD) compresses large datasets into smaller ones 
 awesome_sections:
 - Applications / Privacy
 notes: ''
+affiliations:
+- Hangzhou Dianzi University
+- Hangzhou Normal University
+- University of California, Los Angeles
+- Zhejiang University
+venue_checked_on: '2026-12-18'

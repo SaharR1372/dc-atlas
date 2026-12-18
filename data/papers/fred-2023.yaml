@@ -114,3 +114,6 @@ awesome_sections:
 - Main / Distilled Dataset Parametrization
 tier_reason: 'A notable step in parameterization: optimizes a selected subset of frequency coefficients per image
   on top of existing distillation methods.'
+affiliations:
+- Korea Advanced Institute of Science and Technology
+venue_checked_on: '2026-12-18'

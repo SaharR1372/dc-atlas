@@ -49,3 +49,7 @@ facets:
   scale: [mnist-cifar]
 tier_reason: 'A notable step in the kernel/closed-form family: per its abstract, extends KIP to infinitely wide
   convolutional networks and reports a large CIFAR-10 gain at 10 datapoints.'
+affiliations:
+- Google (United States)
+- Google DeepMind (United Kingdom)
+venue_checked_on: '2026-12-18'

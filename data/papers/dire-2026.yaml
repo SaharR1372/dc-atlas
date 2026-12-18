@@ -50,3 +50,7 @@ builds_on:
 - sre2l-2023
 facets:
   scale: [mnist-cifar, imagenet-1k]
+affiliations:
+- Indian Institute of Technology Hyderabad
+- Indian Institute of Technology Madras
+venue_checked_on: '2026-12-18'

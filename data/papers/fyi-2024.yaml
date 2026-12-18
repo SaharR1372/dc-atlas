@@ -54,3 +54,6 @@ notes: 'Reclassified from parameterization to optimization-recipes: the contribu
   trick during synthesis, not a change to what is stored.'
 facets:
   scale: [mnist-cifar, tiny-imagenet, imagenet-subsets]
+affiliations:
+- Yonsei University
+venue_checked_on: '2026-12-18'

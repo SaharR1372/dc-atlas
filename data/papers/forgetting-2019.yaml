@@ -116,3 +116,10 @@ abstract: 'Inspired by the phenomenon of catastrophic forgetting, we investigate
 notes: ''
 tier_reason: 'A notable step in coreset selection and a standard baseline: ranks samples by training dynamics, treating
   examples that are learned and never forgotten as redundant.'
+affiliations:
+- Carnegie Mellon University
+- Microsoft (United States)
+- Microsoft Research Montréal (Canada)
+- Mila - Quebec Artificial Intelligence Institute
+- Université de Montréal
+venue_checked_on: '2026-12-18'

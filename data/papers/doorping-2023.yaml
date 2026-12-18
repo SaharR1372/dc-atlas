@@ -63,3 +63,6 @@ studies:
 - gradient-matching
 tier_reason: 'A notable trustworthiness step: per its abstract, the first backdoor attack on dataset distillation,
   injecting triggers during the distillation procedure itself.'
+affiliations:
+- Helmholtz Center for Information Security
+venue_checked_on: '2026-12-18'

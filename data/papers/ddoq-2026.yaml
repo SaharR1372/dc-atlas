@@ -122,3 +122,8 @@ explained:
     re-run under the paper's own protocol.
 tier_reason: 'A notable step in diffusion-guided synthesis: casts dataset distillation as pushforward optimal quantization
   of the data distribution.'
+affiliations:
+- University of California, Los Angeles
+- University of Cambridge
+- e-Therapeutics (United Kingdom)
+venue_checked_on: '2026-12-18'

@@ -62,3 +62,7 @@ facets:
   scale: [imagenet-1k]
 tier_reason: 'A notable step in condensation for generative-model training: per its abstract, reformulates subset
   selection for diffusion training as partial optimal transport preserving distributional geometry.'
+affiliations:
+- University of Science and Technology of China
+- Zhejiang University
+venue_checked_on: '2026-12-18'

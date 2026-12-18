@@ -105,3 +105,6 @@ explained:
     limiting how large a set can be optimized in practice.
 tier_reason: 'Originated the kernel/closed-form family: Kernel Inducing Points replaces inner training with kernel
   ridge regression under the infinite-width neural tangent kernel.'
+affiliations:
+- Google (United States)
+venue_checked_on: '2026-12-18'

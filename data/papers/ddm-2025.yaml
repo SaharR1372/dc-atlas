@@ -117,3 +117,4 @@ builds_on:
 - datadam-2023
 tier_reason: 'A notable step in distribution matching: decomposes matching into style (statistics) and content terms
   and adds intra-class diversity.'
+venue_checked_on: '2026-12-18'

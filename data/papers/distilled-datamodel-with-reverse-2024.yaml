@@ -51,3 +51,6 @@ abstract: The proliferation of large-scale AI models trained on extensive datase
 awesome_sections:
 - Applications / Machine Unlearning
 notes: ''
+affiliations:
+- National University of Singapore
+venue_checked_on: '2026-12-18'

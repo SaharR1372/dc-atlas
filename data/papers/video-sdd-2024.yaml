@@ -104,3 +104,6 @@ explained:
     learning and uses a different optimizer, complicating direct comparison.
 tier_reason: 'Core to video condensation: finds naive frame-wise matching barely learns motion and stores static
   appearance and dynamic motion separately.'
+affiliations:
+- Shanghai Jiao Tong University
+venue_checked_on: '2026-12-18'

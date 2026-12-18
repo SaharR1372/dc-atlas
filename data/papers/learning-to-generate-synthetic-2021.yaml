@@ -40,3 +40,6 @@ abstract: Using huge training datasets can be costly and inconvenient. This arti
 awesome_sections:
 - Applications / Neural Architecture Search
 notes: ''
+affiliations:
+- Lomonosov Moscow State University
+venue_checked_on: '2026-12-18'

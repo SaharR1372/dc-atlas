@@ -39,3 +39,6 @@ facets:
   parameterization: [neural-field]
 tier_reason: 'A notable step in point-cloud condensation: per its abstract, shows rotation-invariant feature matching
   matters for 3D distillation and adds a plug-and-play point-cloud rotator.'
+affiliations:
+- National University of Singapore
+venue_checked_on: '2026-12-18'

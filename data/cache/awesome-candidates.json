@@ -1183,6 +1183,19 @@
     ]
   },
   {
+    "title": "Disentangled Embedding Optimization for Diffusion-Based Dataset Distillation",
+    "url": "https://arxiv.org/abs/2611.16224",
+    "arxiv": "2611.16224",
+    "authors_listed": "Hongcheng Li et al.",
+    "venue_listed": "MM 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Main / Generative Distillation / Diffusion"
+    ]
+  },
+  {
     "title": "HIERAMP: Coarse-to-Fine Autoregressive Amplification for Generative Dataset Distillation",
     "url": "https://arxiv.org/abs/2603.06932",
     "arxiv": "2603.06932",
@@ -1212,8 +1225,8 @@
     "title": "Path-Guided Flow Matching for Dataset Distillation",
     "url": "https://arxiv.org/abs/2602.05616",
     "arxiv": "2602.05616",
-    "authors_listed": "Xuhui Li et al.",
-    "venue_listed": "2026",
+    "authors_listed": "Xuhui Li & Zixu Wu et al.",
+    "venue_listed": "NeurIPS 2026",
     "year_listed": 2026,
     "code": null,
     "project": null,
@@ -2431,6 +2444,19 @@
     ]
   },
   {
+    "title": "Model Distribution-Aware Multimodal Dataset Distillation",
+    "url": "https://arxiv.org/abs/2611.16418",
+    "arxiv": "2611.16418",
+    "authors_listed": "Jiajun Shen & Yonglin Wu et al.",
+    "venue_listed": "NeurIPS 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/Jun-Shen04-Jia/MDA-DD",
+    "project": null,
+    "sections": [
+      "Main / Multimodal Distillation"
+    ]
+  },
+  {
     "title": "Self-Supervised Dataset Distillation for Transfer Learning",
     "url": "https://arxiv.org/abs/2310.06511",
     "arxiv": "2310.06511",
@@ -2530,6 +2556,32 @@
     "year_listed": 2026,
     "code": "https://github.com/Guang000/CLP-DD",
     "project": "https://guang000.github.io/CLP-DD-Webpage/",
+    "sections": [
+      "Main / Self-Supervised Distillation"
+    ]
+  },
+  {
+    "title": "Dataset Distillation via Drifting",
+    "url": "https://arxiv.org/abs/2611.16642",
+    "arxiv": "2611.16642",
+    "authors_listed": "George Cazenavette et al.",
+    "venue_listed": "NeurIPS 2026",
+    "year_listed": 2026,
+    "code": "https://github.com/GeorgeCazenavette/drifting-distillation",
+    "project": "https://drifting-distillation.github.io/",
+    "sections": [
+      "Main / Self-Supervised Distillation"
+    ]
+  },
+  {
+    "title": "Temporal Prototype Alignment for Frozen-Feature Dataset Distillation",
+    "url": "https://openreview.net/forum?id=rX3bv5k1ck",
+    "arxiv": null,
+    "authors_listed": "Rui Ding et al.",
+    "venue_listed": "NeurIPS 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": "https://ruiding1.github.io/TPA-project/",
     "sections": [
       "Main / Self-Supervised Distillation"
     ]
@@ -3008,6 +3060,19 @@
     "arxiv": null,
     "authors_listed": "Hang Ren et al.",
     "venue_listed": "ICML 2026",
+    "year_listed": 2026,
+    "code": null,
+    "project": null,
+    "sections": [
+      "Applications / Privacy"
+    ]
+  },
+  {
+    "title": "High Performance Differentially Private Fine-Tuning using Dataset Distillation",
+    "url": "https://openreview.net/forum?id=OeKp0prARQ",
+    "arxiv": null,
+    "authors_listed": "Noel Loo et al.",
+    "venue_listed": "NeurIPS 2026",
     "year_listed": 2026,
     "code": null,
     "project": null,

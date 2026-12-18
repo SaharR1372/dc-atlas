@@ -53,3 +53,7 @@ abstract: Dataset distillation synthesizes a small dataset such that a model tra
 notes: ''
 builds_on:
 - idc-2022
+affiliations:
+- Tencent (China)
+- University of Electronic Science and Technology of China
+venue_checked_on: '2026-12-18'

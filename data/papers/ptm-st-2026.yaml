@@ -141,3 +141,7 @@ explained:
 notes: ''
 tier_reason: 'A notable step in vision-language condensation: replaces a single unstable trajectory with phase-specific
   teachers and a smoothed shortcut trajectory.'
+affiliations:
+- Chinese University of Hong Kong
+- Harbin Institute of Technology
+venue_checked_on: '2026-12-18'

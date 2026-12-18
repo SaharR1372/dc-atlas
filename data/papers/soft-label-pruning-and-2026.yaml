@@ -51,3 +51,8 @@ facets:
   labels: soft-relabel
   regime: decoupled
   scale: [imagenet-1k, imagenet-21k]
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of High Performance Computing
+- National University of Singapore
+venue_checked_on: '2026-12-18'

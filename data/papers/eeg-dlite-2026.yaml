@@ -55,3 +55,9 @@ abstract: Large-scale EEG foundation models have shown strong generalization acr
 awesome_sections:
 - Applications / EEG
 notes: ''
+affiliations:
+- Advanced Telecommunications Research Institute International
+- Nanyang Technological University
+- Shanghai Jiao Tong University
+- Southeast University
+venue_checked_on: '2026-12-18'

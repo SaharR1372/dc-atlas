@@ -114,3 +114,10 @@ explained:
     data.
 tier_reason: 'A notable step in diffusion-guided synthesis: guides diffusion sampling with influence on training
   to select useful samples.'
+affiliations:
+- Agency for Science, Technology and Research
+- Dongguan University of Technology
+- Hong Kong University of Science and Technology
+- Southwest Jiaotong University
+- The Hong Kong University of Science and Technology (Guangzhou)
+venue_checked_on: '2026-12-18'

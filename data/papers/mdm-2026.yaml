@@ -133,3 +133,6 @@ explained:
 notes: ''
 tier_reason: 'A notable step in vision-language condensation: replaces trajectories with weight-space-interpolated
   teachers in a distribution-matching formulation, reporting much lower distillation time than LoRS.'
+affiliations:
+- Korea Advanced Institute of Science and Technology
+venue_checked_on: '2026-12-18'

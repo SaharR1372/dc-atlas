@@ -118,3 +118,6 @@ explained:
     use ViT-B-sized backbones at 224x224, leaving larger backbone scales untested.
 tier_reason: 'A notable step in self-supervised condensation: distills data for a linear probe on a frozen pretrained
   foundation model via gradient matching.'
+affiliations:
+- Massachusetts Institute of Technology
+venue_checked_on: '2026-12-18'

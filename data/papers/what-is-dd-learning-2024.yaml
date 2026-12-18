@@ -118,3 +118,7 @@ studies:
 - trajectory-matching
 tier_reason: 'A notable analysis: finds that bi-level and matching methods store something closer to early training
   dynamics than a representative data sample.'
+affiliations:
+- Google (United States)
+- Princeton University
+venue_checked_on: '2026-12-18'

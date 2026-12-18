@@ -54,3 +54,6 @@ builds_on:
 - dsa-2021
 facets:
   regime: single-level
+affiliations:
+- University of California, Los Angeles
+venue_checked_on: '2026-12-18'

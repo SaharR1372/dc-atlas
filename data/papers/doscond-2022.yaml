@@ -109,3 +109,7 @@ explained:
     occurs at initialization, an assumption not directly verified beyond the two loss-term-scale plots; and
     the paper's own future work flags a lack of interpretability for the learned discrete structures.
 tier_reason: 'A notable step in graph condensation: one-step gradient matching for condensing graphs.'
+affiliations:
+- Amazon (United States)
+- Michigan State University
+venue_checked_on: '2026-12-18'

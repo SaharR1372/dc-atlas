@@ -119,3 +119,10 @@ studies:
 - coreset-selection
 tier_reason: 'A notable graph-condensation benchmark: finds several leading methods run out of memory at realistic
   scale.'
+affiliations:
+- Beihang University
+- Guangxi Normal University
+- University of Edinburgh
+- University of Illinois Chicago
+- Zhejiang University
+venue_checked_on: '2026-12-18'

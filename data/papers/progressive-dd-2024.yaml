@@ -44,3 +44,7 @@ abstract: Dataset distillation aims to minimize the time and memory needed for t
   In addition, our method for the first time enable generating considerably larger synthetic datasets.
 awesome_sections:
 - Main / Better Optimization
+affiliations:
+- The University of Texas at Austin
+- University of California, Los Angeles
+venue_checked_on: '2026-12-18'

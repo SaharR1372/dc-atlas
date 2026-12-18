@@ -53,3 +53,6 @@ facets:
   regime: single-level
   parameterization: [graph-structure]
   prior: [none]
+affiliations:
+- Beijing University of Posts and Telecommunications
+venue_checked_on: '2026-12-18'

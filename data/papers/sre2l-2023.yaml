@@ -109,3 +109,7 @@ awesome_sections:
 - Main / Decoupled Distillation
 tier_reason: 'Originated decoupled synthesis: squeeze, recover, relabel separates teacher training from synthetic-data
   optimization and introduced per-crop teacher relabeling, the step that took condensation to ImageNet-1K.'
+affiliations:
+- Carnegie Mellon University
+- Mohamed bin Zayed University of Artificial Intelligence
+venue_checked_on: '2026-12-18'

@@ -136,3 +136,7 @@ awesome_sections:
 - Main / Dataset Quantization
 tier_reason: 'Originated dataset quantization: compresses large datasets into subsets usable by any architecture
   by binning and sampling, the family''s only arc origin and the method its follow-ups modify.'
+affiliations:
+- ByteDance (China)
+- National University of Singapore
+venue_checked_on: '2026-12-18'

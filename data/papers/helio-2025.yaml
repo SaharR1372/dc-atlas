@@ -116,3 +116,6 @@ awesome_sections:
 - Main / Label Distillation
 tier_reason: 'A notable step in label distillation: replaces stored soft labels with a small CLIP-based image-to-label
   projector.'
+affiliations:
+- National University of Singapore
+venue_checked_on: '2026-12-18'

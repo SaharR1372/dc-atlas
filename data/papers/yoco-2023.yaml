@@ -48,3 +48,7 @@ facets:
   scale: [mnist-cifar, imagenet-subsets]
 builds_on:
 - idc-2022
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of High Performance Computing
+venue_checked_on: '2026-12-18'

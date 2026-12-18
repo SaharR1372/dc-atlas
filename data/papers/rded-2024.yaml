@@ -108,3 +108,7 @@ awesome_sections:
 tier_reason: 'Changed the direction of decoupled synthesis: composes synthetic images from teacher-scored real patches
   instead of inverting a teacher, opening the realistic-selection branch that the essays find survives hard-label
   evaluation.'
+affiliations:
+- Westlake University
+- Zhejiang University
+venue_checked_on: '2026-12-18'

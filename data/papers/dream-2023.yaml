@@ -52,3 +52,8 @@ facets:
   scale: [mnist-cifar, tiny-imagenet]
 builds_on:
 - idc-2022
+affiliations:
+- National University of Singapore
+- Tsinghua University
+- Zhejiang University
+venue_checked_on: '2026-12-18'

@@ -116,3 +116,8 @@ awesome_sections:
 tier_reason: 'Changed the direction of generative-latent optimization: distills into a pretrained generator''s intermediate
   features as a plug-in to existing matching objectives, improving cross-architecture generalization; its ablation
   shows the benefit comes from a structured generator manifold.'
+affiliations:
+- Carnegie Mellon University
+- Massachusetts Institute of Technology
+- University of California, Berkeley
+venue_checked_on: '2026-12-18'

@@ -117,3 +117,6 @@ awesome_sections:
 - Main / Decoupled Distillation
 tier_reason: 'A notable step in decoupled synthesis: adds data-level residual connections that keep local real-image
   information during pixel optimization, reporting lower time and memory.'
+affiliations:
+- Mohamed bin Zayed University of Artificial Intelligence
+venue_checked_on: '2026-12-18'

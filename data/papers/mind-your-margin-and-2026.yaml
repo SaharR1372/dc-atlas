@@ -61,3 +61,7 @@ facets:
   scale: [mnist-cifar, tiny-imagenet, imagenet-subsets]
 builds_on:
 - rome-is-forged-in-2025
+affiliations:
+- Monash University
+- University of Electronic Science and Technology of China
+venue_checked_on: '2026-12-18'

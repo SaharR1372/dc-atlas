@@ -124,3 +124,8 @@ explained:
     IPC=50 for ImageNet-1K's largest backbones.
 tier_reason: 'A notable step in diffusion-guided synthesis: drops distillation-loss fine-tuning and guides sampling
   toward discovered modes to raise intra-class diversity.'
+affiliations:
+- Cisco Systems (United States)
+- Indian Institute of Technology Roorkee
+- University of Central Florida
+venue_checked_on: '2026-12-18'

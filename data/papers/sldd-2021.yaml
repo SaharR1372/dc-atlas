@@ -55,3 +55,6 @@ builds_on:
 - dd-2018
 tier_reason: 'A notable early step in label distillation and text condensation: per its abstract, learns soft labels
   jointly with synthetic samples and extends distillation to text.'
+affiliations:
+- University of Waterloo
+venue_checked_on: '2026-12-18'

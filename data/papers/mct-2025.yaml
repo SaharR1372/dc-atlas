@@ -54,3 +54,8 @@ builds_on:
 facets:
   regime: single-level
   prior: [trained-experts]
+affiliations:
+- Fuzhou University
+- Harbin Institute of Technology
+- Shandong University
+venue_checked_on: '2026-12-18'

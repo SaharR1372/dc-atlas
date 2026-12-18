@@ -49,3 +49,6 @@ notes: >-
   title matches the draft title exactly, so this is simply a verification, not a rename.
 tier_reason: 'Core as one of the main field surveys: taxonomizes methods into meta-learning and data-matching frameworks
   and covers factorized distillation and applications.'
+affiliations:
+- The University of Sydney
+venue_checked_on: '2026-12-18'

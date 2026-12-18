@@ -111,3 +111,6 @@ explained:
     grad-mm-2025's later explicit DP mechanism for the same discrete-text problem).
 tier_reason: 'A notable step in text condensation: distills a dataset into a language model that generates readable
   text, replacing embedding-space synthesis.'
+affiliations:
+- Institute of Science Tokyo
+venue_checked_on: '2026-12-18'

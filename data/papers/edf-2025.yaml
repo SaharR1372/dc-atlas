@@ -55,3 +55,8 @@ notes: 'Family left as a generic optimization-recipe: the abstract does not name
   on (NUS-HPC-AI-Lab has also published trajectory-matching work) — flagged for review.'
 facets:
   regime: single-level
+affiliations:
+- Carnegie Mellon University
+- National University of Singapore
+- University of Toronto
+venue_checked_on: '2026-12-18'

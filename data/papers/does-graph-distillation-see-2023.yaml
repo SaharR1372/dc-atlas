@@ -63,3 +63,8 @@ facets:
   parameterization: [graph-structure]
 builds_on:
 - gcond-2022
+affiliations:
+- Beihang University
+- Carnegie Mellon University
+- National University of Singapore
+venue_checked_on: '2026-12-18'

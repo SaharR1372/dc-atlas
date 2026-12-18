@@ -50,3 +50,6 @@ notes: 'families left empty: abstract does not name a specific matching mechanis
   representative set.'
 facets:
   regime: single-level
+affiliations:
+- Helmholtz Center for Information Security
+venue_checked_on: '2026-12-18'

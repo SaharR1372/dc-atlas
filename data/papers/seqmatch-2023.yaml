@@ -48,3 +48,7 @@ abstract: Dataset distillation is a newly emerging task that synthesizes a small
   datasets, including SVNH, CIFAR-10, CIFAR-100, and Tiny ImageNet. Our code is available at https://github.com/shqii1j/seqmatch.
 awesome_sections:
 - Main / Gradient/Trajectory Matching Surrogate Objective
+affiliations:
+- Agency for Science, Technology and Research
+- Institute of High Performance Computing
+venue_checked_on: '2026-12-18'

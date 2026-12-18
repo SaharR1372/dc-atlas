@@ -58,3 +58,8 @@ studies:
 - kernel-closed-form
 tier_reason: 'A notable trustworthiness paper: per its abstract, argues dataset condensation acts as a private-data
   generator and bounds a raw sample''s influence on models trained on condensed data; its claim is disputed.'
+affiliations:
+- Shanghai Jiao Tong University
+- Sony (Japan)
+- University of Edinburgh
+venue_checked_on: '2026-12-18'

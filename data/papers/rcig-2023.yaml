@@ -120,3 +120,7 @@ explained:
     resized 64x64 ImageNet-1K at 1-2 IPC, and no soft-label/teacher-relabeling scheme.
 tier_reason: 'Core to the kernel/closed-form family today: computes meta-gradients by implicit differentiation on
   a convexified problem over a frozen finite-width NTK, the family''s strongest low-budget result.'
+affiliations:
+- MIT Computer Science and Artificial Intelligence Laboratory
+- Massachusetts Institute of Technology
+venue_checked_on: '2026-12-18'

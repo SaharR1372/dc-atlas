@@ -60,3 +60,9 @@ awesome_sections:
 builds_on:
 - edc-2024
 notes: ''
+affiliations:
+- Harbin Institute of Technology
+- Huawei Technologies (China)
+- Peng Cheng Laboratory
+- Tsinghua University
+venue_checked_on: '2026-12-18'

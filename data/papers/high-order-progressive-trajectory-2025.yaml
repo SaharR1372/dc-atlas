@@ -54,3 +54,7 @@ notes: ''
 facets:
   regime: single-level
   prior: [trained-experts]
+affiliations:
+- Technical University of Munich
+- Xidian University
+venue_checked_on: '2026-12-18'
