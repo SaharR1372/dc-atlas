@@ -16,7 +16,7 @@ const lo = Math.min(...d.acc), hi = Math.max(...d.acc);
       <h3 class="film-h">All 50,000 real photos</h3>
       <canvas class="draw-all" width="256" height="160" aria-hidden="true"></canvas>
       <p class="draw-acc"><b>{d.full}%</b></p>
-      <p class="muted">160 of them shown. Accuracy as reported by the method's authors, not measured here.</p>
+      <p class="muted">160 of them shown. The network is a small three-layer convolutional one, the usual test network in this field; larger networks score higher. Number from the paper of the method on the right, not measured here.</p>
     </section>
 
     <section class="draw-set">
@@ -44,6 +44,8 @@ const lo = Math.min(...d.acc), hi = Math.max(...d.acc);
     <g class="mark" data-mark="full"><line y1="30" y2="56" /><circle r="6" cy="56" /><text y="22" text-anchor="middle">all 50,000 photos (reported)</text></g>
     <text class="lab-random" y="100" text-anchor="middle">ten random real photos, one dot per draw</text>
   </svg>
+
+  <p class="draw-legend muted">Grey dots: ten random real photos, one dot per draw. Marked: the ten condensed images ({d.condensed}%) and all 50,000 photos ({d.full}%, reported).</p>
 
   <figcaption class="film-caption">
     <p class="film-result">

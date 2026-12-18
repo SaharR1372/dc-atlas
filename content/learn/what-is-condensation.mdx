@@ -3,7 +3,7 @@ title: "A dataset small enough to hold"
 order: 1
 part: start
 question: "Can a handful of examples stand in for thousands?"
-answer: "Dataset condensation builds a very small training set, often a few examples per class, so that a model trained on it alone performs close to a model trained on all the data."
+answer: "Dataset condensation builds a very small training set, often a few examples per class, so that a model trained on it alone gets as close as it can to a model trained on all the data."
 ---
 
 ## Try it before reading
@@ -20,7 +20,8 @@ Each draw takes one random photo from each class. The random draws and the conde
 same recipe: a small convolutional network is trained from scratch on the ten images, with the training recipe of
 the method that made the condensed images (trajectory matching, lesson 3), and tested on the 10,000 CIFAR-10 test
 photos. One difference: the condensed set is trained with the step size the method learned (0.014 instead of
-0.01), as in the authors' evaluation. Each random draw is the average of three networks; the condensed set is the
+0.01), as in the authors' evaluation. This does not explain the gap: twelve of the draws were scored again with
+the learned step size and averaged 16.5%, against 16.6% before. Each random draw is the average of three networks; the condensed set is the
 average of five. The condensed images come from a run of the authors' code, which reached 44.3% ± 0.6 (the paper
 reports 46.3%). The 84.8% for the full data was not measured here: it is the number reported in that method's
 paper, without the whitening step used for the other two.
@@ -28,8 +29,11 @@ paper, without the whitening step used for the other two.
 
 ## What you just saw
 
-No draw of ten real photos gets close to the ten condensed images. Those ten images were not picked. They were
-**made**: a method searched for the pixels that teach a network the most. That search is **dataset
+Guessing gives 10%. Ten random photos give about 15%. The ten condensed images give 44%. All 50,000 photos give
+85%.
+
+None of the forty draws of ten real photos gets close to the ten condensed images. Those ten images were not
+picked. They were **made**: a method searched for pixels that teach a network well. That search is **dataset
 condensation**. The same field is also called **dataset distillation**; the two names mean the same thing.
 
 Three things in the figure hold for most of the field.
@@ -44,19 +48,24 @@ Three things in the figure hold for most of the field.
 There is still a wide gap to the full data. Closing it, with more images per class and better methods, is what
 the rest of this course is about.
 
+## Why bother
+
+Training a network on a set this small took about 15 seconds here. That matters most where a model has to be trained many times or
+where little data can be kept. The papers in lesson 3 test their condensed sets on two such uses: searching over
+network architectures, and continual learning, where a model keeps learning new classes with only a small memory
+of the old ones. Today condensation is a research tool. It does not replace a full dataset.
+
 ## Where it started
 
 The paper that named the field, [Dataset Distillation](/papers/dd-2018) (Wang, Zhu, Torralba and Efros, 2018),
-compressed the 60,000 training images of MNIST into **10 synthetic images**, one per digit. A network that started
-from one known set of weights and trained on those ten images went from 12.9% to 93.8% test accuracy. Training on all
+compressed the 60,000 training images of MNIST into **10 synthetic images**, one per digit. A network that
+always started from the same fixed weights and trained on those ten images went from 12.9% to 93.8% test accuracy
+(lesson 2 explains why the fixed weights matter). Training on all
 60,000 gave 99%.
 
-The ten images do not look like handwritten digits. They are not meant to. They are whatever pixels teach that
-network best.
+Those ten images do not look like handwritten digits. They are the pixels the search found for that one network.
 
-With 100 synthetic images the same paper reports 96.6% for a network with known starting weights, and 79.5% on
-average (± 8) when the starting weights are random. That gap between one known network and a randomly
-initialized one is a first hint of what the rest of the field had to solve.
+Next: how can a method search for pixels at all?
 
 ## What it is not
 
@@ -70,10 +79,20 @@ initialized one is a first hint of what the rest of the field had to solve.
 ## Remember
 
 - Condensation makes a tiny synthetic training set; the test is to train on it and nothing else.
+- The images are made, not picked. Picking is coreset selection.
+- The gap to the full data is still wide.
 - Budgets are counted in images per class (IPC): 1, 10 and 50 are the usual ones.
 - "Condensation" and "distillation" of datasets are two names for one idea.
 
 </div>
+
+<details class="check">
+<summary>Check yourself: a friend picks the ten most typical CIFAR-10 photos. Is that condensation?</summary>
+
+No. That is selection: the ten are real photos chosen from the set. Condensation makes new images by searching
+over pixels, and judges them only by the accuracy of a network trained on them.
+
+</details>
 
 <div class="deeper">
 

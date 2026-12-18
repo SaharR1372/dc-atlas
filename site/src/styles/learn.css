@@ -56,7 +56,15 @@ a.lesson-card:hover .lesson-name { text-decoration: underline; }
 
 .lesson-body { max-width: 100%; }
 .lesson-body h2 { font-size: 1.5rem; margin: 2.4rem 0 0.6rem; scroll-margin-top: 1rem; }
-.lesson-body > h2 { border-top: 1px solid var(--border); padding-top: 2rem; margin-top: 2.8rem; }
+.lesson-body > h2 { border-top: 1px solid var(--border); padding-top: 2.2rem; margin-top: 3.6rem; }
+.lesson-body > h3 { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 1.6rem 0 0.5rem; }
+.lesson-body > p > em:only-child { color: var(--text-muted); }
+.lesson-body details.check { max-width: 68ch; margin: 1.6rem 0; padding: 0.8rem 1.1rem; border: 1px dashed var(--border-strong); border-radius: 10px; }
+.lesson-body details.check summary { cursor: pointer; font-weight: 600; }
+.lesson-body details.check p { margin: 0.7rem 0 0; }
+.film :focus-visible, .draw :focus-visible, details.check summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .film-meter span, .film-space .dots circle, .film-loop .b-after { transition: none; } }
+.lesson-soon { white-space: nowrap; }
 .lesson-body > p, .lesson-body > ul, .lesson-body > ol { font-size: 1.04rem; }
 .lesson-body .remember, .lesson-body .deeper {
   margin: 2.2rem 0 0; padding: 1.1rem 1.4rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-raised); max-width: 72ch;
@@ -130,7 +138,7 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
 .film-images { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.45rem; }
 .film-tile {
   font: inherit; padding: 0.25rem 0.25rem 0.3rem; border-radius: 8px; cursor: pointer; display: grid; gap: 0.2rem;
-  border: 2px solid transparent; background: transparent; color: var(--text-muted); font-size: 0.72rem; text-align: center;
+  border: 2px solid transparent; background: transparent; color: var(--text-muted); font-size: 0.78rem; text-align: center;
 }
 .film-tile:hover { border-color: var(--border-strong); }
 .film-tile[aria-pressed="true"] { border-color: var(--text); color: var(--text); font-weight: 600; }
@@ -151,7 +159,7 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
 .film-angle .g-syn { stroke: var(--p-surrogate-matching); stroke-width: 3; stroke-linecap: round; }
 .film-angle .g-syn-head { fill: var(--p-surrogate-matching); stroke: var(--bg-raised); stroke-width: 2; }
 .film-angle .arc { stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 3 3; }
-.film-space .bars rect, .film-space .key-bar { fill: var(--text-muted); opacity: 0.4; }
+.film-space .bars rect, .film-space .key-bar { fill: var(--text-muted); opacity: 0.55; }
 .film-space .dots circle, .film-space .key-dot { fill: var(--p-surrogate-matching); stroke: var(--bg-raised); stroke-width: 1.5; transition: cy 0.18s linear; }
 .film-space .base { stroke: var(--text-muted); stroke-width: 1; }
 .film-space text { font-size: 9.5px; }
@@ -176,22 +184,24 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
 .film-chart .ref { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .film-chart .cursor { stroke: var(--border-strong); stroke-width: 1; }
 .film-chart .dot { fill: var(--p-surrogate-matching); stroke: var(--bg-raised); stroke-width: 2; }
-.film-chart .now { fill: var(--text); font-size: 13px; font-weight: 600; font-family: var(--font-mono); }
+.film-chart .now { fill: var(--text); font-size: 13px; font-weight: 600; font-family: var(--font-mono); paint-order: stroke; stroke: var(--bg-raised); stroke-width: 4px; stroke-linejoin: round; }
+.film-h-sub { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 0.4rem; }
 .film .film-caption, .film .film-note, .film .film-side p, .film .film-value { max-width: none; }
 .film-caption { font-size: 0.9rem; margin: 0; border-top: 1px solid var(--border); padding-top: 0.8rem; line-height: 1.5; display: grid; gap: 0.4rem; }
 .film .film-result { margin: 0; max-width: none; }
 .film-result b { font-family: var(--font-mono); font-weight: 500; }
 .film-recipe summary { cursor: pointer; font-size: 0.82rem; width: fit-content; }
 .film .film-recipe p { font-size: 0.82rem; margin: 0.5rem 0 0; max-width: 46rem; }
-.film-meter { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; margin-top: 0.45rem; }
+.film-meter { height: 6px; border-radius: 3px; background: var(--border-strong); overflow: hidden; margin-top: 0.45rem; }
 .film-meter span { display: block; height: 100%; width: 0; background: var(--p-surrogate-matching); border-radius: 3px; transition: width 0.18s linear; }
-.film .film-ends { display: flex; justify-content: space-between; font-size: 0.7rem; margin: 0.2rem 0 0; max-width: none; }
+.film .film-ends { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; margin: 0.2rem 0 0; max-width: none; white-space: nowrap; }
 @media (max-width: 820px) {
   .film { padding: 0.8rem; }
   .film-images { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .film-panels { grid-template-columns: 1fr; }
-  .film-compare-space, .film-compare-path, .film-compare-loop { grid-template-columns: 1fr 1fr; }
-  .film-compare-space .film-angle, .film-compare-path .film-angle, .film-compare-loop .film-angle { grid-column: 1 / -1; }
+  .film-compare { grid-template-columns: 1fr 1fr; }
+  .film-compare .film-angle { grid-column: 1 / -1; }
+  .film-angle svg { max-width: 240px; margin-inline: auto; }
   .film-step { min-width: 0; text-align: left; }
 }
 
@@ -208,7 +218,8 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
 .draw .draw-set p.muted { font-size: 0.8rem; margin: 0; max-width: none; line-height: 1.45; }
 .draw .draw-set p { margin: 0; max-width: none; }
 .draw-axis { width: 100%; height: auto; display: block; overflow: visible; }
-.draw-axis text { font-family: var(--font-body); font-size: 12px; fill: var(--text-muted); }
+.draw-axis text { font-family: var(--font-body); font-size: 10px; fill: var(--text-muted); }
+.draw .draw-legend { display: none; font-size: 0.8rem; margin: 0; max-width: none; }
 .draw-axis .base, .draw-axis .ticks line { stroke: var(--border-strong); stroke-width: 1; }
 .draw-axis .dots circle { fill: var(--text-muted); opacity: 0.45; }
 .draw-axis .now { fill: var(--text); stroke: var(--bg-raised); stroke-width: 2; }
@@ -218,5 +229,8 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
 .draw .film-caption, .draw .film-result, .draw .film-recipe p { max-width: none; }
 @media (max-width: 720px) {
   .draw-sets { grid-template-columns: 1fr; }
-  .draw-axis text { font-size: 18px; }
+  .draw-axis text { font-size: 21px; }
+  .draw-axis .mark text, .draw-axis .lab-random { display: none; }
+  .draw .draw-legend { display: block; }
+  .draw .draw-all { max-width: 260px; }
 }

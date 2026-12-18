@@ -20,7 +20,7 @@ const allReady = ready.size === OUTLINE.length;
     <div class="learn-cta">
       {first && <a class="btn-go" href={lessonHref(first.id)}>Start with lesson 1</a>}
       <span class="learn-meta muted">
-        {OUTLINE.length} lessons{allReady ? ` · about ${total} minutes in all` : ""}
+        {allReady ? `${OUTLINE.length} lessons · about ${total} minutes in all` : `${ready.size} of ${OUTLINE.length} lessons published so far`}
       </span>
     </div>
   </header>
@@ -59,6 +59,6 @@ const allReady = ready.size === OUTLINE.length;
   <p class="learn-foot muted">
     The course is the front door; the rest of the atlas is the reference. Every lesson ends with links to the{" "}
     <a href="/families">method families</a>, <a href="/settings">settings</a> and <a href="/papers">papers</a> it draws on.
-    The figures are small models that run in your browser; where a number comes from a paper, the paper is named.
+    The figures replay real runs of the papers' published code. Each one shows the number measured here next to the paper's.
   </p>
 </Base>
