@@ -17,7 +17,8 @@ a dataset could be as simple as asking it for ten pictures per class.
 
 Below is a recording of exactly that, with the published code and weights of DiT, a diffusion model that three of
 the four methods in this lesson build on. It is asked for one picture of each of the same 100 classes as in
-lesson 4. Every picture in this lesson is generated. None is a photo.
+lesson 4. Every picture in this lesson is generated. None is a photo. The generated pictures are the synthetic
+set. Nothing else changes: the test is still to train a network on them.
 
 *Guess before you press play: will 50 steps be enough for a second network to name the pictures?*
 
@@ -92,6 +93,13 @@ group. It steers for the first half of the steps only, and lets the model finish
 towards pictures that would help a classifier train, estimated with a small network trained on the real data. The
 other is away from pictures already made.
 
+| | Reads the real photos | Retrains the generator | Changes how it samples |
+|---|---|---|---|
+| Minimax | yes | yes | no |
+| D⁴M | yes | no | yes, starts from prototypes |
+| MGD³ | yes | no | yes, steers for half the steps |
+| IGD | yes, through a small network | no | yes, steers for part of the steps |
+
 The answers can be combined: the IGD result below runs on top of Minimax.
 
 What each paper reports, with the conditions that the number depends on:
@@ -126,17 +134,22 @@ The cost has not disappeared. It has moved.
 
 - **The generator has seen the data.** DiT was trained on ImageNet-1K itself and is then used to condense
   ImageNet or a part of it. The same holds for GLaD's generator. D⁴M differs: it uses a general text-to-image model, not a
-  class model trained on ImageNet.
+  class model trained on ImageNet. A 2026 paper, [CoDA](/papers/coda-2026), tested how much this matters. Moved
+  onto a general text-to-image model, MGD³ reaches 61.4% on a ten-class ImageNet subset at 50 images per class
+  (ResNetAP-10, 256×256 pixels), where CoDA's own method for that model reaches 77.6%.
 - **Training the generator is not counted**, just as the teacher's training was not counted in lesson 4.
   Training a diffusion model of this size takes far more computing than any method in lessons 3 and 4. Sampling a
   full ImageNet-1K set is cheap next to that, but it is still tens of thousands of pictures.
 - **Real photos are still needed.** Grouping them, comparing with them, or training a small network on them:
   each of the three answers reads the real dataset.
+- **More samples are not always more information.** [A 2026 study](/papers/learnability-gd-2026) split a set of
+  50 plain DiT samples per class into five parts and found that the parts largely repeat each other.
 - **Soft labels are back.** The ImageNet-1K rows use a teacher's soft labels, with everything lesson 4 said about
   them. With soft labels, real crops stay close: at 10 images per class on ImageNet-1K, Minimax reports 44.3%
   for its own images and 42.0% for RDED.
 
-Four rows, four sets of conditions. The next lesson is about reading tables like this one.
+You have now met hard and soft labels, three image sizes and several networks. Lesson 6 gives a fixed list of
+questions for any such number, and uses it on the question lesson 4 left open: images or teacher?
 
 <div class="remember">
 

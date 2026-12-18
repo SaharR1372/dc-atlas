@@ -42,14 +42,22 @@ why even the full data gives only 33.8% here):
 Same method, same image budget. The labels added ten points. At smaller budgets hard labels gave almost nothing:
 0.7% at one image per class, against 7.7% with soft labels.
 
+Why do they help so much? A hard label says one thing about an image. A soft label says 1,000 things: this
+rooster looks a little like a hen and not at all like a truck. With one image per class, that extra information
+is most of what the trained network gets.
+
 ## Second way: stop training a network while making images
 
 [SRe²L](/papers/sre2l-2023) (NeurIPS 2023) drops the network that is trained while the images are made. Images
-and network are no longer optimized together; this is what **decoupled** means in the name of the family. It has
-three stages, each done once.
+and network are no longer optimized together; this is what **decoupled** means in the name of the family.
+Lesson 2's method was two loops, one inside the other. Here the loops are pulled apart and each is run once. It
+has three stages.
+
+The networks in this lesson are mostly ResNet-18, a standard 18-layer image network.
 
 1. **Squeeze.** Train an ordinary network on the real data, or take one that is already trained. This is the
-   **teacher**. From here on it is frozen: its weights no longer change.
+   **teacher**. From here on it is frozen: its weights no longer change. An expert in lesson 3 was the same
+   thing: a network trained on the real data.
 2. **Recover.** Start from noise and change the pixels until the teacher accepts them (the figure shows what
    that means). No real photo is used.
 3. **Relabel.** Later a new network, the **student**, will be trained on the finished images. Let the teacher
@@ -136,22 +144,27 @@ label is the teacher's opinion of one exact picture, and that is why a new one i
 A soft label is 1,000 numbers, and a new one is stored for every cut-out in every pass of training.
 [A later study](/papers/lpld-2024) (NeurIPS 2024) counted: for ImageNet-1K the stored labels take over 30 times
 more space than the images themselves. It shows that most can be dropped if the images are made more varied
-first. With its own images and 40 times fewer labels it reaches 59.6% at 200 images per class. SRe²L reaches
-57.0% with all its labels, and 51.9% with the same 40 times fewer. Storage is not the only price: the student
-also trains for 300 passes.
+first: with 40 times fewer labels it reaches 59.6% at 200 images per class, where SRe²L with all its labels
+reaches 57.0%. Storage is not the only price: the student also trains for 300 passes.
 
-The labels also change what a result means. [RDED](/papers/rded-2024) (CVPR 2024) does not optimize pixels at
-all. It takes crops of real photos that a trained network classifies most confidently, puts four of them
+Two rules of lesson 1 no longer hold here. Lesson 1 said the small set is judged by training on it and nothing
+else. Now the student also gets the teacher's answers, and the teacher saw all the data.
+
+Lesson 1 also said condensation makes images and does not pick them. [RDED](/papers/rded-2024) (CVPR 2024)
+picks. It does not optimize pixels at all. It takes crops of real photos that a trained network classifies most confidently, puts four of them
 into one image, and stores soft labels for them. On ImageNet-1K with ten images per class and a ResNet-18 it
 reports 42.0% against 21.3% for SRe²L, and it builds the set in 7 minutes where SRe²L takes 6 hours, with a
 network that was already trained. Note what "ten images per class" means here: each image holds four real crops.
+
+Later methods of this family combine both ideas. [EDC](/papers/edc-2024) starts the recover stage from real
+photos instead of noise and reports 48.6% in the same setting.
 
 If real crops with a teacher's labels do that well, how much of the accuracy comes from the images, and how much
 from the teacher? That question is [open](/problems#soft-labels-transfer-teacher-knowledge), and lesson 6 is
 about reading result tables with it in mind.
 
-RDED stopped optimizing pixels. Lesson 5 goes one step further: methods that make the images with a generative
-model.
+If pixels need not be optimized, they could come from a model that already draws every class. Which pictures
+should it draw? That is lesson 5.
 
 <div class="remember">
 

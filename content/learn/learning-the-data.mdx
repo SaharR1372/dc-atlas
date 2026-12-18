@@ -77,9 +77,16 @@ The rest of the early field is two answers to this cost.
 - **Solve the inner loop exactly.** Replace the network by a simpler model, kernel ridge regression, a classic
   model whose trained result is one formula. Then nothing needs to be traced back through training steps. The
   formula is exact for that simpler model; how well the images then teach a real network has to be tested. This is the idea of
-  [KIP](/papers/kip-2021) and the [kernel family](/families/kernel-closed-form).
+  [KIP](/papers/kip-2021) and the [kernel family](/families/kernel-closed-form). A later method of this family,
+  [FRePo](/papers/frepo-2022), made it fast: on CIFAR-100 at one image per class it reports 28.7% against 24.3%
+  for the strongest method of lesson 3, with learned labels.
 - **Do not train to the end.** Replace "performs like the real data" with something cheaper that a small set can
-  copy from a big one. That is the next lesson.
+  copy from a big one.
+
+The two loops themselves were not a dead end either. [A 2024 paper](/papers/rat-bptt-2024) showed that with
+careful engineering the original idea reaches 53.2% on CIFAR-10 at one image per class.
+
+This course follows the second route. Lesson 3 asks: what can a small set copy that is cheap to measure?
 
 <div class="remember">
 
