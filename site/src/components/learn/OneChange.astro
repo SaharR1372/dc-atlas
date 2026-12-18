@@ -1,0 +1,88 @@
+---
+// Lesson 6: one experiment in which the labels change and the image set changes (CIFAR-10, 10 images per class).
+// Three label types, each with two rows (random real photos, condensed images), for two trained networks.
+// Five runs per row, shown as dots with their mean; the lead of the condensed images is printed per pair.
+import d from "../../data/learn/onechange.json";
+const NETS = Object.keys(d.nets) as (keyof typeof d.nets)[];
+const NETNAME: Record<string, string> = { ConvNet: "small ConvNet", ResNet18: "ResNet-18" };
+const IMG: Record<string, string> = { random: "random real photos", condensed: "condensed images" };
+const LAB: Record<string, string> = { hard: "Hard labels", soft: "Teacher's labels only", both: "True class + teacher" };
+const W = 760, L = 170, PLOT_R = 560, VAL = 618, LEAD = 750, ROW = 26, GAP = 40, TOP = 30;
+const lo = 20, hi = 60;
+const x = (v: number) => L + ((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)) * (PLOT_R - L);
+const rowY = (gi: number, ri: number) => TOP + gi * (2 * ROW + GAP) + ri * ROW + ROW / 2 + 6;
+const H = TOP + 3 * (2 * ROW + GAP) - GAP + 46;
+const sign = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+---
+<figure class="mix onechange" data-onechange>
+  <div class="film-head"><p class="film-kicker">Same data, budget and training recipe. Only the images and the labels change.</p></div>
+  <p class="onechange-lab muted">Network trained on the ten images per class:</p>
+  <div class="sgrid-pick onechange-pick" role="group" aria-label="Network trained on the ten images per class">
+    {NETS.map((n, i) => <button type="button" class="toy-btn" data-net={n} aria-pressed={i === 0 ? "true" : "false"}>{NETNAME[n]}</button>)}
+  </div>
+  <div class="onechange-scroll" aria-live="polite">
+  {NETS.map((n, i) => (
+    <div class="onechange-plot film-chart" data-plot={n} hidden={i !== 0}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Test accuracy on CIFAR-10 for a ${NETNAME[n]}, mean of five runs. ` + d.nets[n].map((r) => `${LAB[r.lab]}, ${IMG[r.img]}: ${r.mean.toFixed(1)}%`).join("; ")}>
+        <text class="col-h" x={VAL} y="12" text-anchor="end">mean</text>
+        <text class="col-h" x={LEAD} y="12" text-anchor="end">condensed lead</text>
+        {[20, 30, 40, 50, 60].map((t) => (
+          <g>
+            <line class="grid" x1={x(t)} x2={x(t)} y1={TOP - 6} y2={H - 44} />
+            <text class="axis" x={x(t)} y={H - 28} text-anchor="middle">{t}%</text>
+          </g>
+        ))}
+        <text class="axis" x={(L + PLOT_R) / 2} y={H - 6} text-anchor="middle">test accuracy on CIFAR-10 (guessing gives 10%)</text>
+        {["hard", "soft", "both"].map((lab, gi) => {
+          const pair = ["random", "condensed"].map((img) => d.nets[n].find((q) => q.img === img && q.lab === lab)!);
+          const lead = pair[1].mean - pair[0].mean;
+          return (
+            <g>
+              <text class="grp-title" x="0" y={rowY(gi, 0) - ROW / 2 - 6}>{LAB[lab]}</text>
+              {pair.map((r, ri) => {
+                const y = rowY(gi, ri);
+                return (
+                  <g class={`grp-${r.img}`}>
+                    <text class="row-lab" x={L - 12} y={y + 4} text-anchor="end">{IMG[r.img]}</text>
+                    <line class="range" x1={x(Math.min(...r.runs))} x2={x(Math.max(...r.runs))} y1={y} y2={y} />
+                    {r.runs.map((v) => <circle class="run" cx={x(v)} cy={y} r="3.2" />)}
+                    <line class="mean" x1={x(r.mean)} x2={x(r.mean)} y1={y - 10} y2={y + 10} />
+                    <text class="val" x={VAL} y={y + 4} text-anchor="end">{r.mean.toFixed(1)}%</text>
+                  </g>
+                );
+              })}
+              <text class="lead" x={LEAD} y={rowY(gi, 0) + ROW / 2 + 4} text-anchor="end">{sign(lead)} points</text>
+            </g>
+          );
+        })}
+      </svg>
+      <p class="onechange-leads">
+        Lead of the condensed images: {["hard", "soft", "both"].map((lab, k) => {
+          const m = (img: string) => d.nets[n].find((q) => q.img === img && q.lab === lab)!.mean;
+          return <span>{k ? "; " : ""}{LAB[lab].toLowerCase()} <b>{sign(m("condensed") - m("random"))}</b></span>;
+        })} points. Slide the chart sideways for the means.
+      </p>
+    </div>
+  ))}
+  </div>
+  <p class="mix-note muted">Each dot is one run. The upright bar is the mean of five.</p>
+  <p class="onechange-fact">
+    The teacher names {d.agree.random}% of the random real photos correctly, and {d.agree.condensed}% of the condensed images.
+  </p>
+  <figcaption class="film-caption">
+    <details class="film-recipe muted">
+      <summary>How this was measured</summary>
+      <p><slot /></p>
+    </details>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-onechange]").forEach((root) => {
+    const btns = [...root.querySelectorAll<HTMLButtonElement>("[data-net]")];
+    btns.forEach((b) => b.addEventListener("click", () => {
+      btns.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      root.querySelectorAll<HTMLElement>("[data-plot]").forEach((p) => (p.hidden = p.dataset.plot !== b.dataset.net));
+    }));
+  });
+</script>
