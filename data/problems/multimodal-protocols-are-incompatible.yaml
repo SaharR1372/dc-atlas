@@ -14,7 +14,7 @@ evidence:
   - paper: pds-2026
     note: Evaluates with a frozen CLIP text encoder and non-CLIP image backbones, re-implementing LoRS and TESLA-VL with a CLIP text tower; its numbers cannot be pooled with BERT-based tables.
   - paper: ptm-st-2026
-    note: Its re-run of LoRS at 500 pairs (text→image R@1 12.7) differs from LoRS's published 10.0, which RepBlend's re-run reproduces exactly; no paper documents the cause.
+    note: Its re-run of LoRS at 500 pairs (text→image R@1 12.7) differs from LoRS's published 10.0, which RepBlend's and CovMatch's tables reprint; no paper documents the cause.
   - paper: edge-2025
-    note: Evaluates with a pretrained NFNet and a frozen BERT-base, the protocol shared with LoRS and RepBlend but not with CovMatch or RAHA.
+    note: Evaluates with a pretrained NFNet and a frozen BERT-base, the protocol shared with LoRS and PTM-ST but not with RepBlend (both encoders frozen), CovMatch or RAHA.
 attacked_by: []

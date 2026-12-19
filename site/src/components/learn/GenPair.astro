@@ -1,0 +1,69 @@
+---
+// Lesson 9: what "generate the pairs" means. For a real caption: its real photo, and pictures an unchanged
+// text-to-image model (Stable Diffusion v1.5) made from the caption alone. Scores are from the same CLIP model as lessons 7-8.
+import d from "../../data/learn/genpair.json";
+import g from "../../data/learn/pairs.json";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const N = g.items.length;
+const tile = (n: number, size: number, file: string, cols: number) => `background-image:url(${base}/learn/${file});background-size:${cols * size}px auto;background-position:-${(n % cols) * size}px -${Math.floor(n / cols) * size}px;width:${size}px;height:${size}px`;
+const items = d.preset.map((n: number, k: number) => ({ n, k, caption: g.items[n].caption, real: d.items[n].own_real, gen: d.items[n].own_gen, alike: d.seeds_alike[String(n)] }));
+---
+<figure class="mix genpair" data-genpair>
+  <script type="application/json" set:html={JSON.stringify({ items, cols: g.cols, n: N })} />
+  <div class="film-head"><p class="film-kicker">One real caption. Its real photo, and four pictures a generator made from the caption alone.</p></div>
+  <p class="onechange-lab muted">Pick a caption (ten of the 48):</p>
+  <div class="pairsearch-presets" role="group" aria-label="Ten captions to try">
+    {items.map((it, i) => (
+      <button type="button" class="pairsearch-tile" data-k={i} aria-pressed={i === 1 ? "true" : "false"} aria-label={"Caption: " + it.caption}>
+        <span style={tile(it.n, 64, "lesson-7/gallery.jpg", g.cols)}></span>
+      </button>
+    ))}
+  </div>
+  <p class="pairsearch-cap genpair-cap" data-cap></p>
+  <div class="genpair-main">
+    <section>
+      <h3 class="film-h">Real photo</h3>
+      <span class="pairsearch-img" data-real data-src={`${base}/learn/lesson-7/gallery.jpg`} role="img" aria-label="The real photo"></span>
+      <p class="mix-note muted">fit with the caption: <b data-sreal></b></p>
+    </section>
+    <section>
+      <h3 class="film-h">Generated from the caption, four tries</h3>
+      <div class="genpair-row" data-gen data-src={`${base}/learn/lesson-9/gen.jpg`}></div>
+      <p class="mix-note muted">fit with the caption, picture 1: <b data-sgen></b> · how alike the four are: <b data-salike></b></p>
+    </section>
+  </div>
+  <p class="pairsearch-verdict" data-verdict aria-live="polite"></p>
+  <p class="mix-note muted">
+    Over all {N} captions: the generated picture scores higher for {d.gen_higher}. The model finds the right picture first for {d.t2i_r1_gen.toFixed(0)}% of the captions
+    among the generated pictures, and for {d.t2i_r1_real.toFixed(0)}% among the real photos. The scoring model is not neutral here: the generator reads its prompt through a model of the same family.
+  </p>
+  <figcaption class="film-caption">
+    <details class="film-recipe muted">
+      <summary>How this was made</summary>
+      <p><slot /></p>
+    </details>
+  </figcaption>
+</figure>
+
+<script>
+  type It = { n: number; k: number; caption: string; real: number; gen: number; alike: number };
+  function setup(root: HTMLElement) {
+    const d: { items: It[]; cols: number; n: number } = JSON.parse(root.querySelector("script[type='application/json']")!.textContent!);
+    const R = root.querySelector<HTMLElement>("[data-real]")!, G = root.querySelector<HTMLElement>("[data-gen]")!;
+    const css = (src: string, n: number, size: number) => `background-image:url(${src});background-size:${d.cols * size}px auto;background-position:-${(n % d.cols) * size}px -${Math.floor(n / d.cols) * size}px;width:${size}px;height:${size}px`;
+    function render(k: number) {
+      const it = d.items[k]; root.querySelector("[data-cap]")!.textContent = "“" + it.caption + "”";
+      R.style.cssText = css(R.dataset.src!, it.n, 128); R.setAttribute("aria-label", "Real photo for: " + it.caption);
+      G.replaceChildren(...[it.n, d.n + k * 3, d.n + k * 3 + 1, d.n + k * 3 + 2].map((n, s) => {
+        const e = document.createElement("span"); e.className = "pairsearch-img"; e.style.cssText = css(G.dataset.src!, n, 128); e.setAttribute("role", "img"); e.setAttribute("aria-label", `Generated picture ${s + 1} of 4 for: ${it.caption}`); if (s === 0) e.dataset.first = "1"; return e;
+      }));
+      root.querySelector("[data-sreal]")!.textContent = it.real.toFixed(2); root.querySelector("[data-sgen]")!.textContent = it.gen.toFixed(2); root.querySelector("[data-salike]")!.textContent = it.alike.toFixed(2);
+      const nums = ` (${it.gen.toFixed(2)} generated, ${it.real.toFixed(2)} real)`;
+      root.querySelector("[data-verdict]")!.textContent = (Math.abs(it.gen - it.real) < 0.01 ? "The model scores the two about the same" : it.gen > it.real ? "The model scores the generated picture as the better fit for this caption" : "The model scores the real photo as the better fit for this caption") + nums + ".";
+      root.querySelectorAll("[data-k]").forEach((o) => o.setAttribute("aria-pressed", String(Number((o as HTMLElement).dataset.k) === k)));
+    }
+    root.querySelectorAll<HTMLButtonElement>("[data-k]").forEach((b) => b.addEventListener("click", () => render(Number(b.dataset.k))));
+    render(1);
+  }
+  document.querySelectorAll<HTMLElement>("[data-genpair]").forEach(setup);
+</script>
