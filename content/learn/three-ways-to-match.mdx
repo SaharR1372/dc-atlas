@@ -21,8 +21,7 @@ final numbers. The last section says why.
 **Idea.** Show a network some real photos of a class and compute the gradient: the list of numbers that says how
 each weight should change to fit those photos. Do the same with the synthetic image. Change the synthetic image
 until the two gradients point the same way. The method repeats this on many fresh random networks. With more
-images per class it also trains the network a little between comparisons, so that the gradients agree along the
-way of training and not only at its start.
+images per class it also trains the network a little between comparisons, so that the gradients agree during training too, not only at the start.
 
 *Guess before you press play: at what accuracy do the images stop looking like noise?*
 
@@ -53,8 +52,7 @@ itself never used.
 
 **Idea.** Do not compare gradients at all. A network that has never been trained still turns every image into a
 list of numbers, its features. Take a batch of real photos of a class and the synthetic images of that class.
-Give both the same random augmentation (crop, flip, colour and so on; done in a way that gradients can pass
-through, it is called DSA). Average the features of each group, and move the synthetic images until the two
+Give both the same random augmentation: crop, flip, colour change and so on. It is written so that gradients can pass through it, and this version is called DSA. Average the features of each group, and move the synthetic images until the two
 averages are equal. Repeat with a fresh random network at every step.
 
 This recording uses **100 images, ten per class**. With one per class this method's images turn into regular
@@ -133,7 +131,7 @@ up to 144 GB of GPU memory.
 
 **What came next.** Trajectory matching became the strongest of the three on small images.
 [FTD](/papers/ftd-2023) made the expert paths easier to follow. [DATM](/papers/datm-2024) chose which part of
-the path to match by the size of the budget and learned soft labels as well. With 1,000 images per class on
+the path to match by the size of the budget and learned the labels as well. With 1,000 images per class on
 CIFAR-10, a fifth of the dataset, it reports 85.5% where the full data gives 84.8%. Gradient matching on its
 own is no longer competitive.
 
@@ -147,15 +145,15 @@ own is no longer competitive.
 
 **Why the final numbers are not a ranking.** The three recordings use three different recipes: different starting
 images, different preprocessing, different training for the test network. The second also uses ten times as many
-images. [How to compare methods](/evaluation) is its own topic, and lesson 6 comes back to it. Lesson 6 also
+images. [How to compare methods](/evaluation) is its own topic, and [lesson 6](/learn/reading-results) comes back to it. Lesson 6 also
 takes up a question left out here: every network on this page is the same small ConvNet, and images made with one
 kind of network do not always teach another kind as well. Testing with a different kind of network than the one
-that made the images is called a **cross-architecture** test. Lessons 4 and 5 show one in every recording.
+that made the images is called a **cross-architecture** test.
 
 **What is stored can change too.** All three methods store plain images. [IDC](/papers/idc-2022) stores
 smaller images and enlarges them before use, so more of them fit into the same number of pixels. At the storage
 of 50 images per class on CIFAR-10 it reports 74.5% against 60.6% for gradient matching with augmentation. So
-"images per class" can hide several images packed into one. Lesson 4 meets this again.
+"images per class" can hide several images packed into one. [Lesson 4](/learn/the-imagenet-wall) meets this again.
 
 **How the images look** depends on the method and on where they start: noise for the first, real photos for the
 other two. Looks do not predict accuracy.

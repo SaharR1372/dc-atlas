@@ -9,13 +9,12 @@ const first = OUTLINE.find((o) => ready.has(o.id));
 const total = [...ready.values()].reduce((s, l) => s + minutes(l), 0);
 const allReady = ready.size === OUTLINE.length;
 ---
-<Base title={COURSE_TITLE} noindex={PREVIEW} description="A short visual course on dataset condensation for images and for image and text pairs: one idea per lesson, each with a figure you can play with.">
+<Base title={COURSE_TITLE} noindex={PREVIEW} description="A visual course on dataset condensation for images and for image and text pairs: one idea per lesson, each with a figure you can play with.">
   <header class="learn-head">
     <p class="eyebrow">Learn</p>
     <h1 class="learn-title">{COURSE_TITLE}</h1>
     <p class="learn-dek muted">
-      A short visual course for people new to the field. Each lesson takes one idea, shows it in a figure you can
-      play with, and points to the papers behind it. No background beyond how a neural network is trained.
+      Dataset condensation makes a very small training set that teaches a network almost as much as the full data. This visual course is for people new to the field. Each lesson asks one question, shows it in a figure you can play with, and points to the papers behind it. You need no background beyond how a neural network is trained. At the end you can read a results table in this field and know what to ask of it.
     </p>
     <div class="learn-cta">
       {first && <a class="btn-go" href={lessonHref(first.id)}>Start with lesson 1</a>}
@@ -57,8 +56,8 @@ const allReady = ready.size === OUTLINE.length;
   ))}
 
   <p class="learn-foot muted">
-    The course is the front door; the rest of the atlas is the reference. Every lesson ends with links to the{" "}
+    Every lesson ends with links to the{" "}
     <a href="/families">method families</a>, <a href="/settings">settings</a> and <a href="/papers">papers</a> it draws on.
-    The figures replay real runs of the papers' published code. Each one shows the number measured here next to the paper's.
+    The recordings in lessons 2 to 4 replay real runs of the papers' published code, with the number measured in our run next to the paper's. Other figures are our own small measurements or the papers' reported numbers, and each says which. Lessons 1 and 6 can be read on their own.
   </p>
 </Base>

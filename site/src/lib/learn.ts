@@ -7,7 +7,7 @@ export const LEARN = "/learn";
 export const COURSE_TITLE = "Dataset condensation, step by step";
 
 /** While true the course is reachable by its address only: not in the menu, not in search engines. */
-export const PREVIEW = true;
+export const PREVIEW = false;
 
 export const PARTS = [
   { id: "start", name: "Start here", blurb: "The idea, and the first way anyone made it work." },

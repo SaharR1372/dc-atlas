@@ -37,8 +37,7 @@ question, all 48 candidates are ranked by how close their numbers are to the que
 - **Try the last six pairs.** The right partner is first, in both directions.
 - **Now the first four, starting from the caption.** The right photo is second each time. For the airplane
   caption (first tile) the network prefers the other airplane. For the stop sign (second tile) it prefers the
-  other stop sign. The misses are near-twins, not nonsense. Turn the stop sign round and it finds the right
-  caption.
+  other stop sign. The misses are near-twins, not nonsense. Now start from the stop sign photo: the network finds the right caption.
 - **Read the caption again.** "An airplane flying in the air during the day" is true of both airplane photos.
   The caption is not a label that belongs to one photo. It fits several.
 
@@ -86,7 +85,7 @@ Benchmarks fix this number. The usual Flickr30K test has 1,000 photos, the usual
 five captions. So scores are comparable only on the same test set.
 
 A retrieval score needs its own conditions next to it: which dataset and test set, which direction, and which K.
-This is lesson 6 again, with new questions.
+This is [lesson 6](/learn/reading-results) again, with new questions.
 
 ## Condensing pairs
 
@@ -111,14 +110,12 @@ Four things change compared with lessons 1 to 6.
 
 ## The first method
 
-[The first paper on this](/papers/mtt-vl-2024) (TMLR 2024) took trajectory matching from lesson 3 and ran it
-on both halves at once. Experts, networks trained on all the real pairs as in lesson 3, are recorded: the
-image network and the small layer on the text side. The synthetic images and texts are then changed until a
+[The first paper on this](/papers/mtt-vl-2024) (TMLR 2024) took trajectory matching from [lesson 3](/learn/three-ways-to-match) and ran it
+on both halves at once. First, experts are trained on all the real pairs, as in lesson 3. Their training is recorded for two parts: the image network and the small layer on the text side. The synthetic images and texts are then changed until a
 short stretch of training on them moves both to where the experts went.
 
 Its results on Flickr30K with an image network called NFNet and a frozen language network called BERT, at
-recall at 1 on the 1,000-photo test set. These networks never saw hundreds of millions of pairs as the model in
-the figures did; they learn to match photos and sentences from Flickr30K alone, so the numbers are much lower.
+recall at 1 on the 1,000-photo test set. The model in the figures was trained on hundreds of millions of pairs. These networks were not. They learn to match photos and sentences from Flickr30K alone, so the numbers are much lower.
 
 | Trained on | Photo → caption (TR@1) | Caption → photo (IR@1) |
 |---|---|---|
@@ -129,7 +126,7 @@ the figures did; they learn to match photos and sentences from Flickr30K alone, 
 
 Two things stand out. A hundred condensed pairs beat a thousand selected real ones, clearly in one direction
 and barely in the other. And all of it is far below
-the full data: the gap that lesson 1 started with is wide open here. On COCO, the larger dataset, the same
+the full data: the gap that [lesson 1](/learn/what-is-condensation) started with is wide open here. On COCO, the larger dataset, the same
 method reaches 2.5% and 6.8% (photo to caption) with 100 and 1,000 pairs.
 
 **Do both halves matter?** The paper tested that at 100 pairs (photo to caption, recall at 1). Condensing only

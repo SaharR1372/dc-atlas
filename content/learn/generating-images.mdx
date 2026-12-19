@@ -9,7 +9,7 @@ answer: "A pretrained diffusion model already makes pictures of every class, so 
 ## A different question
 
 Every method so far starts from some pixels and changes them, update after update, until a network is satisfied.
-The recording in lesson 4 took 4,000 updates.
+The recording in [lesson 4](/learn/the-imagenet-wall) took 4,000 updates.
 
 A **diffusion model** is a network trained to turn noise into pictures. One trained on ImageNet can be asked for
 class "goldfish" and returns a new picture of a goldfish in a few dozen steps. If such a model exists, condensing
@@ -38,8 +38,7 @@ standard published ImageNet weights; they see the middle 224×224 pixels of each
   here. But a step here is not an update there: the model is far larger, and it was trained for far longer than
   anything in lesson 4.
 - **Be suspicious of the perfect score.** The model and the judging networks all learned from the same ImageNet
-  photos, and these networks get only about 70 of 100 real photos right. Scoring 96 or 100 means the samples are
-  easier than real photos. Nothing here says what accuracy a network reaches when it is trained on them.
+  photos, and these networks get only about 70 of 100 real photos right. A score close to 100 means the samples are easier than real photos. Nothing here says what accuracy a network reaches when it is trained on them.
 
 ## The catch: many pictures, one idea
 
@@ -65,8 +64,7 @@ classes. No real photo is shown.
   pose. A network names all sixteen.
 - **Now the lower side.** More variety in pose, distance and background. The pictures with a dashed outline are
   the ones the network gets wrong.
-- **Read the two numbers together.** Typical here means the network names the picture. Alike is the bar. Turning
-  the dial up buys the first and pays with the second.
+- **Read the two numbers together.** Typical here means the network names the picture. Alike is the bar. Turning the dial up makes the pictures more typical. It also makes them more alike.
 - **Find the mark on each bar.** It is where real photos of the class stand. Real photos average 0.72, the lower
   side 0.75, the higher side 0.82. Even the lower setting is a little more alike than real photos, and the
   higher one is far more.
@@ -75,9 +73,7 @@ A tiny training set needs both. Each picture has to be typical of its class, and
 together have to cover the different ways the class can look. This one dial cannot give both.
 
 The figure compares generated pictures with each other. [Minimax diffusion](/papers/minimax-2024), one of the two
-CVPR 2024 papers that opened this line of work, compared them with real photos. It reports that samples from a
-plain diffusion model gather where the class is most common and miss the rest, while randomly chosen real photos
-are varied but do not favour the common look.
+CVPR 2024 papers that opened this line of work, compared them with real photos. It reports that samples from a plain diffusion model show the most common look of a class and miss the rare looks. Randomly chosen real photos are varied, but they do not show the common look more often.
 
 So the question of this family is: **which samples should the model be made to draw?**
 
@@ -120,13 +116,13 @@ The rows are not a ranking: data, budgets, networks and labels differ. Read each
 ResNet-18 trained on all 1.28 million ImageNet-1K photos reaches 69.8%.
 
 **So can you just sample and train?** Yes, and that is the "plain DiT samples" entry in three of the rows. Against
-it, choosing what to draw adds between 4 and 7 points in these experiments.
+it, choosing what to draw adds about 7 points in these experiments.
 
 ## An earlier route: keep optimizing, inside a generator
 
 Generators entered condensation before diffusion did, mostly on small images
 ([IT-GAN](/papers/it-gan-2022), [DiM](/papers/dim-2023)).
-[GLaD](/papers/glad-2023) (CVPR 2023) kept the matching methods of lesson 3 and changed only what they optimize.
+[GLaD](/papers/glad-2023) (CVPR 2023) kept the matching methods of [lesson 3](/learn/three-ways-to-match) and changed only what they optimize.
 The synthetic image is no longer a grid of free pixels. It is the output of a frozen, pretrained image generator,
 and the method optimizes an internal code of that generator. The pictures stay closer to real images and work
 better on network types they were not made with. On ImageNet-A, one of the paper's ten-class ImageNet subsets, at
@@ -142,7 +138,7 @@ The cost has not disappeared. It has moved.
   class model trained on ImageNet. A 2026 paper, [CoDA](/papers/coda-2026), tested how much this matters. Moved
   onto a general text-to-image model, MGD³ reaches 61.4% on a ten-class ImageNet subset at 50 images per class
   (ResNetAP-10, 256×256 pixels), where CoDA's own method for that model reaches 77.6%.
-- **Training the generator is not counted**, just as the teacher's training was not counted in lesson 4.
+- **Training the generator is not counted.** The same is true of the teacher in lesson 4.
   Training a diffusion model of this size takes far more computing than any method in lessons 3 and 4. Sampling a
   full ImageNet-1K set is cheap next to that, but it is still tens of thousands of pictures.
 - **Real photos are still needed.** Grouping them, comparing with them, or training a small network on them:
@@ -153,7 +149,7 @@ The cost has not disappeared. It has moved.
   them. With soft labels, real crops stay close: at 10 images per class on ImageNet-1K, Minimax reports 44.3%
   for its own images and 42.0% for RDED.
 
-You have now met hard and soft labels, three image sizes and several networks. Lesson 6 gives a fixed list of
+You have now met hard and soft labels, several image sizes and several networks. [Lesson 6](/learn/reading-results) gives a fixed list of
 questions for any such number, and uses it on the question lesson 4 left open: images or teacher?
 
 <div class="remember">

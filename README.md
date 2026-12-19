@@ -31,6 +31,7 @@ itself, and numbers are never ranked across incompatible evaluation protocols.
 
 | | |
 |---|---|
+| **Learn** | [A visual course in ten lessons](https://saharr1372.github.io/dc-atlas/learn/) for people new to the field: what condensation is, how the main methods work for images and for image–text pairs, and how to read a results table. Figures replay runs of the papers' published code. |
 | **State of the field** | A synthesis argued from papers read in full: how condensation reached ImageNet scale, why the teacher and recipe now set most of the accuracy, what synthesis still adds, and why multimodal condensation has not scaled. |
 | **Method families** | Fifteen families in five paradigms, each with its defining objective, history, branches, strengths and weaknesses. |
 | **Settings** | Images, image–text, audio–visual, video, graphs, text, time series, pre-training, dense prediction: what changes in each. |

@@ -8,11 +8,11 @@ answer: "Only when everything around the images is the same: data, budget, label
 
 ## The same hundred images, six different numbers
 
-Every lesson so far ended with a warning that its numbers were not a ranking. This lesson shows why, with one
+Lessons 3, 4 and 5 each ended with a warning that their numbers were not a ranking. This lesson shows why, with one
 experiment in which only the images and the labels change.
 
 The data is CIFAR-10, with ten images per class. There are two sets of images: ten random real photos per class,
-and the ten condensed images per class that distribution matching made in lesson 3. A network is trained on each
+and the ten condensed images per class that distribution matching made in [lesson 3](/learn/three-ways-to-match). A network is trained on each
 set in three ways:
 
 - **Hard labels.** Each image has one class name, as in lessons 1 to 3.
@@ -47,8 +47,7 @@ rows only the starting weights of the trained network.
 
 ### What to notice
 
-- **Read the hard-label pair first.** Condensed images are about 16 points ahead of random real photos. This is
-  the result that lesson 1 opened with, and it holds.
+- **Read the hard-label pair first.** Condensed images are about 16 points ahead of random real photos. This is the kind of result that [lesson 1](/learn/what-is-condensation) opened with, and it holds.
 - **Now the teacher's labels only.** Random real photos gain 16 points. The condensed images get worse, and the
   lead turns into a deficit. The likely reason is under the chart: this teacher names only about two thirds of
   them correctly, and its answer replaces their true class.
@@ -69,7 +68,7 @@ full data, and it or its labels have to be stored.
 
 **What this chart cannot say.** It is one condensation method, and not the strongest at this budget:
 trajectory matching reports about 65% here with hard labels, well above anything in the chart. These images were
-also not made for this teacher, unlike in lesson 4, where the images are made so that the teacher recognises
+also not made for this teacher, unlike in [lesson 4](/learn/the-imagenet-wall), where the images are made so that the teacher recognises
 them. The runs are small and so is the teacher. The chart shows how far the conditions move a number. It does
 not show that a teacher erases the lead of every method.
 
@@ -87,25 +86,22 @@ image sets under more than one kind of label, at 50 images per class with a ResN
 | SRe²L synthetic | 9.8% | 52.6% |
 | Random real photos | 28.5% | 58.1% |
 
-With the teacher, every method and every selection of real photos it tested lands between 52% and 59%. The full
-training set gives 62.5% in the same set-up. SRe²L images were made to be used with a teacher, so the hard-label
-column is hard on them by design.
+With the teacher, every method and every selection of real photos it tested lands between 52% and 59%. The full training set gives 62.5% in the same set-up (65.9% with hard labels). That is below the 69.8% of lesson 4 because the study gives the full data the same computing budget as the small sets. SRe²L images were made to be used with a teacher, so they are expected to score low with hard labels.
 
 Notice that random real photos with hard labels score 20.4% in the first study and 28.5% in the second. Their
 recipes differ. That is the next point.
 
 **The recipe.** The same method on the same benchmark is not reported with one number. SRe²L on ImageNet-1K with
-ten images per class and a ResNet-18 is 21.3% in its own paper, 31.1% in one later paper's table and 41.9% in
-another's re-run. Lesson 4's "42.0% against 21.3%" for RDED and SRe²L is such a pair. [RD³](/papers/rd3-2026) (2026) re-ran eight methods from lessons 4 and 5 with one teacher and one training
+ten images per class and a ResNet-18 is 21.3% in its own paper, 31.1% and 41.9% in two later papers' re-runs. Lesson 4's "42.0% against 21.3%" for RDED and SRe²L is such a pair. [RD³](/papers/rd3-2026) (2026) re-ran eight methods, five of them from lessons 4 and 5, with one teacher and one training
 recipe, at ten images per class: the gap between them shrank from 27.3 points, as published, to 6.7.
 
 **The baseline.** Lesson 1 named picking real images as the usual baseline. At ImageNet scale it is a strong
 one. [A 2026 comparison](/papers/dd-vs-coresets-2026) with hard labels and a ResNet-18 found that a careful
 selection of real photos beats the best of the condensed sets it tested: 18.9% against 15.6% at ten images per
 class, and 43.5% against 39.3% at fifty. The selection is not free either: it uses a network trained on all the
-data to score the photos. And most of the condensed sets in that test came from generators, as in lesson 5.
+data to score the photos. And most of the condensed sets in that test came from generators, as in [lesson 5](/learn/generating-images).
 
-Authors of recent methods point to other places: very low budgets, hard-label results, far fewer stored labels,
+Authors of recent methods claim other advantages: very low budgets, hard-label results, far fewer stored labels,
 faster construction. Those are the places to look for what the images add.
 
 ## Seven questions for any number
@@ -117,8 +113,7 @@ Before comparing two results, ask the same questions of both.
    lesson 4 four real crops in one.
 3. **Which labels?** Hard, stored soft labels, or a teacher that answers on every cut-out. Which teacher, and
    how good is it? Stored soft labels take space too: in lesson 4, over 30 times as much as the images.
-4. **Which network is trained, and is it the one the images were made with?** The second case is the
-   cross-architecture test from lesson 3.
+4. **Which network is trained, and is it the one the images were made with?** If it is a different one, this is the cross-architecture test from lesson 3.
 5. **How is it trained?** Number of passes, batch size, augmentation and loss all move the result.
 6. **What was trained on the full data beforehand?** A teacher, an expert (lesson 3), a generator. Its cost and
    its knowledge are part of the result.
@@ -157,7 +152,7 @@ This is a judgment, not a result.
   on, but condensed images are not private by default: privacy needs its own test.
 - With a generator, check how much depends on its having been trained on your data (lesson 5).
 
-This closes the part on images. Lesson 7 moves to pairs of an image and a caption, where there are no classes at
+This closes the part on images. [Lesson 7](/learn/from-classes-to-pairs) moves to pairs of an image and a caption, where there are no classes at
 all and the score is no longer accuracy.
 
 <div class="remember">
@@ -169,7 +164,7 @@ all and the score is no longer accuracy.
 - A teacher's labels help when the teacher reads the images well. They help random real photos a great deal.
 - Ask for the baseline: random real photos under the same conditions.
 - Condensed images are clearly ahead at small budgets with hard labels. On ImageNet-1K at 50 images per class
-  with a teacher, the lead over random real photos is a few points or none in the studies so far.
+  with a teacher, the studies so far find no lead over random real photos, or a deficit.
 
 </div>
 

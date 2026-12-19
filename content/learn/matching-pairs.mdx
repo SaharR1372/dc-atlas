@@ -8,7 +8,7 @@ answer: "By matching what training on real pairs does, as in lesson 3, with two 
 
 ## Two weak points of the first method
 
-Lesson 7 ended with the first method for pairs: trajectory matching from lesson 3, run on photos and texts
+[Lesson 7](/learn/from-classes-to-pairs) ended with the first method for pairs: trajectory matching from [lesson 3](/learn/three-ways-to-match), run on photos and texts
 together. It left two weak points, and the papers that followed took them on one at a time.
 
 - **It treats every pair as one-to-one.** Each synthetic text counts as the right answer for its own image and
@@ -65,15 +65,14 @@ Two details make it work.
   texts, so it ends up being whatever makes training on the small set follow the experts best. It is not the
   table in the figure.
 
-This is close to the soft label of lesson 4, for pairs. There, a teacher said "mostly cat, a little dog" about
-one image. Here, the set can give a text some weight on other images. The difference: no teacher gives these
+This is close to the soft label of [lesson 4](/learn/the-imagenet-wall), for pairs. There, a teacher said "90% rooster, 6% hen" about one image. Here, the set can give a text some weight on other images. The difference: no teacher gives these
 numbers. The matching finds them.
 
 On Flickr30K with 100 pairs, in the same set-up as lesson 7 (NFNet image network, frozen BERT language network,
 1,000 test photos), LoRS reports 11.8% photo to caption and 8.3% caption to photo at recall at 1. The first
 method stood at 9.9% and 4.7%.
 
-Lesson 6 taught us to ask where a gain comes from. The paper took its own method apart at 200 pairs (caption
+[Lesson 6](/learn/reading-results) taught us to ask where a gain comes from. The paper took its own method apart at 200 pairs (caption
 to photo, recall at 1):
 
 | What the set stores next to the pairs | Score |
@@ -94,14 +93,13 @@ shows why the one-to-one assumption is wrong for real pairs. It does not show wh
 Trajectory matching needs experts, and for pairs they are expensive. [CovMatch](/papers/covmatch-2025)
 (NeurIPS 2025) put numbers on what it would cost to match the paths of both networks in full on COCO: 132 hours
 on a large GPU to prepare the experts and 120 GB to store them. The first methods kept the language network
-frozen (not trained), and LoRS says it did so for efficiency. Even so, RepBlend measures LoRS's experts at 70
-minutes each, and twenty are collected. Two answers followed.
+frozen (not trained), and LoRS says it did so for efficiency. Even so, a later paper (RepBlend, below) measures LoRS's experts at 70 minutes each, and twenty are collected. Two answers followed.
 
 ### Match less
 
 [RepBlend](/papers/repblend-2025) (NeurIPS 2025) keeps LoRS's learned table, keeps both pretrained networks
 frozen, and matches only the two small layers on top of them, one for images and one for text. It reports a
-condensing step about seven times faster than LoRS. It also describes a failure it calls modality collapse:
+condensing step about seven times faster than LoRS. It also describes a failure it calls modality collapse (a modality is a kind of data, here images or text):
 during condensing, the synthetic images drift towards each other, the synthetic texts drift towards each other,
 and the two groups move apart. Its remedy is to mix the features of each synthetic item with those of another
 one, picked at random, while condensing.
@@ -118,8 +116,7 @@ frozen.
 CovMatch also reports what freezing costs. With the language network frozen, only one small layer on the text
 side can learn, and the paper argues that this is too little to use a larger set. In its plot, LoRS stops
 improving at about a thousand pairs. [PTM-ST](/papers/ptm-st-2026), a 2026 paper, measured something similar:
-in its re-run of LoRS, caption to photo falls from 12.7% at 500 pairs to 9.8% at 1,000. The lesson is the same
-as lesson 4's: a method that works at a small budget can hit a wall when the budget grows.
+in its re-run of LoRS, caption to photo falls from 12.7% at 500 pairs to 9.8% at 1,000. A method that works at a small budget can hit a wall when the budget grows.
 
 ## The numbers, with their set-ups
 
@@ -155,9 +152,8 @@ Two more warnings come from later papers. PTM-ST re-ran LoRS and got 7.8% captio
 LoRS reported 8.3%, and 12.7% at 500 pairs where LoRS reported 10.0%. [RAHA](/papers/raha-2026) (ECCV 2026)
 re-ran CovMatch from its public code with a batch of 64 and got 22.8 at 100 pairs where the paper reports 30.5,
 on the mean of the six recall numbers of lesson 7. CovMatch's own test with that batch gave 29.1, so most of the
-gap is not explained. RAHA's own method scores 20.7 there, below its re-run of CovMatch, so the re-run does not
-simply favour its authors. A baseline number in this field depends on who ran it, and LoRS itself reports its
-scores with a spread of up to half a point. A gap of about one point should not carry a conclusion.
+gap is not explained. RAHA's own method scores 20.7 in this test, lower than its re-run of CovMatch. So the re-run was not made low to flatter RAHA. A baseline number in this field depends on who ran it, and LoRS itself reports its
+scores with a spread of up to half a point. Do not draw a conclusion from a gap of about one point.
 
 ## What 2026 added
 
@@ -187,7 +183,7 @@ the same set-up. With 5,000 pairs, one 2026 method reports a condensed set that 
 pairs. All of it is on two research benchmarks. Nobody trains a production model this way yet.
 
 All of these methods still change pixels and numbers by optimization. The next lesson turns to the other route
-from lesson 5: asking a generator to make the pairs.
+from [lesson 5](/learn/generating-images): asking a generator to make the pairs.
 
 <div class="remember">
 
