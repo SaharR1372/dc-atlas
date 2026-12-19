@@ -60,18 +60,21 @@ matches the two sets of prototypes, and decodes images with unCLIP, at about 10 
 
 ## Reading results: three incompatible protocols
 
-The papers fall into at least three evaluation recipes, and numbers should only be compared within one.
+The papers fall into at least four evaluation recipes, and numbers should only be compared within one.
 
 | Protocol | Image encoder at evaluation | Text encoder | Papers |
 |---|---|---|---|
-| NFNet, **frozen** BERT with a trained projection | pretrained, trained | BERT-base, frozen | LoRS, RepBlend, EDGE, PTM-ST |
+| NFNet, **frozen** BERT with a trained projection | pretrained, trained | BERT-base, frozen | LoRS, EDGE, PTM-ST |
+| NFNet and BERT **both frozen**, two trained projections | pretrained, frozen | BERT-base, frozen | RepBlend |
 | NFNet, **trainable** BERT | pretrained, trained | BERT-base, trained | CovMatch, RAHA |
 | **CLIP** text tower with other image backbones | ResNet-50 / ViT-Ti, trained | CLIP, frozen | PDS |
 
-Within the frozen-BERT protocol on Flickr30K at 500 pairs, text→image R@1 is 10.0 for LoRS, 17.0 for RepBlend
-and 16.0 for PTM-ST (each paper's own table). Even this is imperfect: RepBlend's re-run of LoRS reproduces LoRS's
-published numbers exactly, while PTM-ST's re-run gives different ones (12.7 instead of 10.0), and no paper documents
-why. PDS compares against LoRS and TESLA-VL re-implemented with a CLIP text tower, so its table is internally
+Within the frozen-BERT protocol on Flickr30K at 500 pairs, text→image R@1 is 10.0 for LoRS and 16.0 for PTM-ST
+(each paper's own table); RepBlend reports 17.0 with the image encoder frozen as well, where its full-data
+reference is 23.2 against LoRS's 27.3. Even this is imperfect: RepBlend's and CovMatch's tables carry LoRS's
+published numbers, measured under LoRS's protocol, next to their own, while PTM-ST's re-run of LoRS gives different
+ones (12.7 instead of 10.0), and no paper documents why. Full-data training reaches text→image R@1 of 27.3 with BERT
+frozen and 48.7 with BERT trained (CovMatch), so the protocol moves the ceiling itself. PDS compares against LoRS and TESLA-VL re-implemented with a CLIP text tower, so its table is internally
 consistent but cannot be placed next to the others.
 
 ## Where the setting stands

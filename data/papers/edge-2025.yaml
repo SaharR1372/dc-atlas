@@ -110,8 +110,7 @@ explained:
     9.9/28.2/40.5, TR@1/5/10 14.5/38.3/51.7, vs LoRS 11.2/31.3/42.9 and 14.4/37.5/50.5 (EDGE now
     slightly ahead on TR@1 but behind on IR). COCO@500 (Table 1): IR@1 1.8, TR@1 2.9, vs LoRS IR@1
     2.1/2.8 - EDGE trails LoRS on IR@1 here too. CC3M@1000 (Table 3): IR@1 0.2, TR@1 0.1, both near
-    the random-sampling floor (0.1/0.0). Cost (Table 6, total GPU-hours for the whole distillation
-    pipeline): COCO@500 LoRS 151.6h vs EDGE 7.7h (about 19.7x, rounded to the paper's headline "18x"
+    the random-sampling floor (0.1/0.0). Cost (Table 6, "GPU hours required ... to distill"; the paper does not say which steps are included, and MDM later counts the diffusion fine-tuning separately, 12.5h on Flickr30K and 49.0h on COCO): COCO@500 LoRS 151.6h vs EDGE 7.7h (about 19.7x, rounded to the paper's headline "18x"
     figure); Flickr30K@500 LoRS 54.2h vs EDGE 13.6h. The key ablation (Table 8, COCO@500) is additive:
     unfine-tuned SD v1.5 gives IR@1/TR@1 1.2/2.2; adding the contrastive loss alone barely moves it
     (1.3/2.3); adding the diversity loss too reaches 1.4/2.3; adding caption synthesis on top reaches

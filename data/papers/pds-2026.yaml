@@ -61,9 +61,9 @@ builds_on:
 - mtt-vl-2024
 explained:
   before: >-
-    Trajectory-matching methods (MTT-VL, LoRS) and the generative method EDGE all require either
-    full-dataset training and bi-level optimization through the encoders (MTT-VL, LoRS) or per-dataset
-    fine-tuning of a diffusion model (EDGE), which the paper argues makes the synthesized set
+    Trajectory-matching methods (MTT-VL, LoRS) require full-dataset training and bi-level optimization
+    through the encoders (the paper does not cite EDGE, the other generative method in this setting),
+    which the paper argues makes the synthesized set
     architecture-dependent: because pixels are optimized adversarially against a specific backbone's
     gradients, the result generalizes poorly to a different evaluation architecture. Learning-free
     unimodal methods (D4M, MGD3) exist for image classification but do not transfer to paired data

@@ -354,3 +354,33 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
   .pairmatrix-row span { display: none; } .pairmatrix-corner { font-size: 0; padding: 0; } .pairmatrix-row { padding-right: 0.2rem; }
   .pairmatrix-col, .pairmatrix-cell { width: 100%; height: auto; aspect-ratio: 1; }
 }
+
+/* Lesson 9: a real photo next to generated pictures for one caption */
+.genpair > * { min-width: 0; }
+.genpair-cap { margin: 0.8rem 0 0.2rem; }
+.genpair-main { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.6rem; margin-top: 0.4rem; }
+.genpair-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.genpair-row [data-first] { position: relative; }
+.genpair-row [data-first]::after { content: "1"; position: absolute; left: 4px; top: 4px; font: 500 0.68rem/1 var(--font-mono); color: #fff; background: rgba(0,0,0,0.6); padding: 2px 4px; border-radius: 3px; }
+@media (max-width: 720px) { .genpair-main { grid-template-columns: 1fr; gap: 0.8rem; } .genpair-row { display: grid; grid-template-columns: repeat(2, 128px); } }
+
+/* Lesson 10: condensed set vs full data, one row per set-up */
+.gapchart > * { min-width: 0; }
+.gapchart section + section { margin-top: 1.2rem; }
+.gapchart-key { font-size: 0.78rem; margin: 0.2rem 0 0.8rem; max-width: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.gapchart-key > span { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.gapchart-key i { margin-left: 0 !important; }
+.gapchart-swatch { display: inline-block; width: 22px; height: 10px; border-radius: 0 4px 4px 0; background: var(--p-surrogate-matching); }
+.gapchart-tick { display: inline-block; width: 3px; height: 16px; background: var(--text); border-radius: 1px; margin-left: 0.6rem; }
+.gapchart-ring { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--text); background: var(--bg-raised); margin-left: 0.6rem; }
+.gapchart-rows { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
+.gapchart-rows li { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) minmax(0, 11rem); gap: 0.9rem; align-items: center; }
+.gapchart-lab, .gapchart-num { margin: 0; font-size: 0.85rem; line-height: 1.35; max-width: none; }
+.gapchart-num b { font-family: var(--font-mono); font-weight: 600; }
+.gapchart-track { position: relative; height: 14px; background: var(--bg-sunk); border-radius: 4px; }
+.gapchart-bar { position: absolute; left: 0; top: 2px; bottom: 2px; background: var(--p-surrogate-matching); border-radius: 0 4px 4px 0; }
+.gapchart-gap { position: absolute; top: 2px; bottom: 2px; background: color-mix(in srgb, var(--p-surrogate-matching) 22%, transparent); }
+.gapchart-lab a { padding-block: 0.25rem; }
+.gapchart-tick.at { position: absolute; top: -4px; height: 22px; margin-left: -1.5px; box-shadow: 0 0 0 2px var(--bg-raised); }
+.gapchart-ring.at { position: absolute; top: 0; margin-left: -7px; }
+@media (max-width: 720px) { .gapchart-rows li { grid-template-columns: 1fr; gap: 0.3rem; } .gapchart-rows { gap: 1.1rem; } }

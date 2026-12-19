@@ -11,6 +11,8 @@ import OneChange from "../../components/learn/OneChange.astro";
 import PairSearch from "../../components/learn/PairSearch.astro";
 import RecallBySize from "../../components/learn/RecallBySize.astro";
 import PairMatrix from "../../components/learn/PairMatrix.astro";
+import GenPair from "../../components/learn/GenPair.astro";
+import GapChart from "../../components/learn/GapChart.astro";
 import "../../styles/state.css";
 import "../../styles/learn.css";
 
@@ -41,11 +43,11 @@ const upcoming = OUTLINE[n];
         <p class="eyebrow">In one sentence</p>
         {l.data.answer}
       </div>
-      <p class="muted chapter-time" style="margin-top:0.8rem">{minutes(l)} min read, plus figures to play with</p>
+      <p class="muted chapter-time" style="margin-top:0.8rem">{minutes(l)} min read{l.id === "what-is-open" ? "" : ", plus figures to play with"}</p>
     </header>
 
     <article class="prose lesson-body">
-      <Content components={{ MethodFilm, DrawCompare, MixLabel, SampleGrid, OneChange, PairSearch, RecallBySize, PairMatrix }} />
+      <Content components={{ MethodFilm, DrawCompare, MixLabel, SampleGrid, OneChange, PairSearch, RecallBySize, PairMatrix, GenPair, GapChart }} />
     </article>
 
     <nav class="chapter-pager" aria-label="Lessons">
@@ -67,8 +69,8 @@ const upcoming = OUTLINE[n];
         </a>
       ) : (
         <a class="card pager-link next" href={LEARN}>
-          <span class="eyebrow">All lessons &rarr;</span>
-          <span class="pager-title">{COURSE_TITLE}</span>
+          <span class="eyebrow">{upcoming ? "All lessons" : "End of the course"} &rarr;</span>
+          <span class="pager-title">{upcoming ? COURSE_TITLE : "Back to all lessons"}</span>
           {upcoming && <span class="muted pager-soon">Lesson {n + 1} is coming soon</span>}
         </a>
       )}
