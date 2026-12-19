@@ -21,8 +21,9 @@ const SIDES = [
         <h3 class="film-h">{s.title}</h3>
         <canvas width="384" height="384" role="img" aria-label={`Sixteen samples, ${s.title}`}></canvas>
         <p class="film-value"><b data-alike>0.00</b> <span class="muted">how alike the sixteen look to a network (measured here)</span></p>
-        <div class="film-meter" aria-hidden="true"><span data-meter></span></div>
+        <div class="film-meter" aria-hidden="true"><span data-meter></span><i data-real></i></div>
         <p class="film-ends muted" aria-hidden="true"><span data-floor></span><span>1 · the same picture</span></p>
+        <p class="mix-note muted" data-realnote></p>
         <p class="mix-note muted" data-right aria-live="polite"></p>
       </section>
     ))}
@@ -37,7 +38,7 @@ const SIDES = [
 </figure>
 
 <script>
-  type Row = { class: string; alike: number; floor: number; wrong: number[]; resnet18_right: number; mobilenet_right: number };
+  type Row = { class: string; alike: number; floor: number; real: number; wrong: number[]; resnet18_right: number; mobilenet_right: number };
   function setup(root: HTMLElement) {
     const d: Record<string, Row[]> = JSON.parse(root.querySelector("script[type='application/json']")!.textContent!);
     const picks = [...root.querySelectorAll<HTMLButtonElement>("[data-i]")];
@@ -59,6 +60,8 @@ const SIDES = [
         s.el.querySelector("canvas")!.setAttribute("aria-label", `Sixteen generated pictures of ${r.class}; ${r.wrong.length} of them are not named as ${r.class} by a standard network.`);
         s.el.querySelector("[data-alike]")!.textContent = r.alike.toFixed(2);
         s.el.querySelector<HTMLElement>("[data-meter]")!.style.width = (100 * Math.max(0, (r.alike - r.floor) / (1 - r.floor))).toFixed(1) + "%";
+        s.el.querySelector<HTMLElement>("[data-real]")!.style.left = (100 * Math.max(0, (r.real - r.floor) / (1 - r.floor))).toFixed(1) + "%";
+        s.el.querySelector("[data-realnote]")!.textContent = `The mark on the bar: fifty real photos of this class, ${r.real.toFixed(2)}.`;
         s.el.querySelector("[data-floor]")!.textContent = `${r.floor.toFixed(2)} · pictures of different classes`;
         s.el.querySelector("[data-right]")!.textContent = `A standard network names ${r.resnet18_right} of the 16 as ${r.class}.`;
       }

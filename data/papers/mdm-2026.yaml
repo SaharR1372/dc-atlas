@@ -106,7 +106,7 @@ explained:
     11.5/32.6/45.0, vs LoRS 8.3/24.1/35.1, 11.8/35.8/49.2 (roughly matched on IR@1/TR@1, ahead on
     IR@5/10, behind on TR@5/10) and vs MTT-VL 4.7/15.7/24.6, 9.9/28.3/39.1. @200: MDM IR
     9.1/26.7/39.1, TR 13.0/33.7/47.4 vs LoRS IR 8.6/25.3/36.6, TR 14.5/38.7/53.4. @500: MDM IR
-    10.0/29.3/42.0, TR 13.7/37.0/51.5 vs LoRS IR 10.0/28.9/41.6, TR 15.5/29.8/53.7 (near-tied on IR,
+    10.0/29.3/42.0, TR 13.7/37.0/51.5 vs LoRS IR 10.0/28.9/41.6, TR 15.5/29.8/53.7 (29.8 as printed in MDM; the LoRS paper has 39.8, which is the value consistent with the printed mean) (near-tied on IR,
     LoRS ahead on TR@1/10). COCO@100: MDM IR 1.9/7.6/13.2, TR 3.6/13.7/21.6 vs LoRS IR 1.8/7.1/12.2,
     TR 3.3/12.2/19.6. @500: MDM IR 3.7/13.6/22.2, TR 5.6/18.4/28.2 vs LoRS IR 2.8/9.9/16.5, TR
     5.3/18.3/27.9. Cross-architecture generalization (Table 2, distilled on NFNet+BERT, evaluated on

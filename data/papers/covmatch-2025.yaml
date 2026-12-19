@@ -92,12 +92,11 @@ explained:
     the synthetic set for 100 epochs.
   evidence: >-
     NFNet image encoder, BERT-base text encoder (trainable). Flickr30K@100 (Table 2): IR@1/5/10
-    10.1/28.6/40.9, TR@1/5/10 14.8/38.0/50.6, mean recall 30.5, vs LoRS re-run 8.3/24.1/35.1,
-    11.8/35.8/49.2, mean 27.4. @500: IR 14.7/38.4/51.4, TR 19.9/46.7/59.5, mean recall 38.4, vs LoRS
-    re-run 10.0/28.9/41.6, 15.5/39.8/53.7, mean 31.6 (a 6.8-point absolute gain). COCO@500: IR
-    5.4/18.0/28.2, TR 8.1/23.5/34.6, mean recall 19.6, vs LoRS re-run mean 13.5 (a 6.1-point gain).
-    Baselines (random, herding, k-center, MTT-VL, LoRS) are re-run under the same protocol, averaged
-    over 5 runs. Cost (Table 1): the multimodal-MTT baseline needs 132 GPU-hours of expert training
+    10.1/28.6/40.9, TR@1/5/10 14.8/38.0/50.6, mean recall 30.5, vs LoRS's published 8.3/24.1/35.1,
+    11.8/35.8/49.2, mean 27.4. @500: IR 14.7/38.4/51.4, TR 19.9/46.7/59.5, mean recall 38.4, vs LoRS's
+    published 10.0/28.9/41.6, 15.5/39.8/53.7, mean 31.6 (a 6.8-point absolute gain). COCO@500: IR
+    5.4/18.0/28.2, TR 8.1/23.5/34.6, mean recall 19.6, vs LoRS's published mean 13.5 (a 6.1-point gain).
+    The MTT-VL and LoRS columns equal the LoRS paper's numbers and keep their frozen-text-encoder protocol ("following their original protocols"), while the coreset baselines and CovMatch fine-tune the whole network; full-data reference under CovMatch's protocol is IR@1 48.7 / TR@1 61.6, against 27.3 / 33.9 under the frozen protocol. Cost (Table 1): the multimodal-MTT baseline needs 132 GPU-hours of expert training
     plus 120GB expert-trajectory storage plus 71GB distillation memory; CovMatch needs 0 hours of
     expert preparation, 0GB storage, 15GB distillation memory, 1.2s/iteration. The key ablations
     (Table 9, Figure 5c) isolate two mechanisms: freezing the text encoder during distillation (i.e.

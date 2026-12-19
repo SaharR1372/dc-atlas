@@ -54,7 +54,9 @@ pictures it shows. "How alike" is measured here and is not a number from a paper
 list of features by a standard network (ResNet-18), and the value is the average similarity (cosine) between all
 pairs of the sixteen. The bar starts at the value for pictures of different classes (0.55), not at zero. Over the
 ten classes the sixteen average 0.75 at lower guidance and 0.82 at higher guidance. The same network names 151 of
-the 160 pictures correctly at lower guidance and all 160 at higher guidance. No real photos are shown or measured.
+the 160 pictures correctly at lower guidance and all 160 at higher guidance. The mark on each bar is the same
+measure on fifty real photos of the class from the ImageNet validation set, which average 0.72 over the ten
+classes. No real photo is shown.
 </SampleGrid>
 
 ### What to notice
@@ -65,6 +67,9 @@ the 160 pictures correctly at lower guidance and all 160 at higher guidance. No 
   the ones the network gets wrong.
 - **Read the two numbers together.** Typical here means the network names the picture. Alike is the bar. Turning
   the dial up buys the first and pays with the second.
+- **Find the mark on each bar.** It is where real photos of the class stand. Real photos average 0.72, the lower
+  side 0.75, the higher side 0.82. Even the lower setting is a little more alike than real photos, and the
+  higher one is far more.
 
 A tiny training set needs both. Each picture has to be typical of its class, and the ten or fifty pictures
 together have to cover the different ways the class can look. This one dial cannot give both.

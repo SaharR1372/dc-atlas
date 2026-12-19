@@ -209,6 +209,8 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
 .sgrid-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .sgrid canvas { aspect-ratio: 1; max-width: 384px; margin-inline: auto; border-radius: 0; }
 .sgrid .film-value { margin: 0.2rem 0 0; font-size: 0.8rem; max-width: none; }
+.sgrid .film-meter { position: relative; overflow: visible; }
+.sgrid .film-meter i { position: absolute; top: -4px; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 1px; background: var(--text); box-shadow: 0 0 0 2px var(--bg-raised); }
 .sgrid .film-ends { display: flex; justify-content: space-between; font-size: 0.75rem; margin: 0.2rem 0 0; max-width: none; }
 @media (max-width: 720px) { .sgrid-main { grid-template-columns: 1fr; } .sgrid-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .sgrid-pick button { min-height: 44px; } }
 .onechange > * { min-width: 0; }
@@ -329,4 +331,24 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
   .draw-axis .mark text, .draw-axis .lab-random { display: none; }
   .draw .draw-legend { display: block; }
   .draw .draw-all { max-width: 260px; }
+}
+
+/* Lesson 8: caption-by-photo fit matrix */
+.pairmatrix > * { min-width: 0; }
+.pairmatrix-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 240px); gap: 1.4rem; margin-top: 0.6rem; align-items: start; }
+.pairmatrix-grid { display: grid; grid-template-columns: minmax(0, 1fr) repeat(12, 36px); gap: 2px; align-items: center; }
+.pairmatrix-corner { font-size: 0.72rem; text-align: right; padding-right: 0.5rem; }
+.pairmatrix-col { display: block; border-radius: 4px; width: 36px; height: 36px; }
+.pairmatrix-row { font-size: 0.78rem; line-height: 1.2; padding-right: 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.pairmatrix-row b { font-family: var(--font-mono); font-weight: 500; color: var(--text-muted); }
+.pairmatrix-cell { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 4px; cursor: pointer; background: color-mix(in srgb, var(--p-surrogate-matching) calc(var(--m) * 1%), var(--bg-sunk)); }
+.pairmatrix[data-mode="identity"] .pairmatrix-cell { background: color-mix(in srgb, var(--p-surrogate-matching) calc(var(--o) * 1%), var(--bg-sunk)); }
+.pairmatrix-cell[aria-pressed="true"] { outline: 2px solid var(--text); outline-offset: 1px; position: relative; z-index: 1; }
+.pairmatrix-key { display: inline-block; width: 64px; height: 10px; border-radius: 3px; vertical-align: baseline; background: linear-gradient(90deg, var(--bg-sunk), var(--p-surrogate-matching)); }
+.pairmatrix-read .pairsearch-cap { font-size: 1rem; margin-bottom: 0.6rem; }
+@media (max-width: 900px) { .pairmatrix-main { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .pairmatrix-grid { grid-template-columns: 1.4rem repeat(12, minmax(0, 1fr)); }
+  .pairmatrix-row span { display: none; } .pairmatrix-corner { font-size: 0; padding: 0; } .pairmatrix-row { padding-right: 0.2rem; }
+  .pairmatrix-col, .pairmatrix-cell { width: 100%; height: auto; aspect-ratio: 1; }
 }
