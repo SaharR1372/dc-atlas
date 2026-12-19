@@ -338,13 +338,15 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; }
 .pairmatrix-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 240px); gap: 1.4rem; margin-top: 0.6rem; align-items: start; }
 .pairmatrix-grid { display: grid; grid-template-columns: minmax(0, 1fr) repeat(12, 36px); gap: 2px; align-items: center; }
 .pairmatrix-corner { font-size: 0.72rem; text-align: right; padding-right: 0.5rem; }
-.pairmatrix-col { display: block; border-radius: 4px; width: 36px; height: 36px; }
+.pairmatrix-col { display: block; border-radius: 4px; width: 36px; height: 36px; position: relative; }
+.pairmatrix-col b { position: absolute; left: 2px; top: 2px; font: 500 0.62rem/1 var(--font-mono); color: #fff; background: rgba(0,0,0,0.6); padding: 1px 3px; border-radius: 3px; }
 .pairmatrix-row { font-size: 0.78rem; line-height: 1.2; padding-right: 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
 .pairmatrix-row b { font-family: var(--font-mono); font-weight: 500; color: var(--text-muted); }
-.pairmatrix-cell { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 4px; cursor: pointer; background: color-mix(in srgb, var(--p-surrogate-matching) calc(var(--m) * 1%), var(--bg-sunk)); }
+.pairmatrix-cell { width: 36px; height: 36px; padding: 0; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; background: color-mix(in srgb, var(--p-surrogate-matching) calc(var(--m) * 1%), var(--bg-sunk)); }
 .pairmatrix[data-mode="identity"] .pairmatrix-cell { background: color-mix(in srgb, var(--p-surrogate-matching) calc(var(--o) * 1%), var(--bg-sunk)); }
-.pairmatrix-cell[aria-pressed="true"] { outline: 2px solid var(--text); outline-offset: 1px; position: relative; z-index: 1; }
-.pairmatrix-key { display: inline-block; width: 64px; height: 10px; border-radius: 3px; vertical-align: baseline; background: linear-gradient(90deg, var(--bg-sunk), var(--p-surrogate-matching)); }
+.pairmatrix-cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg-raised), 0 0 0 5px var(--text); position: relative; z-index: 1; }
+.pairmatrix-key { display: inline-block; width: 64px; height: 10px; border-radius: 3px; border: 1px solid var(--border); background: linear-gradient(90deg, var(--bg-sunk), var(--p-surrogate-matching)); }
+.pairmatrix-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.4rem; font-size: 0.78rem; margin: 0.6rem 0 0; max-width: none; }
 .pairmatrix-read .pairsearch-cap { font-size: 1rem; margin-bottom: 0.6rem; }
 @media (max-width: 900px) { .pairmatrix-main { grid-template-columns: 1fr; } }
 @media (max-width: 720px) {
