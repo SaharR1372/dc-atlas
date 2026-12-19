@@ -3,16 +3,16 @@ title: "Generating pairs"
 order: 9
 part: image-text
 question: "Can a diffusion model make the pairs directly?"
-answer: "Yes. A text-to-image model draws a picture for a caption. Used as it is, that trains no better than random real pairs. Two papers make it work better. So far the result is cheaper than matching, not better."
+answer: "Yes. A text-to-image model draws a picture for a caption. Used as it is, that trains no better than random real pairs. Two papers make it work better. One is cheaper than matching but not better. The other trains nothing and leads only in a set-up of its own."
 ---
 
 ## The caption is the prompt
 
-Lesson 5 replaced optimization by a generator: ask a diffusion model for images of a class. For pairs the same
+[Lesson 5](/learn/generating-images) replaced optimization by a generator: ask a diffusion model for images of a class. For pairs the same
 move is even more natural. A text-to-image model takes a sentence and draws a picture for it. Give it a real
 caption, and it returns a pair: the caption and a new picture.
 
-The figure does exactly that, with nothing added. It takes the captions of the gallery from lesson 7 and gives
+The figure does exactly that, with nothing added. It takes the captions of the gallery from [lesson 7](/learn/from-classes-to-pairs) and gives
 each one to Stable Diffusion, a public text-to-image model, unchanged.
 
 *Guess before you look: will the model of lessons 7 and 8 find that a generated picture fits its caption better
@@ -21,7 +21,7 @@ or worse than the real photo does?*
 <GenPair>
 Stable Diffusion v1.5 as published, 30 steps, guidance 7.5, 512 pixels. For each of the 48 captions one picture
 was made, each from its own random starting noise, and for these ten captions three more. Nothing was selected:
-these are the first results. "Fit" is the same similarity as in lesson 8, from the same public CLIP ViT-B/32
+these are the first results. "Fit" is the same similarity as in [lesson 8](/learn/matching-pairs), from the same public CLIP ViT-B/32
 model. The test favours the generator: Stable Diffusion reads its prompt with a larger CLIP model, so a CLIP
 model is likely to rate its pictures well. Over the 48 captions, the model picks the right generated picture
 first for 96% of them, against 83% with the real photos. The generated picture scores higher than the real photo
@@ -39,8 +39,7 @@ lesson. Real photo credits are listed under the first figure of lesson 7.
   ahead, and for two more the scores are about the same. Over all 48 captions the generated picture wins 34
   times.
 - **Look at the real stop sign photo.** The sign fills the frame and the forest is hardly there. The generated
-  pictures show both things the caption names, a sign and a forest. A real photo was not taken to fit its
-  caption. A generated picture is made from nothing else.
+  pictures show both things the caption names, a sign and a forest. The real photo came first and its caption was written later. The generated picture was made from the caption only.
 - **Compare the four tries.** They differ in pose and background, but they share one look: 0.84 on average
   between two of them. Across the 48 captions the generated pictures are also somewhat more alike (0.56) than
   the real photos are (0.49).
@@ -66,13 +65,12 @@ set-up of LoRS from lesson 8 (image network trained, language network frozen, re
 
 About the same, in single runs with no spread reported. These networks learn matching from Flickr30K alone, so
 every number is far below the model in the figure. In this test a plain generator gave no more than picking
-real pairs at random. This is the second half of lesson 5 again: pictures that look right and are named right
+real pairs at random. This is the catch of lesson 5 again: pictures that look right and are named right
 are not automatically useful to learn from.
 
 Why not? EDGE's own explanation is that nothing in the generator's training ties a picture to its caption in
 the way contrastive training needs, and that nothing rewards variety across the set. Our figure can speak only
-to the second: the generated pictures were somewhat more alike than the real ones. Other candidates are the ones from
-lesson 5. The pictures are too easy and too typical, and they are drawings tested against real photos. None of
+to the second: the generated pictures were somewhat more alike than the real ones. Other candidates: the pictures are too easy and too typical, as in lesson 5, and they are generated pictures tested against real photos. None of
 this is proven here.
 
 ## Teach the generator, then caption again
@@ -102,9 +100,8 @@ Its results, in the same set-up:
 | LoRS | 15.5 / 10.0 | 14.4 / 11.2 |
 
 Each cell is photo → caption / caption → photo. EDGE is far above the unchanged generator and the random real
-pairs. At 500 pairs it equals the first matching method of lesson 7, which the same table gives as 13.3 / 6.6. It is below LoRS at 500 pairs. At 1,000 pairs it is level photo to caption and 1.3 points lower caption
-to photo. The LoRS paper has no result at 1,000 pairs, so those numbers are EDGE's own run of LoRS. In it, LoRS
-gets no better with more pairs, the wall from lesson 8. On COCO at 1,000 pairs EDGE is slightly ahead of its
+pairs. At 500 pairs it equals the first matching method (lesson 7), which EDGE's table gives as 13.3 / 6.6. It is below LoRS at 500 pairs. At 1,000 pairs it is level photo to caption and 1.3 points lower caption
+to photo. The LoRS paper has no result at 1,000 pairs, so those numbers are EDGE's own run of LoRS. Against the LoRS paper's number at 500 pairs, that run is lower photo to caption and about a point higher caption to photo: little gain from twice the pairs, as in lesson 8. On COCO at 1,000 pairs EDGE is slightly ahead of its
 run of LoRS (3.9 / 2.8 against 3.6 / 2.5), a lead within what a re-run changes. EDGE also reports that its set
 keeps working when the image network is swapped, where its run of LoRS falls to near zero.
 
@@ -126,8 +123,7 @@ Three things to keep in mind when reading these numbers.
   numbers.
 - **The larger dataset.** EDGE is the only method in its own tables that could be run on CC3M, a set of about
   three million photo and caption pairs collected from the web. With 1,000 pairs it reaches 0.1% and 0.2%,
-  where random real pairs give 0.0% and 0.1%. The test has 1,000 pairs, so a blind guess scores 0.1%. Being able
-  to run is not yet the same as working.
+  where random real pairs give 0.0% and 0.1%. The test has 1,000 pairs, so a blind guess scores 0.1%. The method can run on this dataset. It does not work on it yet.
 
 ## No training at all
 
@@ -171,7 +167,7 @@ the score falls to 7.4% and 5.3%.
 Some cautions here too.
 
 - LoRS is tested on a network it was not made for, which lesson 7 showed is hard on a matching method.
-- At 300 pairs the re-built LoRS scores below the simpler method it extends. The baselines were run with the
+- At 300 pairs the re-built LoRS scores below that earlier, simpler method. The baselines were run with the
   settings of their original papers, although the language network was changed.
 - The paper has no row for random real pairs. It does compare with real pairs chosen by five selection rules.
   The best of them reaches 6.7% and 3.6% at 100 pairs.
@@ -180,14 +176,14 @@ Some cautions here too.
 - PDS does not compare itself with EDGE. The two papers use different set-ups, so their numbers cannot share a
   table.
 
-## Cheaper, not better
+## Where this route stands
 
 Put the two halves of the course next to each other.
 
 - **For classes**, lesson 5 ended with generative methods that are competitive on ImageNet-1K with a teacher's
   labels, and with the cost moved into a generator that others trained.
 - **For pairs**, the generative route is at the start. There are two papers. One is cheaper than LoRS, below it
-  at 500 pairs, and level or slightly ahead at 1,000 by its own runs. The other trains nothing. In its own
+  at 500 pairs, and at 1,000 by its own runs level one way and behind the other on Flickr30K, slightly ahead on COCO. The other trains nothing. In its own
   set-up it is ahead of its authors' re-builds of two matching methods.
 
 Neither paper reports a small set that matches the full data. Neither compares itself with the matching

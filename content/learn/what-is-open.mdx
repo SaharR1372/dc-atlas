@@ -8,7 +8,7 @@ answer: "In the tests more than in the methods. The gap to the full data is clos
 
 ## Where the gap stands
 
-Lesson 1 started with a gap. Ten condensed images reached 44% where the full data gives 85%. Nine lessons
+[Lesson 1](/learn/what-is-condensation) started with a gap. Ten condensed images reached 44% in our run (46% in the paper, the first row below) where the full data gives 85%. Nine lessons
 later, here is that gap in eight set-ups from this course. Every row has its own full-data number, the one
 reported for that set-up.
 
@@ -18,8 +18,7 @@ reported for that set-up.
 Every number is one a paper reports. CIFAR-10, 1 image per class: trajectory matching, lessons 1 and 3.
 CIFAR-10, 10 and 1,000 images per class: DATM, lessons 3 and 6; its full-data number is trained with ordinary
 labels. ImageNet-1K: both rows are from one 2026 study that tested the same image sets under several kinds of
-labels, lesson 6; the two rows show different condensed sets, and each has that study's full-data number for
-its own kind of labels. Flickr30K: RepBlend and MDA-DD, lesson 8. COCO: LoRS, with the full-data number of its
+labels, [lesson 6](/learn/reading-results); the two rows show different condensed sets, and each has that study's full-data number for its own kind of labels. The study gives the full data the same computing budget as the small sets, so these marks are below the 69.8% of [lesson 4](/learn/the-imagenet-wall). Flickr30K: RepBlend and MDA-DD, [lesson 8](/learn/matching-pairs). COCO: LoRS, with the full-data number of its
 own table. The rows use different networks, labels and tests, and the chance level differs too (10% on CIFAR-10,
 about 0.1% on the others). Only the marks inside one row can be compared.
 </GapChart>
@@ -50,10 +49,8 @@ Still open:
 - **A test that separates the images from the labels.** A few studies do it after the fact. There is no shared
   test yet that every new method reports.
 - **What the labels carry.** [One 2026 paper](/papers/soft-label-leakage-2026) (ICLR 2026) reports that a
-  student trained only on a teacher's soft labels can learn things about examples it never saw. That was shown
-  on made-up data. If it also holds for real photos, a set stored with a teacher's labels carries part of the
-  teacher with it. [CIM](/papers/cim-2026) (ECCV 2026) argues from another side that the teacher is an
-  unreliable judge of images it helped make.
+  student trained only on a teacher's soft labels can learn things about examples it never saw. That was shown on artificial data. If it also holds for real photos, a set stored with a teacher's labels carries part of the
+  teacher with it. [CIM](/papers/cim-2026) (ECCV 2026) makes a different argument: the teacher helped make the images, so it is not a reliable judge of them.
 - **What the labels cost.** The budget counts images. In lesson 4 the stored labels took over 30 times the
   space of the images. [NRR-DD](/papers/nrr-dd-2025) (CVPR 2025) offers a way to store two numbers per image in
   place of soft labels.
@@ -76,8 +73,8 @@ in advance whether it will beat real data.
 
 A condensed set is made with one network, one training recipe and one test in mind.
 
-- **Other networks.** Lesson 3 introduced the cross-architecture test, and many papers now report one. For
-  pairs, lesson 7 showed the first method falling from 9.9% to between 3.1% and 5.2% on other image networks.
+- **Other networks.** [Lesson 3](/learn/three-ways-to-match) introduced the cross-architecture test, and many papers now report one. For
+  pairs, [lesson 7](/learn/from-classes-to-pairs) showed the first method falling from 9.9% to between 3.1% and 5.2% on other image networks.
 - **Other uses.** [A 2024 study](/papers/what-is-dd-learning-2024) (ICML 2024) asked what condensed images
   contain, on CIFAR-10 with the methods of lesson 3. It reports that they cannot stand in for real data outside
   the standard test, and that what they keep is mostly what a network learns early in training.
@@ -87,8 +84,7 @@ A condensed set is made with one network, one training recipe and one test in mi
   different problem, with its own numbers. It is also where the two halves of the course meet, because the
   image-text methods always started from pretrained networks.
 
-Still open: condensed sets that keep their value when the recipe or the task changes. This is the use that
-lesson 1 promised (try many ideas quickly on a small set), and it is tested far less than accuracy in the
+Still open: condensed sets that keep their value when the recipe or the task changes. This is the use that lesson 1 named (try many ideas quickly on a small set), and it is tested far less than accuracy in the
 standard set-up.
 
 One more thing belongs here. Teachers, generators and image-text models are trained on other and much larger
@@ -101,8 +97,7 @@ Lessons 7 to 9 met five different set-ups for the same two datasets, with full-d
 baseline rows carried over from one set-up to another. Re-runs of the same method differ by several points
 between papers.
 
-- **A shared test.** The image half got its turning point when a few papers re-ran everything under one
-  recipe. The image-text half has not had that yet.
+- **A shared test.** For images, the view changed when a few papers re-ran all methods under one recipe. The image-text half has not had that yet.
 - **Scale.** Almost every result is on Flickr30K and COCO with 100 to 1,000 pairs. One paper reports 5,000.
   The one attempt on a dataset of millions of pairs scored 0.1% to 0.2%, the level of a blind guess.
 - **The text.** In most methods the condensed text is a list of numbers tied to one language network. Of the
@@ -142,7 +137,7 @@ wrong in the papers of this course.
 
 Lesson 1 asked whether a handful of examples can stand in for thousands.
 
-- **For small images, partly.** Ten images per class reach 67% where the full data gives 85%.
+- **For small images, partly.** Ten images per class, with learned labels, reach 67% where the full data gives 85%.
 - **For ImageNet, only with a teacher's labels**, and then random real photos do about as well.
 - **For pairs, not yet.** A hundred pairs reach about half of the full data, on two small benchmarks.
 

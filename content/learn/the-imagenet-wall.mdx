@@ -11,8 +11,8 @@ answer: "The matching methods grew too costly, each in its own way, long before 
 ImageNet-1K has 1.28 million photos in 1,000 classes, usually used at 224×224 pixels. A CIFAR-10 image has
 about 3,000 numbers. An ImageNet image has about 150,000.
 
-The methods of lesson 3 did not get there in their own papers. Each hit a different limit. Trajectory matching
-keeps every step of its student network in memory, and needed up to 144 GB for its largest runs. Gradient
+The methods of [lesson 3](/learn/three-ways-to-match) did not get there in their own papers. Each hit a different limit. Trajectory matching
+keeps every training step of its fresh network in memory, and needed up to 144 GB for its largest runs. Gradient
 matching needs gradients of gradients, class by class. Distribution matching avoids both and did run on all 1,000
 classes, but only on images shrunk to 64×64 pixels, and it reached 11.4% with 50 images per class.
 
@@ -26,9 +26,9 @@ every step in memory. Memory no longer grows with the number of steps. This took
 classes with up to 50 images per class. The images are still shrunk to 64×64.
 
 That alone was not enough. With 1,000 classes the images still trained poorly. The second change was to the
-**labels**, and it shapes everything that follows, so here it is slowly.
+**labels**, and everything after this depends on it. So this part goes step by step.
 
-- A **hard label** is one class name: "rooster". Every image so far in this course had one.
+- A **hard label** is one class name: "rooster". Almost every image so far in this course had one.
 - A **teacher** is an ordinary network that was already trained on the full real dataset.
 - A **soft label** is the teacher's whole answer for one image: a list of 1,000 numbers, one per class, such as
   "90% rooster, 6% hen, almost nothing for truck".
@@ -58,7 +58,7 @@ is most of what the trained network gets.
 ## Second way: stop training a network while making images
 
 [SRe²L](/papers/sre2l-2023) (NeurIPS 2023) drops the network that is trained while the images are made. Images
-and network are no longer optimized together; this is what **decoupled** means in the name of the family.
+and network are no longer optimized together; methods built this way are called **decoupled**.
 Lesson 2's method was two loops, one inside the other. Here the loops are pulled apart and each is run once. It
 has three stages.
 
@@ -156,24 +156,23 @@ more space than the images themselves. It shows that most can be dropped if the 
 first: with 40 times fewer labels it reaches 59.6% at 200 images per class, where SRe²L with all its labels
 reaches 57.0%. Storage is not the only price: the student also trains for 300 passes.
 
-Two rules of lesson 1 no longer hold here. Lesson 1 said the small set is judged by training on it and nothing
+Two rules of [lesson 1](/learn/what-is-condensation) no longer hold here. Lesson 1 said the small set is judged by training on it and nothing
 else. Now the student also gets the teacher's answers, and the teacher saw all the data.
 
 Lesson 1 also said condensation makes images and does not pick them. [RDED](/papers/rded-2024) (CVPR 2024)
 picks. It does not optimize pixels at all. It takes crops of real photos that a trained network classifies most confidently, puts four of them
 into one image, and stores soft labels for them. On ImageNet-1K with ten images per class and a ResNet-18 it
-reports 42.0% against 21.3% for SRe²L, and it builds the set in 7 minutes where SRe²L takes 6 hours, with a
-network that was already trained. Note what "ten images per class" means here: each image holds four real crops.
+reports 42.0% against 21.3% for SRe²L, RDED builds the set in 7 minutes where SRe²L takes 6 hours. Both times assume the trained network already exists. Note what "ten images per class" means here: each image holds four real crops.
 
 Later methods of this family combine both ideas. [EDC](/papers/edc-2024) starts the recover stage from real
-photos instead of noise and reports 48.6% in the same setting.
+photos instead of noise and reports 48.6% with the same data, budget and network, and its own training recipe.
 
 If real crops with a teacher's labels do that well, how much of the accuracy comes from the images, and how much
-from the teacher? That question is [open](/problems#soft-labels-transfer-teacher-knowledge), and lesson 6 is
+from the teacher? That question is [open](/problems#soft-labels-transfer-teacher-knowledge), and [lesson 6](/learn/reading-results) is
 about reading result tables with it in mind.
 
 If pixels need not be optimized, they could come from a model that already draws every class. Which pictures
-should it draw? That is lesson 5.
+should it draw? That is [lesson 5](/learn/generating-images).
 
 <div class="remember">
 
