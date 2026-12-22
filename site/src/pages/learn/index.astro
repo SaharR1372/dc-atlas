@@ -8,47 +8,67 @@ const ready = new Map((await lessons()).map((l) => [l.id, l]));
 const first = OUTLINE.find((o) => ready.has(o.id));
 const total = [...ready.values()].reduce((s, l) => s + minutes(l), 0);
 const allReady = ready.size === OUTLINE.length;
+const root = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
-<Base title={COURSE_TITLE} noindex={PREVIEW} description="A visual course on dataset condensation for images and for image and text pairs: one idea per lesson, each with a figure you can play with.">
+<Base title={`${COURSE_TITLE}, for images and image-text pairs`} noindex={PREVIEW} description="A visual course on dataset condensation for images and for image and text pairs: one idea per lesson, each with a figure you can play with.">
   <header class="learn-head">
-    <p class="eyebrow">Learn</p>
-    <h1 class="learn-title">{COURSE_TITLE}</h1>
-    <p class="learn-dek muted">
-      Dataset condensation makes a very small training set that teaches a network as much as it can of what the full data would. This visual course is for people new to the field. Each lesson asks one question, shows it in a figure you can play with, and points to the papers behind it. You need no background beyond how a neural network is trained. At the end you can read a results table in this field and know what to ask of it.
-    </p>
-    <p class="learn-dek muted">
-      The course covers two kinds of data: images with a class name, and images with text. The atlas also follows condensation for video, graphs, text, time series and other data; those are under <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/settings`}>Settings</a>.
-    </p>
-    <div class="learn-cta">
-      {first && <a class="btn-go" href={lessonHref(first.id)}>Start with lesson 1</a>}
-      <span class="learn-meta muted">
-        {allReady ? `${OUTLINE.length} lessons · about ${total} minutes in all` : `${ready.size} of ${OUTLINE.length} lessons published so far`}
-      </span>
+    <div class="learn-intro">
+      <p class="eyebrow">Learn · a visual course</p>
+      <h1 class="learn-title">Dataset condensation, step by step <span class="learn-scope">for images and image-text pairs</span></h1>
+      <p class="learn-dek">
+        Dataset condensation makes a very small training set that teaches a network as much as it can of what the full data would. This course follows how that is done for two kinds of data: images with a class name, and images with a caption.
+      </p>
+      <ul class="learn-facts">
+        <li><b>{OUTLINE.length} lessons</b>{allReady ? `about ${Math.round(total / OUTLINE.length)} minutes each` : `${ready.size} published so far`}</li>
+        <li><b>For newcomers</b>you only need to know how a network is trained</li>
+        <li><b>Real runs</b>figures replay the papers' own code</li>
+      </ul>
+      <div class="learn-cta">
+        {first && <a class="btn-go" href={lessonHref(first.id)}>Start with lesson 1</a>}
+        <span class="learn-meta muted">Working with video, graphs, text or other data? The atlas lists those under <a href={`${root}/settings`}>Settings</a>.</span>
+      </div>
     </div>
+    <aside class="learn-how" aria-label="How a lesson works">
+      <p class="eyebrow">Every lesson, the same four steps</p>
+      <ol>
+        <li><b>A question</b><span>with the short answer right below it</span></li>
+        <li><b>A figure to play with</b><span>guess first, then try it</span></li>
+        <li><b>What you just saw</b><span>the idea, explained from the figure</span></li>
+        <li><b>Remember and check</b><span>a short list, a question, and the papers</span></li>
+      </ol>
+    </aside>
   </header>
 
-  {PARTS.map((part) => (
+  {PARTS.map((part, pi) => {
+    const items = OUTLINE.map((o, i) => ({ o, n: i + 1 })).filter((x) => x.o.part === part.id);
+    const mins = items.reduce((s, x) => s + (ready.has(x.o.id) ? minutes(ready.get(x.o.id)!) : 0), 0);
+    return (
     <section class:list={["learn-part", `part-${part.id}`]} aria-labelledby={`part-${part.id}`}>
       <div class="learn-part-head">
+        <span class="learn-part-n">Part {pi + 1}</span>
         <h2 id={`part-${part.id}`}>{part.name}</h2>
         <p class="muted">{part.blurb}</p>
+        <span class="learn-part-meta muted">lessons {items[0].n} to {items[items.length - 1].n} · {mins} min</span>
       </div>
       <ol class="lesson-list">
-        {OUTLINE.map((o, i) => ({ o, n: i + 1 })).filter((x) => x.o.part === part.id).map(({ o, n }) => {
+        {items.map(({ o, n }) => {
           const l = ready.get(o.id);
           return (
             <li>
               {l ? (
                 <a class="card lesson-card" href={lessonHref(o.id)}>
+                  <img class="lesson-thumb" src={`${root}/learn/thumbs/${n}.jpg`} alt="" width="1080" height="360" loading="lazy" />
                   <span class="lesson-n">{n}</span>
                   <h3 class="lesson-name">{l.data.title}</h3>
-                  <p class="lesson-q muted">{l.data.question} <span class="lesson-soon">· {minutes(l)} min</span></p>
+                  <span class="lesson-min muted">{minutes(l)} min</span>
+                  <p class="lesson-q muted">{l.data.question}</p>
                 </a>
               ) : (
                 <div class="card lesson-card soon">
                   <span class="lesson-n">{n}</span>
                   <h3 class="lesson-name">{o.title}</h3>
-                  <p class="lesson-q muted">{o.question} <span class="lesson-soon">· coming soon</span></p>
+                  <p class="lesson-q muted">{o.question}</p>
+                  <span class="lesson-min muted">coming soon</span>
                 </div>
               )}
             </li>
@@ -56,7 +76,8 @@ const allReady = ready.size === OUTLINE.length;
         })}
       </ol>
     </section>
-  ))}
+    );
+  })}
 
   <p class="learn-foot muted">
     Every lesson ends with links to the{" "}
