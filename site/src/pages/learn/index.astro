@@ -14,7 +14,10 @@ const allReady = ready.size === OUTLINE.length;
     <p class="eyebrow">Learn</p>
     <h1 class="learn-title">{COURSE_TITLE}</h1>
     <p class="learn-dek muted">
-      Dataset condensation makes a very small training set that teaches a network almost as much as the full data. This visual course is for people new to the field. Each lesson asks one question, shows it in a figure you can play with, and points to the papers behind it. You need no background beyond how a neural network is trained. At the end you can read a results table in this field and know what to ask of it.
+      Dataset condensation makes a very small training set that teaches a network as much as it can of what the full data would. This visual course is for people new to the field. Each lesson asks one question, shows it in a figure you can play with, and points to the papers behind it. You need no background beyond how a neural network is trained. At the end you can read a results table in this field and know what to ask of it.
+    </p>
+    <p class="learn-dek muted">
+      The course covers two kinds of data: images with a class name, and images with text. The atlas also follows condensation for video, graphs, text, time series and other data; those are under <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/settings`}>Settings</a>.
     </p>
     <div class="learn-cta">
       {first && <a class="btn-go" href={lessonHref(first.id)}>Start with lesson 1</a>}
