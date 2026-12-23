@@ -13,12 +13,13 @@ used once and thrown away, and the **data** are what is learned.
 
 The first method did this with two loops, one inside the other.
 
-1. **Inner loop: train.** Reset the network to its starting weights and train it for a few steps on the synthetic
-   examples only.
+1. **Inner loop: train.** Take a new network with random starting weights and train it for a few steps on the
+   synthetic examples only.
 2. **Outer loop: check and correct.** Measure that network's loss on a batch of real training data. Then move
    each synthetic example a little in the direction that would have made the loss smaller.
 
-One round of the outer loop is one **step** of the method. A **pass** is one trip through a whole dataset. The
+Two words for counting. The inner loop trains for a few **steps** (here three). The outer loop works through the
+real training digits batch by batch; one **pass** is one trip through all of them. The
 10,000 test digits are never used inside the loops. They are kept aside to score the result.
 
 Below is a recording of exactly this, made with the code of the paper that started the field,
@@ -28,29 +29,35 @@ images start as noise.
 <p class="guess"><b>Guess before you press play:</b> will the ten images end up looking like digits?</p>
 
 <MethodFilm method="dd">
-The authors' code with its default setting, random starting weights: MNIST, a small network called LeNet, ten
-synthetic images (their option for one image per digit), three passes over them, 400 rounds of the outer loop. At
-every round a new network with new random weights is drawn. Each point of the curve is the average of 20 new networks,
-each trained on the images of that moment and tested on all 10,000 test digits. Untrained, they score 11.2%; trained
-on the final ten images, 40.4%. The paper reports 79.5% (± 8) for this setting with 100 images; it gives no number
-for ten. Each image is shown stretched to its own brightness range, as in the authors' code. The 99% for the full
-data is the paper's number.
+The authors' code with random starting weights (its default), on MNIST with a small network called LeNet, set to
+ten synthetic images (one per digit; the default is 100) and three training steps on them. The outer loop ran for 400 passes over the 60,000 real
+digits, in batches of 1,024: about 23,600 rounds, each with a new randomly started network. Each point of the curve
+is the average of 20 new networks, each trained on the images of that moment and tested on all 10,000 test digits.
+Untrained, they score about 10%, the level of guessing. Trained on the final ten images, 40.4%; the best moment of
+the run reached 44.8%. The method also learns the size of each of the three training steps; here they end at about
+0.51, 0.24 and 0.06. The paper's main table reports 79.5% (± 8.1) with 100 images, 30 training steps and 4 to 16
+networks drawn per step; our run uses ten images and one network per step. Each image is shown stretched to its own
+brightness range, as in the authors' code. The 99% for the full data is the paper's number. The chart spaces out
+the early passes, where most of the change happens.
 </MethodFilm>
 
 ### What to notice
 
-- **Watch the tiles, not the network.** A new network is drawn at every step and thrown away after it. Only the
-  ten images are kept and improved.
-- **Compare an image at the start and at the end.** The noise turns into strokes, and then into digits you can
-  read: a ring for 0, a bar for 1, the corner of a 7. No real digit was copied. The shapes appear because the
-  images must teach any network, whatever its starting weights.
-- **Follow the curve.** Accuracy jumps up and down from one moment to the next. The search is noisy; the trend is
-  what matters.
+- **Watch the tiles, not the network.** A new network with random starting weights is drawn at every step and
+  thrown away after it. Only the ten images (and three step sizes) are kept and improved.
+- **Compare an image at the start and at the end.** The noise turns into strokes. Several become digits you can
+  read: a ring for 0, a bar for 1, a 2, a 3, a 7. Others stay partial. No real digit was copied; the images started
+  as random noise. A likely reason the shapes appear: the images must teach a new network each time, whatever its
+  random starting weights, and what all those networks can use is what real digits share.
+- **Follow the curve.** It rises from about guessing to about 40%, four times chance, with ten images and three
+  short training steps. It jumps up and down because both the images and the networks drawn to test them change;
+  the trend is what matters.
 
 The same thing in symbols. $S$ is the synthetic set. $\theta_T(S)$ is the network after $T$ training steps on
 $S$: the inner loop. $\mathcal{L}_{\text{real}}$ is its loss on real training data. The outer loop changes $S$ to
-make that loss small. (This is the short form. The paper's method also learns the size of each training step,
-and for random starting weights it averages over many of them.)
+make that loss small. (This is the short form. The paper's method also learns the size of each training step. And
+because the starting network is new every round, the images are pushed to work for randomly started networks in
+general, not for one.)
 
 $$
 \min_{S}\; \mathcal{L}_{\text{real}}\bigl(\theta_T(S)\bigr)
@@ -58,42 +65,49 @@ $$
 
 This is called a **bi-level** problem: the outer loss depends on the result of an inner optimization.
 
+### A contrast: images for one network
+
+The paper also tries an easier case: one network whose starting weights are fixed and known in advance. Then the
+images only have to work for that one network. We ran this too, with the same code and ten images. That network went
+from 10.4% to 89.7% (the paper reports 12.9% to 93.8%; with 100 images, 96.6%). The final images look like noise to a person:
+
+<figure class="lesson-fig lesson-tiles">
+  <div class="tile-row">
+    {[0,1,2,3,4,5,6,7,8,9].map((k) => <span><img src={`/learn/lesson-2/dd-fixed-${k}.png`} width="56" height="56" alt="" /><small>{k}</small></span>)}
+  </div>
+  <figcaption class="muted">The ten final images for one fixed network (our run of the authors' code). No digit shapes: they are tuned to that one set of weights.</figcaption>
+</figure>
+
+The 89.7% is measured on the very network the images were made for. The 40.4% above is measured on new networks
+the images have never seen, a harder test. Images for one network can be anything that steers that network; images
+for many networks have to carry what the digits have in common. The fixed case is useful only if you will always
+train that exact network, which is rarely so. Later methods raised the accuracy for new networks far above this.
+
 ## Why this was hard to scale
 
 To know how to change a pixel, the method must follow the pixel's effect through every step of the inner training. In
 [Dataset Distillation](/papers/dd-2018) this is done by backpropagating through the training itself. This means
 taking gradients of gradients (second-order computation), and the cost grows with every extra inner step.
 
-This cost limited the paper's experiments. For networks trained from scratch it shows only MNIST and
+The experiments stay small: for networks trained from scratch the paper shows only MNIST and
 CIFAR-10, with 10 to 100 images, and its results depend on how the network is initialized.
 
-The paper also tries an easier case: one network whose starting weights are fixed and known in advance. Then the
-images only have to work for that one network. We ran this too, with the same code and ten images: that network went
-from 10.4% to 89.7% (the paper reports 12.9% to 93.8%). But the final images look like noise to a person:
-
-<figure class="lesson-fig">
-  <img src="/learn/lesson-2/dd-fixed-final.png" width="840" height="84" alt="Ten grey squares of noise, one per digit 0 to 9, with no visible digit shapes." style="image-rendering: pixelated; width: 100%; max-width: 44rem; height: auto;" />
-  <figcaption class="muted">The ten final images for one fixed network (our run of the authors' code). They teach that network well and look like nothing to us.</figcaption>
-</figure>
-
-They are tuned to one set of weights, so they do not help a network that starts anywhere else. With random starting
-weights the score is lower, but the images carry something general about each digit. The paper's numbers with 100
-images: 96.6% for the fixed network, 79.5% (± 8) for random ones.
 
 ## Two ways out
 
 Much of the early work gives one of two answers to this cost.
 
-- **Solve the inner loop exactly.** Replace the network by a simpler model, kernel ridge regression, a classic
-  model whose trained result is one formula. Then nothing needs to be traced back through training steps. The
-  formula is exact for that simpler model; how well the images then teach a real network has to be tested. This is the idea of
-  [KIP](/papers/kip-2021) and the [kernel family](/families/kernel-closed-form). A later method of this family,
-  [FRePo](/papers/frepo-2022), made it fast: on CIFAR-100 at one image per class it reports 28.7%. FRePo learns the labels too. [Trajectory matching](/papers/mtt-2022) (lesson 3) reports 24.3% with fixed labels.
-- **Do not train to the end.** Replace "performs like the real data" with something cheaper that a small set can
-  copy from a big one.
+- **Solve the inner loop exactly.** Replace the network by a simpler model whose trained result is one formula
+  (kernel ridge regression). Then nothing needs to be traced back through training steps. The formula is exact
+  only for the simple model; whether the images also teach a real network must be checked. This is the idea of
+  [KIP](/papers/kip-2021) and the [kernel family](/families/kernel-closed-form); a later method of this family,
+  [FRePo](/papers/frepo-2022), made it fast.
+- **Do not train to the end.** Do not ask whether a network trained on the images does well. Ask the images to
+  reproduce something cheap to measure on the real data, such as the gradients or features a network computes.
 
-The two loops themselves were not a dead end either. [A 2024 paper](/papers/rat-bptt-2024) showed that with
-careful engineering the original idea reaches 53.2% on CIFAR-10 at one image per class.
+The two loops themselves were not a dead end either. [A 2024 paper](/papers/rat-bptt-2024) follows only random
+short stretches of the training back, and with this the original idea reaches 53.2% on CIFAR-10 with one image
+per class (lesson 1's set of ten real photos reaches about 17% there).
 
 This course follows the second route. Lesson 3 asks: what can a small set copy that is cheap to measure?
 

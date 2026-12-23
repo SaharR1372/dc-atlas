@@ -516,3 +516,14 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; border-color:
 .lesson-fig { margin: 1.2rem 0 1.4rem; }
 .lesson-fig img { display: block; border-radius: 6px; border: 1px solid var(--border); }
 .lesson-fig figcaption { font-size: 0.85rem; margin-top: 0.45rem; }
+.lesson-tiles .tile-row { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 44rem; }
+.lesson-tiles .tile-row span { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.lesson-tiles .tile-row img { width: 56px; height: 56px; image-rendering: pixelated; border-radius: 6px; }
+.lesson-tiles .tile-row small { font-size: 0.75rem; color: var(--text-muted); }
+.lesson-fig figcaption { max-width: 44rem; }
+
+/* Phones: the chart is drawn smaller than its 360-unit design, so its text gets larger units to stay readable. */
+@media (max-width: 560px) {
+  .film-chart text { font-size: 14px; }
+  .film-chart .now { font-size: 16px; }
+}
