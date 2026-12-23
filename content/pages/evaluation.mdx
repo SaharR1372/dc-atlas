@@ -30,7 +30,9 @@ On ImageNet-1K at 50 IPC with ResNet-18 (Table 1):
 |---|---|---|---|
 | SRe2L synthetic images | 9.8% | 27.6% | 52.6% |
 | Random real images | 28.5% | 48.5% | 58.1% |
-| Full training set (reference) | — | — | 62.5% |
+| Full training set, same amount of training | 62.5% | 62.5% | 62.5% |
+
+(The paper gives the full set the same amount of training as the small sets and prints one value for all three columns. With a standard full schedule ResNet-18 reaches 69.8%.)
 
 Under hard labels the synthetic images trail random real images by about 19 points. Under relabel-with-KD the gap
 shrinks to about 5.5 points, and every method and coreset tested falls inside a 52–59% band. Once the teacher
@@ -59,27 +61,19 @@ different papers that re-ran it:
 
 That spread is larger than most improvements claimed in this family. [RD³](/papers/rd3-2026) makes it general: across
 eight decoupled and generative methods the published gap at 10 IPC is **27.3 points**, and under one unified
-protocol (batch size and learning-rate schedule) it shrinks to **6.7 points**. Every method's own accuracy rises
-under the unified recipe, which means the original papers were under-tuned, not only incomparable.
-[GIFT](/papers/gift-2025) shows that the optimizer and loss used with soft labels can swing the *same* images and labels
-from 1.9% to 53.4% (RDED, 10 IPC, SGD without and with its loss). [DC-BENCH](/papers/dc-bench-2022) found the
-same pattern in 2022, before soft labels: augmentation alone moved CIFAR-10 accuracy at 10 IPC by 6.6–10.2
-points depending on the method.
+protocol (batch size and learning-rate schedule) it shrinks to **6.7 points**. Under the unified recipe seven of the eight methods improve at 10 IPC (EDC drops from 48.6% to 46.9%), and all eight improve at 50 IPC. So most original results were under-tuned, not only incomparable.
+[GIFT](/papers/gift-2025) shows how much the optimizer and the loss matter. On CIFAR-100 at 10 IPC, RDED's images score 1.9% when the student is trained with SGD and the usual loss, and 47.5% with AdamW. GIFT's refined labels and cosine loss bring both above 50%. [DC-BENCH](/papers/dc-bench-2022) found the
+same pattern in 2022, before soft labels: augmentation alone moved CIFAR-10 accuracy at 10 IPC by 5.2–10.2 points depending on the method.
 
 ## Against random images and strong coresets
 
 [DD-Ranking](/papers/dd-ranking-2025) scores each method against random real images trained with *that method's own
-recipe*. On CIFAR-10, SRe2L's improvement over random is negative at 1, 10 and 50 IPC, and RDED's is slightly
-negative too. Hard-label trajectory matching scores best (+16.7 at 10 IPC). On ImageNet-1K with relabeling,
-current methods consistently underperform random selection given the same labels.
+recipe*. On CIFAR-10, SRe2L's improvement over random is negative at 1, 10 and 50 IPC, and RDED's stays within about 2 points of zero. Trajectory matching gains most: at 10 IPC, +30.9 points for MTT (hard labels) and +35.1 for DATM (learned soft labels). On ImageNet-1K with relabeling, current methods underperform random selection given the same labels in most settings.
 
 [Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026) compares seven recent diffusion-based and decoupled
-methods against two diversity-aware coresets under three label protocols. On ImageNet-1K with hard labels and
+methods against three coresets (clustering, AUM and a concept-based one) and random selection, under three label protocols. On ImageNet-1K with hard labels and
 ResNet-18, the AUM coreset beats the best distilled set at 10 IPC (18.9% vs 15.6%) and at 50 IPC (43.5% vs
-39.3%). With soft labels the gap narrows, but the coresets stay slightly ahead. The reversal comes on
-ImageNette, a small and easy dataset, where diffusion-based synthesis wins even under hard labels (60.0% vs
-57.0% at 10 IPC). Coresets also cost a fixed 3–6 GPU-hours to build, while synthesis cost grows with IPC
-(12.8 to 51.7 hours for ManifoldGD from 10 to 50 IPC).
+39.3%). With teacher soft labels the gap narrows to about a point, and at 50 IPC even random images (60.6%) edge past the best distilled set (60.4%). ImageNette, a small and easy dataset, is a partial exception. At 10 IPC with hard labels the best distilled set is ahead of the best coreset (60.0% vs 57.8%); at 50 IPC the coreset is ahead again (81.7% vs 77.2%). Building a coreset has a fixed cost (6 hours for AUM), while synthesis cost grows with IPC (12.8 to 51.7 hours for ManifoldGD from 10 to 50 IPC). At 10 IPC some distilled sets are cheaper than AUM (2.5 hours for FADRM+).
 
 ## Where synthesis still clearly helps
 
@@ -88,20 +82,19 @@ The evidence is not that condensation fails. It is that its advantage is regime-
 - **Small scale, hard labels.** Trajectory matching beats k-center coresets on Tiny-ImageNet under hard labels
   (29.5% vs 22.0% for DATM at 50 IPC), though the gap disappears under fixed soft labels
   ([Hard truths](/papers/hard-truths-soft-labels-2026), Table 2).
-- **Small or easy datasets.** Diffusion-based synthesis beats coresets on ImageNette under hard labels
-  ([Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026)).
+- **Small budgets on easy datasets.** On ImageNette at 10 IPC with hard labels, diffusion-based synthesis beats the best coreset by about 2 points. The advantage is gone at 50 IPC ([Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026)).
+- **Fine-grained datasets.** Under one unified soft-label recipe, decoupled methods beat random images on Tiny-ImageNet and ImageWoof, though not on CIFAR, ImageNette or ImageNet-1K at larger budgets ([RD³](/papers/rd3-2026), Section 5).
 - **Methods anchored in real images.** RDED is the one large-scale method in the "Hard truths" study that reliably
   beats random selection under hard labels, though it can trail the strongest coreset.
 
-## The label bill
+## What the labels cost to store
 
 IPC counts images, not what else is stored. [LPLD](/papers/lpld-2024) reports soft labels exceeding the images by more than
 30× in ImageNet condensation, and compresses them from 113 GB to 2.8 GB at 200 IPC. [HeLlO](/papers/helio-2025) lists
 RDED's soft-label storage at 572 MB, 5.7 GB and 28.6 GB for 1, 10 and 50 IPC, and replaces it with a projector of
 about 0.8M parameters. That wins at 1 and 10 IPC but loses at 50 (52.2% vs 56.5%). [NRR-DD](/papers/nrr-dd-2025) stores two
 scalars per crop instead of a probability vector, recovering about 70% of the soft-vs-hard gap at roughly 500×
-less label storage. [HALD](/papers/hald-2026) inserts a storage-free hard-label phase between two soft-label phases, and at
-285 MB it beats LPLD by 9 points.
+less label storage. [HALD](/papers/hald-2026) inserts a storage-free hard-label phase between two soft-label phases, and at 285 MB it beats LPLD by 9 points. Part of that gain comes from better images: on LPLD's own images it is 2.9 points.
 
 ## Multimodal evaluation is split too
 
@@ -119,7 +112,7 @@ differ in which encoders are pretrained, which are trained during evaluation, an
 3. **Count everything stored** (soft labels, decoders, generators, projectors) and report construction time,
    stating whether teacher or generator pre-training is excluded.
 4. **Report accuracy on an architecture not used during synthesis**, ideally a transformer as well as a CNN.
-   Batch-norm inversion methods degrade sharply on ViTs ([RD³](/papers/rd3-2026)).
+   SRe2L, CDA and DWA lose accuracy on a ViT-B-16 student ([RD³](/papers/rd3-2026)).
 5. **Treat cross-paper comparisons as provisional** unless the baselines were re-run under one recipe.
 
 The atlas records these facts on each paper where its source states them, and never ranks numbers produced under

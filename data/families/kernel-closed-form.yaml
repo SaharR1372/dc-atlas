@@ -9,7 +9,7 @@ core_bet: >-
   If the learner can be approximated by a kernel machine, the bi-level problem becomes a single
   differentiable expression and no unrolling is needed.
 formulation: '\min_{X_s,\,Y_s}\;\tfrac{1}{2}\,\Bigl\|\,Y_t-K_{X_tX_s}\bigl(K_{X_sX_s}+\lambda I\bigr)^{-1}Y_s\Bigr\|_2^2'
-formulation_note: K is the kernel between target and support (synthetic) points. KIP uses the NTK; RFAD approximates it with random features; FRePo uses the features of a network trained alongside.
+formulation_note: K is the kernel between target and support (synthetic) points. KIP uses an RBF kernel or the NTK of a simple network; RFAD uses random features that approximate the related NNGP kernel; FRePo uses the features of networks trained alongside. X_t, Y_t are real data and labels, X_s, Y_s synthetic ones, λ the ridge strength.
 since: 2020
 status: mature
 strengths:
@@ -29,7 +29,7 @@ arc:
 - paper: kip-conv-2021
   role: scaling
   note: Extends KIP to infinitely wide convolutional networks with a distributed NTK computation, reporting over
-    65% CIFAR-10 accuracy from 10 datapoints (per its abstract).
+    65% CIFAR-10 accuracy from 10 datapoints, measured with the infinite-width kernel itself; a normally trained network reaches 49.9%.
 - paper: frepo-2022
   role: improvement
   note: 'Neural feature regression with a pool of models: a truncated alternative to differentiating through the

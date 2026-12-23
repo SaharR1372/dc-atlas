@@ -70,9 +70,8 @@ explained:
   idea: >-
     Treat the whole image-text corpus as one unlabeled pool and jointly distill synthetic images and
     synthetic text embeddings so that a student contrastively trained on them for a few steps lands
-    close to where an expert trained on real pairs would land after many more steps; efficiency at
-    the scale of modern vision-language backbones is recovered by matching only low-rank LoRA updates
-    of a frozen pretrained encoder rather than its full trajectory.
+    close to where an expert trained on real pairs would land after many more steps; for large ViT image encoders, only low-rank LoRA updates are matched, while the main NFNet results match the full
+    image encoder.
   method: >-
     Images (pixels) and text (768-d BERT embeddings) are both directly optimized parameters. A
     pretrained, trainable NFNet (or ViT) image encoder (the released code uses no image-side projection for NFNet), and a frozen
@@ -90,21 +89,19 @@ explained:
     reports TR@1/5/10 = 9.9/28.3/39.1 and IR@1/5/10 = 4.7/15.7/24.6 (Table 6); at 1000 pairs, TR@1/5/10
     = 13.3/34.8/45.9 and IR@1/5/10 = 7.9/24.1/33.8, versus the best coreset baseline (K-center, 1000
     pairs) at TR@1 = 5.6, IR@1 = 4.4 (Table 1), and versus full-dataset training at TR@1 = 33.9, IR@1 =
-    27.3 (Table 3). On COCO at 100/1000 pairs, TR@1 = 2.5/6.8, IR@1 = 1.3/3.3 (Table 6). Expert
-    trajectories take about 6-15 GPU-hours on an 8-GPU A6000 node (expert training itself: one RTX
-    3090, 10 epochs at roughly 40 min/epoch). The key ablation is co-distillation versus unimodal
+    27.3 (Table 3). On COCO at 100/1000 pairs, TR@1 = 2.5/6.8, IR@1 = 1.3/3.3 (Table 6). Distillation takes 6 to 15 GPU-hours on an 8-GPU A6000 node. Expert training runs on one RTX 3090: 10 epochs of about 40 minutes, with 20 trajectories saved. With a ViT image encoder, LoRA matching is needed: at 100 pairs on Flickr30K, TR@1 is 1.5 without it and
+    10.4 with it (IR@1 0.6 and 5.4, Table 2). The key ablation is co-distillation versus unimodal
     distillation at 100 pairs (Table 5): distilling only text reaches TR@1 = 1.3, distilling only
     images reaches TR@1 = 3.5, while joint co-distillation reaches TR@1 = 9.9 - the cross-modal
-    contrastive coupling, not either modality alone, drives the gain. A separate ablation (Table 10)
+    contrastive coupling, not either modality alone, drives the gain. A distribution-matching version is much weaker (TR@1 3.2 vs 9.9 at 100 pairs, Table 14). A
+    separate ablation (Table 10)
     shows sensitivity to the text backbone: swapping frozen BERT for frozen CLIP text features raises
-    both the full-data expert ceiling (TR@1 61.2 vs 33.9) and the 100-pair distilled result (TR@1 31.4
-    vs 9.9) by a similar margin, so much of the reported number is a property of the chosen encoder
+    both the full-data expert ceiling (TR@1 61.2 vs 33.9) and the 100-pair distilled result (TR@1 31.4 vs 9.9), so much of the reported number is a property of the chosen encoder
     pair rather than the distillation method alone.
   limitations: >-
     The paper explicitly invokes the "no free lunch" theorem: results depend heavily on which
     image/text backbone and optimizer are used during distillation, and cross-architecture transfer is
-    weak (distilling on NFNet and evaluating on ViT or NF-ResNet50 at 100 pairs collapses TR@1 from 9.9
-    to 3.1-5.2, Table 4). Absolute recall remains far below full-dataset training even at 1000 pairs.
+    weak (distilling on NFNet and evaluating on ViT or NF-ResNet50 at 100 pairs collapses TR@1 from 9.9 to 3.1-5.2, Table 4), although the authors describe the transfer as good. Absolute recall remains far below full-dataset training at 1000 pairs. With 10% of Flickr30K the gap almost closes (image→text R@1 32.1 against 33.9, Table 8).
     Text is distilled only as continuous BERT embeddings, not as readable tokens. No coreset-selection
     literature existed for this setting, so the authors constructed their own adapted baselines, which
     likely understate what a stronger coreset method could achieve.

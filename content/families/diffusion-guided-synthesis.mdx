@@ -14,10 +14,9 @@ It inherits from two earlier generative ideas, each of which fixed one problem a
 
 - **Optimizing GAN latents** ([IT-GAN](/papers/it-gan-2022), [GLaD](/papers/glad-2023)) fixed cross-architecture
   generalization. GLaD's own ablation shows the benefit comes from constraining synthesis to a structured
-  generator manifold at all; generators trained on unrelated data, or even randomly initialized, keep most of it.
-  But it still paid the full cost of a matching objective through the generator.
+  generator manifold at all; generators trained on unrelated data, or even randomly initialized, keep most of it (shown for gradient matching at 1 image per class). But it still paid the full cost of a matching objective through the generator.
 - **Storing a generator** ([DiM](/papers/dim-2023), [D2M](/papers/d2m-2024)) made redeploying at a new budget nearly
-  free, but stayed at or below 128×128 and trained its generator on the target data.
+  free, but its ImageNet-1K results stop at 128×128, and it trained its generator on the target data.
 
 Diffusion sampling removed the scale ceiling. It gave up optimizing each sample for training utility, and much of
 the family's later history is about recovering that without paying for it.
@@ -42,24 +41,19 @@ the family's later history is about recovering that without paying for it.
    over the whole set. [IMS3](/papers/ims3-2026) names the underlying tension: a model trained for likelihood
    over-represents dense regions and under-covers the class boundaries a classifier needs.
 5. **New generators.** [HIERAMP](/papers/hieramp-2026) uses a visual autoregressive model's coarse-to-fine scales as
-   separate control points. [Path-guided flow matching](/papers/path-guided-fm-2026) samples in 32 steps rather than 50
-   and reports 78% mode coverage against MGD³'s 30%. Neither has yet been compared head-to-head with the strongest
+   separate control points. [Path-guided flow matching](/papers/path-guided-fm-2026) counts 32 function evaluations against 50 for the diffusion methods (its appendix says 48 steps) and reports 78% mode coverage against MGD³'s 30%. Neither has yet been compared head-to-head with the strongest
    training-free diffusion methods.
 
 ## What the numbers support
 
-Under a **matched soft-label protocol**, the evidence is consistent. D4M, IGD, D3HR, MGD³ and CaO₂ each beat RDED
-and SRe2L on ImageNet-1K in their own tables. The 2026 methods cluster tightly. At 50 IPC with ResNet-18 students and
-teacher relabeling, pushforward quantization and DAP report 62.7%, EVLF on MGD³ 61.9%, DMGD 61.4%, VLCP 60.5% and CoDA
-60.4%. That band also contains the best decoupled methods, and it sits a few points above random real images trained
-with the same kind of relabeling (58.1% in [Hard truths about soft labels](/papers/hard-truths-soft-labels-2026)). At this
+With **teacher relabeling**, IGD, D3HR, MGD³ and CaO₂ each beat RDED and SRe2L on ImageNet-1K in their own tables. D4M, the earliest, beats SRe2L but stays below RDED with a ResNet-18 student (27.9% against 42.0% at 10 IPC). At 50 IPC with ResNet-18 students, [DDOQ](/papers/ddoq-2026) and DAP report 62.7%, [EVLF](/papers/evlf-2026) on MGD³ 61.9%, DMGD 61.4%, [VLCP](/papers/vlcp-2025) 60.5% and CoDA 60.4%. Each number comes from the method's own paper and training details differ, so this is a range, not a ranking. The best decoupled methods fall in the same range.
+
+How far is that above random real images? One study gives random images 58.1% with relabeling ([Hard truths about soft labels](/papers/hard-truths-soft-labels-2026)). When both are run under one protocol the gap disappears: random real images reach 60.6% and the best diffusion method tested 60.4% ([Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026), Table 2; the study did not test DDOQ, DAP, EVLF, DMGD or CoDA). At this
 scale, with a teacher relabeling every crop, the choice between paradigms moves accuracy by a few points at most.
 
-Under **hard labels** the picture changes. [H-GLaD](/papers/h-glad-2025) strips soft labels from both sides at very low
-budgets and finds GAN-latent optimization far ahead of Minimax and D4M (ImageNette, 1 IPC: 45.4% vs 22.8% vs 15.2%). On
+Under **hard labels** the picture changes. [H-GLaD](/papers/h-glad-2025) strips soft labels from both sides and, at 1 IPC, finds GAN-latent optimization far ahead of Minimax and D4M (ImageNette: 45.4% vs 22.8% vs 15.2%). At 10 IPC a later diffusion method is ahead: on a different subset, ImageNet-A, MGD³ reports 63.4% against 55.1% for H-GLaD. On
 ImageNet-1K with hard labels, a diversity-aware coreset beats every diffusion method tested
-([Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026)). The reversal is ImageNette, where diffusion
-synthesis beats coresets even with hard labels. Diffusion-based condensation clearly produces better sets than naive
+([Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026)). ImageNette at 10 IPC is the exception: there the best diffusion method is ahead with two of three students. At 50 IPC a simple clustering coreset wins again (81.0% against 77.8% with ResNetAP-10). Diffusion-based condensation clearly produces better sets than naive
 generation. Whether its images beat carefully selected real ones at scale is not yet shown.
 
 ## Open problems specific to this family

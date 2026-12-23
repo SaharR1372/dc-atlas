@@ -39,8 +39,7 @@ branches:
   - rded-2024
 - id: real-anchored
   name: Real-image-anchored optimization
-  description: Start from or anchor on real images and optimize only part of them or a feature gap, without batch-norm
-    inversion.
+  description: Start from or anchor on real images and optimize only part of them or a feature gap, instead of inverting a network from noise.
   papers:
   - nrr-dd-2025
   - cim-2026

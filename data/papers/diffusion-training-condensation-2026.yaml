@@ -34,11 +34,12 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: 'Applies a condensation-based perspective to training diffusion models efficiently rather than to classification:
-  a Select phase scores real images with a diffusion difficulty score combined with interval sampling to pick a
-  compact, informative subset, and an Attach phase enriches each selected image with additional semantic and visual
-  conditioning signals. Reports an FID of 4.3 after 40k steps on ImageNet 256x256 with SiT-XL/2 using only 0.8%
-  of the training images, about 233x and 100x faster than training vanilla SiT-XL/2 and SiT-XL/2 + REPA respectively.'
+summary: 'Applies a condensation-based perspective to training diffusion models efficiently rather than to
+  classification: a Select phase scores real images with a diffusion difficulty score combined with interval
+  sampling to pick a compact, informative subset, and an Attach phase enriches each selected image with additional
+  semantic and visual conditioning signals. Reports an FID of 4.3 after 40k steps on ImageNet 256x256 with
+  SiT-XL/2 using only 0.8% of the training images, which the paper reports as about 233x and 100x faster than
+  vanilla SiT-XL/2 and SiT-XL/2 + REPA respectively.'
 abstract: 'Diffusion models have achieved remarkable performance on a wide range of generative tasks, yet training
   them from scratch is notoriously resource-intensive, typically requiring millions of training images and many
   GPU days. Motivated by a data-centric view of this bottleneck, we adopt a condensation-based perspective: given
@@ -61,6 +62,10 @@ facets:
   labels: hard
   prior: [diffusion]
   scale: [imagenet-1k]
-tier_reason: 'A notable step in condensation for generative-model training: per its abstract, selects and enriches
+tier_reason: 'A notable step in condensation for generative-model training: selects and enriches
   a compact real subset to train diffusion models under small budgets.'
 venue_checked_on: '2026-12-18'
+affiliations:
+- Harbin Institute of Technology, Shenzhen
+- The Hong Kong University of Science and Technology (Guangzhou)
+- University of Electronic Science and Technology of China

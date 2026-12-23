@@ -1,6 +1,7 @@
 id: condensing-action-segmentation-datasets-2025
 type: paper
 title: Condensing Action Segmentation Datasets via Generative Network Inversion
+short: Action-segmentation inversion
 arxiv: '2503.14112'
 url: null
 date: '2025-03-18'
@@ -15,10 +16,12 @@ kind: method
 settings:
 - video
 families:
+- generative-latent-optimization
 - coreset-selection
 facets:
   parameterization: [generative-latent]
   prior: [vae]
+  regime: single-level
 tier: catalogued
 links:
   code: null

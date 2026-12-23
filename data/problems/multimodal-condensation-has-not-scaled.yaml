@@ -1,11 +1,10 @@
 id: multimodal-condensation-has-not-scaled
 type: problem
-statement: Multimodal condensation has barely scaled beyond about a thousand image–text pairs, and recall stays far below full-data training.
+statement: Multimodal condensation has barely scaled beyond about a thousand image–text pairs, and at these sizes recall stays well below full-data training.
 why: >-
   Image classification reached ImageNet-1K and 21K once synthesis was decoupled from the learner. Image–text
   condensation is still evaluated almost only on Flickr30K and COCO at 100–1,000 pairs (one 2026 paper reports 5,000), where retrieval recall remains a
-  fraction of what full-data training achieves, and the one attempt at a larger corpus sits near the random floor. Cost-reducing methods (CovMatch, MDM, PDS) make
-  larger corpora affordable but have not been evaluated on them.
+  fraction of what full-data training achieves, and the few tests on a larger corpus (CC3M or its 595K-pair subset, in EDGE, PTM-ST, RAHA and MDA-DD) use at most 1,000 pairs and still score low. Cheaper methods (CovMatch, MDM, PDS) make larger corpora affordable, but they have hardly been tested there.
   The setting has not had its scale-breaking moment.
 status: open
 settings: [vision-language, audio-visual-omni]
@@ -16,6 +15,8 @@ evidence:
     note: Reports a full-data NFNet+BERT ceiling of image→text R@1 33.9 and text→image R@1 27.3 on Flickr30K, against 13.3 and 7.9 for its distilled set at 1,000 pairs.
   - paper: edge-2025
     note: On CC3M at 1,000 pairs its retrieval R@1 is 0.1–0.2, near the random floor.
+  - paper: ptm-st-2026
+    note: On LLaVA-CC3M (595K pairs) at 500 pairs, text→image R@1 is 3.3 and image→text 4.1; full data gives 9.3 and 9.8.
   - paper: hopa-2026
     note: The omnimodal extension is demonstrated for exactly three modalities; scaling with modality count is argued, not shown.
-attacked_by: [covmatch-2025, mdm-2026, edge-2025, pds-2026]
+attacked_by: [covmatch-2025, mdm-2026, edge-2025, pds-2026, mda-dd-2026]

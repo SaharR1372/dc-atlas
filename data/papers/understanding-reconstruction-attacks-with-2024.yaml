@@ -1,6 +1,7 @@
 id: understanding-reconstruction-attacks-with-2024
 type: paper
 title: Understanding Reconstruction Attacks with the Neural Tangent Kernel and Dataset Distillation
+short: NTK reconstruction attacks
 arxiv: '2302.01428'
 url: null
 date: '2023-02-02'
@@ -28,12 +29,12 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: >-
-  Strengthens the dataset-reconstruction attack on trained network parameters and proves it can recover
-  the entire training set in the infinite-width Neural Tangent Kernel regime, showing empirically that
-  success depends on deviation from the frozen infinite-width limit and that easily-reconstructed images
-  tend to be dataset outliers. Turns this into a dataset distillation method by retraining on the reconstructed
-  images, reporting high predictive accuracy from the reconstructed-then-distilled set.
+summary: Strengthens the dataset-reconstruction attack on trained network parameters and proves it can recover
+  the entire training set in the infinite-width Neural Tangent Kernel regime, showing empirically that success
+  depends on deviation from the frozen infinite-width limit and that easily-reconstructed images tend to be
+  dataset outliers. Turns this into a dataset distillation method by retraining on the reconstructed images,
+  reporting, on two-class MNIST and CIFAR-10 tasks with wide two-layer networks, accuracy close to training
+  on all 500 images when these are reduced to 20.
 abstract: >-
   Modern deep learning requires large volumes of data, which could contain sensitive or private
   information that cannot be leaked. Recent work has shown for homogeneous neural networks a large portion

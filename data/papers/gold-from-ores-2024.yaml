@@ -19,11 +19,12 @@ authors:
 kind: method
 settings:
 - image-classification
+- video
 families:
 - optimization-recipes
 tier: catalogued
 links:
-  code: https://github.com/silicx/GoldFromOres
+  code: https://github.com/silicx/GoldFromOres-BiLP
   project: null
 status:
   verified: true

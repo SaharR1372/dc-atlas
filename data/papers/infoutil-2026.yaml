@@ -29,12 +29,13 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: Defines Informativeness (information within one sample) and Utility (how essential a sample is
-  to the training set) to mathematically characterize optimal dataset distillation, replacing the field's
-  heuristic balancing of efficiency and quality; InfoUtil instantiates both with game-theoretic Shapley-value
-  attribution to extract key per-sample information and gradient-norm-based selection of globally influential
-  samples, reporting a 6.1% accuracy improvement over the prior state of the art on ImageNet-1K with ResNet-18.
+  depth: full-text
+summary: Defines Informativeness (information within one sample) and Utility (how essential a sample is to
+  the training set) to mathematically characterize optimal dataset distillation, replacing the field's heuristic
+  balancing of efficiency and quality; InfoUtil instantiates both with game-theoretic Shapley-value attribution
+  to extract key per-sample information and gradient-norm-based selection of globally influential samples,
+  and on ImageNet-1K with ResNet-18 and soft teacher labels reports 12.8% at 1 image per class against 6.6%
+  for RDED; the gain is about 2 points at 10 and 50 images per class.
 abstract: 'Dataset Distillation (DD) seeks to create a compact dataset from a large, real-world dataset.
   While recent methods often rely on heuristic approaches to balance efficiency and quality, the fundamental
   relationship between original and synthetic data remains underexplored. This paper revisits knowledge
@@ -53,11 +54,19 @@ awesome_sections:
 short: InfoUtil
 facets:
   regime: selection
-  parameterization: [pixels]
-  scale: [imagenet-1k]
+  parameterization:
+  - pixels
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-subsets
+  - imagenet-1k
+  labels: soft-relabel
 affiliations:
 - Duke University
 - National University of Singapore
 - Shanghai Jiao Tong University
 - University of Chicago
 venue_checked_on: '2026-12-18'
+builds_on:
+- rded-2024

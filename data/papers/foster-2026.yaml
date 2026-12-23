@@ -30,13 +30,13 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: Proposes FOSTER for text-based sequential-recommendation dataset distillation, replacing the
-  bi-level gradient computation that language-model-based item encoding makes prohibitively expensive
-  with a first-order optimization scheme using trajectory-anchored parameter resets, stochastic item-subset
-  sampling in place of full-corpus embedding extraction, and a regularizer that encourages co-occurrence
-  of semantically similar items in the synthetic sequences; reports it approximates full-dataset performance
-  with as few as 20 synthetic interaction sequences across three benchmarks.
+  depth: full-text
+summary: Proposes FOSTER for text-based sequential-recommendation dataset distillation, replacing the bi-level
+  gradient computation that language-model-based item encoding makes prohibitively expensive with a first-order
+  optimization scheme using trajectory-anchored parameter resets, stochastic item-subset sampling in place
+  of full-corpus embedding extraction, and a regularizer that encourages co-occurrence of semantically similar
+  items in the synthetic sequences; with 20 synthetic sequences for Games and Foods it comes close to or passes
+  full-data results, and with 60 for Yelp it stays below (Recall@10 0.034 against 0.039).
 abstract: 'Text-based sequential recommender systems, while greatly improving recommendation accuracy
   by incorporating item contexts, are undeniably more expensive to train. By condensing a large dataset
   into a compact set of synthetic samples for model training, dataset distillation offers a promising
@@ -53,8 +53,8 @@ abstract: 'Text-based sequential recommender systems, while greatly improving re
   using as few as 20 synthetic interaction sequences.'
 awesome_sections:
 - Applications / Recommender Systems
-notes: '"Trajectory-anchored parameter reset" is not a clean match to any P1-P4 family as described in
-  the abstract; left empty and flagged as a doubt.'
+notes: Bi-level method that replaces backpropagation through time with first-order optimization inspired by
+  BOME.
 affiliations:
 - Amazon (United States)
 - Griffith University

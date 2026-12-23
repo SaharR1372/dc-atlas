@@ -29,10 +29,10 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: HDT (Harmonic Dataset Distillation) decomposes each time series into its sinusoidal basis via
-  the FFT and condenses by Harmonic Matching, aligning the core periodic structure of the synthetic and
-  real series in the frequency domain so that updates never disturb temporal dependencies. The paper
-  reports strong cross-architecture generalization and scalability for time series forecasting compared
+summary: HDT (Harmonic Dataset Distillation) decomposes each time series into its sinusoidal basis via the
+  FFT and condenses by Harmonic Matching together with gradient matching, aligning the core periodic structure
+  of the synthetic and real series in the frequency domain so that updates never disturb temporal dependencies.
+  The paper reports strong cross-architecture generalization and scalability for time series forecasting compared
   to conventional, image-centric condensation methods adapted to time series.
 abstract: Time Series forecasting (TSF) in the modern era faces significant computational and storage
   cost challenges due to the massive scale of real-world data. Dataset Distillation (DD), a paradigm that
@@ -45,8 +45,6 @@ abstract: Time Series forecasting (TSF) in the modern era faces significant comp
   globally without disrupting temporal dependencies of time series. Extensive experiments demonstrate
   that HDT achieves strong cross-architecture generalization and scalability, validating its practicality
   for large-scale, real-world applications.
-notes: Family assignment (distribution-matching) is a best fit for frequency-domain statistic alignment;
-  the abstract does not name gradient/trajectory/distribution matching explicitly.
 short: HDT
 facets:
   parameterization: [frequency]

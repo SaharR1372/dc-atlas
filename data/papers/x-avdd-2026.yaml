@@ -19,8 +19,10 @@ families:
 - distribution-matching
 facets:
   labels: mixed
-  prior:
-  - pretrained-classifier
+  prior: [pretrained-classifier]
+  parameterization: [pixels]
+  scale: [large-scale-other]
+  regime: decoupled
 tier: catalogued
 links:
   code: null
@@ -83,9 +85,9 @@ explained:
     for that timing and does not reconcile the two sets of totals. On VGGSound-10K with ResNet-18 at 1, 10, 20 and
     50 samples per class, using either direction of the cross-modal loss alone is worse than using both. Table 8
     covers VGGSound-10K with ResNet-18, and Table 9 covers MUSIC-21 with ResNet-18, at those same four budgets.
-    In both, hard plus soft labels beat hard labels alone for X-AVDD and for the SRe2L adaptation. Improvement over
+    In both, hard plus soft labels beat hard labels alone for X-AVDD (on VGGSound-10K at 10 samples per class, 54.5% against 44.9%) and for the SRe2L adaptation. The SRe2L numbers in Tables 8 and 9 do not fully agree with Table 1. Improvement over
     random selection is positive on VGGSound-10K, MUSIC-21 and AVE at 1, 10 and 20 samples per class.
-  limitations: At 1 sample per class on a ConvNet the extra cross-modal constraints can over-regularize, and X-AVDD
+  limitations: The gain over AVDD does not come only from the synthetic pairs, because X-AVDD also trains its students with teacher soft labels, and the paper gives no hard-label comparison with AVDD. At 1 sample per class on a ConvNet the extra cross-modal constraints can over-regularize, and X-AVDD
     falls below AVDD on VGGSound-10K and AVE. The paper evaluates only audio-visual classification and names temporal
     localization and audio-visual retrieval as future work. The baseline for ResNet-18 and ViT is the authors' own
     adaptation of SRe2L, because AVDD runs out of memory there.
@@ -95,5 +97,4 @@ affiliations:
 - Indian Institute of Technology Hyderabad
 - Indian Institute of Technology Madras
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
-  (Codex CLI), approved by Claude opus.'
+notes: 'Added 2026-12-16 by the weekly update, from the full text.'

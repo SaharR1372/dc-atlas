@@ -1,0 +1,45 @@
+id: proco-2026
+type: paper
+title: Correspondence Coverage Matters for Multi-Modal Dataset Distillation
+short: ProCo
+arxiv: null
+url: https://doi.org/10.1609/aaai.v40i25.39207
+date: '2026-03-14'
+venue:
+  name: AAAI 2026
+  status: conference
+authors:
+- Zhuohang Dang
+- Minnan Luo
+- Chengyou Jia
+- Hangwei Qian
+- Xinyu Zhang
+- Xiaojun Chang
+- Ivor Tsang
+kind: method
+settings:
+- vision-language
+families:
+- parameterization
+facets:
+  parameterization:
+  - neural-field
+tier: notable
+links:
+  code: null
+  project: null
+status:
+  verified: true
+  verified_on: '2026-12-22'
+  source: other
+  depth: abstract
+summary: >-
+  ProCo argues that condensed image-text sets waste their budget on many pairs that show the same
+  kind of image-text match. It groups pairs by how they retrieve each other across the two
+  modalities, starts the condensed set from one representative of each group, and keeps the set
+  diverse during optimization. The condensed data is stored as conditional neural fields, so more
+  pairs fit in the same storage. The abstract reports gains of over 15% with a ten times smaller
+  budget.
+tier_reason: >-
+  A notable image-text method: the first to target how many kinds of image-text match a condensed
+  set covers.

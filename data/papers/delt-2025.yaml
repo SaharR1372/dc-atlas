@@ -57,6 +57,7 @@ builds_on:
 - g-vbsm-2024
 - wmdd-2025
 - cda-2024
+- rded-2024
 awesome_sections:
 - Main / Decoupled Distillation
 explained:
@@ -72,8 +73,8 @@ explained:
     times. Early-joining batches are optimized for many iterations and drift far from their real-image
     initialization; late-joining batches stay close to it. The concatenated set therefore spans a range
     of optimization depths, which adds diversity and saves compute without extra models.
-  method: 'SRe2L-style recovery (teacher cross-entropy plus batch-norm statistic matching) with a pretrained
-    ResNet-18 teacher, initialized from real images. Two hyperparameters: a maximum iteration count for
+  method: 'SRe2L-style recovery (teacher cross-entropy plus batch-norm statistic matching) with a pretrained ResNet-18 teacher, initialized from
+    real image patches of medium difficulty, as ranked by the teacher. Two hyperparameters: a maximum iteration count for
     the first sub-batch (e.g. 4,000) and a round interval after which the next sub-batch joins (e.g. 500),
     all under one Adam schedule. Students are trained with SRe2L/FKD-style per-crop soft labels from the
     teacher: AdamW, 300 epochs, RandAugment, RandomResizedCrop and flips.'
@@ -85,14 +86,17 @@ explained:
     21.3% (IPC 10, ResNet-18), while the paper''s own cross-architecture table re-runs SRe2L under CDA''s
     configuration at 41.9%. That gap shows how strongly the evaluation recipe moves decoupled-method numbers.'
   limitations: The authors note a remaining gap to full-data training and possible privacy leakage from
-    images kept close to real initializations. In the experiments the staggered schedule helps little
-    or hurts at IPC 1, where RDED is stronger (e.g. ImageNette, 24.1% vs 35.8%), and RDED is clearly better
-    on ImageNet-100 at IPC 10 across backbones. All results depend on teacher soft labels, and the paper
+    images kept close to real initializations. The staggered schedule cannot be used at IPC 1, because there is only
+    one image per class. There, with ResNet-18, RDED is stronger on ImageNette (35.8% vs 24.1%), while DELT is
+    slightly ahead on CIFAR-10 (24.0% vs 22.9%). RDED is clearly better on ImageNet-100 at IPC 10 across backbones,
+    and also ahead on Tiny-ImageNet at IPC 50 with ResNet-18 (58.2% vs 55.7%). All results depend on teacher soft labels, and the paper
     does not report label storage.
 facets:
+  labels: soft-relabel
+  parameterization: [pixels]
   regime: decoupled
   prior: [pretrained-classifier]
-  scale: [mnist-cifar, tiny-imagenet, imagenet-1k]
+  scale: [mnist-cifar, tiny-imagenet, imagenet-subsets, imagenet-1k]
 tier_reason: 'A notable step in decoupled synthesis: splits each class''s budget into subtasks optimized for different
   numbers of iterations to break uniformity among recovered images.'
 affiliations:

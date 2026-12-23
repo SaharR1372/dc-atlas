@@ -28,15 +28,18 @@ status:
   verified_on: '2026-09-13'
   source: cvf
   depth: abstract
-summary: Matches both class-wise means and covariance matrices of pretrained-model features between real and synthetic
-  data in a Gaussian-distribution-alignment scheme, then adds a regularizer that maximizes diagonal and minimizes
-  off-diagonal covariance terms in the last feature layer specifically, countering the low diversity and gradient
-  starvation that mean/BN-statistics-only alignment produces; reports state-of-the-art results on CIFAR-10/100,
-  Tiny-ImageNet and ImageNet-1K with no added compute.
+summary: Matches both class-wise means and covariance matrices of pretrained-model features between real and
+  synthetic data in a Gaussian-distribution-alignment scheme, then adds a regularizer that maximizes diagonal
+  and minimizes off-diagonal covariance terms in the last feature layer specifically, countering the low diversity
+  that comes from aligning the last layer, where features of one class are almost the same. With ResNet backbones
+  it reports better results than SRe2L and LPLD on Tiny-ImageNet and ImageNet-1K, except at 100 images per
+  class on ImageNet-1K, where LPLD is slightly better, and better results than SRe2L on CIFAR-10/100.
 abstract: null
 awesome_sections:
 - Main / Distribution/Feature Matching Surrogate Objective
 builds_on:
+- sre2l-2023
+- lpld-2024
 - dsdm-2024
 - dm-2023
 facets:

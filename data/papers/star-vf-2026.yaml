@@ -33,7 +33,7 @@ applications:
 tier: catalogued
 links:
   code: null
-  project: null
+  project: https://zju-xyc.github.io/STAR-VF-Project-Page/
   pdf: https://arxiv.org/pdf/2611.10811
 status:
   verified: true
@@ -45,7 +45,7 @@ summary: STAR-VF condenses a video-fusion training set into learnable paired spa
   proxy (UniVF) on decoded clips match those on real clips, with no ground-truth fused videos. A fusion model with
   flow-free temporal attention is then trained on the decoded clips. It reports fusion quality comparable to full-data
   baselines using about 1/16 of the temporal training units on VTMOT (infrared-visible), YouTube-HDR (multi-exposure)
-  and DAVIS (multi-focus), and 1/13.6 on Harvard (medical).
+  and DAVIS (multi-focus), and 1/13.6 on Harvard (medical). On YouTube-HDR it is clearly behind full-data UniVF on structure (SSIM) and temporal metrics.
 abstract: 'Video fusion aims to integrate complementary cues from heterogeneous sources, producing visually informative
   videos with coherent spatio-temporal structures. Jointly learning cross-modal complementarity and temporal dependencies
   typically relies on large-scale, high-quality video datasets, whose storage and repeated use during optimization
@@ -88,9 +88,7 @@ explained:
     for UniVF from the Stage I proxy, reports 0.65, 6.81, 0.65, 3.95 and 0.35. The paper does not assert an overall
     ranking between the two. Budgets are 1/16.0 on VTMOT, 1/15.9 on YouTube-HDR and 1/16.0 on DAVIS, and 1/13.6
     on Harvard. On VTMOT, five random compact sources with the same fusion architecture, the same 1/16 budget and
-    the same Stage II protocol average EN 5.64, CC 0.48 and SSIM 0.51. The learned source gives EN 6.73, CC 0.64
-    and SSIM 0.65. In Table 6 on VTMOT at 1/16, sources built with ResNet-18 and VGG-16 proxies remain usable for
-    both STAR-VF and UniVF as downstream models.
+    the same Stage II protocol average EN 5.64, CC 0.48 and SSIM 0.51. The learned source gives EN 6.73, CC 0.64 and SSIM 0.65. One of the five random sources matches or beats it on these three metrics, and the random average is lower (better) on the two temporal metrics. In Table 6 on VTMOT at 1/16, sources built with ResNet-18 and VGG-16 proxies remain usable for both STAR-VF and UniVF as downstream models. UniVF loses temporal consistency on condensed data (BiSWE 5.10-5.51 vs 3.95 with full data).
   limitations: The paper concedes that performance is bounded by the capacity of the condensed source. It also says
     a fixed budget may become insufficient as the diversity of the original data grows. The short local window does
     not enlarge the observed interval, so large displacements or long occlusions may leave no reliable local evidence.
@@ -103,5 +101,4 @@ affiliations:
 - National University of Singapore
 - Zhejiang University
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
-  (Codex CLI), approved by Claude opus.'
+notes: 'Added 2026-12-16 by the weekly update, from the full text.'

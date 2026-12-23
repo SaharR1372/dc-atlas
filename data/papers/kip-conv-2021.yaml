@@ -20,16 +20,18 @@ families:
 - kernel-closed-form
 tier: notable
 links:
-  code: https://github.com/google/neural-tangents
+  code: https://github.com/google-research/google-research/tree/master/kip
   project: null
 status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: Extends KIP's kernel-ridge-regression meta-learning to infinitely wide convolutional networks via a distributed
-  NTK computation, reporting over 65% CIFAR-10 test accuracy from just 10 datapoints — up from a prior best of 40%
-  — with matching state-of-the-art results across MNIST, Fashion-MNIST, CIFAR-10, CIFAR-100 and SVHN.
+  depth: full-text
+summary: Extends KIP's kernel-ridge-regression meta-learning to infinitely wide convolutional networks via
+  a distributed NTK computation, reporting over 65% CIFAR-10 test accuracy from just 10 datapoints (measured
+  with the infinite-width kernel itself; a normally trained network reaches 49.9% from 10 KIP images) — up
+  from a prior best of 40% — with state-of-the-art kernel results across MNIST, Fashion-MNIST, CIFAR-10, CIFAR-100
+  and SVHN.
 abstract: The effectiveness of machine learning algorithms arises from being able to extract useful features from
   large amounts of data. As model and dataset sizes increase, dataset distillation methods that compress large datasets
   into significantly smaller yet highly performant ones will become valuable in terms of training efficiency and
@@ -47,7 +49,7 @@ facets:
   regime: bilevel
   prior: [ntk-kernel]
   scale: [mnist-cifar]
-tier_reason: 'A notable step in the kernel/closed-form family: per its abstract, extends KIP to infinitely wide
+tier_reason: 'A notable step in the kernel/closed-form family: extends KIP to infinitely wide
   convolutional networks and reports a large CIFAR-10 gain at 10 datapoints.'
 affiliations:
 - Google (United States)

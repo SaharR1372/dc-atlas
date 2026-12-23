@@ -22,7 +22,7 @@ families:
 - coreset-selection
 tier: notable
 links:
-  code: null
+  code: https://github.com/mtoneva/example_forgetting
   project: null
 facets:
   labels: hard
@@ -94,11 +94,7 @@ explained:
     architecture evaluation, and no comparison to any dataset-distillation method (predates the field's
     2019-onward coreset/DD comparisons). Computing exact forgetting statistics requires one full
     training run per architecture, which the paper itself calls "computationally expensive," motivating
-    its own cross-architecture-transfer experiment as a workaround rather than a solution. The ranking
-    stabilizes only after roughly 50-75 epochs of the scoring run (Fig. 7 left), so early-stopping the
-    scoring pass is not free. At the most aggressive pruning ratios, the most-forgotten examples
-    themselves start to hurt generalization (Fig. 5, right, upturn at the tail), which the paper
-    attributes to outliers/mislabeled data without a method to separate them from genuinely informative
+    its own cross-architecture-transfer experiment as a workaround rather than a solution. The ranking is very stable after 75 epochs of the 200-epoch scoring run; the paper calls 25 epochs a reasonable number for a good correlation (Fig. 7, left). When single blocks of 5,000 examples are removed (Fig. 5, right), removing the most-forgotten block hurts less than removing the blocks just before it, so some of these examples may hurt generalization; the paper attributes this to outliers or mislabeled data without a method to separate them from genuinely informative
     hard examples.
 summary: Defines a 'forgetting event' as a training example transitioning from correctly to incorrectly classified
   over the course of training, and studies these events across benchmark datasets. Reports that some examples are

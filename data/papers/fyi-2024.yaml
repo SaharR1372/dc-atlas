@@ -27,12 +27,11 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Identifies bilateral equivalence -- object parts appearing on one side of a real image tend to
-  recur, mirrored, on other images in the dataset -- which pushes synthesis to duplicate discriminative
-  parts on both sides of synthetic images and limits fine-grained discrimination; FYI embeds horizontal
-  flipping into the distillation process to counter this without changing training objectives or architectures,
-  and integrates into several state-of-the-art methods for consistent gains on CIFAR-10/100, Tiny-ImageNet
-  and ImageNet.
+summary: Identifies bilateral equivalence -- object parts appearing on one side of a real image tend to recur,
+  mirrored, on other images in the dataset -- which pushes synthesis to duplicate discriminative parts on both
+  sides of synthetic images and limits fine-grained discrimination; FYI embeds horizontal flipping into the
+  distillation process to counter this without changing training objectives or architectures, and integrates
+  into several state-of-the-art methods for consistent gains on CIFAR-10/100, Tiny-ImageNet and ImageNet subsets.
 abstract: Dataset distillation synthesizes a small set of images from a large-scale real dataset such
   that synthetic and real images share similar behavioral properties (e.g, distributions of gradients
   or features) during a training process. Through extensive analyses on current methods and real datasets,

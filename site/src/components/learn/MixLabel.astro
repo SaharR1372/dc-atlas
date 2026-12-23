@@ -7,7 +7,7 @@ const names = mix.map((r) => r[0].a);
 ---
 <figure class="mix" data-mix data-src={`${base}/learn/lesson-4/mix.jpg`}>
   <script type="application/json" set:html={JSON.stringify(mix)} />
-  <div class="film-head"><p class="film-kicker">Pick an image. Part of a second image is pasted over its centre.</p><p class="film-pick muted">Each image has a fixed partner.</p></div>
+  <div class="film-head"><p class="film-kicker">Pick an image. Part of a second image is pasted over its center.</p><p class="film-pick muted">Each image has a fixed partner.</p></div>
   <div class="mix-pick" role="group" aria-label="Ten synthetic images. Select one.">
     {names.map((n, i) => (
       <button type="button" class="film-tile" data-i={i} aria-pressed={i === 8 ? "true" : "false"}>
@@ -35,7 +35,7 @@ const names = mix.map((r) => r[0].a);
       <h3 class="film-h">The teacher's label</h3>
       <p class="mix-verdict" data-verdict aria-live="polite"></p>
       <div data-teacher></div>
-      <p class="mix-note muted">The teacher's four strongest answers for this exact picture, out of 1,000 classes. Names in italics with grey bars are classes that are in neither image.</p>
+      <p class="mix-note muted">The teacher's four strongest answers for this exact picture, out of 1,000 classes. Names in italics with gray bars are classes that are in neither image.</p>
     </section>
   </div>
   <figcaption class="film-caption">
@@ -67,7 +67,7 @@ const names = mix.map((r) => r[0].a);
     function render() {
       const r = d[i][k];
       q<HTMLCanvasElement>(".mix-img").getContext("2d")!.drawImage(im, k * 160, i * 160, 160, 160, 0, 0, 160, 160);
-      q("[data-what]").textContent = k === 0 ? `The ${r.a} image, unchanged.` : `The ${r.a} image with a box from the ${r.b} image pasted over its centre.`;
+      q("[data-what]").textContent = k === 0 ? `The ${r.a} image, unchanged.` : `The ${r.a} image with a box from the ${r.b} image pasted over its center.`;
       rows(q("[data-area]"), k === 0 ? [[r.a, 1]] : [[r.a, r.keep], [r.b, 1 - r.keep]], r);
       rows(q("[data-teacher]"), r.top, r);
       const rest = Math.max(0, 1 - r.top.reduce((s, t) => s + t[1], 0));

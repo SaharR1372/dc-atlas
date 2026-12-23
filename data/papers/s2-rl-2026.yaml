@@ -24,10 +24,14 @@ facets:
   regime: generator-fine-tuning
   prior:
   - text-to-image-diffusion
+  parameterization:
+  - pixels
+  scale:
+  - large-scale-other
 tier: catalogued
 links:
   code: https://github.com/00why00/S2RL
-  project: null
+  project: https://00why00.github.io/S2RL/
   pdf: https://arxiv.org/pdf/2610.35491
 status:
   verified: true
@@ -97,13 +101,11 @@ explained:
     utility and could be hacked. Image-level metrics do not track the gains: relative to unadapted SD3.5, ADE20K
     FID and KID worsen, COCO distribution scores improve modestly, and matched LPIPS is lower on both datasets.
     S2-RL has higher category-pair recall but lower pair precision. The main UniDD baseline (UniDD*) is a segmentation-oriented
-    adaptation using a pretrained FreestyleNet checkpoint rather than the official implementation, so that comparison
-    carries a caveat.'
+    adaptation using a pretrained FreestyleNet checkpoint rather than the official implementation, so that comparison carries a caveat. With the same SD3.5 generator the adapted baseline reaches 23.95 mIoU against 25.47 for S2-RL (ADE20K 1.0%, SegFormer-B5).'
 affiliations:
 - Chinese University of Hong Kong
 - Northwestern Polytechnical University
 - Xi’an University of Posts and Telecommunications
 - Zhejiang University
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
-  (Codex CLI), approved by Claude opus. Held by the reviewers, then resolved by hand.'
+notes: 'Added 2026-12-16 by the weekly update, from the full text. Checked by hand.'

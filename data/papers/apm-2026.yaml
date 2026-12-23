@@ -4,7 +4,7 @@ title: Efficient Multi-modal Dataset Distillation via Analytic Parameter Matchin
 short: APM
 arxiv: null
 url: https://openreview.net/forum?id=Fxz0aaGSNY
-date: 2026-01
+date: 2026-07
 venue:
   name: ICML 2026
   status: conference
@@ -14,12 +14,13 @@ authors:
 kind: method
 settings:
 - vision-language
+- audio-visual-omni
 families:
 - kernel-closed-form
 facets:
-  labels: hard
+  labels: similarity-matrix
   prior: [pretrained-classifier]
-  regime: bilevel
+  regime: single-level
   parameterization: [pixels, embedding-features]
   scale: [flickr30k-coco]
 tier: catalogued
@@ -30,38 +31,18 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: openreview
-  depth: abstract
-summary: MMDD replaces the bi-trajectory distillation used by prior multimodal dataset distillation
-  methods (aligning expert and student trajectories per modality, which needs many stored checkpoints and
-  double backpropagation) with analytic parameter matching, directly matching the closed-form analytic
-  parameters of the modal projectors, which the paper connects theoretically to matrix whitening. It
-  caches only two matrices instead of trajectory checkpoints and computes the match in a single forward
-  pass, reporting up to 65x storage reduction and 9.6x distillation speedup while scaling to 1000 synthetic
-  pairs on Flickr30k and MS-COCO.
+  depth: full-text
+summary: APM (code name MMDD) replaces the bi-trajectory distillation used by prior multimodal dataset distillation
+  methods (aligning expert and student trajectories per modality, which needs many stored checkpoints and double
+  backpropagation) with analytic parameter matching, directly matching the closed-form analytic parameters
+  of the modal projectors, which the paper connects theoretically to matrix whitening. It caches only two matrices
+  instead of trajectory checkpoints and computes the match in a single forward pass, reporting 65x less storage
+  and 9.6x faster steps than LoRS, while scaling to 1,000 synthetic pairs; it is tested on Flickr30k, MS-COCO
+  and AudioCaps (audio-text).
 abstract: null
 builds_on:
 - lors-2024
-notes: >-
-  Full-text NOT obtained despite repeated attempts this session: the OpenReview forum page and both
-  the id-based (/pdf?id=...) and hash-based direct PDF URLs all return only OpenReview's browser
-  verification/CAPTCHA challenge (confirmed via WebFetch and a direct curl with a browser user-agent,
-  which returned HTTP 403 with the same challenge HTML); the GitHub repo (bdy9527/MMDD) render did not
-  expose README content through the fetch tool either. status.depth is therefore left at "abstract"
-  per the digest guide (do not set full-text without reading the text). Corrected the OpenReview forum
-  id in `url` from the draft's Yh4dMR5mJ0 (does not resolve to this paper) to Fxz0aaGSNY, which search
-  results consistently associate with this exact title. Added a second author, Xinchao Wang, found via
-  a secondary listing (a "Lacuna" paper-tracking page mirroring the OpenReview abstract) alongside
-  Deyu Bo; still not verified against the primary OpenReview page itself, so the author list should be
-  re-checked when access is available. That same secondary source gives additional unverified detail
-  worth flagging for a future full-text pass: the 65x storage figure is stated as 32.6GB (LoRS) to
-  0.5GB (APM), and the 9.6x speedup as 11.5s/iteration (LoRS) to 1.2s/iteration (APM) - the 11.5s LoRS
-  figure matches repblend-2025's own independently-reported LoRS per-iteration cost (Table 4 in that
-  paper), which is a point of corroboration though still not a primary-source confirmation for MMDD
-  itself. The same source states a Flickr30k@100-pair IR@1 of 12.8% for APM versus RepBlend 11.5% and
-  LoRS 8.3%, and describes a stated limitation that the method assumes strict 1:1 image-caption
-  correspondence, requiring a workaround for multi-caption datasets like COCO. None of these secondary
-  numbers should be treated as confirmed; they are recorded only to help a future re-attempt know what
-  to verify.
+notes: The full text is in the ICML 2026 proceedings (PMLR v306).
 affiliations:
 - National University of Singapore
 venue_checked_on: '2026-12-18'

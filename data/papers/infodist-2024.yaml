@@ -29,12 +29,12 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: Trains a latent diffusion model on histopathology data and builds a distilled, human-readable
-  synthetic dataset by selecting the most informative generated images through graph community analysis
-  of the representation space, addressing prior distillation methods' unreadable outputs and weak downstream
-  performance. Reports downstream classifiers trained on the synthetic set reaching performance suitable
-  for practical application, comparable to models trained on real data.
+  depth: full-text
+summary: Trains a latent diffusion model on histopathology data and builds a distilled, human-readable synthetic
+  dataset by selecting the most informative generated images through graph community analysis of the representation
+  space, addressing prior distillation methods' unreadable outputs and weak downstream performance. On PathMNIST
+  at 64x64 with 100 synthetic images per class, ResNet18 reaches 77.5% accuracy, close to the 78.5% from the
+  same number of selected real images but below the 91.3% of the full real set.
 abstract: Histopathology can help clinicians make accurate diagnoses, determine disease prognosis, and
   plan appropriate treatment strategies. As deep learning techniques prove successful in the medical domain,
   the primary challenges become limited data availability and concerns about data sharing and privacy.

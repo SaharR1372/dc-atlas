@@ -80,12 +80,9 @@ explained:
     conditional likelihood is higher (fixing Condition Inconsistency) — all without ever fine-tuning the
     generator.
   method: >-
-    A pretrained DiT (256x256, ImageNet-trained, untouched/frozen) is sampled (50 DDIM-style steps, fixed
-    seed) to produce an image pool of size $mN$ per class ($m{=}2$ or $4$, $N{=}$IPC). Stage 1 (Objective-
+    A pretrained DiT (256x256, ImageNet-trained, untouched/frozen) is sampled (50 denoising steps, fixed seed) to produce an image pool of size $mN$ per class ($m{=}2$ or $4$, $N{=}$IPC). Stage 1 (Objective-
     guided Sample Selection): a lightweight pretrained classifier (ResNet-18) scores the pool via softmax,
-    and only images predicted as the conditioned class are kept, choosing the top-$N$ most confident (easy
-    tasks/higher IPC per the task-oriented variation, Sec. 3.4) or least confident (harder tasks/lower IPC)
-    correctly-classified samples; classes with insufficient correct samples backfill with random pool
+    and only images predicted as the conditioned class are kept, choosing the top-$N$ most confident (harder tasks or lower IPC, Sec. 3.4) or least confident (easier tasks or higher IPC) correctly classified samples; classes with insufficient correct samples backfill with random pool
     images. Stage 2 (Condition-aware Latent Optimization): each selected image's latent $\mathbf{x}$ is
     perturbed by Gaussian noise to a randomly sampled early timestep $t\in[1,\hat T]$, $\hat T \ll T$, and
     optimized to minimize the diffusion denoising loss
@@ -105,12 +102,10 @@ explained:
     vs. RDED 38.5%/Minimax 40.1%. ImageNet-100/ImageNet-1K (Table 2, same mixed-best-protocol convention):
     ImageNet-1K IPC=10 ResNet-18 CaO2 46.1% vs. RDED 42.0% vs. Minimax 44.3% vs. D4M 27.9%; IPC=50 CaO2
     60.0% vs. Minimax 58.6% vs. RDED 56.5%. Reported average gains over best baselines: +1.6% (ImageWoof),
-    +4.3% (ImageNette), +1.8% (ImageNet-100), +1.5% (ImageNet-1K) — the abstract's headline "2.3% average."
+    +4.3% (ImageNette), +1.8% (ImageNet-100), +1.5% (ImageNet-1K) — the abstract's headline "2.3% average." In appendix Table 6, EDC is ahead at IPC10 (48.6% vs 46.1%) and CaO2 at IPC50 (60.0% vs 58.0%).
     Key ablation (Table 3, ImageWoof/ImageNette, ResNet-18): OSS (sample selection) alone and CLO (latent
     optimization) alone each give comparable, roughly equal-sized gains over the no-component baseline
-    (e.g. ImageWoof IPC=10: baseline 38.7%, +OSS 42.6%, +CLO 42.1%, both combined 45.6%) — the paper reads
-    this as evidence the two inconsistencies are separate, similarly-sized problems, not one problem in two
-    guises. Regularization ablation (Table 4): $L_\infty$ norm beats $L_1$, $L_2$, and no regularization.
+    (e.g. ImageWoof IPC=10: baseline 38.7%, +OSS 42.6%, +CLO 42.1%, both combined 45.6%) — the paper reads this as a sign that the two components are equally important. Regularization ablation (Table 4): $L_\infty$ norm beats $L_1$, $L_2$, and no regularization.
     Selection-pool-size ablation (Fig. 3b): accuracy peaks at pool size 2x-4x IPC and does *not* keep
     improving with a larger pool, because a larger pool, while more diverse, can be less representative once
     filtered. Backbone generalization (Table 5): CaO2 improves a MAR backbone by +3.3%/+2.0%

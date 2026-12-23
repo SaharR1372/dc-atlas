@@ -53,5 +53,5 @@ venue_checked_on: '2026-12-15'
 facets:
   prior: [trained-experts]
   regime: single-level
-tier_reason: 'A notable step in trajectory matching: per its abstract, adapts the synthetic trajectory length automatically
+tier_reason: 'A notable step in trajectory matching: adapts the synthetic trajectory length automatically
   to counter accumulated mismatching.'

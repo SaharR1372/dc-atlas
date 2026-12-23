@@ -16,5 +16,5 @@ what_is_different:
   - Synthesis must keep object layout and scale statistics, not just class appearance.
 pitfalls:
   - Very few methods and no shared protocol; results are mostly compared against random subsets.
-key_papers: [dcod-2024, od3-2026]
+key_papers: [dcod-2024, od3-2026, unidd-2025, gsdd-2024]
 explanation: null

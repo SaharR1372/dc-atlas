@@ -1,6 +1,7 @@
 id: boost-self-supervised-dataset-2025
 type: paper
 title: Boost Self-Supervised Dataset Distillation via Parameterization, Predefined Augmentation, and Approximation
+short: Boosted self-supervised distillation
 arxiv: '2507.21455'
 url: null
 date: '2025-07-29'
@@ -19,9 +20,14 @@ families:
 - parameterization
 - optimization-recipes
 facets:
-  parameterization: [factorized-bases]
+  parameterization:
+  - factorized-bases
   regime: bilevel
-  labels: none
+  labels: learned
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-1k
 tier: catalogued
 links:
   code: null
@@ -31,10 +37,10 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Improves self-supervised dataset distillation with a low-dimensional basis parameterization shared
-  by images and their self-supervised representation targets, fixed (non-random) augmentations to stabilize
-  training against a source of instability specific to self-supervised objectives, and a lightweight network
-  that links the representations of augmented views from the same image for more compact pairs; reports
+summary: Improves self-supervised dataset distillation with a low-dimensional parameterization that stores
+  images and their self-supervised targets in two separate sets of bases, fixed (non-random) augmentations
+  to stabilize training against a source of instability specific to self-supervised objectives, and a lightweight
+  network that links the representations of augmented views from the same image for more compact pairs; reports
   gains in distillation efficiency, cross-architecture generalization and downstream transfer performance.
 abstract: 'Although larger datasets are crucial for training large deep models, the rapid growth of dataset
   size has brought a significant challenge in terms of considerable training costs, which even results
@@ -59,6 +65,7 @@ awesome_sections:
 - Main / Self-Supervised Distillation
 notes: ''
 affiliations:
+- Macronix International
 - National Yang Ming Chiao Tung University
 venue_checked_on: '2026-12-15'
 builds_on:

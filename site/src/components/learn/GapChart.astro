@@ -7,10 +7,10 @@ const ROWS = [
   { group: "Images, classes", task: "CIFAR-10", budget: "10 images per class", setup: "labels learned with the images", who: "DATM", id: "datm-2024", small: 66.8, full: 84.8 },
   { group: "Images, classes", task: "CIFAR-10", budget: "1,000 images per class, a fifth of the data", setup: "labels learned with the images", who: "DATM", id: "datm-2024", small: 85.5, full: 84.8 },
   { group: "Images, classes", task: "ImageNet-1K", budget: "50 images per class", setup: "a teacher's labels on every cut-out", who: "SRe²L, tested by a 2026 study", id: "hard-truths-soft-labels-2026", small: 52.6, full: 62.5, other: 58.1, otherName: "random real photos" },
-  { group: "Images, classes", task: "ImageNet-1K", budget: "50 images per class", setup: "hard labels, same study; SRe²L reaches 9.8% here", who: "RDED, tested by the same study", id: "hard-truths-soft-labels-2026", small: 38.5, full: 65.9, other: 28.5, otherName: "random real photos" },
+  { group: "Images, classes", task: "ImageNet-1K", budget: "50 images per class", setup: "hard labels, same study; SRe²L reaches 9.8% here", who: "RDED, tested by the same study", id: "hard-truths-soft-labels-2026", small: 38.5, full: 62.5, other: 28.5, otherName: "random real photos" },
   { group: "Photos with captions", task: "Flickr30K", budget: "100 pairs", setup: "both networks frozen, two small layers trained", who: "RepBlend", id: "repblend-2025", small: 16.2, full: 33.8 },
   { group: "Photos with captions", task: "Flickr30K", budget: "100 pairs", setup: "both networks trained", who: "MDA-DD", id: "mda-dd-2026", small: 34.4, full: 61.5 },
-  { group: "Photos with captions", task: "COCO", budget: "500 pairs", setup: "image network trained, language network frozen", who: "LoRS", id: "lors-2024", small: 5.3, full: 19.6 },
+  { group: "Photos with captions", task: "COCO", budget: "100 pairs", setup: "both networks trained", who: "MDA-DD", id: "mda-dd-2026", small: 10.5, full: 32.5 },
 ];
 const groups = [...new Set(ROWS.map((r) => r.group))];
 ---

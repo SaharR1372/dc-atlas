@@ -73,9 +73,7 @@ explained:
     (trained and evaluated once, reused as a lookup table) and its distillation-objective loss (e.g.
     TM's trajectory-matching loss), letting a synthesis objective's scalability be checked without
     running synthesis or student training. Introduces CAD-Prune: trains one model on the full dataset
-    under the same compute budget/LR schedule as the downstream task, then scores each sample by the
-    standard deviation of its EL2N score over a small window of $J{=}6$ epochs positioned $W{=}2$
-    epochs from the end of that compute-matched run (capturing samples still being learned at that
+    under the same compute budget/LR schedule as the downstream task, then scores each sample by the standard deviation of its EL2N score over $J{=}6$ successive epochs, averaged over $W{=}2$ such windows near the end of that compute-matched run (capturing samples still being learned at that
     budget, not early-training difficulty), and selects the difficulty band this implies. CA2D applies
     CAD-Prune's selected samples to RDED's crop/select/stitch construction instead of RDED's own
     confidence-only patch heuristic. In the loop: a pretrained ResNet-18 teacher (for soft labels and
@@ -83,37 +81,30 @@ explained:
     TM/DATM/DC/DM/SRe2L/DWA/D4M/Minimax Diffusion/RDED as objects of study.
   evidence: >-
     ImageNet-1K, ResNet-18, IPC 10/50/100, same subsets scored under all three label regimes (Table
-    1) — the controlled comparison the atlas tracks: in HL, DD methods vary from far below random real
+    1) — a controlled comparison: in HL, DD methods vary from far below random real
     images (SRe2L 9.79%/14.89% vs. random real 28.52%/40.89% at IPC50/100) to above it (RDED
     14.34/38.49/44.36 vs. random real 5.10/28.52/40.89 at IPC10/50/100), and the best coreset (EL2N-
     Best, IPC-dependent difficulty window) reaches 47.18% at IPC100 — beating RDED's 44.36%; full
     dataset at matched compute is 65.91%. In SL (one frozen soft label per image, same images), all
     methods compress toward each other and toward random real (SRe2L 37.33 vs. random real 55.65 at
     IPC100) but a visible method gap remains. In SL+KD (per-crop relabel+KD, same images again), every
-    method and every coreset lands within a narrow 52-59% band at IPC50 regardless of method identity
-    or IPC (e.g. SRe2L 52.58, D4M 58.08, random real 58.10, EL2N-Best 59.16), against a full-dataset
+    method and every coreset lands within a narrow 52-59% band at IPC50 regardless of method identity (e.g. SRe2L 52.58, D4M 58.08, random real 58.10, EL2N-Best 59.16), against a full-dataset
     reference of 62.50% at matched compute — i.e. label regime alone, not subset choice, explains most
-    of the score once KD is added. TinyImageNet/ConvNet-D4 (Table 2): DATM beats k-center by about 8
-    points under HL (29.51% vs. 22.02% at IPC50) but the gap vanishes under SL (37.39% vs. 37.45%).
+    of the score once KD is added. TinyImageNet/ConvNet-D4 (Table 2): DATM beats k-center by about 7.5 points under HL (29.51% vs. 22.02% at IPC50) but the gap vanishes under SL (37.39% vs. 37.45%).
     CAD-Prune vs. the sliding-window coreset baseline and CA2D vs. RDED, ImageNet-1K HL (Table 3):
-    CAD-Prune reaches 40.21%/47.40% (IPC50/100) vs. sliding-window EL2N-Best's 38.44%/47.76% at 2-4x
-    less compute (no repeated full training runs per candidate window); CA2D reaches 41.72%/46.32% vs.
+    CAD-Prune reaches 40.21%/47.40% (IPC50/100) vs. sliding-window EL2N-Best's 38.44%/47.76% at 2-4x less compute for IPC100; CA2D reaches 41.72%/46.32% vs.
     RDED's 38.49%/44.36%.
   limitations: >-
     Restricted to image classification (stated as future work: multimodal, tasks beyond
-    classification). TM/DATM's DCS-based conclusion about ResNet-18 non-scalability is inferred from
-    surrogate-loss correlation, not from actually training a competitive TM/DATM ImageNet-1K set (TM/
-    DATM synthesis itself never scales past TinyImageNet/ConvNet-D4 in the paper). CAD-Prune still
+    classification). TM/DATM's DCS-based conclusion about ResNet-18 non-scalability rests on the surrogate-loss correlation and on DATM synthesis runs with ResNet-18 on TinyImageNet (10k steps, hardly any change in loss, accuracy up by only 2-3 points); such synthesis on ImageNet-1K was not tried. CAD-Prune still
     requires one full compute-matched training run on the whole dataset to obtain its uncertainty
     scores, so its efficiency gain is relative to the sliding-window search, not free. The paper
     states that "expressing non-optimizable DD objectives for evaluation under DCS requires care and
     is an open problem." No wall-clock/GPU-hour costs are reported anywhere in the paper.
 summary: Shows that with abundant or fixed soft labels from a pretrained teacher, coresets fail to convincingly
   beat random subsets and performance saturates near the full-dataset level regardless of subset quality — unlike
-  the hard-label coreset literature — and that in the hard-label setting only RDED reliably beats random baselines
-  on ImageNet-1K among nine distillation methods tested; introduces a compute-aware pruning metric (CAD-Prune) and
-  a resulting method (CA2D) that outperforms existing distillation methods on ImageNet-1K under a fixed compute
-  budget.
+  the hard-label coreset literature — and that in the hard-label setting only RDED reliably beats random images on ImageNet-1K among the five large-scale methods tested (on TinyImageNet, DM, TM and DATM also beat random); introduces a compute-aware pruning metric (CAD-Prune) and
+  a resulting method (CA2D) that outperforms existing distillation methods on ImageNet-1K with hard labels under a fixed compute budget.
 abstract: Despite the perceived success of large-scale dataset distillation (DD) methods, recent evidence finds
   that simple random image baselines perform on-par with state-of-theart DD methods like SRe2L due to the use of
   soft labels during downstream model training. This is in contrast with the findings in coreset literature, where

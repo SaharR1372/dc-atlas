@@ -32,12 +32,12 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: Extends trajectory matching for medical image distillation by matching a shape-wise potential
-  that captures the geometry of intermediate points along expert parameter trajectories, not just terminal
-  states, and by an easy-to-complex strategy that progressively matches parameters in order of complexity.
-  Reports improved distillation performance on medical image classification while preserving privacy and
-  keeping accuracy comparable to training on the original datasets.
+  depth: full-text
+summary: Extends trajectory matching for medical image distillation by matching a shape-wise potential that
+  captures the geometry of intermediate points along expert parameter trajectories, not just terminal states,
+  and by an easy-to-complex strategy that progressively matches parameters in order of complexity. Reports
+  better results than earlier methods in most settings on medical image classification; on PathMNIST it reaches
+  the full-data level only at 1000 images per class (89.86% against 89.89%) and is clearly lower at 10 (77.23%).
 abstract: Medical image analysis faces significant challenges in data sharing due to privacy regulations
   and complex institutional protocols. Dataset distillation offers a solution to address these challenges
   by synthesizing compact datasets that capture essential information from real, large medical datasets.
@@ -55,6 +55,7 @@ facets:
   regime: single-level
   prior: [trained-experts]
 affiliations:
+- MedAI Technology (Wuxi)
 - Technical University of Munich
 - Xidian University
 venue_checked_on: '2026-12-18'

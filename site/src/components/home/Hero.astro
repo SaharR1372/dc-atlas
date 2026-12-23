@@ -5,13 +5,13 @@ import { stats } from "../../lib/atlas";
 const st = stats();
 ---
 <SkyMap>
-  <p class="badge hero-badge">Living research atlas · updated {st.built_on}</p>
+  <p class="hero-badge">Living research atlas · updated {new Date(st.built_on + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</p>
   <h1 class="hero-title">How do you make a small dataset train like a large one?</h1>
   <p class="hero-lede">
     <strong>Dataset condensation</strong> (also called <em>dataset distillation</em>) synthesizes or selects a
-    tiny training set, sometimes one image per class, on which a model learns nearly what it would learn from the
-    full data. Since 2018 the field has given five different answers to that question, and it has spread from
-    images to image–text pairs, audio, video, graphs and text. The map shows every paper in the atlas.
+    tiny training set, sometimes one image per class, on which a model learns as much as it can of what the
+    full data would teach it. The field has five kinds of answer to the question above, and since 2018 it has spread
+    from images to image–text pairs, audio, video, graphs and text. The map shows every paper in the atlas.
   </p>
   <p class="hero-actions">
     <a class="hero-btn primary" href="/state-of-the-field">Read where the field stands</a>

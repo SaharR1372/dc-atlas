@@ -1,6 +1,7 @@
 id: beyond-random-automatic-inner-2025
 type: paper
 title: 'Beyond Random: Automatic Inner-loop Optimization in Dataset Distillation'
+short: Automatic inner-loop optimization
 arxiv: '2510.04838'
 url: null
 date: '2025-10-06'
@@ -31,9 +32,10 @@ status:
   source: arxiv-api
   depth: abstract
 summary: Replaces the random truncation used in backpropagation-through-time dataset distillation with Automatic
-  Truncated BPTT (AT-BPTT), which chooses truncation windows and sizes from stage-aware gradient statistics and
-  a low-rank Hessian approximation, reporting a 6.16-point average accuracy gain over baselines on CIFAR-10/100,
-  Tiny-ImageNet and ImageNet-1K along with a 3.9x speedup and 63% less memory.
+  Truncated BPTT (AT-BPTT), which chooses truncation windows and sizes from stage-aware gradient statistics
+  and a low-rank Hessian approximation, reporting an average accuracy gain of 6.16 points over RaT-BPTT on
+  CIFAR-10/100, Tiny-ImageNet and ImageNet-1K, and, at 10 images per class, a 3.9x speedup with 63% less memory
+  than RaT-BPTT.
 abstract: 'The growing demand for efficient deep learning has positioned dataset distillation as a pivotal technique
   for compressing training dataset while preserving model performance. However, existing inner-loop optimization
   methods for dataset distillation typically rely on random truncation strategies, which lack flexibility and often

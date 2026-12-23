@@ -81,8 +81,7 @@ explained:
     procedures, so the ranking applies to those image-only variants. One example is 45.18% on CIFAR-10 at 0.2% with
     1% labels, against 40.04% for Random. In CIFAR-10 ablations at the 0.2% and 1% budgets with 1% and 5% probe
     labels, an agreement-only loss falls below Random. In the same CIFAR-10 setting, Gaussian-noise initialization
-    is much worse than real-image initialization. On one NVIDIA L40S, MIPA is about 5.8-8.0x faster than MKDT on
-    CIFAR-10 and CIFAR-100 across the 0.2%, 1% and 2% budgets. This excludes SSL teacher pretraining, and MKDT expert
+    is much worse than real-image initialization. On one NVIDIA L40S, MIPA is about 5.8-8.0x faster than MKDT on CIFAR-10 and CIFAR-100 across the 0.2%, 1% and 2% budgets; on Tiny ImageNet the gain falls from about 5.1x at 0.2% to 1.2x at 2%. This excludes SSL teacher pretraining, and MKDT expert
     generation is timed separately. MIPA also cuts intermediate disk storage by more than 250x against MKDT on all
     three datasets (CIFAR-10, CIFAR-100, Tiny ImageNet).
   limitations: Some gains over the strongest baselines are small relative to run-to-run variability, and transfer
@@ -94,5 +93,4 @@ affiliations:
 - Vector Institute
 - Western University
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
-  (Codex CLI), approved by Claude opus. Held by the reviewers, then resolved by hand.'
+notes: 'Added 2026-12-16 by the weekly update, from the full text. Checked by hand.'

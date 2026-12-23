@@ -10,8 +10,8 @@ export const COURSE_TITLE = "Dataset condensation, step by step";
 export const PREVIEW = false;
 
 export const PARTS = [
-  { id: "start", name: "Start here", blurb: "The idea, and the first way anyone made it work." },
-  { id: "images", name: "Images", blurb: "From ten tiny pictures per class to ImageNet, by optimizing and then by generating." },
+  { id: "start", name: "The idea", blurb: "What condensation is, and the first way anyone made it work." },
+  { id: "images", name: "Images", blurb: "From ten tiny pictures, one per class, to ImageNet: first by optimizing pixels, then by generating." },
   { id: "image-text", name: "Images with text", blurb: "What changes when the data are image and caption pairs, and how far that has come." },
 ] as const;
 
@@ -19,7 +19,7 @@ export const OUTLINE: { id: string; part: (typeof PARTS)[number]["id"]; title: s
   { id: "what-is-condensation", part: "start", title: "A dataset small enough to hold", question: "Can a handful of examples stand in for thousands?" },
   { id: "learning-the-data", part: "start", title: "Learning the data instead of the model", question: "How can training examples themselves be learned?" },
   { id: "three-ways-to-match", part: "images", title: "Three ways to match", question: "What can a small set copy from a big one, if not the final accuracy?" },
-  { id: "the-imagenet-wall", part: "images", title: "The ImageNet wall and the teacher", question: "Why did matching stop at small images, and what got past it?" },
+  { id: "the-imagenet-wall", part: "images", title: "Scaling up to ImageNet", question: "Why did matching stop at small images, and what got past it?" },
   { id: "generating-images", part: "images", title: "Generating instead of optimizing", question: "What does a diffusion model add to condensation?" },
   { id: "reading-results", part: "images", title: "How to read a results table", question: "When is one method's number comparable with another's?" },
   { id: "from-classes-to-pairs", part: "image-text", title: "From classes to pairs", question: "What is left of the problem when there are no classes?" },

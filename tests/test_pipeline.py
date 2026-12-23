@@ -274,7 +274,7 @@ def test_approved_entry_is_published_valid_and_records_its_real_reviewer(tree, o
     assert list(v.validators()["papers"].iter_errors(entry)) == []
     assert entry["tier"] == "notable" and entry["status"]["depth"] == "full-text"
     assert entry["abstract"] == item["meta"]["abstract"] and entry["builds_on"] == ["dm-2023"]
-    assert "GPT gpt-test" in entry["notes"]
+    assert "weekly update" in entry["notes"] and "GPT" not in entry["notes"]  # model names stay in the run log
     ups = json.loads(config.UPDATES_FILE.read_text())
     assert ups[-1]["id"] == pid and ups[-1]["reviewed_by"] == "GPT gpt-test (Codex CLI)"
     assert item["arxiv"] in json.loads(config.ARXIV_CACHE.read_text())
@@ -288,7 +288,7 @@ def test_fallback_reviewer_is_recorded_as_claude_not_gpt(tree, offline, monkeypa
     log = curate.curate_one(item, ctx_for())
     assert log["outcome"] == "published"
     entry = yaml.safe_load((config.DATA / "papers" / f"{log['paper_id']}.yaml").read_text())
-    assert "GPT" not in entry["notes"] and "Claude opus (fallback" in entry["notes"]
+    assert "GPT" not in entry["notes"] and "Claude" not in entry["notes"]
     assert json.loads(config.UPDATES_FILE.read_text())[-1]["reviewed_by"].startswith("Claude opus (fallback")
 
 

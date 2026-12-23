@@ -57,7 +57,6 @@ abstract: 'Training on large-scale graphs has achieved remarkable results in gra
   the GitHub repository: https://github.com/RingBDStack/SGDD.'
 awesome_sections:
 - Applications / Graph Neural Network
-notes: Abstract does not name the base matching objective SGDD builds on; family left empty.
 facets:
   regime: single-level
   parameterization: [graph-structure]

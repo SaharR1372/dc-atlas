@@ -4,7 +4,7 @@ title: 'SNEAKDOOR: Stealthy Backdoor Attacks against Distribution Matching-based
 short: Sneakdoor
 arxiv: '2603.28824'
 url: null
-date: '2026-03-29'
+date: 2025-12
 venue:
   name: NeurIPS 2025
   status: conference
@@ -29,13 +29,12 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: >-
-  Targets distribution-matching-based dataset condensation with a backdoor attack designed for stealth,
-  exploiting the vulnerability of class decision boundaries and using a generative module that builds
-  input-aware triggers aligned to local feature geometry to hide artifacts in both the condensed data
-  and the triggered inference samples. Reports a better balance of attack success rate, clean accuracy
-  and stealthiness than prior condensation backdoor attacks, evading both human inspection and statistical
-  detection.
+summary: Targets distribution-matching-based dataset condensation with a backdoor attack designed for stealth,
+  exploiting the vulnerability of class decision boundaries and using a generative module that builds input-aware
+  triggers aligned to local feature geometry to hide artifacts in both the condensed data and the triggered
+  inference samples. Reports a better balance of attack success rate, clean accuracy and stealthiness than
+  prior condensation backdoor attacks, evading both human inspection and statistical detection; two stronger
+  defenses (RNP and PDB) often stop it, but at a large cost in clean accuracy.
 abstract: >-
   Dataset condensation aims to synthesize compact yet informative datasets that retain the training
   efficacy of full-scale data, offering substantial gains in efficiency. Recent studies reveal that the

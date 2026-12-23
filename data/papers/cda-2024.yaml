@@ -34,9 +34,10 @@ facets:
   parameterization:
   - pixels
   scale:
+  - mnist-cifar
+  - tiny-imagenet
   - imagenet-1k
   - imagenet-21k
-  - tiny-imagenet
 explained:
   before: >-
     Names SRe2L as its "closest baseline" and keeps its squeeze-recover-relabel pipeline and its
@@ -60,13 +61,11 @@ explained:
     label plus BN mean/variance matching) but replaces the fixed RandomResizedCrop range with a schedule
     $\alpha=\beta_l+\gamma\cdot(\beta_u+\cos(\pi s/T))/2$ moving the minimum crop scale from near 1.0
     toward 0.08 as iteration $s$ approaches milestone $T$. Relabel is unchanged from SRe2L: FKD-style
-    stored soft labels from the same teacher, no per-epoch recomputation. Post-evaluation uses AdamW,
-    cosine LR, 300 epochs, RandomResizedCrop only (no CutMix/Mixup), and a smaller batch size (32) than
-    SRe2L's, justified via a generalization-gap argument.
+    stored soft labels from the same teacher, no per-epoch recomputation. Post-evaluation on ImageNet-1K uses AdamW, a cosine learning rate, 300 epochs, RandomResizedCrop and batch size 128. ImageNet-21K uses the same optimizer and number of epochs with batch size 32, plus Cutout and label smoothing. The paper prefers small batches because of a generalization-gap argument.
   evidence: >-
     ImageNet-1K, ResNet-18, IPC=50 (Table 1/4): CDA 53.5% vs SRe2L 46.8% (both soft-labeled); IPC=100
     58.0% vs 52.8%; IPC=200 63.3% vs 57.0%. The headline "63.2% at IPC=50" and "36.1% at IPC=20" numbers
-    in the abstract are not the ResNet-18 figures but the best cross-architecture results (RegNet-Y-8GF
+    in the abstract are not the ResNet-18 figures but results of larger evaluation networks (RegNet-Y-8GF
     on ImageNet-1K; ResNet-101 on ImageNet-21K). First ImageNet-21K distillation at 224x224 (Table 4):
     IPC=20, ResNet-18 26.4% vs SRe2L 21.8% (both replicated by CDA, since SRe2L never reported 21K);
     ResNet-101 36.1% vs 33.2%. Table 1 marks several SRe2L numbers with an asterisk as CDA's own
@@ -75,20 +74,17 @@ explained:
     result is reported. Convergence claim (Table 17): CDA at 1K recovery iterations (52.9%, ResNet-18)
     beats SRe2L's full 4K-iteration budget (46.8%). Key ablation (Table 3): fixed, non-curriculum crop
     ranges degrade sharply at either extreme (large-only or small-only crops) relative to the
-    reproduced SRe2L baseline (44.9%), isolating the global-to-local schedule itself as the mechanism.
+    reproduced SRe2L baseline (44.9%), a better fixed range already helps (47.9% vs 44.9%), and the schedule improves on it further.
   limitations: >-
     States synthetic realism is not competitive with generative models by design, since the objective
     prioritizes informativeness. Reports no advantage at very low IPC (e.g. IPC=1). Not evaluated beyond
     ImageNet-21K. Still fully dependent on SRe2L's teacher-architecture-specific BN-matching recovery
-    objective — CDA changes only the augmentation schedule, not the underlying loss — and its curriculum
-    hyperparameters ($\beta_l,\beta_u,\gamma$, milestone) are tuned per dataset and architecture, an
-    unaddressed tuning burden.
+    objective — CDA changes only the augmentation schedule, not the underlying loss — and some settings need tuning: the lower crop bound $\beta_l$ had to be raised for CIFAR-100 (Table 11), and the BN weight and learning rate are set per recovery model (Table 16d).
 builds_on:
 - sre2l-2023
 summary: Extends SRe2L's decoupled synthesis with curriculum data augmentation that refines the gradient
   update from global to local over the synthesis iterations, since the first few update steps determine
-  the final image outline; reports 63.2% top-1 on ImageNet-1K at IPC 50 and 36.1% on ImageNet-21K at IPC
-  20, the first reported ImageNet-21K distillation at 224x224 resolution, beating SRe2L, TESLA and MTT
+  the final image outline; reports 53.5% with ResNet-18 (63.2% with RegNet-Y-8GF) on ImageNet-1K at IPC 50, and 26.4% (36.1% with ResNet-101) on ImageNet-21K at IPC 20, all with teacher soft labels, the first reported ImageNet-21K distillation at 224x224 resolution, beating SRe2L, TESLA and MTT
   by more than 4 points.
 abstract: Dataset distillation or condensation aims to generate a smaller but representative subset from
   a large dataset, which allows a model to be trained more efficiently, meanwhile evaluating on the original

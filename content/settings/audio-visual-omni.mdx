@@ -2,7 +2,7 @@
 title: Audio–visual and omnimodal data
 ---
 
-## The same problem, compressed into four papers
+## The same problem, in a few papers
 
 Audio–visual condensation faces the vision–language problem in a sharper form. Each sample pairs a visual frame
 with an audio clip, the pairing is what a joint model learns from, and matching each modality's distribution
@@ -17,14 +17,12 @@ has already followed the arc the larger settings took over several years.
    bank of frozen pretrained audio–visual encoders and separates shared from modality-private features. Its ablation
    credits roughly equal gains to the pretrained bank and to the decoupling.
 3. **Condense inside an aligned space.** [ImageBindDC](/papers/imagebinddc-2026) skips bespoke matching networks and
-   condenses directly in ImageBind's pretrained joint embedding space, matching characteristic functions. It is the
-   clearest case in multimodal condensation of a later method beating its predecessor on accuracy and speed at once,
-   running about 5.7× faster than AVDD under a shared protocol.
+   condenses directly in ImageBind's pretrained joint embedding space, matching characteristic functions. In its own comparison it beats AVDD and runs about 5.7× faster at 20 samples per class. Its re-run of AVDD on VGGSound-10K (48.1% at 10 per class) is well below the 55.0% AVDD reports, which is close to ImageBindDC's 55.2%, so the accuracy gain is not settled.
 4. **More than two modalities.** [HoPA](/papers/hopa-2026) carries the LoRS-style recipe (trajectory matching plus a
    similarity structure) to video, audio and text together. It uses a rank-1 spectral proxy to avoid modeling every
    pair of modalities, and beats the pairwise variants the authors construct.
 
-## What the arc shows
+## What this history shows
 
 The movement is the same one seen in image classification and image–text condensation: from random networks with
 hand-designed alignment terms, to pretrained encoders, to condensing inside a representation that is already aligned.

@@ -33,18 +33,16 @@ status:
   verified_on: '2026-09-13'
   source: other
   depth: full-text
-summary: >-
-  Condenses the knowledge in large medical datasets into a small generative model, combining an attention-based
-  generator with a vision transformer so the model can produce a compact set of representative synthetic
-  medical images; sharing the generator across hospitals avoids disclosing raw patient data. Reports outperforming
-  state-of-the-art comparison methods and successfully defending against state-of-the-art membership-inference
-  attacks.
+summary: Condenses the knowledge in large medical datasets into a small generative model, combining an attention-based
+  generator with a vision transformer so the model can produce a compact set of representative synthetic medical
+  images; sharing the generator across hospitals avoids disclosing raw patient data. Reports higher AUC and
+  accuracy than DM, IT-GAN and DiM on Alzheimer MRI and ISIC 2019 (its classifier is a pre-trained vision transformer,
+  while the compared methods except DiM use ResNet-18). The tested membership-inference attacks do worse than
+  random guessing.
 abstract: null
 awesome_sections:
 - Applications / Medical
-notes: 'Full author list not confirmed beyond the first author (Kanagavelu et al.).
-
-  Date is the conference start (no preprint found); the earlier placeholder 01-01 was removed 2026-12-16.'
+notes: Date is the conference start (no preprint found).
 facets:
   regime: generator-fine-tuning
   parameterization: [generator-weights]

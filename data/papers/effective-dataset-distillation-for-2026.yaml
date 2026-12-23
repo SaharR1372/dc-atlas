@@ -53,8 +53,6 @@ abstract: Spatio-temporal time series are widely used in real-world applications
   error).
 awesome_sections:
 - Applications / Time Series
-notes: Combines clustering and a granular selection step in a way that does not map cleanly onto one P1-P4
-  family; left empty.
 facets:
   regime: single-level
 affiliations:

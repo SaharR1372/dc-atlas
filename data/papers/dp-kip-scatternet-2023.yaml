@@ -21,18 +21,19 @@ applications:
 - privacy
 tier: catalogued
 links:
-  code: https://github.com/dpclip/dpclip
+  code: null
   project: null
 status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Applies DP-SGD to KIP (kernel inducing points), but finds that the convolutional NTK features
-  KIP needs for good accuracy are too expensive to compute privately at scale; DP-KIP-ScatterNet substitutes
-  fixed wavelet ScatterNet features, which need no pretraining (avoiding an extra privacy cost) and run
-  on a single GPU. Reports superior performance to prior differentially-private data-distillation methods
-  across several image datasets under formal DP guarantees.
+summary: Applies DP-SGD to KIP (kernel inducing points), but finds that the convolutional NTK features KIP
+  needs for good accuracy are too expensive to compute privately at scale; DP-KIP-ScatterNet substitutes fixed
+  wavelet ScatterNet features, which need no pretraining (avoiding an extra privacy cost) and run on a single
+  GPU. Reports superior performance to prior differentially-private data-distillation methods across several
+  image datasets under formal DP guarantees. DP-KIP with the plain fully-connected kernel is also tested on
+  tabular data.
 abstract: Data distillation aims to generate a small data set that closely mimics the performance of a
   given learning algorithm on the original data set. The distilled dataset is hence useful to simplify
   the training process thanks to its small data size. However, distilled data samples are not necessarily

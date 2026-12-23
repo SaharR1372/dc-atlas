@@ -26,12 +26,13 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
+  depth: full-text
 summary: Extends dataset distillation with soft (distributional) labels learned jointly with the synthetic
-  images instead of one hard label per sample, letting a single synthetic sample encode information for
-  multiple classes; reports 2-4% accuracy gains over hard-label distillation, over 96% MNIST accuracy
-  from 10 distilled images and about 92% from just 5, and extends the same approach to distilling sequential
-  text data, retaining near-original accuracy on IMDB sentiment analysis from 20 distilled sentences.
+  images instead of one hard label per sample, letting a single synthetic sample encode information for multiple
+  classes; reports 2-4% accuracy gains over hard-label distillation, over 96% MNIST accuracy from 10 distilled
+  images and about 92% from just 5 (when the network starts from the same fixed weights), and extends the same
+  approach to distilling sequential text data, where 20 distilled sentences on IMDB reach 91.5% of the full-data
+  accuracy with fixed starting weights and 85.2% with random ones.
 abstract: Dataset distillation is a method for reducing dataset sizes by learning a small number of synthetic
   samples containing all the information of a large dataset. This has several benefits like speeding up
   model training, reducing energy consumption, and reducing required storage space. Currently, each synthetic
@@ -53,7 +54,7 @@ facets:
   regime: bilevel
 builds_on:
 - dd-2018
-tier_reason: 'A notable early step in label distillation and text condensation: per its abstract, learns soft labels
+tier_reason: 'A notable early step in label distillation and text condensation: learns soft labels
   jointly with synthetic samples and extends distillation to text.'
 affiliations:
 - University of Waterloo

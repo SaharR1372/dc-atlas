@@ -24,7 +24,10 @@ facets:
   labels: hard
   prior: [trained-experts]
   regime: single-level
-  scale: [tiny-imagenet, imagenet-subsets]
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-subsets
 tier: landmark
 links:
   code: https://github.com/georgecazenavette/mtt-distillation
@@ -72,12 +75,11 @@ explained:
     random cached expert and epoch, initializes a student at $\hat\theta_t=\theta^*_t$, takes $N$
     differentiable-augmentation SGD steps on the synthetic images to reach $\hat\theta_{t+N}$, and
     minimizes the normalized squared distance $\mathcal{L}=\|\hat\theta_{t+N}-\theta^*_{t+M}\|_2^2 /
-    \|\theta^*_t-\theta^*_{t+M}\|_2^2$ to the expert's parameters $M>N$ real-training epochs later (Eq. 2),
-    backpropagating through the $N$ student steps into the images. A per-class batching scheme (Eq. 3)
-    samples a fresh mini-batch of synthetic images at every inner step to control memory when the
+    \|\theta^*_t-\theta^*_{t+M}\|_2^2$ to the expert's parameters $M \gg N$ real-data updates later (Eq. 2; $M$ spans 2-3 epochs of real data, $N$ is 10-80 student steps),
+    backpropagating through the $N$ student steps into the images. A mini-batch scheme over all classes (Eq. 3) samples a fresh mini-batch of synthetic images, taken from different classes, at every inner step to control memory when the
     synthetic set is large. Labels are fixed/hard.
   evidence: >-
-    Table 1 (ConvNet-128, ZCA whitening, hard labels): CIFAR-10 IPC1 46.3+/-0.8%, IPC10 65.3+/-0.7%, IPC50
+    Table 1 (ConvNet-128, hard labels; ZCA whitening for CIFAR-10 IPC1/10 and CIFAR-100 IPC1/50 only): CIFAR-10 IPC1 46.3+/-0.8%, IPC10 65.3+/-0.7%, IPC50
     71.6+/-0.2% vs. full-data 84.8+/-0.1%; CIFAR-100 IPC1 24.3+/-0.3%, IPC10 40.1+/-0.4%, IPC50
     47.7+/-0.2% vs. full-data 56.2+/-0.3%; Tiny-ImageNet (64x64) IPC1 8.8+/-0.3%, IPC10 23.2+/-0.2%, IPC50
     28.0+/-0.3% vs. full-data 37.6+/-0.4%, beating DC/DSA/DM/CAFE/CAFE+DSA at every matched IPC. Table 2
@@ -91,17 +93,13 @@ explained:
     36.8/42.1/24.4%). Cost: expert trajectories took ~3 sec/epoch on CIFAR (8 GPU-hours total for 200
     CIFAR experts, ~60MB/expert) and ~11 sec/epoch on the ImageNet subsets (15 GPU-hours for 100 experts,
     ~120MB/expert); the largest single distillation run used up to 144GB VRAM over 6xRTX6000 GPUs.
-    Ablation (Table 5, CIFAR-100 IPC1): removing ZCA whitening, real-image initialization, or the learned
-    synthetic step size each degrades accuracy below the full method's 24.3%, isolating the combination as
-    necessary; the paper separately shows varying the matched expert-epoch offset $M$ and student steps
-    $N$ both materially change accuracy, and that cached (precomputed) experts match live-training experts
-    in accuracy at far lower per-run cost.
+    Ablation (Table 5, CIFAR-100 IPC1): the full method reaches 24.3%, against 22.9% without real-image initialization, 20.7% without differentiable augmentation and 19.1% without ZCA whitening. With expert start epochs taken from a wider range, the result without ZCA is 22.7% (Fig. 8), and the paper calls ZCA "not critical"; the paper separately shows varying the matched expert-epoch offset $M$ and student steps
+    $N$ both materially change accuracy. Experts are trained once and reused for every run, which saves time.
   limitations: >-
     States explicitly that pre-computing and storing expert trajectories is a real up-front cost, both in
     compute (8-15 GPU-hours per dataset's expert pool) and disk (tens to hundreds of MB per expert),
     amortized across but not eliminated by reuse. Backpropagating through the $N$ synthetic-training steps
-    is memory-intensive and scales with $N$ and with the number of images distilled jointly, requiring a
-    per-class or per-batch chunking workaround (Eq. 3) and, in the largest configurations, up to 144GB of
+    is memory-intensive and scales with $N$ and with the number of images distilled jointly, requiring mini-batches of synthetic images inside the inner loop (Eq. 3) and, in the largest configurations, up to 144GB of
     GPU memory (a bottleneck tesla-2023 directly targets next). Only hard labels and only ConvNet-family
     experts are used; no ImageNet-1K result (reached at 128x128 crops of 10-class subsets only); no
     soft-label or teacher-relabeling scheme.

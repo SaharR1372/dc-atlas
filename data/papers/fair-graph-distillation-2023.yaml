@@ -1,8 +1,9 @@
 id: fair-graph-distillation-2023
 type: paper
 title: Fair Graph Distillation
+short: Fair graph distillation
 arxiv: null
-url: https://openreview.net/forum?id=xW0ayZxPWs
+url: https://proceedings.neurips.cc/paper_files/paper/2023/hash/ff6540c54a847ef9114a332c101f5edc-Abstract-Conference.html
 date: '2023-12-10'
 venue:
   name: NeurIPS 2023
@@ -30,16 +31,17 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: openreview
-  depth: abstract
-summary: >-
-  Shows that GNNs trained on graphs condensed by existing graph-distillation methods can exhibit more
+  depth: full-text
+summary: Shows that GNNs trained on graphs condensed by existing graph-distillation methods can exhibit more
   severe group-fairness problems than GNNs trained on the original graph, then proposes a fair graph-distillation
-  approach that generates small distilled graphs that are both fair and informative.
+  approach that generates small distilled graphs that are both fair and informative. It adds a loss on a new
+  bias measure (coherence) to gradient matching, because the small graph has no sensitive attributes. Accuracy
+  can stay far below the full graph (54.8% against 72.0% on Pokec-n with a GCN).
 abstract: null
 awesome_sections:
 - Applications / Fairness
 notes: Date is the conference start (no preprint found); the earlier placeholder 01-01 was removed 2026-12-16.
-tier_reason: 'A notable trustworthiness step in graph condensation: per its abstract, shows GNNs trained on condensed
+tier_reason: 'A notable trustworthiness step in graph condensation: shows GNNs trained on condensed
   graphs can be less fair than on the original and proposes fair graph distillation.'
 affiliations:
 - Rice University

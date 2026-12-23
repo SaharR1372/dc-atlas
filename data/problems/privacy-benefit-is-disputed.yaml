@@ -17,4 +17,4 @@ evidence:
     note: Membership-inference attacks show that privacy risks remain for models trained on distilled data.
   - paper: soft-label-leakage-2026
     note: Teacher soft labels can transfer memorized information about held-out examples to a student.
-attacked_by: []
+attacked_by: [private-set-generation-with-2022, dp-kip-scatternet-2023, dp-geng-2026]

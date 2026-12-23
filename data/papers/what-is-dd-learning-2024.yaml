@@ -20,6 +20,7 @@ families: []
 facets:
   scale:
   - mnist-cifar
+  - tiny-imagenet
 tier: notable
 links:
   code: https://github.com/princetonvisualai/What-is-Dataset-Distillation-Learning
@@ -67,15 +68,14 @@ explained:
     real-trained models classify distilled images with high accuracy (Fig. 2) and distilled images sit
     inside real class clusters under UMAP, showing recognizability; yet distilled pixel values fall
     outside [0,1] and clipping BPTT images to [0,1] drops retrained accuracy from 58% to 44%, showing
-    distilled data is off the real manifold. Mixing 10 distilled images/class with 0-250 real
-    images/class (Fig. 3 right) *decreases* accuracy relative to distilled-only training, in sharp
-    contrast to a random-real-image baseline that improves monotonically with more data — direct
+    distilled data is off the real manifold. Adding 2-50 real images per class to 10 distilled images per class *lowers* accuracy, and even up to 250
+    give no substantial benefit (Fig. 3 right), in sharp contrast to a random-real-image baseline that improves monotonically with more data — direct
     evidence that a reported distilled-set accuracy is not simply "more of the same kind of value" as
     real images and cannot be naively combined with them. Prediction-agreement analysis (Fig. 4, at
     matched test accuracy): distilled-trained models agree far more with early-stopped real models
     (iteration 35-130 depending on method) than with models trained on random 0.5-5% real subsets. A
-    real-data model's classification accuracy on distilled images plateaus after ~150 of 300 training
-    iterations even as its accuracy on the real test set keeps rising (Fig. 5), and loss-curvature
+    real-data model's classification accuracy on distilled images plateaus after ~150 of 300 training iterations (at 100% for BPTT and MTT images, around 70-80% for DM and GM
+    images) even as its accuracy on the real test set keeps rising (Fig. 5), and loss-curvature
     (Hessian trace) with respect to BPTT/MTT-distilled images flattens within ~1.5 epochs (Fig. 6),
     both indicating distilled data encodes only early-training information. Influence functions show
     weak correlation with feature-space visual similarity (Fig. 7, confirming influence is not merely
@@ -85,8 +85,9 @@ explained:
     semantic tags (Fig. 9, Table 1) finds individual BPTT/MTT distilled images are predictive of
     specific non-class semantics (e.g. "yellow car", "parking lot") beyond the one-hot label.
   limitations: >-
-    All experiments are on CIFAR-10 with small ConvNets and small-scale methods (BPTT, DM, GM, MTT);
-    the paper does not test decoupled/relabel+KD methods (SRe2L-style) or ImageNet scale, so it is
+    The main analysis is on CIFAR-10 with a small ConvNet and four methods (BPTT, DM, GM, MTT); the appendix
+    repeats the mixing and prediction tests on CIFAR-100 and TinyImageNet and with IDC and FreD, with similar results.
+    The paper does not test decoupled/relabel+KD methods (SRe2L-style) or ImageNet-1K, so it is
     unclear whether "compresses early-training dynamics" still describes methods that rely on a
     pretrained teacher rather than a bi-level/surrogate objective. The curvature analysis explicitly
     could not draw the same clean conclusion for distribution/gradient matching data (curvature

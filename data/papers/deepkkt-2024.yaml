@@ -98,7 +98,4 @@ explained:
 affiliations:
 - Seoul National University
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
-  (Codex CLI), approved by Claude opus.
-
-  Curator check 2026-12-16: coreset-selection removed (the paper ranks its own synthetic images, not real data).'
+notes: 'Added 2026-12-16 by the weekly update, from the full text. Curator check 2026-12-16: coreset-selection removed (the paper ranks its own synthetic images, not real data).'

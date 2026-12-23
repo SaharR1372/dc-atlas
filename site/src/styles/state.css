@@ -21,7 +21,7 @@
   display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
 .chapter-grid > li { display: flex; }
-.chapter-card {
+a.card.chapter-card {
   display: flex; flex-direction: column; gap: 0.35rem; width: 100%;
   color: var(--text); text-decoration: none; transition: border-color 0.15s, transform 0.15s;
 }
@@ -29,7 +29,7 @@
 .chapter-card:hover .chapter-title { text-decoration: underline; }
 .chapter-n { color: var(--p-generative); font-size: 0.85rem; }
 .chapter-title { font-size: 1.2rem; margin: 0; line-height: 1.3; }
-.chapter-q { margin: 0; font-style: italic; }
+.chapter-q { margin: 0.25rem 0 0.45rem; font-style: italic; }
 .chapter-dek { margin: 0; font-size: 0.92rem; flex: 1; }
 .chapter-meta { display: flex; gap: 0.8rem; font-size: 0.8rem; margin: 0.4rem 0 0; flex-wrap: wrap; }
 .chapter-papers { opacity: 0.85; flex-basis: 100%; }
@@ -57,9 +57,9 @@
 .state table { font-size: 0.88rem; display: block; overflow-x: auto; }
 
 .chapter-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 3.5rem 0 1rem; }
-.pager-link { display: flex; flex-direction: column; gap: 0.25rem; color: var(--text); text-decoration: none; }
+a.card.pager-link { display: flex; flex-direction: column; gap: 0.25rem; color: var(--text); text-decoration: none; }
 .pager-link:hover { border-color: var(--text-muted); text-decoration: none; }
-.pager-link.next { text-align: right; }
+a.card.pager-link.next { text-align: right; align-items: flex-end; }
 .pager-title { font-weight: 600; }
 
 @media (max-width: 900px) {
@@ -67,4 +67,4 @@
   .chapter-toc { position: static; margin: 0 0 1.5rem; }
   .essay-title { font-size: 2rem; }
 }
-@media (max-width: 560px) { .chapter-pager { grid-template-columns: 1fr; } .pager-link.next { text-align: left; } }
+@media (max-width: 560px) { .chapter-pager { grid-template-columns: 1fr; } a.card.pager-link.next { text-align: left; align-items: flex-start; } }

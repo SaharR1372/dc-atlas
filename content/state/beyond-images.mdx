@@ -1,36 +1,31 @@
 ---
 title: "Beyond images"
 order: 5
-question: "How do graphs, video, audio, text and time series differ?"
+question: "How do graphs, video, text, time series and detection differ?"
 dek: "Each data type brings its own bottleneck; the same ideas recur, adapted."
 ---
 
 The same ideas were carried to other data, and the transfers were informative.
 
 - **Graphs.** Gradient matching ([GCond](/papers/gcond-2022)) gave way to structure-free trajectory matching
-  ([SFGC](/papers/sfgc-2023), [GEOM](/papers/geom-2024)). A striking finding is that synthesized structure is largely
-  optional. [GC-Bench](/papers/gc-bench-2024) finds several leading methods run out of memory at realistic scale, and a
+  ([SFGC](/papers/sfgc-2023), [GEOM](/papers/geom-2024)). For node classification, synthesized structure turned out to be largely optional. It still helps with noisy graphs, with transfer to other tasks and in graph classification. [GC-Bench](/papers/gc-bench-2024) finds that several leading methods run out of memory when the condensed graph is larger (for example 5% of ogbn-arxiv), and a
   2026 position paper argues the field [needs a reset](/papers/graph-condensation-reset-2026): its methods require
   full-graph training and its compression metrics hide the cost.
 - **Video.** Naive frame-wise matching barely learns motion; a single distilled still frame recovers most of the
   achievable accuracy. The fix was to store appearance and motion separately
-  ([static–dynamic disentanglement](/papers/video-sdd-2024)). A large study finds the labeling scheme changes accuracy
-  more than the algorithm ([video condensation study](/papers/video-dc-study-2024)).
+  ([static–dynamic disentanglement](/papers/video-sdd-2024)). A large study finds the labeling scheme can change accuracy more than augmentation or the loss function, although the order of the methods stays the same once the protocol is fixed ([video condensation study](/papers/video-dc-study-2024)).
 - **Text.** Discrete tokens break gradient-based synthesis. Distilling into a generator ([DiLM](/papers/dilm-2024)) or
   constraining optimization to readable tokens ([GRADMM](/papers/grad-mm-2025)) replaced embedding-space methods, whose
-  outputs collapse to near-chance accuracy once decoded into text. A [2025 report](/papers/text-dd-report-2025) names
-  benchmark standardization as the main gap.
+  outputs collapse to near-chance accuracy once decoded into text. A [2025 report](/papers/text-dd-report-2025) lists missing benchmark standards, the discreteness of text, complex tasks and real applications as the open gaps.
 - **Time series.** Forecasting is regression, and classification-style objectives miss a term that measures predicted
   values ([CondTSF](/papers/condtsf-2024)); for classification, matching in the frequency domain matters
   ([time-series condensation](/papers/condtsc-2024)).
 - **Pre-training and foundation models.** With no labels, matching becomes regression on representations
   ([KRR-ST](/papers/krr-st-2024)). Distilling data for a linear probe on a frozen foundation model reaches within about 8
   points of full ImageNet-1K with one image per class ([linear gradient matching](/papers/linear-gradient-matching-2025)).
-- **Detection.** Images-per-class is meaningless when an image holds many objects. Inversion ([DCOD](/papers/dcod-2024))
-  was overtaken by training-free copy-paste-and-filter ([OD3](/papers/od3-2026)).
+- **Detection.** Images-per-class is meaningless when an image holds many objects. The first method inverted a detector ([DCOD](/papers/dcod-2024)). Training-free copy-paste-and-filter ([OD3](/papers/od3-2026)) then reported higher numbers, but with a different detector, so the two are not measured under one protocol.
 
-Across these settings, gradient and trajectory matching transferred cleanly, and the label and evaluation confounds
-reappeared independently in video, graphs and text. No generative-prior method yet exists for graphs or time series.
+Across these settings, gradient and trajectory matching could be reused, but almost never unchanged: each data type needed its own fix. The label and evaluation confounds reappeared independently in video and graphs. No generative-prior method yet exists for graphs or time series.
 For video and dense prediction the first ones are recent ([UniDD](/papers/unidd-2025) for detection and segmentation,
 [GSDD](/papers/gsdd-2024) for super-resolution, [latent trajectory anchoring](/papers/adaptive-latent-trajectory-anchoring-2026)
-for action segmentation) and have so far been catalogued from their abstracts, not read in full.
+for action segmentation) and are described here from their abstracts.

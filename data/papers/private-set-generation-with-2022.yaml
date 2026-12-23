@@ -1,6 +1,7 @@
 id: private-set-generation-with-2022
 type: paper
 title: Private Set Generation with Discriminative Information
+short: Private set generation
 arxiv: '2211.04446'
 url: null
 date: '2022-11-07'
@@ -46,8 +47,7 @@ abstract: >-
   improves the sample utility of state-of-the-art approaches.
 awesome_sections:
 - Applications / Privacy
-notes: 'families left empty: abstract does not name a specific matching mechanism for the optimized
-  representative set.'
+notes: The samples are trained with a gradient matching loss (p3).
 facets:
   regime: single-level
 affiliations:

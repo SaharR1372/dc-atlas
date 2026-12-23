@@ -23,10 +23,13 @@ facets:
   labels: mixed
   prior:
   - pretrained-classifier
-  regime: selection
+  regime: decoupled
   parameterization:
   - pixels
   scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-subsets
   - imagenet-1k
 tier: notable
 links:
@@ -47,10 +50,9 @@ explained:
   problem: >-
     Methods that refine all pixels toward class-general features (SRe2L-style) discard instance-
     specific detail; methods that select real patches without refinement (RDED) capture instance
-    detail but no class-general structure. The paper diagnoses this as an unforced binary choice, and
+    detail but no class-general structure. The paper says this either-or choice is not necessary, and
     separately diagnoses the soft-label storage cost of every prior relabel+KD method as needlessly
-    large, since a full 1,000-dimensional soft-label vector is stored per crop when only a scalar
-    signal is later used to compute the KD loss.
+    large, since a full 1,000-dimensional soft-label vector is stored for each augmented image.
   idea: >-
     Use Class Activation Mapping to separate an image into critical (instance-specific) and non-
     critical (safe-to-change) regions, and update only the non-critical pixels toward class-general
@@ -72,9 +74,7 @@ explained:
     Representative (DBR) knowledge transfer: for a CutMix/Mixup pair $(\tilde x_{org}, \tilde x_{aug})$,
     compute the teacher's soft label on the mixed image and store only $d^T_{org}=\mathcal{L}_{ce}(
     \tilde y_{soft},\tilde y_{org})$ and $d^T_{aug}=\mathcal{L}_{ce}(\tilde y_{soft},\tilde y_{aug})$ (two
-    scalars, not a full soft-label vector); the student is trained by matching its own two analogous
-    distances to these stored targets (Eq. 9), optionally with an added label-refinement term
-    $\mathcal{L}_{lr}$.
+    scalars, not a full soft-label vector); the student is trained by matching its own two analogous distances to these stored targets, plus a loss that keeps both distances under a threshold (Eq. 9). An optional label-refinement term $\mathcal{L}_{lr}$ is added to the image loss in stage 2, not to the student loss (Eq. 11-12).
   evidence: >-
     ImageNet-1K, full soft-label relabel+KD regime (Table 1, IPC values as columns): ResNet-18, IPC=10
     NRR-DD 46.1% vs RDED 42.0%, SRe2L 21.3%; IPC=50 NRR-DD 60.2% vs RDED 56.5%, SRe2L 46.8%. ResNet-101,
@@ -82,17 +82,14 @@ explained:
     Genuine hard-label and compressed-label results (Table 2, ImageNet-1K, ResNet-18, IPC=10): RDED
     with soft labels (SL) 42.0%, RDED with one-hot hard labels (OH) 16.3%, RDED with 2-element compact
     labels (CL) 22.2%, NRR-DD with DBR alone (no label refinement) 34.3%, NRR-DD with DBR+label-
-    refinement 37.2% -- a "Recover rate" (DBR-OneHot)/(SoftLabel-OneHot) of 70%, i.e. DBR recovers 70%
+    refinement 37.2%. The "Recover rate" of DBR alone, (DBR-OneHot)/(SoftLabel-OneHot), is 70%, i.e. DBR recovers 70%
     of the soft-label-vs-hard-label accuracy gap while storing only 2 scalars per crop instead of 1,000
     (IPC=200 ImageNet-1K: 0.2 GB vs 120 GB for full soft labels, a ~500x reduction, stated in the
-    abstract/intro and demonstrated via the Table 2 recover-rate results at IPC=10/50). At IPC=1, DBR
-    (no soft label at all) already beats RDED-with-soft-labels on several datasets (stated in Section
-    4.3). Cost (Table 11, ResNet-18, 100 images on ImageNet-1K): NRR-DD 520.65 ms vs SRe2L 2113.23 ms
+    abstract/intro and demonstrated via the Table 2 recover-rate results at IPC=10/50). At IPC=1, DBR with label refinement beats RDED with soft labels on ImageNette and ImageNet-1K with both ConvNet and ResNet-18 (Table 2); DBR alone does so in only one of these four cases (ImageNet-1K, ResNet-18). Cost (Table 11, ResNet-18, 100 images on ImageNet-1K): NRR-DD 520.65 ms vs SRe2L 2113.23 ms
     and RDED 39.89 ms; peak memory 9.14 GB, matching SRe2L, versus RDED's 1.57 GB -- refinement costs
     more than RDED's selection-only pipeline but far less than full BN-statistics inversion from noise.
     Key ablation (Table 4, referenced in text): CIDD alone (patch selection only, no refinement) already
-    beats RDED; adding NRR on top adds roughly a further 15-point gain on CIFAR-10/ResNet-18, isolating
-    the refinement step from the selection step.
+    beats RDED; adding NRR on top adds roughly a further 15-point gain on CIFAR-10/ResNet-18, isolating the refinement step from the selection step. The two tables disagree on the ResNet-18 numbers of the full method: Table 4 gives 65.1% on CIFAR-10 and 51.3% on ImageNet-1K, which are the ResNet-101 values of Table 1, where ResNet-18 has 72.2% and 46.1%.
   limitations: >-
     Stated: performance depends on CAM quality, which is sensitive to how the teacher itself was
     trained, and the paper does not explore improving CAMs directly; DBR's memory savings trade off
@@ -105,9 +102,7 @@ explained:
     method it is closest to and builds on.
 summary: Enriches synthetic images' non-critical regions with class-general information while preserving
   instance-specific fine-grained detail elsewhere, instead of the common all-or-nothing choice between
-  the two feature types; also introduces Distance-Based Representative knowledge transfer, which trains
-  without soft labels by using the distance between synthetic-data predictions and one-hot labels, storing
-  only two distances per instance while remaining competitive across small- and large-scale settings.
+  the two feature types; also introduces Distance-Based Representative knowledge transfer, which replaces each stored soft label with two numbers computed from it (its distances to the two mixed one-hot labels); ImageNet-1K IPC=10 falls from 46.1% with full soft labels to 37.2% with these two numbers.
 abstract: 'Dataset distillation has become a popular method for compressing large datasets into smaller,
   more efficient representations while preserving critical information for model training. Data features
   are broadly categorized into two types: instance-specific features, which capture unique, fine-grained

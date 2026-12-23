@@ -27,10 +27,10 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Replaces KIP's exact O(|S|^2) neural tangent kernel computation with a random feature approximation of
-  the Neural Network Gaussian Process kernel that scales as O(|S|), giving at least a 100x speedup that runs on
-  a single GPU while matching KIP's accuracy across kernel-regression and finite-width training, including on model-interpretability
-  and privacy-preservation tasks.
+summary: Replaces KIP's exact O(|S|^2) neural tangent kernel computation with a random feature approximation
+  of the Neural Network Gaussian Process kernel that scales as O(|S|), giving at least a 100x speedup that
+  runs on a single GPU with accuracy usually above KIP for fixed labels and slightly below it for learned labels,
+  and is also tested on model-interpretability and privacy-preservation tasks.
 abstract: Dataset distillation compresses large datasets into smaller synthetic coresets which retain performance
   with the aim of reducing the storage and computational burden of processing the entire dataset. Today's best-performing
   algorithm, \textit{Kernel Inducing Points} (KIP), which makes use of the correspondence between infinite-width
@@ -46,9 +46,10 @@ awesome_sections:
 - Main / Kernel-Based Distillation
 builds_on:
 - kip-2021
+- kip-conv-2021
 facets:
   regime: bilevel
-tier_reason: 'A notable step in the kernel/closed-form family: per its abstract, replaces KIP''s exact kernel with
+tier_reason: 'A notable step in the kernel/closed-form family: replaces KIP''s exact kernel with
   a random-feature NNGP approximation that scales linearly in the support-set size.'
 affiliations:
 - MIT Computer Science and Artificial Intelligence Laboratory

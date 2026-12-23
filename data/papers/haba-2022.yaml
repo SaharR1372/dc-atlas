@@ -29,6 +29,7 @@ facets:
   regime: single-level
   scale:
   - mnist-cifar
+  - imagenet-subsets
 tier: core
 links:
   code: https://github.com/Huage001/DatasetFactorization
@@ -41,7 +42,6 @@ status:
 builds_on:
 - dc-2021
 - dm-2023
-- idc-2022
 - mtt-2022
 explained:
   before: >-
@@ -71,14 +71,13 @@ explained:
     classification loss on the composed images. Labels are hard, taken from the basis's class.
   evidence: >-
     CIFAR-10, MTT default loss, BPC (bases/class)=9 vs. IPC=10 (roughly equal storage after accounting for
-    5 shared hallucinators): HaBa 69.9% vs. MTT 65.3% (Table 2). CIFAR-100, BPC=49 vs. IPC=50: HaBa 47.0% vs.
-    MTT 46.1%. SVHN, BPC=1 vs. IPC=1: HaBa 69.8% vs. MTT 58.5%. Cross-architecture (ConvNet-trained, evaluated
-    on ResNet/VGG/AlexNet, Table 4): adding HaBa to MTT gains up to +17.6pp (AlexNet, CIFAR-10 IPC=51/BPC=50)
-    and to DC/DM gains 1.2-12.9pp across architectures, confirming portability across three matching
+    5 shared hallucinators): HaBa 69.9% vs. MTT 65.3% (Table 1). CIFAR-100, BPC=49 vs. IPC=50: HaBa 47.0% vs.
+    MTT 46.1%. SVHN, BPC=1 vs. IPC=1: HaBa 69.8% vs. MTT 58.5%, but here HaBa stores about twice as much (0.028% vs. 0.014% of the data). Cross-architecture (ConvNet-trained, evaluated
+    on ResNet/VGG/AlexNet, Table 2): adding HaBa to MTT gains up to +17.6 points (AlexNet, CIFAR-10, IPC=2/BPC=1) and to DC/DM gains from 1.2 to about 12 points on unseen architectures, confirming portability across three matching
     objectives (DC=gradient, DM=distribution, MTT=trajectory matching). Storage accounting: a hallucinator's
     parameters cost about as much as 2 synthetic images; with 5 shared hallucinators amortized across all
-    classes, the paper sets BPC = IPC - 1 (one image-equivalent per class) to keep total storage close to the
-    IPC baseline -- an approximate, not exact, equal-storage protocol. Ablation (Table 8): removing the
+    classes, the paper sets BPC = IPC - 1 when IPC is above 1 (one image-equivalent per class) to keep total storage close to the
+    IPC baseline -- an approximate, not exact, equal-storage protocol. Ablation (Table 4): removing the
     cosine-similarity loss, the contrastive feature-extractor loss, or the task loss each costs accuracy (e.g.
     CIFAR-10 BPC=1: full 55.66% vs. w/o cos. 54.56%, w/o con. 54.91%, w/o task 54.62%). GPU budget: up to 4
     24GB 3090s; memory is "slightly higher" than the underlying baseline (MTT) due to the extra losses, no
@@ -90,8 +89,7 @@ explained:
     (BPC=IPC-1 as a heuristic, not an exact byte-for-byte match), which complicates precise equal-storage
     comparison with pixel-only baselines. Uses trajectory matching (an expert-trajectory, bi-level-adjacent
     objective) as its default and strongest-performing loss, so its headline numbers inherit that objective's
-    expert-trajectory precomputation cost, which is not separately reported here. Bases keep the same spatial
-    shape as real images by default; only limited exploration of smaller/single-channel bases is given.
+    expert-trajectory precomputation cost, which is not separately reported here. On the ConvNet at the smallest budget (2 images or 1 basis per class), HaBa is below MTT on ImageNette (51.9% vs. 55.2%) and ImageSquawk (41.9% vs. 43.9%) (Table 8). Bases keep the same spatial shape as real images by default; only limited exploration of smaller/single-channel bases is given.
 summary: Factorizes a distilled dataset into a small set of shared 'bases' and per-image 'hallucination
   networks' that recombine them into training images, a plug-and-play representation portable to any distillation
   baseline, with adversarial contrastive constraints on the bases and hallucinators to keep generated

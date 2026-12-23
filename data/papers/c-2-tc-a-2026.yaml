@@ -23,7 +23,7 @@ facets:
   regime: training-free
 tier: catalogued
 links:
-  code: null
+  code: https://github.com/Sssara-5/Efficient-Fair-Tabular-Condensation
   project: null
 status:
   verified: true
@@ -33,8 +33,8 @@ status:
 summary: 'Condenses tabular data without any gradient-based training by reformulating condensation as class-adaptive
   cluster allocation: a heuristic local search alternates between soft cluster assignment and class-wise clustering,
   and a hybrid categorical encoding keeps the clustering meaningful over heterogeneous discrete features. Reports
-  at least two orders of magnitude faster condensation than prior gradient-based tabular baselines across 10 real-world
-  datasets, with better downstream accuracy.'
+  at least two orders of magnitude faster condensation than prior gradient-based tabular baselines across 10
+  real-world datasets, with the best downstream accuracy on 8 of them.'
 abstract: Tabular data is the primary data format in industrial relational databases, underpinning modern data analytics
   and decision-making. However, the increasing scale of tabular data poses significant computational and storage
   challenges to learning-based analytical systems. This highlights the need for data-efficient learning, which enables
@@ -52,8 +52,8 @@ abstract: Tabular data is the primary data format in industrial relational datab
   is proposed for semantics-preserving clustering of heterogeneous discrete attributes. Extensive experiments on
   10 real-world datasets demonstrate that C$^{2}$TC improves efficiency by at least 2 orders of magnitude over state-of-the-art
   baselines, while achieving superior downstream performance.
-notes: 'Bin-and-sample-per-cluster mechanism most resembles dataset-quantization, adapted to tabular features; no
-  network-based matching is involved.
+notes: 'The paper derives its clustering objective from class-level feature alignment (distribution matching);
+  no network is trained.
 
   Venue updated 2026-12-15 from ''arXiv 2026'': OpenAlex source ''IEEE International Conference on Data Engineering
   (ICDE)'' (2026).'

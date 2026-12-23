@@ -13,32 +13,32 @@ const essay = ESSAY;
 const findings = [
   {
     claim: "Scale came from taking the learner out of the synthesis loop.",
-    evidence: "First a frozen teacher replaced the inner training run, then a frozen generator replaced pixel optimization. That is how condensation reached ImageNet-1K.",
+    evidence: "A frozen teacher replaced the inner training run (SRe2L, 2023), which made ImageNet-1K practical at full resolution. Pretrained generators, frozen or lightly tuned, then replaced pixel optimization.",
     papers: ["sre2l-2023", "d4m-2024", "minimax-2024"],
-    section: "images-to-imagenet#the-scale-break-of-2023",
+    section: "images-to-imagenet#2023-methods-reach-imagenet",
   },
   {
     claim: "At ImageNet scale, the teacher and the training recipe set most of the accuracy.",
-    evidence: "With teacher relabeling (ImageNet-1K, 50 IPC), every method and coreset tested lands between 52% and 59%, against 62.5% for the full data. Random real images reach 58.1%.",
+    evidence: "With teacher relabeling (ImageNet-1K, 50 IPC), every method and coreset tested lands between 52% and 59%. Random real images reach 58.1%, and the full training set, given the same amount of training, 62.5%.",
     papers: ["label-worth-2024", "hard-truths-soft-labels-2026", "rd3-2026"],
     section: "the-reckoning#four-lines-of-evidence",
   },
   {
     claim: "Under hard labels, well-chosen real images often beat synthetic ones.",
-    evidence: "On ImageNet-1K with hard labels, a diversity-aware coreset beats all seven recent distilled sets tested (43.5% vs 39.3% at 50 IPC), at lower cost.",
+    evidence: "On ImageNet-1K with hard labels, a diversity-aware coreset beats all seven recent distilled sets tested (43.5% vs 39.3% at 50 IPC). Its cost does not grow with the budget.",
     papers: ["dd-vs-coresets-2026", "dd-ranking-2025"],
     section: "the-reckoning#four-lines-of-evidence",
   },
   {
     claim: "Synthesis still pays off where it stays close to real data.",
-    evidence: "It helps most at small scale, on small and easy datasets, and when it starts from real content. Nearly every strong 2025–2026 method starts from real images, patches or latents.",
+    evidence: "It helps most at small scale, at small budgets, and when it starts from real content. Nearly every strong 2025–2026 method starts from real images, patches or latents.",
     papers: ["rded-2024", "cim-2026", "datm-2024"],
     section: "the-reckoning#where-unimodal-condensation-ended-up",
   },
   {
-    claim: "Multimodal condensation is younger and has not scaled.",
-    evidence: "No image–text method has been shown beyond about a thousand pairs, recall stays far below full-data training, and papers share no evaluation protocol.",
-    papers: ["mtt-vl-2024", "edge-2025"],
+    claim: "Multimodal condensation is younger and has barely scaled.",
+    evidence: "Almost every image–text result stops at about a thousand pairs (one 2026 paper reports 5,000), at these sizes recall stays well below full-data training, and papers share no evaluation protocol.",
+    papers: ["mtt-vl-2024", "edge-2025", "mda-dd-2026"],
     section: "multimodal#where-multimodal-condensation-ended-up",
   },
 ];

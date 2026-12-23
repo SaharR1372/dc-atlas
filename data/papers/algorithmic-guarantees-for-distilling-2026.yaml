@@ -1,6 +1,7 @@
 id: algorithmic-guarantees-for-distilling-2026
 type: paper
 title: Algorithmic Guarantees for Distilling Supervised and Offline RL Datasets
+short: Distillation guarantees
 arxiv: '2512.00536'
 url: null
 date: '2025-11-29'
@@ -30,12 +31,13 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Gives a dataset-distillation algorithm for linear regression that matches training and synthetic
-  losses with respect to a fixed set of randomly sampled regressors, with no model training in the loop,
-  proving it needs only O(d^2) sampled regressors for any bounded linear model's synthetic-data loss to
-  track its real-data loss (with a matching Omega(d^2) lower bound), then extends the algorithm to offline
-  reinforcement learning by matching Bellman loss instead of behavioral cloning, using both rewards and
-  next-state information.
+summary: Gives a dataset-distillation algorithm for linear regression that matches training and synthetic losses
+  with respect to a fixed set of randomly sampled regressors, with no model training in the loop, proving it
+  needs only O(d^2) sampled regressors for any bounded linear model's synthetic-data loss to track its real-data
+  loss (with a matching Omega(d^2) lower bound), then extends the algorithm to offline reinforcement learning
+  by matching Bellman loss instead of behavioral cloning, using both rewards and next-state information; the
+  guarantee for offline reinforcement learning needs exp(O(d log d)) sampled predictors in the worst case,
+  and about d^2 only under an extra decomposability assumption on the state-action embeddings.
 abstract: Given a training dataset, the goal of dataset distillation is to derive a synthetic dataset
   such that models trained on the latter perform as well as those trained on the training dataset. In
   this work, we develop and analyze an efficient dataset distillation algorithm for supervised learning,

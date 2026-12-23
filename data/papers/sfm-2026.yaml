@@ -30,6 +30,7 @@ facets:
   - pretrained-classifier
   scale:
   - imagenet-1k
+  - imagenet-subsets
 tier: catalogued
 links:
   code: https://github.com/einsteinxia/SFM
@@ -90,17 +91,14 @@ explained:
     paper. On CUB-200 with EVA-02, SFM with one augmentation reaches 72.5% against 51.5% for LGM. On ImageNet-100
     at 1 image per class with EVA-02 as the distillation model, SFM with one augmentation uses 16 GB and 18 min,
     while LGM with ten augmentations uses about 165 GB and 80 min. At matched augmentation counts the gap is smaller:
-    at one augmentation, 16.3 versus 16.6 GB and 18 versus 21 min. On ImageNet-100 with DINO-v2 distillation and
+    at one augmentation, 16.3 versus 16.6 GB and 18 versus 21 min. SFM with one augmentation is not always ahead of LGM with many: DINO-v2 on ImageNet-100 gives 90.6% vs 91.5%, and the Stanford Dogs average is 69.2% vs 69.9% (Table 2). On ImageNet-100 with DINO-v2 distillation and
     EVA-02 evaluation, SFM reaches 86.2%, 86.5%, 87.5% and 88.4% at 1, 2, 5 and 10 images per class. LGM reaches
     82.4%, 84.9%, 85.5% and 85.5%, so it plateaus at 5 and 10 images per class. Classifier Inheritance raises accuracy
     when added to SFM, LGM and MGD3.'
   limitations: Memory still grows with the number of augmentations because all classes are processed at once. Optimizing
-    1000 images on ImageNet-1k remains memory-heavy. The CLIP and MoCo-v3 pair generalizes poorly. The paper uses
-    an earlier LGM version with a Gaussian noise mean of 0.5. Changing the mean to 0 improves performance in its
-    Table 7, so the LGM comparison may understate LGM. Using only the target-class term beats SFM on the 10-class
+    1000 images on ImageNet-1k remains memory-heavy. The CLIP and MoCo-v3 pair generalizes poorly. The runs follow an earlier LGM version with a Gaussian noise mean of 0.5. In Table 7, a mean of 0 improves SFM on three of four evaluation models. LGM is not re-run with a mean of 0, so the effect on the comparison is unknown. Using only the target-class term beats SFM on the 10-class
     ImageFruits.
 builds_on:
 - linear-gradient-matching-2025
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
-  (Codex CLI), approved by Claude opus. Held by the reviewers, then resolved by hand.'
+notes: 'Added 2026-12-16 by the weekly update, from the full text. Checked by hand.'

@@ -54,22 +54,22 @@ explained:
     trained on the real data -- and this can be enforced directly with no inner-loop training at all.
   method: >-
     Optimizes synthetic pixel images (initialized from randomly sampled real images) by minimizing, for each
-    of many randomly sampled network architectures/initializations, the squared distance between real and
+    of many random initializations of a network, the squared distance between real and
     synthetic class-wise mean embeddings (an empirical MMD with a linear kernel) computed after Differentiable
     Siamese Augmentation. No network is ever trained; only the synthetic images receive gradients. Effectively
     a single hyperparameter (the image learning rate) needs tuning across settings.
   evidence: >-
     CIFAR-10, 50 IPC, ConvNet: DM 63.0% vs. DSA 60.6% (Table 1). CIFAR-100, 50 IPC: 43.6% vs. DSA 42.8%.
     TinyImageNet, 50 IPC: 24.1% vs. Herding 16.7%. ImageNet-1K, 50 IPC: 11.4% (vs. random selection 7.54%).
-    Cross-architecture (CIFAR-10, 50 IPC, trained on ConvNet, evaluated on AlexNet/VGG/ResNet, Table 3):
+    Cross-architecture (CIFAR-10, 50 IPC, trained on ConvNet, evaluated on AlexNet/VGG/ResNet, networks with batch normalization, Table 3):
     61.3%/59.9%/57.0% vs. DSA 53.3%/51.0%/47.3%. Continual learning (CIFAR-100, 5-step): 34.4% vs. DSA
     31.7%. Cost: under 20 minutes for CIFAR-10 IPC=50 vs. DSA's 15 hours (over 45x speedup, "under 2.2% of
-    the training cost"); TinyImageNet took 27 hours on one V100, ImageNet-1K 28 hours on ten GTX 1080s.
+    the training cost"); TinyImageNet took 27 hours on one V100, ImageNet-1K 28 hours on ten GTX 1080s (each time covers the sets of 1, 10 and 50 images per class together).
     Ablation (Table 4): nine different distributions of sampling networks (from purely random to well-trained)
     all give similar accuracy on CIFAR-10, showing the objective is not sensitive to which networks are
     sampled. Batch norm instead of instance norm gains +2.2pp (CIFAR-10) and +4.4pp (CIFAR-100).
   limitations: >-
-    At 1 image/class, DSA outperforms DM on some datasets. Only the first moment (class mean) of the feature
+    At 1 and 10 images per class, DSA is better than DM on CIFAR-10 and CIFAR-100 (for example 52.1% vs. 48.9% on CIFAR-10 at 10). Only the first moment (class mean) of the feature
     distribution is matched; higher moments are left free, which idm-2023, m3d-2024 and datadam-2023 later
     target directly. Because synthetic images are initialized from and stay close to real images, gains
     diminish at large IPC as the initial distribution gap shrinks. More sophisticated evaluation architectures
@@ -91,8 +91,7 @@ abstract: Computational cost of training state-of-the-art deep models in many le
   in continual learning and neural architecture search.
 awesome_sections:
 - Main / Distribution/Feature Matching Surrogate Objective
-tier_reason: 'Originated distribution matching as the atlas defines it: removes bi-level optimization by matching
-  synthetic and real feature distributions in many randomly sampled embedding spaces.'
+tier_reason: 'Originated distribution matching: removes bi-level optimization by matching synthetic and real feature distributions in many randomly sampled embedding spaces.'
 affiliations:
 - University of Edinburgh
 venue_checked_on: '2026-12-18'

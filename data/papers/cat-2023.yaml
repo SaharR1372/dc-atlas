@@ -15,7 +15,8 @@ authors:
 kind: application
 settings:
 - graph
-families: []
+families:
+- distribution-matching
 applications:
 - continual-learning
 tier: catalogued
@@ -27,12 +28,12 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: 'Proposes CaT for continual graph learning: before each model update, the newly arrived graph
-  is condensed into a small synthetic replay graph stored in a Condensed Graph Memory alongside condensed
-  replays of past graphs, and the model is updated by training directly on this memory (Training in Memory)
-  rather than on the full incoming graph, which addresses the scale imbalance between new and historical
-  data; reports superior effectiveness and efficiency over replay-based continual graph learning baselines
-  on four benchmarks.'
+summary: 'Proposes CaT for continual graph learning: before each model update, the newly arrived graph is condensed,
+  by matching feature distributions, into a small synthetic replay graph stored in a Condensed Graph Memory
+  alongside condensed replays of past graphs, and the model is updated by training directly on this memory
+  (Training in Memory) rather than on the full incoming graph, which addresses the scale imbalance between
+  new and historical data; reports superior effectiveness and efficiency over replay-based continual graph
+  learning baselines on four benchmarks.'
 abstract: Continual graph learning (CGL) is purposed to continuously update a graph model with graph data
   being fed in a streaming manner. Since the model easily forgets previously learned knowledge when training
   with new-coming data, the catastrophic forgetting problem has been the major focus in CGL. Recent replay-based
@@ -53,10 +54,10 @@ abstract: Continual graph learning (CGL) is purposed to continuously update a gr
   released on https://github.com/superallen13/CaT-CGL.
 awesome_sections:
 - Applications / Graph Neural Network
-notes: Abstract does not name the condensation mechanism used inside CaT's condensation step; family left
-  empty pending a full-text check.
+notes: 'The condensation step is distribution matching: an MMD loss computed with randomly initialized graph
+  networks (section IV).'
 affiliations:
 - The University of Queensland
 venue_checked_on: '2026-12-15'
-studies:
-- distribution-matching
+facets:
+  regime: single-level

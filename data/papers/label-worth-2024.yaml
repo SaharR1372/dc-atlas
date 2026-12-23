@@ -26,6 +26,7 @@ facets:
   scale:
   - imagenet-1k
   - tiny-imagenet
+  - mnist-cifar
 status:
   verified: true
   verified_on: '2026-09-13'
@@ -52,7 +53,7 @@ explained:
   method: >-
     Optimizes nothing new: the "soft label baseline" randomly samples real images per class and
     labels them with the softmax output of a pretrained expert (checkpoint chosen per IPC budget by
-    early-stopping the expert), replicating SRe2L's per-crop CutMix-augmented relabeling scheme. In
+    early-stopping the expert). One fixed soft label is stored per image; a second baseline copies SRe2L's CutMix-augmented labels. In
     the loop: a pretrained classifier (ResNet-18/50 on ImageNet, ConvNet on smaller sets) used only
     as a label generator, no bi-level optimization. Separately, labels are learned directly via
     MTT's and truncated-BPTT's objectives with images frozen, to test whether distillation
@@ -62,18 +63,15 @@ explained:
   evidence: >-
     ImageNet-1K, hard labels vs random-image + soft-label baseline vs SRe2L, ResNet-18/50 eval (Table
     1): hard-label random images reach 0.6% (IPC1)/20.4% (IPC50); the soft-label baseline with
-    ResNet18-generated labels reaches 6.6%/47.9% and with CutMix-augmented soft labels 2.9%/46.8%,
-    matching or beating SRe2L's reported 2.9%/46.8%-level numbers at equal IPC while storing far less
-    (SRe2L's 300 labels/image cost "at least 300x" the soft-label baseline's single label per image).
-    On TinyImageNet/CIFAR-100/CIFAR-10 (Table 2) the soft-label baseline trails Ra-BPTT/MTT/DM at
-    IPC1 but matches or beats them by IPC50-100. Data-knowledge scaling law (Fig. 6): recovering full
+    ResNet18-generated labels reaches 6.6%/47.9%, and with CutMix-augmented soft labels 1.6%/54.3%. SRe2L gets 2.9%/46.8%. So random images win at IPC50 (and at IPC10: 25.8% vs 21.3%), but not at IPC1 with the CutMix labels. The baseline without CutMix stores a single label per image; SRe2L's 300 labels per image cost "at least 300x" more.
+    On TinyImageNet (Table 2) the baseline is already ahead at IPC10 (27.2% vs 24.4% for Ra-BPTT) and at IPC50
+    (35.6% vs 28.0% for MTT), but behind at IPC1 (7.6% vs 20.1% for Ra-BPTT). On CIFAR-10 it still trails at IPC50 (62.1% vs 75.3% for Ra-BPTT). Data-knowledge scaling law (Fig. 6): recovering full
     teacher knowledge needs ~10 IPC with full label information (k=200) but ~40 IPC when the soft
     label is truncated to the top-32 entries, giving a fitted power law relating soft-label
     information content to an effective 6x reduction in required data. Zero-shot ablation (Fig. 7):
     removing all images of a class barely hurts accuracy on that class if its soft-label information
     is kept elsewhere, but zeroing out a class's entries in the labels (keeping the images) collapses
-    accuracy on that class to 0% at IPC1 — labels carry more of the "content" than images. Label
-    swapping test (Fig. 4) shows swapping top-ranked softmax entries hurts far more than swapping
+    accuracy on that class to 0% at IPC1 — labels carry more of the "content" than images. Label swapping test (Fig. 3) shows swapping top-ranked softmax entries hurts far more than swapping
     low-ranked ones, confirming the useful information concentrates in a few structured entries.
     BPTT-learned labels (images frozen) converge to the same labels as an early-stopped expert
     ensemble (Fig. 8, minimal Jensen-Shannon distance at a consistent epoch), while MTT fails to
@@ -83,8 +81,7 @@ explained:
     that jointly learning images and labels does better than either alone; it explicitly notes recent
     methods still beat the soft-label baseline at low IPC on smaller datasets and concludes both
     images and labels matter. It only tests image classification (no other modality). The soft-label
-    baseline itself still requires a pretrained expert and per-crop relabeling, so it does not resolve
-    the label-storage cost it implicitly documents (300x for SRe2L-style regenerated labels). No
+    baseline itself still requires a pretrained expert. No
     wall-clock/GPU-hour cost comparison is reported.
 summary: Ablates the many disparate dataset-distillation methods and finds that the single largest common
   factor in their reported performance is the use of soft (probabilistic) labels rather than their specific

@@ -1,6 +1,7 @@
 id: optimizing-distributional-geometry-alignment-2025
 type: paper
 title: Optimizing Distributional Geometry Alignment with Optimal Transport for Generative Dataset Distillation
+short: Optimal-transport alignment
 arxiv: '2512.00308'
 url: null
 date: '2025-11-29'
@@ -21,7 +22,12 @@ families:
 - label-distillation
 facets:
   labels: soft-relabel
-  prior: [diffusion]
+  prior:
+  - diffusion
+  scale:
+  - mnist-cifar
+  - imagenet-subsets
+  - imagenet-1k
 tier: catalogued
 links:
   code: null

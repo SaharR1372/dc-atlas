@@ -94,18 +94,14 @@ explained:
     36.54$\pm$2.52%; at IPC=20: 58.04$\pm$1.68% vs DM 49.01$\pm$2.44%. On AVE at IPC=10: 36.82$\pm$0.88%
     vs DM 28.14$\pm$1.80%, whole-data 52.20$\pm$0.38%. Audio-visual retrieval (Table 5, IPC=20,
     class-wise retrieval on 5-samples-per-class test subsets): A$\to$V R@1 19.33$\pm$2.30% vs DM
-    8.66$\pm$1.15% vs whole-data 44.00$\pm$2.00%; V$\to$A R@1 27.33$\pm$2.30% vs DM 11.33$\pm$3.05% vs
-    whole-data 45.33$\pm$5.03%. The key ablation (Table 4, IPC=10, additive from a base DM run) shows:
+    8.66$\pm$1.15% vs whole-data 44.00$\pm$2.00%; V$\to$A R@1 27.33$\pm$2.30% vs DM 11.33$\pm$3.05% vs whole-data 45.33$\pm$5.03%. These retrieval numbers are for VGGS-10K; on AVE, V$\to$A R@1 is lower than DM (6.43% vs 10.95%). The key ablation (Table 4, IPC=10, additive from a base DM run) shows:
     random-init 32.01% (VGGS-10K) / 20.00% (AVE); switching to herding init 39.89%/26.86%; adding the
     factor technique 40.28%/31.80%; adding the base audio-visual DM loss 45.31%/34.80%; adding joint
     matching (JM) 49.07%/35.13%; adding modality-gap matching (MGM) on top reaches the full 54.99%/
-    36.82% - every added component improves both datasets, with MGM and JM together contributing the
-    largest joint increment over the herding+factor+base configuration. No GPU-hour/wall-clock cost is
+    36.82% - every added component improves both datasets. JM and MGM together add 9.68 points on VGGS-10K but only 2.02 points on AVE, where herding initialization (+6.86) and the factor technique (+4.94) help more. No GPU-hour/wall-clock cost is
     reported in this (4-page workshop) version.
   limitations: >-
-    This full-text read is the 4-page SightSound 2024 workshop precursor rather than the TMLR 2024
-    journal version; the journal abstract indicates MUSIC-21 and fuller VGGSound evaluations were added
-    later and are not covered by this reading. Retrieval evaluation is class-wise (5 samples per class)
+    Numbers here are from the 4-page workshop version (SightSound 2024); the TMLR version adds more evaluations. Retrieval evaluation is class-wise (5 samples per class)
     rather than instance-level, since the paper states its DM-based objective targets semantic, not
     instance-level, alignment. AVE at IPC=20 could not scale up for the MTT baseline ("-" in Table 3),
     limiting the baseline comparison at that budget. Audio and visual data are distilled and evaluated

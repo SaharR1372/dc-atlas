@@ -19,7 +19,7 @@ kind: method
 settings:
 - time-series
 families:
-- distribution-matching
+- trajectory-matching
 tier: catalogued
 links:
   code: https://github.com/ZJU-DAILY/UniTSC
@@ -36,11 +36,13 @@ summary: >-
   properties of the data so the same condensed set generalizes across multiple time-series analysis
   tasks.
 abstract: null
-notes: >-
-  Non-arXiv (OpenReview access was blocked for direct fetch); title, authors and scope confirmed via
-  independent search excerpts. Family (distribution-matching) is a tentative fit; the exact matching
-  mechanism is not clearly described in the available text.
+notes: According to the official code, the synthetic set is learned by matching expert training trajectories,
+  plus a frequency loss and a loss on a symbolic view of the series.
 affiliations:
 - Tianjin Normal University
 - Zhejiang University
 venue_checked_on: '2026-12-18'
+facets:
+  prior:
+  - trained-experts
+  regime: single-level

@@ -18,6 +18,9 @@ families:
 - label-distillation
 facets:
   labels: soft-relabel
+  scale:
+  - imagenet-subsets
+  - imagenet-1k
 tier: catalogued
 links:
   code: null
@@ -28,9 +31,10 @@ status:
   source: arxiv-api
   depth: abstract
 summary: Sub-samples each synthetic image to generate additional dense labels that capture richer semantics
-  than one label per image, at only about 2.5% extra storage on ImageNet subsets; the label-generation
-  strategy is complementary to existing distillation methods, improving three high-performance algorithms
-  by an average of 14.9% accuracy and improving cross-architecture robustness.
+  than one label per image, at only about 2.5% extra storage on ImageNet subsets; the label-generation strategy
+  is complementary to existing distillation methods, improving three methods (MTT, AST, GLaD) by 14.9% on average,
+  relative to their own accuracy, on five ImageNet subsets at 5 images per class, and improving cross-architecture
+  robustness.
 abstract: Traditional dataset distillation primarily focuses on image representation while often overlooking
   the important role of labels. In this study, we introduce Label-Augmented Dataset Distillation (LADD),
   a new dataset distillation framework enhancing dataset distillation with label augmentations. LADD sub-samples
@@ -49,3 +53,4 @@ affiliations:
 - Korea Advanced Institute of Science and Technology
 - Yonsei University
 venue_checked_on: '2026-12-18'
+short: LADD

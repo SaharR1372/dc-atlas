@@ -48,9 +48,8 @@ abstract: 'Data, the seminal opportunity and challenge in modern machine learnin
   at: \url{https://github.com/LINs-lab/ReLA}.'
 notes: Mechanism is unusual for this atlas's four families (it accelerates representation learning via
   a prior model's targets rather than synthesizing a smaller image set); classified under label-distillation
-  as the closest fit, with real doubt about whether it belongs to any P1-P4 family at all (see handoff
-  doubts).
-tier_reason: 'A notable step in self-supervised condensation: per its abstract, uses a public prior model to produce
+  as the closest fit, with real doubt about whether it belongs to any P1-P4 family at all.
+tier_reason: 'A notable step in self-supervised condensation: uses a public prior model to produce
   transportable representation targets that accelerate representation learning.'
 affiliations:
 - Westlake University

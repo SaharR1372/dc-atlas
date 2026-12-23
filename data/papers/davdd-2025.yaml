@@ -85,7 +85,7 @@ explained:
     only for intra-modal matching), so the two objectives never compete for the same features; keep
     private representations entirely outside the cross-modal loss to protect modality-specific cues.
   method: >-
-    Synthetic 128x56 log-mel spectrograms (audio) and 224x224 video frames are directly optimized. A
+    Synthetic 128x56 log-mel spectrograms (audio) and 224x224 video frames are directly optimized, with the factor technique (l=2), which stores several down-sized samples in each one. A
     bank of $M{=}40$ pretrained encoder pairs (audio: 3-block ConvNet; visual: 5-block ConvNet), each
     independently trained on the full real dataset, is held frozen throughout distillation. Each
     encoder pair has $T{=}4$ decoupler instances (2-layer MLPs $g^a_{m,t}, g^v_{m,t}$ per modality)
@@ -94,13 +94,7 @@ explained:
     (mean-feature matching) independently to each modality's frozen-encoder features. Common
     Intermodal Matching (Eq. 15-19) applies DM-style matching to the decoupled shared representations,
     both per-modality and jointly summed across modalities (as in AVDD's joint-matching term, but now
-    on decoupled shared features rather than raw encoder features). Sample-Distribution Joint Alignment
-    (Eq. 22-27) adds an intra-sample symmetric NT-Xent contrastive loss treating true audio-visual
-    pairs as positives, plus a distribution-level term that aligns batch-mean shared features to
-    cross-modal EMA class prototypes ($P^A_c,P^V_c$) by cosine distance. The decoupler MLPs themselves
-    are trained with a separate decoupling loss (Eq. 21, 28: classification on shared representations
-    plus inter- and intra-sample contrastive terms) so they learn a meaningful shared/private split
-    rather than an arbitrary one. At evaluation, a fresh ConvNet (or alternative architecture) is
+    on decoupled shared features rather than raw encoder features). The synthetic data are updated only by these two matching losses (Eq. 20). The decouplers are trained with a separate loss (Eq. 28): classification on the shared representations (Eq. 21), an inter-sample contrastive term (Eq. 22-23), and the Sample-Distribution Joint Alignment (Eq. 24-27), which pulls each true audio-visual pair together and aligns batch-mean shared features with cross-modal EMA class prototypes ($P^A_c,P^V_c$) by cosine distance. At evaluation, a fresh ConvNet (or alternative architecture) is
     trained from scratch on the synthetic data only, as in AVDD.
   evidence: >-
     Table 1 (5-run averages): VGGS-10K IPC1/10/20: DAVDD 41.9/56.2/59.1 vs AVDD 40.2/54.0/57.7 vs
@@ -108,8 +102,7 @@ explained:
     whole-data 85.9. AVE IPC1/10/20: DAVDD 23.6/37.3/40.9 vs AVDD 22.7/35.9/40.0 vs whole-data 52.2. Gains
     over AVDD are consistently positive but modest: +0.9 to +2.2 points depending on dataset/IPC.
     Against the plain DM baseline the gap is larger (VGGS-10K IPC1: 41.9 vs 36.5, +5.4; MUSIC-21 IPC1:
-    45.7 vs 38.3, +7.4). Cross-architecture generalization (Table 4, VGGS-10K IPC1): DAVDD beats AVDD on
-    ConvNet (41.9 vs 40.2), VGG11 (34.6 vs 34.0), and ResNet18 (31.0 vs 30.5) - all small margins. The
+    45.7 vs 38.3, +7.4). Cross-architecture generalization (Table 4, VGGS-10K IPC1): DAVDD beats AVDD on four of five networks by small margins (ConvNet 41.9 vs 40.2, VGG11 34.6 vs 34.0, ResNet18 31.0 vs 30.5, AlexNet 31.9 vs 31.7) and is behind on LeNet (31.8 vs 32.4). The
     key ablation (Table 2, VGGS-10K IPC10, additive from a DM baseline at 43.9): adding the pretrained
     encoder bank alone (in place of random encoders) reaches 49.2 (+5.3 over DM); adding the decoupler
     bank on top reaches 54.9 (+5.7 further, i.e. the largest single increment); adding Common Intermodal
@@ -127,8 +120,7 @@ explained:
     appearing to be empirical choices. Evaluation covers only audio-visual event recognition
     (classification), unlike AVDD, which also reports retrieval results - DAVDD's paper does not include
     a retrieval evaluation for direct comparison on that axis.
-notes: Table numbers were extracted from the arXiv HTML by automated summarization; recommend spot-checking
-  Table 1 directly before publishing on the site.
+notes: ''
 affiliations:
 - Hokkaido University
 venue_checked_on: '2026-12-15'

@@ -14,7 +14,8 @@ authors:
 kind: application
 settings:
 - image-classification
-families: []
+families:
+- meta-learning-bptt
 applications:
 - federated-learning
 tier: catalogued
@@ -25,13 +26,13 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: >-
-  Instead of exchanging model parameters, clients extract a "meta knowledge" representation, weighted
-  by a dynamic per-sample assignment mechanism that adapts each training sample's contribution over the
-  course of training, and send only this condensed representation to the server for model updates; clients
-  also exchange meta knowledge with each other as conditional initialization to further reduce heterogeneity.
-  Reports raising accuracy from 74.07% to 92.95% on MNIST under a restricted 10-round communication budget.
+  depth: full-text
+summary: Instead of exchanging model parameters, each client distills its private data by bi-level optimization
+  into a small set of synthetic samples, called "meta knowledge", using a dynamic per-sample assignment mechanism
+  that adapts each training sample's contribution over the course of training, and sends only these samples
+  to the server, which trains the global model on them; clients also exchange meta knowledge with each other
+  as conditional initialization to further reduce heterogeneity. On MNIST with uneven labels across clients
+  (alpha 0.5) and 10 communication rounds it reaches 92.95%, against 73.56 to 75.39% for the compared methods.
 abstract: >-
   Existing federated learning paradigms usually extensively exchange distributed models at a central
   solver to achieve a more powerful model. However, this would incur severe communication burden between
@@ -52,11 +53,12 @@ abstract: >-
   10 rounds).
 awesome_sections:
 - Applications / Federated Learning
-notes: 'families left empty: the "meta knowledge" representation is not one of the atlas mechanism families.'
+notes: The "meta knowledge" is a set of synthetic samples with the same dimension as the real data, learned
+  by bi-level optimization as in dd-2018.
 short: FedMK
-studies:
-- meta-learning-bptt
 affiliations:
 - Agency for Science, Technology and Research
 - University of Technology Sydney
 venue_checked_on: '2026-12-18'
+facets:
+  regime: bilevel

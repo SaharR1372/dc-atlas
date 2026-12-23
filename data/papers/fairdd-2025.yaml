@@ -59,7 +59,7 @@ awesome_sections:
 notes: ''
 facets:
   regime: single-level
-tier_reason: 'A notable trustworthiness step: per its abstract, shows distillation typically worsens unfairness
+tier_reason: 'A notable trustworthiness step: shows distillation typically worsens unfairness
   toward minority groups and matches synthetic data to each protected group separately.'
 affiliations:
 - Zhejiang University

@@ -58,7 +58,9 @@ const bg = (n: number, size: number) => `background-image:url(${base}/learn/less
     const src = getComputedStyle(root.querySelector<HTMLElement>(".pairsearch-tile span")!).backgroundImage;
     const tile = (n: number, size: number) => {
       const s = document.createElement("span"); s.className = "pairsearch-img";
-      s.style.cssText = `background-image:${src};background-size:${d.cols * size}px auto;background-position:-${(n % d.cols) * size}px -${Math.floor(n / d.cols) * size}px;width:${size}px;height:${size}px`;
+      // Percentages, so the tile can shrink on a narrow screen without losing its place in the sprite.
+      const rows = Math.ceil(d.items.length / d.cols);
+      s.style.cssText = `background-image:${src};background-size:${d.cols * 100}% auto;background-position:${((n % d.cols) / (d.cols - 1)) * 100}% ${(Math.floor(n / d.cols) / Math.max(1, rows - 1)) * 100}%;width:${size}px;height:${size}px`;
       s.setAttribute("role", "img"); s.setAttribute("aria-label", "Photo: " + d.items[n].caption); return s;
     };
     let dir = "t2i", q = Number(root.querySelector<HTMLElement>("[data-q]")!.dataset.q);

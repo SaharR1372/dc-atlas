@@ -52,16 +52,14 @@ explained:
     stronger network regularization.
   method: >-
     A multi-formation function f partitions each stored image into equal tiles and bilinearly upsamples each
-    tile back to full resolution (factor 2 for CIFAR-10/Speech Commands, factor 3 for ImageNet), turning n
+    tile back to full resolution (factor 2 for CIFAR-10, factor 3 for ImageNet; for Speech Commands factor 2 along the time axis only), turning n
     stored elements into n' > n training images under the same total pixel budget; f is differentiable, so
     synthetic pixels are optimized end-to-end through it. Gradients for matching are computed from a network
     theta_T periodically re-initialized and trained a few epochs on the real data (not the synthetic data),
-    using CutMix and augmentation for stronger regularization, with an MSE (not cosine) distance between
-    per-class real and synthetic gradients. Hard labels throughout; no learned labels or teacher.
+    using CutMix and augmentation for stronger regularization, with an MSE distance on CIFAR-10 and an L1 distance on the other datasets (not cosine) between per-class real and synthetic gradients. Hard labels throughout; no learned labels or teacher.
   evidence: >-
     CIFAR-10, 50 images/class budget (equal pixel storage), ConvNet-3, hard labels: IDC 74.5% vs. DSA 60.6%,
-    DM 65.6%, and IDC-I (same optimization, no multi-formation) 69.5% (Table 1) -- isolating multi-formation's
-    contribution at ~5pp on top of the optimization fix's ~9pp gain over DM. ImageNet-10, 20 images/class,
+    DM 65.6%, and IDC-I (same optimization, no multi-formation) 69.5% (Table 1) -- isolating multi-formation's contribution at about 5 points, on top of the optimization fix's gain of about 9 points over DSA (4 over DM). ImageNet-10, 20 images/class,
     ResNetAP-10: IDC 76.6% vs. DM 59.3%, IDC-I 65.5% (Table 3). Speech Commands, 20 spectrograms/class: IDC
     86.6% vs. DM 77.2%, IDC-I 83.0% (Table 4). Storage accounting is total pixels (equal-storage comparison
     with pixel-space DSA/DM/KIP baselines): e.g. "50x32x32" pixels/class is the same budget whether stored as
@@ -77,8 +75,7 @@ explained:
   limitations: >-
     IDC requires more training steps to converge than baselines because of the formation process, though a
     fixed-training-step comparison (Table 2) still favors IDC. Optimal multi-formation factor is dataset- and
-    resolution-dependent and must be tuned (2 for CIFAR-10, 3-4 for ImageNet), with no automatic selection
-    rule. No GPU-hour or wall-clock synthesis cost is reported (only per-step evaluation training time in
+    resolution-dependent and must be tuned (2 for CIFAR-10, 3-4 for ImageNet), with no automatic selection rule. Multi-formation can hurt when storage is larger: on FashionMNIST at 50 images per class IDC reaches 86.2% against 89.1% for IDC-I (Table 10), and on CIFAR-10 at 500 images per class IDC is below the other methods (Fig. 9). No GPU-hour or wall-clock synthesis cost is reported (only per-step evaluation training time in
     Table 2, which measures downstream training, not condensation cost). The matching objective is gradient
     matching, not distribution matching; the paper explicitly discusses (Section "Discussion on Dataset
     Structure") that deviating from same-shape storage toward dictionary codes or generator parameterizations
@@ -114,9 +111,7 @@ abstract: The great success of machine learning with massive amounts of data com
   Speech Commands.
 awesome_sections:
 - Main / Distilled Dataset Parametrization
-tier_reason: 'Originated synthetic-data parameterization: generates several synthetic images from a limited storage
-  budget by exploiting data regularity, opening the ''what is stored'' axis the atlas treats as independent of the
-  matching objective.'
+tier_reason: 'Originated synthetic-data parameterization: generates several synthetic images from a limited storage budget, opening the question of what is stored, separately from what is matched.'
 affiliations:
 - NAVER Cloud (South Korea)
 - Naver (South Korea)

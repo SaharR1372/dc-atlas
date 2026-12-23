@@ -18,6 +18,7 @@ settings:
 - image-classification
 families:
 - optimization-recipes
+- gradient-matching
 tier: catalogued
 links:
   code: https://github.com/he-y/Multisize-Dataset-Condensation
@@ -53,3 +54,6 @@ affiliations:
 - Institute of High Performance Computing
 - Nanyang Technological University
 venue_checked_on: '2026-12-18'
+facets:
+  scale: [mnist-cifar, imagenet-subsets]
+  regime: single-level

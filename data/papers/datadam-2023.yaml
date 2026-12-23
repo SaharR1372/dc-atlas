@@ -39,6 +39,7 @@ facets:
   scale:
   - mnist-cifar
   - tiny-imagenet
+  - imagenet-subsets
   - imagenet-1k
 explained:
   before: >-
@@ -53,19 +54,17 @@ explained:
   idea: >-
     Match the spatial attention maps produced by multiple layers of randomly initialized networks (which
     encode where a network is "looking") in addition to a single top-layer MMD term, giving synthetic images
-    multi-scale spatial supervision while remaining as cheap as plain distribution matching.
+    multi-scale spatial supervision while staying close to the cost of plain distribution matching.
   method: >-
     Optimizes synthetic pixel images. For several random ConvNets, computes spatial attention at every
-    intermediate layer as the normalized sum of absolute feature-map values across channels; the Spatial
+    intermediate layer as the normalized sum over channels of absolute feature-map values raised to a power p (p=4); the Spatial
     Attention Matching (SAM) loss is the MSE between real and synthetic normalized attention maps at each
     layer, and a complementary MMD loss aligns the final-layer embeddings (loss = SAM + lambda*MMD). No
     inner-loop training of the encoders (random init only) and no classification loss.
   evidence: >-
-    CIFAR-10, 50 IPC: 67.0% vs. DM 63.0% (Table 1, +4.0pp). CIFAR-100, 50 IPC: 49.4% vs. DM 42.9% (+6.5pp).
+    CIFAR-10, 50 IPC: 67.0% vs. DM 63.0% (Table 1, +4.0pp). CIFAR-100, 50 IPC: 49.4% vs. DM 43.6% (+5.8pp) and CAFE+DSA 42.9% (+6.5pp, the figure in the abstract).
     TinyImageNet, 50 IPC: 28.7% vs. DM 25.3%. ImageNet-1K (64x64), 50 IPC: 15.5% vs. DM 11.4% (+4.1pp, Table
-    2). Cost (Table 4, CIFAR-10, per-step): DataDAM 0.09-0.16s and 3.45-3.72GB vs. DC 0.16s/3.3-4.5GB, DSA
-    0.22s, and MTT 0.36s with OOM at IPC=50 -- almost two orders of magnitude faster than DC/DSA and
-    comparable to DM's own cost. Ablation (Table 5, CIFAR-10, IPC=10): MMD-only 48.9%, SAM-only 49.8%,
+    2). Cost (Table 4, CIFAR-10, seconds per step at IPC1/10/50): DataDAM 0.09/0.08/0.16, DM 0.08/0.08/0.08, DC 0.16/3.31/15.74, DSA 0.22/4.47/20.13, MTT 0.36/0.40 and out of memory at IPC50 -- about 100 times faster than DC and DSA at IPC50, and equal to DM at IPC10 but twice as slow at IPC50. Ablation (Table 5, CIFAR-10, IPC=10): MMD-only 48.9%, SAM-only 49.8%,
     feature-map transfer without attention 47.2%, SAM+MMD combined 54.2% -- neither loss alone is sufficient.
   limitations: >-
     Authors state the formulation is limited to convolutional networks and struggles to generalize to Vision

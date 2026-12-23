@@ -15,7 +15,7 @@ what_is_different:
   - Forecasting is regression, so class-conditional matching does not apply directly.
   - Frequency-domain and shape-level structure (periodicity, shapelets) are natural things to match.
 pitfalls:
-  - Forecasting benchmarks are small and saturated; gains over a random subset can be within run-to-run variance.
+  - Forecasting benchmarks are small, and random subsets vary a lot between runs, so check the standard deviations.
 key_papers:
 - condtsc-2024
 - condtsf-2024

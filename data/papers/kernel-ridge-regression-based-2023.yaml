@@ -4,7 +4,7 @@ title: Kernel Ridge Regression-Based Graph Dataset Distillation
 short: KIDD
 arxiv: null
 url: https://dl.acm.org/doi/10.1145/3580305.3599398
-date: 2023-01
+date: 2023-08
 venue:
   name: KDD 2023
   status: conference
@@ -12,6 +12,10 @@ authors:
 - Zhe Xu
 - Yuzhong Chen
 - Menghai Pan
+- Huiyuan Chen
+- Mahashweta Das
+- Hao Yang
+- Hanghang Tong
 kind: method
 settings:
 - graph
@@ -32,8 +36,7 @@ summary: KIDD (Kernel ridge regression-based graph Dataset Distillation) replace
   empirical performance across seven real-world graph datasets, in some cases with condensed graphs
   outperforming the full training set using as few as 1.65% of the original training graphs.
 abstract: null
-notes: 'Non-arXiv (ACM DL, paywalled); title, mechanism and results confirmed via search excerpts of the
-  paper and its ACM listing. Author list may be incomplete (source noted "and others").'
+notes: Non-arXiv (ACM Digital Library, paywalled); only the abstract was read.
 affiliations:
 - University of Illinois Urbana-Champaign
 - Visa (United States)

@@ -5,12 +5,16 @@ import Base from "../layouts/Base.astro";
   <p class="eyebrow">404</p>
   <h1 style="font-size:2.2rem; margin:0 0 0.8rem;">Page not found</h1>
   <p class="measure muted" style="margin:0 0 1.4rem;">
-    There is no page at this address. A paper may have been renamed
-    (<a href="/about#admission">how papers are chosen</a>).
+    There is no page at this address. The page may have moved. Try the search or the paper list.
   </p>
   <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-    <a class="badge" href="/search">Search the atlas</a>
-    <a class="badge" href="/papers">Open the paper explorer</a>
-    <a class="badge" href="/">Home</a>
+    <a class="btn-plain" href="/search">Search the atlas</a>
+    <a class="btn-plain" href="/papers">Browse all papers</a>
+    <a class="btn-plain" href="/learn">Learn</a>
+    <a class="btn-plain" href="/">Home</a>
   </div>
 </Base>
+<style>
+  .btn-plain { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border: 1px solid var(--border-strong); border-radius: 8px; color: var(--text); text-decoration: none; }
+  .btn-plain:hover { border-color: var(--text); }
+</style>

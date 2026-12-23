@@ -6,10 +6,10 @@ question: "What can a small set copy from a big one, if not the final accuracy?"
 answer: "Instead of training to the end and testing, make the small set imitate something cheap to measure in the big one: the gradients it gives a network, the features it produces, or the path that training takes."
 ---
 
-Each method below comes with a recording of a real run: the authors' own code, squeezing the 50,000 photos of
-CIFAR-10 into **ten images, one per class**. Every recording has the same three parts.
+Each method below comes with a recording of a real run of the authors' own code. The first and the third squeeze
+the 50,000 photos of CIFAR-10 into **ten images, one per class**. The second makes 100 images, ten per class. Every recording has the same three parts.
 
-1. **The ten images.** Drag the slider or press play to watch them change. Select one to follow its class.
+1. **The images.** Drag the slider or press play to watch them change. Select one to follow its class.
 2. **What the method compares.** The one quantity this method tries to make equal between real and synthetic data.
 3. **Does it work?** A new network is trained on the synthetic images alone and tested on 10,000 real photos.
 
@@ -23,7 +23,7 @@ each weight should change to fit those photos. Do the same with the synthetic im
 until the two gradients point the same way. The method repeats this on many fresh random networks. With more
 images per class it also trains the network a little between comparisons, so that the gradients agree during training too, not only at the start.
 
-*Guess before you press play: at what accuracy do the images stop looking like noise?*
+<p class="guess"><b>Guess before you press play:</b> how accurate can the network get while the images still look like noise to you?</p>
 
 <MethodFilm method="dc">
 The authors' code, a small convolutional network (ConvNet), 1,000 steps, starting from random noise. Twenty new
@@ -44,21 +44,22 @@ itself never used.
 
 **Paper.** [Dataset Condensation with Gradient Matching](/papers/dc-2021) (ICLR 2021).
 
-**Strong spot.** Nothing has to be prepared: no trained networks, only random ones.
+**Strength.** Nothing has to be prepared: no trained networks, only random ones.
 
-**Weak spot.** It compares one training step at a time. Small disagreements add up over a long training run.
+**Weakness.** It compares one training step at a time. Small disagreements add up over a long training run.
 
 ## Match distributions
 
 **Idea.** Do not compare gradients at all. A network that has never been trained still turns every image into a
 list of numbers, its features. Take a batch of real photos of a class and the synthetic images of that class.
-Give both the same random augmentation: crop, flip, colour change and so on. It is written so that gradients can pass through it, and this version is called DSA. Average the features of each group, and move the synthetic images until the two
-averages are equal. Repeat with a fresh random network at every step.
+Average the features of each group. Move the synthetic images until the two averages are close. Repeat with a
+fresh random network at every step. (Both groups first get the same random crop, flip or color change. This
+trick comes from an improved gradient-matching method called DSA.)
 
 This recording uses **100 images, ten per class**. With one per class this method's images turn into regular
 patterns. Do not compare its accuracy with the other two recordings.
 
-*Guess before you press play: when the dots reach the bars, does accuracy keep rising?*
+<p class="guess"><b>Guess before you press play:</b> the dots keep moving closer to the bars. Does accuracy keep rising with them?</p>
 
 <MethodFilm method="dm">
 The authors' code, a small ConvNet, 20,000 steps, ten images per class. This method starts from 100 real photos
@@ -76,27 +77,26 @@ paper).
   each dot is the average over the class's ten synthetic images. About two thirds of the starting distance
   between the two gets closed.
 - **Compare an image at step 0 and at the end.** Every image starts as a real photo and ends as a blotchy picture
-  that keeps little more than the colours of its class. Each one now stands in for hundreds of photos, not for
+  that keeps little more than the colors of its class. Each one now stands in for hundreds of photos, not for
   itself.
 - **Drag from step 1,000 to the end.** Accuracy stays near 49% while the distance that is left shrinks from 39% to
-  33%. In this run, a closer match stopped paying off after about 1,000 steps.
+  33%. In this run, after about 1,000 steps a closer match no longer gave higher accuracy.
 
 **Paper.** [Dataset Condensation with Distribution Matching](/papers/dm-2023) (WACV 2023).
 
-**Strong spot.** No network is trained while condensing, so it is fast: at 50 images per class on CIFAR-10, the
+**Strength.** No network is trained while condensing, so it is fast: at 50 images per class on CIFAR-10, the
 paper reaches in under 20 minutes the accuracy that gradient matching with DSA needed 15 hours for.
 
-**Weak spot.** It matches only the average. Two sets can share an average and still differ in spread, which later
-methods in this family go on to match.
+**Weakness.** It matches only the average. Two sets can have the same average and still have a different spread. Later methods in this family match the spread too.
 
 ## Match trajectories
 
 **Idea.** First train networks on the real data and record how their weights move. These recordings are the
-**expert trajectories**. Then start a fresh network at a point on an expert's path and let it take a few steps
-on the synthetic images. Measure how far its final weights are from where the expert was after many
+**expert trajectories**. Then copy an expert's weights at some point on its path into a second network, the
+**student**. Let the student take a few steps on the synthetic images. Measure how far its final weights are from where the expert was after many
 more steps on real data. Change the images to shrink that distance.
 
-*Guess before you press play: can 50 steps on ten images reach where an expert got in two passes over 50,000?*
+<p class="guess"><b>Guess before you press play:</b> the expert trained for two passes over 50,000 photos. Can 50 steps on ten images bring a network to the same place?</p>
 
 <MethodFilm method="mtt">
 The authors' code, a small ConvNet, 5,000 steps, one image per class, starting from ten real photos. Settings are
@@ -114,28 +114,26 @@ afterwards for one expert and one starting point; averaged over ten such stretch
   50 steps move it two thirds as far as the expert moved in two passes over the 50,000 real photos. Part of this
   comes from the images and part from the step size, which the method also learns (one number, 0.010 at the
   start and 0.014 at the end).
-- **Look at the dashed gap.** The fresh network's path bends away from the expert's: it covers under half of the way
-  towards the expert's end point, and the rest of its movement goes sideways. Only about a quarter of the starting
+- **Look at the dashed gap.** The student's path bends away from the expert's: it goes a bit less than half of the way in the expert's direction. It also moves about as far in other directions. Only about a quarter of the starting
   distance gets closed. The match is far from exact, and the images still teach well.
 - **Compare an image at step 0 and at the end.** Each image keeps its subject and loses its detail: a soft plane,
   a dog's face, a ship on blue.
 
 **Paper.** [Matching Training Trajectories](/papers/mtt-2022) (CVPR 2022).
 
-**Strong spot.** It looks many training steps ahead. In the paper's own table it is well ahead of the other two
+**Strength.** It looks many training steps ahead. In the paper's own table it is well ahead of the other two
 at one image per class on CIFAR-10 (46.3% against 28.3% and 26.0%), with its own preprocessing.
 
-**Weak spot.** The experts must be trained and stored first. And to learn from the fresh network's 50 steps, the
+**Weakness.** The experts must be trained and stored first. And to learn from the student's 50 steps, the
 authors' code keeps all of them in memory at once (this is called unrolling): the largest runs in the paper used
 up to 144 GB of GPU memory.
 
-**What came next.** Trajectory matching became the strongest of the three on small images.
+**What came next.** Trajectory matching led on small images for several years.
 [FTD](/papers/ftd-2023) made the expert paths easier to follow. [DATM](/papers/datm-2024) chose which part of
 the path to match by the size of the budget and learned the labels as well. With 1,000 images per class on
-CIFAR-10, a fifth of the dataset, it reports 85.5% where the full data gives 84.8%. Gradient matching on its
-own is no longer competitive.
+CIFAR-10, a fifth of the dataset, it reports 85.5% where the full data gives 84.8%. Distribution matching has since caught up: [NCFM](/papers/ncfm-2025) (CVPR 2025) reports 71.8% on CIFAR-10 at 10 images per class, where DATM reports 66.8%. The recipes differ, so this is not a clean ranking.
 
-## The trade
+## The three, side by side
 
 | | What the small set copies | How much of training it looks at | What it costs |
 |---|---|---|---|
@@ -151,8 +149,7 @@ kind of network do not always teach another kind as well. Testing with a differe
 that made the images is called a **cross-architecture** test.
 
 **What is stored can change too.** All three methods store plain images. [IDC](/papers/idc-2022) stores
-smaller images and enlarges them before use, so more of them fit into the same number of pixels. At the storage
-of 50 images per class on CIFAR-10 it reports 74.5% against 60.6% for gradient matching with augmentation. So
+smaller images and enlarges them before use, so more of them fit into the same number of pixels. At the storage of 50 images per class on CIFAR-10, the paper's method reaches 69.5% without this packing and 74.5% with it. So
 "images per class" can hide several images packed into one. [Lesson 4](/learn/the-imagenet-wall) meets this again.
 
 **How the images look** depends on the method and on where they start: noise for the first, real photos for the

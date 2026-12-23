@@ -80,22 +80,21 @@ explained:
     for one GD step and arbitrary initialization, at least M >= D synthetic points are needed, where D is
     the input dimension.
   evidence: >-
-    MNIST/LeNet, fixed init, 10 images total (1/class), 10 GD steps x 3 epochs: 12.90% -> 93.76% test
-    accuracy vs. 99% fully trained (Fig. 2a); CIFAR-10, fixed init, 100 images (10/class): 8.82% -> 54.03%
+    MNIST/LeNet, fixed init, 10 images total (1/class), one GD step repeated for 3 epochs: 12.90% -> 93.76% test accuracy vs. 99% fully trained (Fig. 2a), and 96.6% with 100 images (Table 1); CIFAR-10, fixed init, 100 images (10/class): 8.82% -> 54.03%
     vs. 80% fully trained (Fig. 2b, Table 1). Random init, 100 images: MNIST 79.5+/-8.1%, CIFAR-10
-    36.8+/-1.2% (Table 1), beating k-means, average-real, random-real and optimized-real-image baselines
-    at the same image budget. Cross-domain adaptation (100 images) among MNIST/USPS/SVHN beats a few-shot
-    domain-adaptation baseline (Motiian et al. 2017) on 2/3 transfers (Table 2). Fixed ImageNet-pretrained
+    36.8+/-1.2% (Table 1), beating k-means, average-real, random-real and optimized-real-image baselines used as training data at the same image budget (on MNIST a K-NN classifier on k-means centers is still better, 92.2%). Cross-domain adaptation (100 images) among MNIST/USPS/SVHN beats a few-shot
+    domain-adaptation baseline (Motiian et al. 2017) on 3/3 transfers with fixed pre-trained weights and 2/3 with random pre-trained weights (Table 2). Fixed ImageNet-pretrained
     AlexNet adapted with 1 image/class: PASCAL-VOC 70.75% (vs. 19.41% random-real, 75.57% full fine-tune)
     and CUB-200 38.76% (vs. 7.11% random-real, 41.21% full fine-tune) (Table 3). Ablation: at matched total
     image budget, multiple GD steps drastically outperform a single step with a larger batch (Fig. 5), and
     more epochs help but saturate (Fig. 4) -- isolating that spreading a fixed budget over more optimization
-    steps, not just more pixels, is what makes the images informative. Cost: each training run took 1-4
+    steps, not just more pixels, is what makes the images informative. The paper also shows that a few distilled
+    images, used for one step, can make a trained network misclassify one chosen class (data poisoning). Cost: each training run took 1-4
     hours on a single Titan Xp/V100 GPU (fixed init) or 4 GPUs (random init, more initializations sampled
     per step); no epoch/wall-clock comparison to full-data training is given.
   limitations: >-
     States it is sensitive to the distribution of initializations p(theta_0) and only tests MNIST,
-    CIFAR-10 and small transfer-learning benchmarks (PASCAL-VOC, CUB-200) at low resolution -- no results
+    CIFAR-10, the digit sets USPS and SVHN, and fine-tuning of a pre-trained AlexNet on PASCAL-VOC and CUB-200 -- no results
     at CIFAR-100/Tiny-ImageNet/ImageNet scale. Labels are hard and tied to a fixed class assignment, not
     learned. The linear-case analysis shows a hard lower bound (M >= input dimension D) for one-step,
     arbitrary-initialization distillation, foreshadowing why later work moved to random/expert-trajectory

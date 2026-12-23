@@ -97,13 +97,11 @@ explained:
     every target, e.g. Cars 28.68% vs. best baseline KIP 23.12%, Flowers 67.88% vs. KIP 63.04%. Table 2
     (TinyImageNet→6 targets, ConvNet4, 2,000 images = 2%): larger margins, e.g. Aircraft 58.83% vs. MTT
     48.21%, Cars 49.26% vs. MTT 30.35%. Table 3 (ImageNet→7 targets, ConvNet4, 1,000 images ≈0.08%,
-    FRePo the only feasible supervised baseline due to memory): Aircraft 57.17% vs. FRePo 39.03%, Cars
-    46.95% vs. FRePo 20.00%. Architecture-generalization (Fig. 3, TinyImageNet-distilled, evaluated on
+    FRePo the only feasible supervised baseline due to memory): Aircraft 57.17% vs. 42.45% without pre-training and 39.03% for FRePo, Cars 46.95% vs. 23.62% and 20.00%. Architecture-generalization (Fig. 3, TinyImageNet-distilled, evaluated on
     VGG11/AlexNet/MobileNet/ResNet10): KRR-ST wins in nearly every architecture x target cell (one
     exception: MobileNet on Aircraft). Target-data-free KD (Table 4, TinyImageNet-distilled surrogate,
     CIFAR10 teacher): KRR-ST beats all baselines across 5 student architectures (e.g. ConvNet4 58.31% vs.
-    best baseline Kmeans 52.00%), and notably the supervised DD baselines (DSA/DM/MTT/FRePo) underperform
-    even Random selection in this setting.
+    best baseline Kmeans 52.00%), and notably the supervised DD baselines (DSA/DM/MTT/FRePo) are mostly below even Random selection in this setting (MTT is slightly above it on 3 of the 5 students, FRePo on one).
   limitations: >-
     Only classification is used as the downstream fine-tuning task, despite the method being framed as
     general transfer learning; relies on a single SSL objective (Barlow Twins) for the target model, so it
@@ -117,6 +115,10 @@ facets:
   regime: bilevel
   labels: learned
   parameterization: [pixels]
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-1k
 tier_reason: 'Core to self-supervised condensation: with no labels, recasts matching as kernel ridge regression
   on representations for transfer learning.'
 affiliations:

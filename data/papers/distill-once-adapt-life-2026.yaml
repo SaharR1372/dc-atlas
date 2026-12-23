@@ -48,8 +48,7 @@ abstract: Continual Test-Time Adaptation (CTTA) aims to maintain model performan
   without retaining raw source data. The code is available at https://github.com/blue-531/DOALL.
 awesome_sections:
 - Applications / Test-Time Adaptation
-notes: 'families left empty: abstract does not name the underlying distillation mechanism used to build
-  the anchors.'
+notes: The anchors are distilled with WMDD by default; DELT and SRe2L also work.
 studies:
 - distribution-matching
 - decoupled-synthesis

@@ -32,9 +32,9 @@ status:
   source: arxiv-api
   depth: abstract
 summary: Adds curvature regularization to the distillation process so that models trained on the resulting
-  distilled set are adversarially robust without the cost of full adversarial training. Reports outperforming
-  standard adversarial training on both accuracy and robustness at lower computational overhead, and withstanding
-  various adversarial attacks.
+  distilled set are adversarially robust without the cost of full adversarial training. Reports higher accuracy
+  and robustness than SRe2L and than SRe2L with adversarial training added, at lower cost; MTT is more robust
+  in some small settings (ImageNette at 10 images per class).
 abstract: 'Dataset distillation (DD) allows datasets to be distilled to fractions of their original size
   while preserving the rich distributional information, so that models trained on the distilled datasets
   can achieve a comparable accuracy while saving significant computational loads. Recent research in this

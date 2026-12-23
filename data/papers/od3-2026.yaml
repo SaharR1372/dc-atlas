@@ -31,8 +31,7 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: full-text
-summary: OD3 distills an object-detection dataset without any bi-level optimization, in two stages
-  it iteratively places real object instances at suitable locations in synthesized images (candidate
+summary: OD3 distills an object-detection dataset without any optimization of the images, in two stages. It iteratively places real object instances at suitable locations in synthesized images (candidate
   selection), then screens out low-confidence placements with a pretrained observer model (candidate
   screening). On MS COCO and PASCAL VOC at compression ratios from 0.25% to 5%, the paper reports new
   state-of-the-art results, surpassing the prior detection-distillation method by more than 14 points of
@@ -62,15 +61,14 @@ explained:
     Any optimization-based synthesis (bi-level as in classification DD, or DCOD's uni-level inversion) is
     costly and, in DCOD's case specifically, is tied to fixed gradients and pixel-specific updates that
     cannot flexibly add or remove context around objects of different sizes; small objects in particular
-    lack sufficient contextual information once inverted, and no detection-condensation method reaches
-    the very low compression ratios (sub-1%) that classification-style decoupled-synthesis methods do.
+    lack sufficient contextual information once inverted, and coreset methods for detection usually keep more than 20% of the data. DCOD does go down to 0.25%, but with low
+    accuracy (7.2% mAP on COCO).
   idea: >-
     Skip optimization entirely: build each synthetic "canvas" by iteratively copy-pasting real object crops
-    (with their real bounding boxes and classes) onto a blank image at random non-overlapping positions
+    (with their real bounding boxes and classes) onto a background taken at random from the dataset, at random positions with limited overlap
     (candidate selection), then run a pretrained "observer" detector on the assembled canvas and discard
-    objects it does not confidently recognize (candidate screening) — an add-then-remove loop that a
-    theorem shows strictly increases an "information density x diversity" objective over an add-only
-    baseline.
+    objects it does not confidently recognize (candidate screening) — an add-then-remove loop that a theorem shows is never worse than add-only on an "information density
+    plus diversity" objective.
   method: >-
     For each of IPD (images-per-dataset) synthetic canvases, repeatedly sample bounding-box crops
     $\langle b_{ir}, c_{ir}\rangle$ from the real dataset, extend each crop's box by a Scale-Aware Dynamic
@@ -91,11 +89,11 @@ explained:
     Table 1 (MS COCO, Faster R-CNN-101 observer, Faster R-CNN-50 target/evaluator, 4 seeds ± SEM): at IPD
     1.0%, OD3 reaches 22.40% mAP / 39.50% mAP50 / 22.90% mAP75 vs. DCOD 12.10% / 24.70% / 10.40% (full
     dataset 39.80% / 60.10% / 43.30%) — a +10.3 mAP / +14.8 mAP50 / +12.5 mAP75 gain over the prior detection-
-    distillation SOTA, and roughly 5-6x the best coreset baseline (Random 8.30% mAP). At the lowest ratio
+    distillation SOTA, and about 2.7x the best selection baseline (Uniform, 8.40% mAP). The DCOD row equals the numbers in the DCOD paper, which used a different detector (YOLOv3-SPP). At the lowest ratio
     tested, 0.25%: OD3 12.90% mAP vs. DCOD 7.20% (+5.7). Table 2 (Pascal VOC, Faster R-CNN-50
     observer=target, mAP50): at IPD 2.0%, OD3 58.70% vs. DCOD 50.70% (+8.0) vs. full dataset 80.35%; the
-    margin over DCOD grows with compression ratio (+0.6 at 0.5%, +4.7 at 1.0%, +8.0 at 2.0%). Table 3
-    (ablation, label type, COCO 0.25-1.0%): SA-DCE extended boxes (Ex-BBox) consistently beat plain
+    margin over DCOD grows with compression ratio (+0.6 at 0.5%, +4.7 at 1.0%, +8.0 at 2.0%). Table 5 (ablation, COCO 1.0%): random placement alone
+    gives 7.50% mAP, adding candidate selection 19.00%, and adding screening 22.40%. Table 3 (ablation, label type, COCO 0.25-1.0%): SA-DCE extended boxes (Ex-BBox) consistently beat plain
     ground-truth boxes (Bbox) and segmentation-mask labels (Mask) across nearly every metric (e.g. 0.5% IPD:
     17.20% vs. 16.60% vs. 15.10% mAP), isolating the context-extension mechanism as a positive contributor
     though a modest one (+0.4-0.6 mAP over Bbox) relative to the overall gain over DCOD.
@@ -103,8 +101,7 @@ explained:
     Relies on ground-truth bounding boxes during synthesis (the paper's own stated limitation), restricting
     applicability to fully unsupervised or label-scarce settings — the method redistributes real annotated
     crops rather than synthesizing genuinely novel appearance; the two overlap/confidence thresholds
-    ($\tau{=}0.6$, $\eta{=}0.2$) and placement-attempt budget ($M{=}40$) are fixed hyperparameters set once
-    rather than tuned per dataset; the observer model used for screening and soft-label generation must
+    ($\tau{=}0.6$, $\eta{=}0.2$) and placement-attempt budget ($M{=}40$) are fixed, and the tests that support them are shown only on COCO; the observer model used for screening and soft-label generation must
     itself be a detector already trained on (or near) the target distribution, so the method is not fully
     label-free even though it needs no bi-level optimization; the theoretical guarantee (Theorem 1) only
     shows the add-then-remove objective dominates add-only, not that the chosen objective itself correlates

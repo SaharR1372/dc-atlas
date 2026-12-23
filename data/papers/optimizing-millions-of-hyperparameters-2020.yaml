@@ -1,6 +1,7 @@
 id: optimizing-millions-of-hyperparameters-2020
 type: paper
 title: Optimizing Millions of Hyperparameters by Implicit Differentiation
+short: Implicit hypergradients
 arxiv: '1911.02590'
 url: null
 date: '2019-11-06'
@@ -18,17 +19,17 @@ families:
 - meta-learning-bptt
 tier: catalogued
 links:
-  code: https://github.com/MaximeVandegar/Papers-in-100-Lines-of-Code/tree/main/Optimizing_Millions_of_Hyperparameters_by_Implicit_Differentiation
+  code: null
   project: null
 status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Proposes an implicit-function-theorem approach to hyperparameter gradients using efficient inverse-Hessian
-  approximations, enabling joint optimization of millions of weights and hyperparameters (including a learned data-augmentation
-  network) at only a few times the cost of standard training — an implicit-differentiation technique later adopted
-  by kernel-based dataset distillation methods to avoid unrolling the inner loop.
+summary: Computes hyperparameter gradients with the implicit function theorem and a cheap approximation of
+  the inverse Hessian, so millions of hyperparameters can be tuned at only a few times the cost of normal training.
+  One of its three large tests is dataset distillation, where every pixel of the synthetic images is a hyperparameter;
+  the others learn a data-augmentation network and tune language-model regularization.
 abstract: We propose an algorithm for inexpensive gradient-based hyperparameter optimization that combines the implicit
   function theorem (IFT) with efficient inverse Hessian approximations. We present results about the relationship
   between the IFT and differentiating through optimization, motivating our algorithm. We use the proposed approach

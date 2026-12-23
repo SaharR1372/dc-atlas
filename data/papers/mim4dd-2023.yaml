@@ -25,11 +25,12 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
+  depth: full-text
 summary: Adds a mutual-information objective, estimated via an InfoNCE-style contrastive loss between same-label
-  (positive) and different-label (negative) real/synthetic sample pairs, as a plug-in regularizer for existing gradient-
-  and trajectory-matching distillation methods, on the argument that maximizing shared information is a more principled
-  compression criterion than the heuristic indicators these methods already match.
+  (positive) and different-label (negative) real/synthetic sample pairs, as a plug-in regularizer for existing
+  distillation methods (tested on MTT, BPTT and DREAM, with gains of up to 4.0 points on CIFAR-10 but almost
+  none at some budgets), on the argument that maximizing shared information is a more principled compression
+  criterion than the heuristic indicators these methods already match.
 abstract: 'Dataset distillation (DD) aims to synthesize a small dataset whose test performance is comparable to
   a full dataset using the same model. State-of-the-art (SoTA) methods optimize synthetic datasets primarily by
   matching heuristic indicators extracted from two networks: one from real data and one from synthetic data (see
@@ -49,5 +50,6 @@ awesome_sections:
 builds_on:
 - mtt-2022
 affiliations:
+- Huomo AI
 - Illinois Institute of Technology
 venue_checked_on: '2026-12-18'

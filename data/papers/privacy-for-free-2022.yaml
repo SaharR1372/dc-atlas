@@ -50,13 +50,12 @@ abstract: >-
   machine learning.
 awesome_sections:
 - Applications / Privacy
-notes: 'families left empty: the theoretical/empirical privacy analysis applies to dataset condensation
-  generally, not one mechanism family. Disputed by no-free-lunch-privacy-2022 (see handoff notes).'
+notes: 'families left empty: the theoretical/empirical privacy analysis applies to dataset condensation generally, not one mechanism family. Disputed by no-free-lunch-privacy-2022.'
 studies:
 - distribution-matching
 - gradient-matching
 - kernel-closed-form
-tier_reason: 'A notable trustworthiness paper: per its abstract, argues dataset condensation acts as a private-data
+tier_reason: 'A notable trustworthiness paper: argues dataset condensation acts as a private-data
   generator and bounds a raw sample''s influence on models trained on condensed data; its claim is disputed.'
 affiliations:
 - Shanghai Jiao Tong University

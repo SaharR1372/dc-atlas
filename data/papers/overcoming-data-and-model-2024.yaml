@@ -29,12 +29,11 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: >-
-  In serverless decentralized federated learning, DeSA synthesizes global anchor data from each client's
-  raw data distribution and uses it for two local regularizers: aligning each client's latent embeddings
-  to the anchors, and a knowledge-distillation loss that lets clients learn from one another, grounded
-  in domain-adaptation and KD theory. Reports improved inter- and intra-domain accuracy across clients
-  with diverse data and model heterogeneity.
+summary: 'In serverless decentralized federated learning, DeSA synthesizes global anchor data from each client''s
+  raw data distribution and uses it for two local regularizers: aligning each client''s latent embeddings to
+  the anchors, and a knowledge-distillation loss that lets clients learn from one another, grounded in domain-adaptation
+  and KD theory. Reports improved inter- and intra-domain accuracy across clients with diverse data and model
+  heterogeneity. Gains are clear on digit and office data, but not in every CIFAR-10-C setting.'
 abstract: >-
   Conventional Federated Learning (FL) involves collaborative training of a global model while
   maintaining user data privacy. One of its branches, decentralized FL, is a serverless network that allows
@@ -56,6 +55,7 @@ awesome_sections:
 notes: ''
 affiliations:
 - Indian Institute of Technology Hyderabad
+- Meta (United States)
 - University of British Columbia
 - Vector Institute
 venue_checked_on: '2026-12-18'

@@ -64,14 +64,13 @@ explained:
     small-scale methods) and are directly comparable within each table since augmentation/architecture
     are held fixed per row. Augmentation (Table 1, CIFAR-10 IPC10): DC's accuracy rises from 44.43%
     (no aug) to 47.11% (avg) to 50.99% (best aug), a 6.56-point swing from augmentation choice alone;
-    DSA rises 9.4 points, TM 10.2 points; under best augmentation, K-Center selection (52.96%) beats
-    DC (50.99%) and is close to DSA (52.96% vs DSA's own number) at IPC10 on CIFAR-10, and at IPC50
-    K-Center even beats or matches DC on CIFAR-100/TinyImageNet. Compression ratio (Fig. 2, CIFAR-10):
+    DSA rises 9.4 points, TM 10.2 points; under best augmentation, at IPC10 on CIFAR-10, K-Center selection (41.49%) stays below DC (50.99%), DSA (52.96%) and TM (63.66%); at IPC50 K-Center beats DC on CIFAR-100 (38.64% vs 30.56%) and TinyImageNet (22.02% vs 12.66%). Compression ratio (Fig. 2, CIFAR-10):
     condensation's edge over random selection is "only obvious for IPCs less than 200"; above IPC200,
     "all methods perform similarly to the random selection baseline," and DM's claimed advantage over
-    DSA at IPC50 does not hold at larger IPCs. Cross-architecture transfer (Table 2, IPC10): all
+    DSA at IPC50 does not hold at larger IPCs; at IPC1000 K-Center (79.47%) is ahead of DC, DSA and DM
+    (76.62-78.83%, Table 6). Cross-architecture transfer (Table 2, IPC10): all
     synthesis methods drop when transferred off their synthesis architecture, rankings are not
-    preserved (DC beats K-Center on ConvNet but not on ResNet), and K-Center transfers better than
+    preserved (on CIFAR-100, DC beats K-Center on ConvNet but not on ResNet), and K-Center transfers better than
     "several condensation methods"; no method transfers well to ResNet-152 (a data-hungry large model:
     45.59% from 300 random images/class vs. 70.29% at IPC1000). NAS (Table 3, NAS-Bench-201, 100
     sampled architectures): Spearman rank correlation between condensed-data rankings and full-dataset

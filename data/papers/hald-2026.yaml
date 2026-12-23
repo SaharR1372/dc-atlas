@@ -51,9 +51,9 @@ explained:
     28.33 GB, i.e. up to 38x larger, App. F.2/Table 21). Reducing crops per image (LPLD's approach)
     saves storage but the paper shows it introduces Local-View Semantic Drift (LVSD): with only a few
     stored crop-level soft labels, ambiguous local crops can have teacher predictions that point toward
-    the wrong class, and Theorem 3.5/3.6 formally lower-bound the resulting train/ideal-objective gap
-    and excess generalization loss at $\Omega(1/s)$ in the number of stored crops $s$, vanishing only as
-    $s\to\infty$.
+    the wrong class, and in the number of stored crops $s$, Theorem 3.5 bounds the gap between the training loss and the ideal
+    loss from below at order $1/\sqrt{s}$, and Theorem 3.6 bounds the extra generalization loss from below at
+    order $1/s$; both vanish only as $s\to\infty$.
   idea: >-
     Hard labels are content-invariant (a crop's ground-truth class does not depend on which part of the
     image it shows), so briefly training on ground-truth-anchored, heavily label-smoothed CutMix targets
@@ -80,31 +80,27 @@ explained:
     49.5% vs its own re-run Soft-Only baselines FADRM 45.5%, LPLD 39.4%, SRe2L 39.5%, RDED 34.9%; at
     SLI=10 (SLC=500, 950 MB), IPC=50, HALD 53.7% vs FADRM 52.7%, LPLD 48.6% (marked as the reported
     number). IPC=10, SLI=5 (SLC=50, 95 MB): HALD 30.3% vs LPLD 14.5%, FADRM 16.1%. Storage-matched
-    headline (Table 5, IPC=50): at a fixed 285 MB budget, HALD 42.7% vs LPLD 33.7% (+9.0 points); at 95
-    MB, HALD 36.9% vs LPLD 14.3% (+22.6); this is the abstract's headline "42.7% with 285 MB (100x
+    headline (Table 5, IPC=50): at a fixed 285 MB budget, HALD 42.7% vs LPLD 33.7% (+9.0 points). Part of this gain comes from better images: HALD uses
+    FADRM images here. On LPLD's own images HALD gains 2.9 points (36.6% vs 33.7%), and on FADRM images 7.9 points
+    (42.7% vs 34.8%, Table 8). At 95 MB, HALD 36.9% vs LPLD 14.3% (+22.6); the 285 MB result is the abstract's headline "42.7% with 285 MB (100x
     storage reduction vs. per-crop FKD's 28.33 GB), +9.0 over LPLD." No image synthesis time is
     reported since HALD reuses an existing generation method's images; only label-side storage is
     measured. Ablation isolating the mechanism (Table 3): a Joint Objective (single loss = soft + $
     \lambda$*hard) baseline peaks at $\lambda{=}0$ and degrades as $\lambda$ increases, i.e. naively
     mixing hard and soft losses in one objective *hurts*, while HALD's staged soft-hard-soft schedule
     with the identical label budget outperforms both Soft-Only and Joint Objective — isolating the
-    staged schedule itself, not merely "using hard labels," as the source of the gain. Table 15
-    (Appendix) further shows teacher-prediction agreement on unseen data improves after the final
-    soft-refinement phase compared to omitting it, isolating that phase's contribution. No result is
-    reported for a schedule that skips Phase A or Phase C (pure hard-label training throughout).
+    staged schedule itself, not merely "using hard labels," as the source of the gain. Table 15 further shows teacher-prediction agreement on unseen data improves after the final
+    soft-refinement phase compared to omitting it, isolating that phase's contribution. Table 9 compares the order of the phases: Soft-Hard-Soft reaches 35.6%, while Hard-Soft gets 17.0%, Soft-Hard 14.2% and Hard-Soft-Hard 11.3%.
   limitations: >-
     HALD is a training-schedule/label-regime method layered on top of an existing image generator
     (FADRM by default); it introduces no new synthesis and its accuracy gain depends on the quality of
-    whichever generation method supplies the underlying images (its own Table 2 shows the gain over
+    whichever generation method supplies the underlying images (its Table 8 shows the gain over
     Soft-Only shrinks or reorders across SRe2L/RDED/LPLD/FADRM images). The hard-label phase uses
     heavily label-smoothed CutMix targets rather than strict one-hot labels, so it is not a test of pure
-    hard-label training, and no ablation isolates $\alpha{=}0$ (true one-hot) hard supervision. The
-    soft/hard/soft epoch split depends on estimating $n_{\text{soft}}$, the convergence budget for the
-    soft-only phase, which the paper sets heuristically rather than deriving in closed form. Results are
-    reported only on Tiny-ImageNet and ImageNet-1K classification; no result on CIFAR or on datasets
-    without a decoupled-synthesis-style crop/relabel evaluation pipeline is given (though Table 6
-    extends to CIFAR-100/ImageWoof for the ablation set). The paper's own conclusion flags a risk of
-    reinforcing bias present in hard labels and over-calibrating to a specific dataset.
+    hard-label training, and without label smoothing the result is almost the same on FADRM images (35.0% vs 35.6%, Table 11). The
+    soft/hard/soft epoch split is set by hand in the main results; an automatic version in the appendix is almost
+    as good (35.2% vs 35.6% on ImageNet-1K, Table 19). Results are
+    reported only on Tiny-ImageNet and ImageNet-1K classification; CIFAR-100 and ImageWoof appear only in one small ablation table (Table 6). The paper's impact statement warns of reinforcing bias present in hard labels and over-calibrating to a specific dataset.
 summary: Shows theoretically and empirically that limiting soft-label crops per image to save storage
   causes local semantic drift -- visually ambiguous crops pull soft supervision away from the image's
   true label -- and that hybridizing hard labels back in as a content-invariant semantic anchor corrects

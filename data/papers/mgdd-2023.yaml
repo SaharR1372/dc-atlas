@@ -4,7 +4,7 @@ title: 'MGDD: A Meta Generator for Fast Dataset Distillation'
 short: MGDD
 arxiv: null
 url: https://openreview.net/forum?id=D9CMRR5Lof
-date: 2023-01
+date: 2023-12
 venue:
   name: NeurIPS 2023
   status: conference
@@ -30,10 +30,10 @@ status:
   source: other
   depth: full-text
 summary: Produces synthetic images from a generator network conditioned on a dataset-distillation initialization,
-  with synthetic labels solved in closed form via least squares in feature space, and meta-trains the
-  generator across many datasets so that adapting to a new target needs only a few steps; reports parity
-  with state-of-the-art distillation baselines at 22x less computation and strong generalization to synthetic-set
-  sizes unseen during adaptation.
+  with synthetic labels solved in closed form via least squares in feature space, and meta-trains the generator
+  on one large dataset (such as ImageNet) so that adapting to a new target dataset needs only a few steps;
+  reports parity with state-of-the-art distillation baselines with a 22x speed-up, and strong generalization
+  to synthetic-set sizes unseen during adaptation.
 abstract: null
 awesome_sections:
 - Main / Distilled Dataset Parametrization

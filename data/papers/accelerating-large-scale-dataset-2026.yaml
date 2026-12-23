@@ -27,25 +27,30 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
+  depth: full-text
 summary: 'Speeds up decoupled dataset distillation with a two-phase Exploration-Exploitation Distillation (E2D)
-  schedule: initialization from full real images preserves semantic content, an exploration phase applies uniform
-  updates to locate high-loss regions, and an exploitation phase concentrates further updates there. Reports surpassing
-  prior decoupled methods on ImageNet-1K while running about 18x faster, and improving accuracy on ImageNet-21K
-  at roughly 4.3x the speed.'
-abstract: 'Dataset distillation compresses the original data into compact synthetic datasets, reducing training
-  time and storage while retaining model performance, enabling deployment under limited resources. Although recent
-  decoupling-based distillation methods enable dataset distillation at large scale, they continue to face an efficiency
-  gap: optimization-based decoupling methods achieve higher accuracy but demand intensive computation, whereas optimization-free
-  decoupling methods are efficient but sacrifice accuracy. To overcome this trade-off, we propose Exploration--Exploitation
-  Distillation (E$^2$D), a simple, practical method that minimizes redundant computation through an efficient pipeline
-  that begins with full-image initialization to preserve semantic integrity and feature diversity. It then uses
-  a two-phase optimization strategy: an exploration phase that performs uniform updates and identifies high-loss
-  regions, and an exploitation phase that focuses updates on these regions to accelerate convergence. We evaluate
-  E$^2$D on large-scale benchmarks, surpassing the state-of-the-art on ImageNet-1K while being $18\times$ faster,
-  and on ImageNet-21K, our method substantially improves accuracy while remaining $4.3\times$ faster. These results
-  demonstrate that targeted, redundancy-reducing updates, rather than brute-force optimization, bridge the gap between
-  accuracy and efficiency in large-scale dataset distillation. Code is available at https://github.com/ncsu-dk-lab/E2D.'
+  schedule: a spectral initialization picks full real images that the teacher is confident about and that add
+  features not yet covered, an exploration phase applies uniform updates to locate high-loss regions, and an
+  exploitation phase concentrates further updates there. On ImageNet-1K with ResNet-18 and soft teacher labels
+  it reports 50.2% at 10 images per class in 1.75 GPU hours, about 26 times faster than EDC (48.6%) but slightly
+  below FADRM+ (50.9%), and 61.2% at 50 images per class, equal to FADRM+. On ImageNet-21K it reports up to
+  9.6 points higher accuracy than CDA at the same number of images per class, with synthesis about 4.4 times
+  faster.'
+abstract: >-
+  Dataset distillation compresses large training sets into compact synthetic datasets that reduce
+  training and storage costs while preserving downstream performance. Existing decoupled large-scale
+  methods still face an efficiency-accuracy trade-off, spanning fast selection-based approaches and
+  optimization-based approaches that achieve stronger performance but require extensive computation.
+  We revisit this trade-off from a redundancy perspective and find that inefficiency arises from
+  both redundant initialization and uniform optimization over regions with limited learning signal.
+  We propose Exploration-Exploitation Distillation (E$^2$D), which combines spectral initialization
+  with targeted two-phase optimization. Spectral initialization selects full images by balancing
+  residual teacher-feature coverage and teacher-confidence representativeness, producing a diverse
+  and semantically reliable starting set. Exploration then identifies under-optimized high-loss
+  regions, and exploitation concentrates updates on these regions to reduce unnecessary
+  optimization. On ImageNet-1K, E$^2$D substantially reduces synthesis cost while maintaining
+  competitive accuracy. On ImageNet-21K, it improves accuracy by up to 9.6 percentage points while
+  achieving 4.3$\times$ faster synthesis. Code is available at https://github.com/ncsu-dk-lab/E2D.
 notes: 'Venue updated 2026-12-15 from ''arXiv 2026'': arXiv comment: Accepted at WACV 2027.'
 affiliations:
 - King Abdulaziz University
@@ -54,5 +59,9 @@ affiliations:
 venue_checked_on: '2026-12-15'
 facets:
   regime: decoupled
-  prior: [pretrained-classifier]
-  scale: [imagenet-1k, imagenet-21k]
+  prior:
+  - pretrained-classifier
+  scale:
+  - mnist-cifar
+  - imagenet-1k
+  - imagenet-21k

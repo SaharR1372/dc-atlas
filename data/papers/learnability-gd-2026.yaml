@@ -25,6 +25,7 @@ facets:
   scale:
   - imagenet-subsets
   - imagenet-1k
+  labels: mixed
 tier: notable
 links:
   code: null
@@ -56,6 +57,7 @@ abstract: Training machine learning models on massive datasets is expensive and 
   across training stages, and achieves state-of-the-art results on ImageNet-1K (60.1%), ImageNette (87.2%),
   and ImageWoof (72.9%). Our code is available on our project page https://jachansantiago.github.io/learnability-guided-distillation/.
 builds_on:
+- igd-2025
 - minimax-2024
 - mgd3-2025
 awesome_sections:
@@ -69,8 +71,7 @@ explained:
   problem: >-
     Optimizing every sample toward the same static target (visual diversity, or the average training
     gradient) makes samples converge to similar information content: the paper's own cross-validation
-    experiment shows a model trained on any one 10-IPC increment of a 50-IPC set already gets 80-90%
-    (average 94.7% for raw DiT, 87.1% for IGD) of the accuracy achievable from a disjoint increment,
+    experiment shows a model trained on any one 10-IPC increment of a 50-IPC set already gets about 80-95% (average 94.7% for raw DiT, 87.1% for IGD; the paper writes 80-90%) of the accuracy achievable from a disjoint increment,
     meaning the "extra" samples carry little additional learning signal. The root cause identified: a
     single sample cannot simultaneously suit early training (which needs strong, coarse-feature gradients)
     and late training (small, fine-grained gradients), so optimizing for "the average" produces samples
@@ -103,7 +104,7 @@ explained:
   evidence: >-
     ImageNette hard-label protocol (Table 1), IPC50/100 on ResNet-18: 85.0±0.9 / 86.9±0.6 vs IGD
     81.0±0.7/84.4±0.8, MGD3 81.5±3.4/85.6±0.2, Minimax 78.1±0.6/81.3±0.7. ImageWoof, ResNet-18, IPC50/100:
-    65.1±0.7/72.9±0.6 vs IGD 62.0±1.1/70.6±1.8, MGD3 63.9±0.3/71.3±0.5. ImageNet-1K soft-label protocol
+    65.1±0.7/72.9±0.6 vs IGD 62.0±1.1/70.6±1.8, MGD3 63.9±0.3/71.3±0.5. At IPC50 on ImageWoof, IGD is slightly ahead on the other two networks (ConvNet-6 54.2 vs 53.9, ResNetAP-10 62.7 vs 62.5). ImageNet-1K soft-label protocol
     (Table 2), IPC50, ResNet-18: 60.1±0.1, essentially matching MGD3 60.2±0.1 and beating IGD 59.8±0.3,
     Minimax 58.6±0.3, DiT 52.9±0.6, RDED 56.5±0.1, all under one shared protocol. Redundancy diagnostic
     (Fig. 2, ImageNette, 50 IPC split into five 10-IPC increments): cross-increment accuracy averages 94.7%
@@ -121,9 +122,7 @@ explained:
     first step. Observed: requires training a learner model to convergence at every one of $K$ incremental
     stages plus maintaining a separate reference model trained on the full target dataset, substantially
     more synthesis-time compute than a single-pass guided-sampling method (MGD3, ManifoldGD, CoDA); no
-    GPU-hour or wall-clock comparison to those training-free alternatives is given; depends on IGD-distilled
-    images to seed the first increment, inheriting IGD's own dependence on a target-trained DiT and gradient
-    computation against the full dataset; the ablation without the reference-model regularizer
+    GPU-hour or wall-clock comparison to those training-free alternatives is given; uses IGD-distilled images as the default seed for the first increment, although DiT samples or random real images give almost the same result (ImageNette, 50 IPC: 84.4% with IGD, 84.5% with DiT, 83.8% with random real images); the ablation without the reference-model regularizer
     ("DiT+Loss", Fig. 6) is shown to drift out-of-distribution, indicating the method is sensitive to the
     weighting $\omega$ between current-model and reference-model loss.
 tier_reason: 'A notable step in diffusion-guided synthesis: measures high overlap between successively generated

@@ -13,10 +13,11 @@ const path = (key: "tr" | "ir", k: number) => rows.map((r, i) => `${i ? "L" : "M
 <figure class="mix recallsize" data-recallsize>
   <div class="film-head"><p class="film-kicker">One model, one set of pairs. Only the number of candidates changes.</p></div>
   <div class="sgrid-pick" role="group" aria-label="How many top results count as a hit">
-    <span class="onechange-lab muted">A hit means the right partner is in the top</span>
+    <span class="onechange-lab muted">Count a hit when the right partner is in the top:</span>
     {KS.map((k, i) => <button type="button" class="toy-btn" data-k={i} aria-pressed={i === 0 ? "true" : "false"}>{k}</button>)}
   </div>
   <p class="sr-only" aria-live="polite" data-live></p>
+  <p class="recallsize-legend muted" aria-hidden="true"><span class="k-tr"></span>photo → caption <span class="k-ir"></span>caption → photo</p>
   <div class="film-chart recallsize-plot">
     {KS.map((k, ki) => (
       <svg viewBox={`0 0 ${W} ${H}`} data-plot={ki} hidden={ki !== 0} role="img"
@@ -25,12 +26,12 @@ const path = (key: "tr" | "ir", k: number) => rows.map((r, i) => `${i ? "L" : "M
           <g><line class="grid" x1={L} x2={W - R} y1={y(t)} y2={y(t)} /><text class="axis" x={L - 8} y={y(t) + 4} text-anchor="end">{t}%</text></g>
         ))}
         {rows.map((r) => <text class="axis" x={x(r.n)} y={H - B + 18} text-anchor="middle">{r.n >= 1000 ? r.n / 1000 + "k" : r.n}</text>)}
-        <text class="axis" x={(L + W - R) / 2} y={H - 6} text-anchor="middle">number of candidate photos, each with its captions (every step is about three times more)</text>
+        <text class="axis" x={(L + W - R) / 2} y={H - 6} text-anchor="middle">number of candidate photos (each step is about 3× more)</text>
         {SER.map((s) => (
           <g class={`ser ser-${s.key}`}>
             <path d={path(s.key, ki)} />
             {rows.map((r) => <circle cx={x(r.n)} cy={y(r[s.key][ki])} r="4"><title>{`${r.n} candidates: ${r[s.key][ki]}%`}</title></circle>)}
-            <text class="ser-lab" x={W - R + 12} y={y(rows[rows.length - 1][s.key][ki]) + (s.key === "tr" ? -2 : 12)}>{s.name}: {rows[rows.length - 1][s.key][ki].toFixed(0)}%</text>
+            <text class="ser-lab" x={W - R + 12} y={y(rows[rows.length - 1][s.key][ki]) + (s.key === "tr" ? -2 : 12)}><tspan class="ser-name">{s.name}: </tspan>{rows[rows.length - 1][s.key][ki].toFixed(0)}%</text>
           </g>
         ))}
         <text class="ser-lab start" x={x(rows[0].n) + 2} y={y(rows[0].ir[ki]) + 22}>{rows[0].ir[ki].toFixed(0)}%</text>

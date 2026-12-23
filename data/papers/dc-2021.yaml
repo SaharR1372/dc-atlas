@@ -80,19 +80,18 @@ explained:
     82.3+/-0.4 / 83.6+/-0.4% (full 93.5+/-0.1%); SVHN IPC1/10/50 = 31.2+/-1.4 / 76.1+/-0.6 / 82.3+/-0.3%
     (full 95.4+/-0.1%); CIFAR-10 IPC1/10/50 = 28.3+/-0.5 / 44.9+/-0.5 / 53.9+/-0.5% (full 84.8+/-0.1%),
     beating random/herding/k-center/forgetting coreset selection at every IPC on every dataset. CIFAR-100
-    (Table T20, appendix): IPC1/10 = 12.8+/-0.3 / 25.2+/-0.3% (full 56.2+/-0.3%); no IPC50 reported.
-    Cost (Table T22): on MNIST/LeNet, DD uses 785MB/160min for 79.5+/-8.1% vs. DC's 653MB/46min for
+    (Table T13, appendix): IPC1/10 = 12.8+/-0.3 / 25.2+/-0.3% (full 56.2+/-0.3%); no IPC50 reported.
+    Cost (Table T15): on MNIST/LeNet, DD uses 785MB/160min for 79.5+/-8.1% vs. DC's 653MB/46min for
     93.9+/-0.6%; on CIFAR-10/AlexCifarNet, DD uses 3211MB/214min for 36.8+/-1.2% vs. DC's 1445MB/105min
     for 39.1+/-1.2% -- less memory, less time, and higher accuracy than dd-2018's bi-level BPTT at the
-    same budget. Ablation (Table T18, MNIST IPC1, matched train/test architecture): the layer-wise
+    same budget. Ablation (Table T11, MNIST IPC1, matched train/test architecture): the layer-wise
     per-output-node cosine distance ("Ours") reaches 70.5/91.7/85.0/82.7/81.7/89.4% on
     MLP/ConvNet/LeNet/AlexNet/VGG/ResNet vs. a flattened whole-network Euclidean distance's
     69.3/92.7/65.0/66.2/57.1/68.0% and a flattened Cosine distance's 45.2/69.2/61.1/58.3/55.0/68.8% --
     the layer-wise grouping (not cosine similarity alone) is what keeps accuracy high on deeper
     architectures (LeNet/AlexNet/VGG/ResNet), where flattened distances degrade sharply.
   limitations: >-
-    Does not use data augmentation during matching (identified and fixed by dsa-2021, its direct
-    successor); only reports IPC 1/10/50 on MNIST/FashionMNIST/SVHN/CIFAR-10 and IPC 1/10 (no 50) on
+    Uses data augmentation only on MNIST and in the CIFAR-10 comparison with DD (Appendix A), and has no augmentation inside the matching loss (added by dsa-2021, its direct successor); only reports IPC 1/10/50 on MNIST/FashionMNIST/SVHN/CIFAR-10 and IPC 1/10 (no 50) on
     CIFAR-100, with no Tiny-ImageNet or ImageNet-scale result. The single-step gradient-matching signal
     is short-horizon by construction -- it only guarantees local agreement between synthetic- and
     real-data gradients at sampled points along a trajectory, not that the trajectories stay close over
@@ -103,3 +102,5 @@ affiliations:
 venue_checked_on: '2026-12-15'
 tier_reason: 'Originated gradient matching: condenses a dataset by matching the gradients of network weights computed
   on synthetic and on real data.'
+builds_on:
+- dd-2018

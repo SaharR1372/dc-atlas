@@ -20,8 +20,7 @@ Each draw takes one random photo from each class. The random draws and the conde
 same recipe: a small convolutional network is trained from scratch on the ten images, with the training recipe of
 the method that made the condensed images (trajectory matching, [lesson 3](/learn/three-ways-to-match)), and tested on the 10,000 CIFAR-10 test
 photos. One difference: the condensed set is trained with the step size the method learned (0.014 instead of
-0.01), as in the authors' evaluation. This does not explain the gap: twelve of the draws were scored again with
-the learned step size and averaged 16.5%, against 16.6% before. Each random draw is the average of three networks; the condensed set is the
+0.01), as in the authors' evaluation. This difference does not explain the gap. We scored twelve draws again with the learned step size. The average was 16.5%, almost the same as before (16.6%). Each random draw is the average of three networks; the condensed set is the
 average of five. The condensed images come from a run of the authors' code, which reached 44.3% ± 0.6 (the paper
 reports 46.3%). The 84.8% for the full data was not measured here: it is the number reported in that method's
 paper, without a preprocessing step (whitening, lesson 3) that the other two use.
@@ -29,7 +28,7 @@ paper, without a preprocessing step (whitening, lesson 3) that the other two use
 
 ## What you just saw
 
-Guessing gives 10%. Ten random photos give about 17%. The ten condensed images give 44%. All 50,000 photos give
+Guessing gives 10%. Ten random photos give about 17% on average over the forty draws (the first draw, shown above, gives 14.7%). The ten condensed images give 44%. All 50,000 photos give
 85%.
 
 None of the forty draws of ten real photos gets close to the ten condensed images. Those ten images were not
@@ -47,12 +46,10 @@ Three things in the figure hold for most of the field.
 There is still a wide gap to the full data. Closing it, with more images per class and better methods, is what
 the rest of this course is about.
 
-## Why bother
+## Why it is useful
 
-Training a network on a set this small took about 15 seconds here. That matters most where a model has to be trained many times or
-where little data can be kept. The papers in lesson 3 test their condensed sets on two such uses: searching over
-network architectures, and continual learning, where a model keeps learning new classes with only a small memory
-of the old ones. Today condensation is a research tool. It does not replace a full dataset.
+Training a network on these ten images took us about 15 seconds. This helps in two cases: when a model must be trained many times, and when only a little data can be stored. Two of the three papers in lesson 3 (gradient matching and distribution matching) test their condensed sets on such uses: searching over
+network architectures, and continual learning. In continual learning, a model keeps learning new classes and can store only a few examples of the old ones. Today condensation is a research tool. It does not replace a full dataset.
 
 ## Where it started
 

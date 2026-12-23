@@ -28,6 +28,7 @@ facets:
   regime: single-level
   scale:
   - imagenet-subsets
+  - mnist-cifar
 tier: notable
 links:
   code: https://github.com/Brian-Moser/prune_and_distill
@@ -56,10 +57,6 @@ abstract: Dataset distillation seeks to condense datasets into smaller but highl
   IPC) and 4.2 points (10 IPC) over the prior state-of-the-art. The code for LD3M is provided at https://github.com/Brian-Moser/prune_and_distill.
 awesome_sections:
 - Main / Generative Distillation / Diffusion
-notes: 'Reclassified from diffusion-guided-synthesis to generative-latent-optimization: LD3M backpropagates
-  a matching-style loss through a frozen pretrained diffusion model''s latents/embeddings (no dataset-specific
-  fine-tuning, no plain sampling), matching this family''s formulation exactly (G frozen, latent-diffusion
-  is one of its named instances per docs/taxonomy.md).'
 explained:
   before: >-
     GLaD backpropagates gradient/distribution/trajectory-matching losses through a frozen StyleGAN-XL's
@@ -97,17 +94,14 @@ explained:
     CIFAR-10 IPC=1, cross-arch avg. over AlexNet/ResNet18/VGG11/ViT, hard labels (Table 2a): LD3M(DC) 28.6%
     vs. GLaD(trained G) 26.3% vs. pixel-space DC 26.0%; LD3M(DM) 24.9% vs. GLaD(DM) 23.8%; sampling-based
     D4M reported ~10% under this same protocol. CIFAR-10 IPC=50 ConvNet (Table 2b, note differing
-    optimization/IPC across rows): LD3M 73.2% vs. D4M 72.8% vs. decoupled SRe2L 60.2% (SRe2L's number is
+    optimization/IPC across rows): LD3M (with MTT) 73.2% vs. D4M 72.8% vs. decoupled SRe2L 60.2% (SRe2L's number is
     from its own IPC=1K report). ImageNet 10-class subsets, 128x128, IPC=1, avg. over 10 subsets and 4 archs
-    (Table 3): LD3M improves over GLaD by +3.76% (DC), and over GLaD DM by roughly +16.3 points relative to
-    pixel-space DM; at IPC=10 (Table 4, ImageNet A-E) LD3M beats GLaD by +2.52% (DC) and +3.46% (DM),
-    reaching 47.1-47.3% average. At 256x256, IPC=1 (Table 5) LD3M beats GLaD by ~+2pp averaged across three
+    (Table 3): LD3M improves the average over GLaD by 1.1 points with DC (29.8% to 30.9%), 3.5 with DM (22.4% to 25.9%) and 1.4 with MTT (29.0% to 30.4%); the paper prints relative gains (+3.76% for DC, +16.34% for DM). At IPC=10 (Table 4, ImageNet A-E) LD3M also beats GLaD with DC and DM, reaching 47.1-47.3% average. At 256x256, IPC=1 (Table 5) LD3M beats GLaD by ~+2pp averaged across three
     generator-pretraining sources (ImageNet/FFHQ/Random) and by ~+7pp over pixel space. Cost: at T=20 on an
     A100-40GB, LD3M uses slightly less peak memory than GLaD (29.4GB vs. 31.2GB) and is faster (574 vs. 693
     min total distillation). Key ablations: (1) Table 6 isolates the diffusion process itself — removing it
     (autoencoder-only, akin to Duan et al.) drops DC/IPC=1 ImageNet-A-E average from 36.5% to 35.3%,
-    statistically similar to GLaD's 35.4%, showing the diffusion prior alone (without the gradient fix) adds
-    nothing; (2) Table 7 isolates the gradient-flow fix — learnable conditioning alone gives 15.8% avg
+    similar to GLaD's 35.4%, so the autoencoder alone gives no gain over GLaD and the diffusion process adds 1.2 points; (2) Table 7 isolates the gradient-flow fix — learnable conditioning alone gives 15.8% avg
     (ImageNette, MTT, IPC=1), adding learnable $\mathcal{Z}$ raises it to 22.3% (still below GLaD's 26.6%),
     and only adding the decaying residual (Eq. 7) reaches 28.1%, confirming the skip connection, not latent
     learnability alone, is what makes diffusion-based end-to-end optimization competitive; (3) Table 8 shows

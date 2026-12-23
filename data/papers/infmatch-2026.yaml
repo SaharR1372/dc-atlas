@@ -34,10 +34,11 @@ status:
   source: arxiv-api
   depth: abstract
 summary: Replaces process-level surrogates (per-step gradients or training trajectories) with a differentiable,
-  sample-level estimator of each synthetic point's influence on the converged model parameters, computed in linear
-  time by unrolling the optimization dynamics with a first-order Taylor approximation, then learns the synthetic
-  set by matching this influence to that of the real data; reports 31.5% accuracy on Tiny-ImageNet at IPC-10 (a
-  4.7-point gain over NCFM) and extends to vision-language distillation on Flickr30K.
+  sample-level estimator of each synthetic point's influence on the converged model parameters, computed in
+  linear time by unrolling the optimization dynamics with a first-order Taylor approximation, then learns the
+  synthetic set by matching this influence to that of the real data; reports 31.5% accuracy on Tiny-ImageNet
+  at IPC-10 with learned soft labels (a 4.7-point gain over NCFM) and extends to vision-language distillation
+  on Flickr30K.
 abstract: 'We revisit dataset distillation from an outcome-centric perspective. Rather than aligning process surrogates
   (per-step gradients or training trajectories), Influence Matching (Inf-Match) aligns the final outcome of training:
   it learns a compact synthetic set whose effect on the converged parameters matches that of the full dataset. Concretely,
@@ -62,3 +63,5 @@ affiliations:
 - Stanford University
 - University of Hong Kong
 venue_checked_on: '2026-12-18'
+facets:
+  labels: learned

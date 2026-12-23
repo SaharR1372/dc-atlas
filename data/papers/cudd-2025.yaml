@@ -28,11 +28,11 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Synthesizes decoupled ImageNet-scale images along a simple-to-complex curriculum with curriculum
-  evaluation, plus an adversarial term against the distilling network, to counter the homogeneity and
-  simplicity of prior batch-to-global synthesis; reports gains of 11.1% on Tiny-ImageNet, 9.0% on ImageNet-1K
-  and 7.3% on ImageNet-21K over prior large-scale distillation, with improved cross-architecture generalization
-  and robustness to noise.
+summary: Synthesizes decoupled ImageNet-scale images along a simple-to-complex curriculum with curriculum evaluation,
+  plus an adversarial term against the distilling network, to counter the homogeneity and simplicity of prior
+  batch-to-global synthesis; reports average gains over SRe2L of 11.1 points on Tiny-ImageNet, 9.0 on ImageNet-1K
+  and 7.3 on ImageNet-21K (soft teacher labels), with improved cross-architecture generalization and robustness
+  to noise.
 abstract: Most dataset distillation methods struggle to accommodate large-scale datasets due to their
   substantial computational and memory requirements. Recent research has begun to explore scalable disentanglement
   methods. However, there are still performance bottlenecks and room for optimization in this direction.
@@ -58,5 +58,10 @@ venue_checked_on: '2026-12-15'
 short: CUDD
 facets:
   regime: decoupled
-  prior: [pretrained-classifier]
-  scale: [tiny-imagenet, imagenet-1k, imagenet-21k]
+  prior:
+  - pretrained-classifier
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-1k
+  - imagenet-21k

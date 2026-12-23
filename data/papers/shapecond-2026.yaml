@@ -51,9 +51,7 @@ abstract: 'Time series data supports many domains (e.g., finance and climate sci
   methods across extensive experiments. Code is available at https://github.com/lunaaa95/ShapeCond.'
 builds_on:
 - condtsc-2024
-notes: Family (distribution-matching) is a tentative fit for shapelet-statistic alignment; the abstract does not
-  name the matching type explicitly (see handoff doubts). "CondTSC" here is the baseline named condtsc-2024 in this
-  atlas.
+notes: The baseline "CondTSC" is condtsc-2024 in this atlas.
 affiliations:
 - Fudan University
 - Mohamed bin Zayed University of Artificial Intelligence
@@ -62,4 +60,6 @@ affiliations:
 venue_checked_on: '2026-12-15'
 facets:
   regime: decoupled
-  prior: [pretrained-classifier]
+  prior:
+  - pretrained-classifier
+  labels: soft-relabel

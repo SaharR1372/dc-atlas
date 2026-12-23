@@ -23,7 +23,7 @@ facets:
   labels: learned
   prior: [random-networks, ntk-kernel]
   regime: bilevel
-  scale: [imagenet-subsets, imagenet-1k, tiny-imagenet]
+  scale: [imagenet-subsets, imagenet-1k, tiny-imagenet, mnist-cifar]
 tier: core
 links:
   code: https://github.com/yolky/RCIG
@@ -87,28 +87,25 @@ explained:
     convexification) -> RCIG (+ reparameterized analytic final layer), isolating each component's
     contribution (Table 1).
   evidence: >-
-    Ablation (Table 1, CIFAR-100 1 IPC): random subset 6.2%, VIG 17.8%, CIG 19.7%, RCIG 39.6% -- showing
-    convexification alone helps modestly but the reparameterized analytic final layer drives most of the
-    gain. Headline (Table 2): CIFAR-100 x 1 IPC x 39.3+/-0.4% vs. prior SOTA (FRePo) 28.7% (37% relative
-    gain, matches abstract); Tiny-ImageNet x 1 IPC x 25.6+/-0.3% vs. FRePo 15.4% (66% relative gain);
-    resized ImageNet-1K x 1 IPC x 15.6+/-0.2% vs. FRePo 7.5% (108% relative gain, i.e. roughly doubling
+    Ablation (Table 1, CIFAR-100 1 IPC): random subset 6.2%, VIG 17.8%, with convexification only (CIG) 19.7%, with the analytic final layer only (RIG) 18.4%, with both (RCIG) 39.6% -- in this setting neither change helps much alone; the gain comes from combining them. Headline (Table 2): CIFAR-100 at 1 IPC: 39.3+/-0.4% vs. 28.7% for the previous best (FRePo) (37% relative
+    gain, matches abstract); Tiny-ImageNet at 1 IPC: 25.6+/-0.3% vs. FRePo 15.4% (66% relative gain);
+    resized ImageNet-1K at 1 IPC: 15.6+/-0.2% vs. FRePo 7.5% (108% relative gain, i.e. roughly doubling
     SOTA, matching the abstract's headline number). RCIG wins 13/16 standard-benchmark settings (Table 2)
-    but underperforms FRePo on CUB-200 (12.1% vs. 12.4% at 1 IPC), which the paper attributes to
-    overfitting on CUB-200's small training set (5,994 images across 200 classes) since RCIG uses no data
+    but is below MTT on CIFAR-100 at 50 IPC (46.7% vs. 47.7%) and below FRePo on CUB-200 (12.1% vs. 12.4% at 1 IPC,
+    15.7% vs. 16.8% at 10 IPC); the paper attributes the CUB-200 result to overfitting on its small training set (5,994 images across 200 classes) since RCIG uses no data
     augmentation. Cross-architecture transfer (Table 3, CIFAR-10 x 10 IPC): RCIG trained with BatchNorm
     reaches 54.4-62.1% on unseen ResNet/VGG/AlexNet architectures, comparable to or better than FRePo
     (52.4-61.6%) and clearly ahead of DSA/DM/MTT/KIP; trained with no normalization (the paper's default),
     RCIG transfers less well to BN/VGG architectures (46.2-51.3%) than the BN-trained variant, isolating
     training-time normalization choice (not the RCIG mechanism itself) as what drives cross-architecture
     robustness. ImageNet subsets (Table 4): ImageNette/ImageWoof 1 IPC 53.0%/33.9% vs. FRePo 48.1%/29.7%,
-    though gains shrink at 10 IPC (roughly matching FRePo). Cost: reported on RTX A6000 GPUs (48GB) and
+    but at 10 IPC it is below FRePo on ImageNette (65.0% vs. 66.5%) and equal on ImageWoof (42.2%). Cost: reported on RTX A6000 GPUs (48GB) and
     RTX 4090; memory is higher than other methods because linearization roughly doubles memory, and for
     large support sets (e.g. CIFAR-100 at 50 IPC = 5,000 images) the subsampling trick is required to fit
     in memory (e.g. n_subset=2000 uses ~20Gb-scale memory per the appendix's Figure 5 sweep, with only a
     1.4-point accuracy cost between the smallest and largest subsample sizes tested).
   limitations: >-
-    States explicitly that gains shrink as the support-set size grows (e.g. only a 14-point gap over SOTA
-    at Tiny-ImageNet 10 IPC vs. a much larger gap at 1 IPC), hypothesized to be because the inner objective
+    States explicitly that gains shrink as the support-set size grows (e.g. 4.0 points over FRePo at Tiny-ImageNet 10 IPC vs. 10.2 points at 1 IPC), hypothesized to be because the inner objective
     is harder to optimize at larger set sizes and would need a lower learning rate and more inner steps;
     this is the same "matching methods help most at very small IPC" pattern later diagnosed more generally
     by datm-2024. Requires full-batch (non-stochastic) gradients through the entire support set for both
@@ -116,8 +113,7 @@ explained:
     large support sets are memory-constrained even with the subsampling workaround (which still needs a
     full forward pass on the whole set). Overfits on small, many-class datasets (CUB-200) because it uses
     no data augmentation during distillation, unlike dsa-2021/mtt-2022. Its cross-architecture robustness
-    depends on using BatchNorm at training time, not on the RCIG mechanism per se. No result beyond
-    resized 64x64 ImageNet-1K at 1-2 IPC, and no soft-label/teacher-relabeling scheme.
+    depends on using BatchNorm at training time, not on the RCIG mechanism per se. Full ImageNet-1K is tested only at 64x64 and 1-2 IPC (the ImageNette and ImageWoof subsets at 128x128 up to 10 IPC), and there is no soft-label or teacher-relabeling scheme.
 tier_reason: 'Core to the kernel/closed-form family today: computes meta-gradients by implicit differentiation on
   a convexified problem over a frozen finite-width NTK, the family''s strongest low-budget result.'
 affiliations:

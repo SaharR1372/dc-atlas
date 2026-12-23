@@ -30,13 +30,13 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: >-
-  PRISM treats a condensed video as one fully coupled spatiotemporal structure rather than
-  disentangling it into separate static and dynamic components, starting from minimal temporal anchors and
-  progressively inserting key-frames only where linear interpolation between them fails to capture
-  non-linear motion, guided by gradient misalignments between synthetic and real data. The paper reports
-  competitive accuracy with state-of-the-art storage efficiency on standard video-distillation benchmarks
-  by allocating representational capacity only where the motion needs it.
+summary: PRISM treats a condensed video as one fully coupled spatiotemporal structure rather than disentangling
+  it into separate static and dynamic components, starting from minimal temporal anchors and progressively
+  inserting key-frames only where linear interpolation between them fails to capture non-linear motion; these
+  places are found by comparing the loss gradient of each interpolated frame with the gradients of its two
+  neighbouring key-frames. The paper reports competitive accuracy with state-of-the-art storage efficiency
+  on standard video-distillation benchmarks by allocating representational capacity only where the motion needs
+  it.
 abstract: >-
   Video dataset condensation aims to reduce the immense computational cost of video processing.
   However, it faces a fundamental challenge regarding the inseparable interdependence between spatial
@@ -52,9 +52,7 @@ abstract: >-
   requirements while preserving complex motion. Extensive experiments demonstrate that PRISM achieves
   competitive performance across standard benchmarks while providing state-of-the-art storage efficiency
   through its sparse and holistically learned representation.
-notes: >-
-  Family inferred from "gradient misalignments" as the matching signal; the abstract does not name the
-  backbone matching objective explicitly, so gradient-matching is a best-effort guess (see handoff doubts).
+notes: The objective is mean-feature distribution matching (section 3.4, eq. 8).
 facets:
   regime: single-level
   parameterization: [other]

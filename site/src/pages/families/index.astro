@@ -15,7 +15,6 @@ const groups = paradigms().filter((p) => p.id !== "lens").map((pd) => ({ pd, fam
   {groups.map(({ pd, fams }) => (
     <section id={pd.id} style={`--pc:${paradigmColor(pd.id)}; margin-bottom:2.6rem;`}>
       <div class="p-border" style="margin-bottom:1rem;">
-        <p class="mono" style="margin:0; color:var(--pc); font-size:0.85rem;">{pd.code}</p>
         <h2 style="font-size:1.45rem; margin:0.1rem 0 0.3rem;">{pd.name}</h2>
         <p class="muted" style="margin:0; font-size:0.95rem;"><em>{pd.question}</em> {pd.one_line}</p>
       </div>
@@ -27,7 +26,7 @@ const groups = paradigms().filter((p) => p.id !== "lens").map((pd) => ({ pd, fam
               <span class="mono muted" style="font-size:0.8rem;">{papersInFamily(f.id).length}</span>
             </div>
             <p style="margin:0 0 0.6rem; font-size:0.92rem;">{f.one_line}</p>
-            <p class="muted mono" style="margin:0; font-size:0.75rem;">since {f.since} · {f.status}</p>
+            <p class="muted mono" style="margin:0; font-size:0.75rem;">since {f.since} · {f.status === "ascendant" ? "growing" : f.status}</p>
           </a>
         ))}
       </div>

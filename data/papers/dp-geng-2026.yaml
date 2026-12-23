@@ -26,18 +26,19 @@ applications:
 - privacy
 tier: catalogued
 links:
-  code: null
+  code: https://github.com/shuoshiss/DP-GENG
   project: null
 status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: Initializes the distilled dataset with DP-generated data for realism, then refines it under a
-  small privacy budget with a DP-feature-matching (distribution-matching) objective and aligns examples
-  to their class distribution with an expert model, alongside a privacy-budget allocation strategy with
-  a theoretical DP guarantee. Reports outperforming prior differentially-private dataset-distillation methods
-  in both utility and robustness to membership-inference attacks.
+  depth: full-text
+summary: Initializes the distilled dataset with DP-generated data for realism, then refines it under a small
+  privacy budget with a DP-feature-matching (distribution-matching) objective and aligns examples to their
+  class distribution with an expert model, alongside a privacy-budget allocation strategy with a theoretical
+  DP guarantee. At the same privacy budget it reports much higher accuracy than prior differentially private
+  distillation methods (55.9% against 42.6% for NDPDC on CIFAR-10 at epsilon 1, 50 images per class), with
+  similar resistance to membership-inference attacks.
 abstract: Dataset distillation (DD) compresses large datasets into smaller ones while preserving the performance
   of models trained on them. Although DD is often assumed to enhance data privacy by aggregating over
   individual examples, recent studies reveal that standard DD can still leak sensitive information from

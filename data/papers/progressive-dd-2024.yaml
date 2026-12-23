@@ -48,3 +48,10 @@ affiliations:
 - The University of Texas at Austin
 - University of California, Los Angeles
 venue_checked_on: '2026-12-18'
+facets:
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
+builds_on:
+- mtt-2022
+- idc-2022

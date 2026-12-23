@@ -29,8 +29,9 @@ status:
   depth: abstract
 summary: Extends distribution matching to a product of Euclidean, hyperbolic and spherical manifolds with learnable
   curvature per geometry, so the synthetic-data manifold can capture the flat, hierarchical and cyclical structure
-  of the real data rather than only Euclidean statistics, adding an optimal-transport loss; reports a smaller generalization-error
-  bound than Euclidean distribution matching and gains over state-of-the-art distillation methods on standard benchmarks.
+  of the real data rather than only Euclidean statistics, adding an optimal-transport loss; proves a smaller
+  generalization-error bound than for Euclidean distribution matching and reports gains over state-of-the-art
+  distillation methods on standard benchmarks.
 abstract: Dataset distillation aims to synthesize a compact subset of the original data, enabling models trained
   on it to achieve performance comparable to those trained on the original large dataset. Existing distribution-matching
   methods are confined to Euclidean spaces, making them only capture linear structures and overlook the intrinsic
@@ -48,6 +49,7 @@ awesome_sections:
 - Main / Distribution/Feature Matching Surrogate Objective
 builds_on:
 - dm-2023
+- ncfm-2025
 affiliations:
 - Mohamed bin Zayed University of Artificial Intelligence
 venue_checked_on: '2026-12-18'

@@ -32,9 +32,9 @@ status:
   source: arxiv-api
   depth: abstract
 summary: Adds a class-centralization constraint that pulls same-class synthetic features together and a covariance-matching
-  constraint that aligns local feature covariance matrices, addressing dispersed within-class features and mean-only
-  matching in prior distribution-matching methods, reporting up to 6.6 points on CIFAR-10 and 2.5-2.9 points on
-  SVHN/CIFAR-100/Tiny-ImageNet over prior distribution-matching baselines.
+  constraint that aligns local feature covariance matrices, addressing dispersed within-class features and
+  mean-only matching in prior distribution-matching methods, reporting gains over DM of up to 6.6 points on
+  CIFAR-10 and 2.5 to 2.9 points on SVHN, CIFAR-100 and Tiny-ImageNet.
 abstract: 'Dataset distillation has emerged as a promising approach in deep learning, enabling efficient training
   with small synthetic datasets derived from larger real ones. Particularly, distribution matching-based distillation
   methods attract attention thanks to its effectiveness and low computational cost. However, these methods face

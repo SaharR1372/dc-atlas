@@ -10,78 +10,103 @@ const total = [...ready.values()].reduce((s, l) => s + minutes(l), 0);
 const allReady = ready.size === OUTLINE.length;
 const root = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
-<Base title={`${COURSE_TITLE}, for images and image-text pairs`} noindex={PREVIEW} description="A visual course on dataset condensation for images and for image and text pairs: one idea per lesson, each with a figure you can play with.">
+<Base title="Learn dataset condensation: a visual course" noindex={PREVIEW} ogImage="learn/og-learn.png" ogAlt="Dataset condensation, step by step: a visual course for images and image-text pairs. Ten random real photos train a network to 14.7% on CIFAR-10; ten condensed images reach 44.3%." description="A visual course on dataset condensation for images and for image and text pairs: one idea per lesson, each with a figure you can play with.">
   <header class="learn-head">
     <div class="learn-intro">
-      <p class="eyebrow">Learn · a visual course</p>
-      <h1 class="learn-title">Dataset condensation, step by step <span class="learn-scope">for images and image-text pairs</span></h1>
+      <p class="eyebrow">A visual course · {OUTLINE.length} lessons</p>
+      <h1 class="learn-title">{COURSE_TITLE} <span class="learn-scope">for images and image-text pairs</span></h1>
       <p class="learn-dek">
-        Dataset condensation makes a very small training set that teaches a network as much as it can of what the full data would. This course follows how that is done for two kinds of data: images with a class name, and images with a caption.
+        Dataset condensation makes a very small training set. A network trained on it should do as well as possible compared with one trained on all the data. This course follows how that is done for two kinds of data: images with a class name, and images with a caption.
       </p>
-      <ul class="learn-facts">
-        <li><b>{OUTLINE.length} lessons</b>{allReady ? `about ${Math.round(total / OUTLINE.length)} minutes each` : `${ready.size} published so far`}</li>
-        <li><b>For newcomers</b>you only need to know how a network is trained</li>
-        <li><b>Real runs</b>figures replay the papers' own code</li>
-      </ul>
       <div class="learn-cta">
         {first && <a class="btn-go" href={lessonHref(first.id)}>Start with lesson 1</a>}
-        <span class="learn-meta muted">Working with video, graphs, text or other data? The atlas lists those under <a href={`${root}/settings`}>Settings</a>.</span>
+        <a class="learn-jump" href="#path">or see all {OUTLINE.length} lessons ↓</a>
       </div>
+      <p class="learn-meta muted">
+        About {Math.floor(total / 60)} h {Math.round((total % 60) / 5) * 5} min in all. You only need to know how a network is trained.
+      </p>
     </div>
-    <aside class="learn-how" aria-label="How a lesson works">
-      <p class="eyebrow">Every lesson, the same four steps</p>
-      <ol>
-        <li><b>A question</b><span>with the short answer right below it</span></li>
-        <li><b>A figure to play with</b><span>guess first, then try it</span></li>
-        <li><b>What you just saw</b><span>the idea, explained from the figure</span></li>
-        <li><b>Remember and check</b><span>a short list, a question, and the papers</span></li>
-      </ol>
-    </aside>
+    <figure class="learn-fig">
+      <div class="learn-fig-pair">
+        <div>
+          <p class="learn-fig-lab">Ten random real photos</p>
+          <img src={`${root}/learn/thumbs/hero-1a.webp`} alt="Ten small photos, one from each class of CIFAR-10" width="640" height="256" />
+          <p class="learn-fig-n mono">14.7%</p>
+        </div>
+        <div>
+          <p class="learn-fig-lab">Ten condensed images</p>
+          <img src={`${root}/learn/thumbs/hero-1b.webp`} alt="Ten blurry synthetic images, one for each class" width="640" height="256" />
+          <p class="learn-fig-n mono made">44.3%</p>
+        </div>
+      </div>
+      <figcaption class="muted">Test accuracy on CIFAR-10 of a new network trained on these ten images and nothing else. The condensed images were not picked from the data: a method made them, pixel by pixel. All 50,000 photos give 84.8%. Lesson 1 lets you draw other photos.</figcaption>
+    </figure>
   </header>
 
+  <section class="learn-how" aria-labelledby="learn-how-h">
+    <h2 class="eyebrow" id="learn-how-h">How a lesson works</h2>
+    <ol role="list">
+      <li><b>A question</b> <span>with the short answer right below it</span></li>
+      <li><b>A figure to play with</b> <span>guess first, then try it</span></li>
+      <li><b>What you just saw</b> <span>the idea, explained from the figure</span></li>
+      <li><b>Remember and check</b> <span>a short list, a question to try, and the papers</span></li>
+    </ol>
+  </section>
+
+  <div id="path" class="learn-path">
   {PARTS.map((part, pi) => {
     const items = OUTLINE.map((o, i) => ({ o, n: i + 1 })).filter((x) => x.o.part === part.id);
     const mins = items.reduce((s, x) => s + (ready.has(x.o.id) ? minutes(ready.get(x.o.id)!) : 0), 0);
     return (
     <section class:list={["learn-part", `part-${part.id}`]} aria-labelledby={`part-${part.id}`}>
       <div class="learn-part-head">
-        <span class="learn-part-n">Part {pi + 1}</span>
+        <p class="learn-part-n">Part {pi + 1}</p>
         <h2 id={`part-${part.id}`}>{part.name}</h2>
-        <p class="muted">{part.blurb}</p>
-        <span class="learn-part-meta muted">lessons {items[0].n} to {items[items.length - 1].n} · {mins} min</span>
+        <p class="learn-part-blurb muted">{part.blurb}</p>
+        <p class="learn-part-meta muted">Lessons {items[0].n} to {items[items.length - 1].n} · {mins} min in all</p>
       </div>
-      <ol class="lesson-list">
+      <ol class="lesson-list" role="list">
         {items.map(({ o, n }) => {
           const l = ready.get(o.id);
-          return (
-            <li>
-              {l ? (
-                <a class="card lesson-card" href={lessonHref(o.id)}>
-                  <img class="lesson-thumb" src={`${root}/learn/thumbs/${n}.jpg`} alt="" width="1080" height="360" loading="lazy" />
-                  <span class="lesson-n">{n}</span>
-                  <h3 class="lesson-name">{l.data.title}</h3>
-                  <span class="lesson-min muted">{minutes(l)} min</span>
-                  <p class="lesson-q muted">{l.data.question}</p>
-                </a>
-              ) : (
-                <div class="card lesson-card soon">
-                  <span class="lesson-n">{n}</span>
-                  <h3 class="lesson-name">{o.title}</h3>
-                  <p class="lesson-q muted">{o.question}</p>
-                  <span class="lesson-min muted">coming soon</span>
-                </div>
-              )}
-            </li>
+          const inner = (
+            <Fragment>
+              <span class="lesson-thumb">
+                <span class="thumb-wide">
+                  <img class="thumb-light" src={`${root}/learn/thumbs/${n}.webp`} alt="" width="1200" height="600" loading="lazy" decoding="async" />
+                  <img class="thumb-dark" src={`${root}/learn/thumbs/${n}-dark.webp`} alt="" width="1200" height="600" loading="lazy" decoding="async" />
+                </span>
+                <span class="thumb-sq">
+                  <img class="thumb-light" src={`${root}/learn/thumbs/${n}-sq.webp`} alt="" width="600" height="600" loading="lazy" decoding="async" />
+                  <img class="thumb-dark" src={`${root}/learn/thumbs/${n}-sq-dark.webp`} alt="" width="600" height="600" loading="lazy" decoding="async" />
+                </span>
+              </span>
+              <span class="lesson-text">
+                <span class="lesson-n">Lesson {n} · {l ? `${minutes(l)} min` : "coming soon"}</span>
+                <h3 class="lesson-name">{l ? l.data.title : o.title}</h3>
+                <p class="lesson-q">{l ? l.data.question : o.question}</p>
+              </span>
+            </Fragment>
           );
+          return <li>{l ? <a class="card lesson-card" href={lessonHref(o.id)}>{inner}</a> : <div class="card lesson-card soon">{inner}</div>}</li>;
         })}
       </ol>
     </section>
     );
   })}
+  </div>
 
-  <p class="learn-foot muted">
-    Every lesson ends with links to the{" "}
-    <a href="/families">method families</a>, <a href="/settings">settings</a> and <a href="/papers">papers</a> it draws on.
-    The recordings in lessons 2 to 4 replay real runs of the papers' published code, with the number measured in our run next to the paper's. Other figures are our own small measurements or the papers' reported numbers, and each says which. Lessons 1 and 6 can be read on their own.
-  </p>
+  <section class="learn-notes" aria-label="Good to know">
+    <div>
+      <h2>Short on time?</h2>
+      <p class="muted">Lessons 1 and 6 can be read on their own: what the field is, and how to read its results tables.</p>
+    </div>
+    <div>
+      <h2>Where the numbers come from</h2>
+      <p class="muted">The recordings in lessons 2 to 5 replay real runs of published code. In lessons 2 and 3 our result stands next to the paper's. In lessons 4 and 5 we did not repeat the papers' ImageNet results, and the pages say so. Other figures are our own small measurements or the papers' reported numbers, and each says which.</p>
+    </div>
+    <div>
+      <h2>Other kinds of data</h2>
+      <p class="muted">The course covers images and image-text pairs only. For video, graphs, text, time series and more, see the atlas pages for <a href={`${root}/settings`}>each kind of data</a>, the <a href={`${root}/families`}>method families</a> and the <a href={`${root}/papers`}>papers</a>.</p>
+    </div>
+  </section>
 </Base>

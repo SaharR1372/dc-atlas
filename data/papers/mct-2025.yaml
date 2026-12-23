@@ -22,17 +22,19 @@ families:
 - trajectory-matching
 tier: catalogued
 links:
-  code: https://github.com/Zhong0x29a/MCT
+  code: https://github.com/iLearn-Lab/CVPR25-MCT
   project: null
 status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: Diagnoses three problems with matching training trajectories (MTT) — instability of SGD-generated expert
-  trajectories, slow convergence, and high storage cost for stored trajectories — and replaces the target trajectory
-  with a convex combination of expert trajectories derived from linearized neural-tangent-kernel dynamics, giving
-  a smaller, continuously samplable, more stable target for the student to match.
+  depth: full-text
+summary: Diagnoses three problems with matching training trajectories (MTT) — instability of SGD-generated
+  expert trajectories, slow convergence, and high storage cost for stored trajectories — and replaces the target
+  trajectory with a straight line between the start and the end point of an expert trajectory, an idea taken
+  from linearized neural-tangent-kernel dynamics, so that only two models are stored and the target is stable
+  and can be sampled at any point. The authors say the accuracy gain is small; on Tiny-ImageNet it is slightly
+  below MTT at 10 and 50 images per class.
 abstract: 'The rapid evolution of deep learning and large language models has led to an exponential growth in the
   demand for training data, prompting the development of Dataset Distillation methods to address the challenges
   of managing large datasets. Among these, Matching Training Trajectories (MTT) has been a prominent approach, which

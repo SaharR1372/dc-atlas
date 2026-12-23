@@ -1,6 +1,7 @@
 id: dark-distillation-backdooring-distilled-2026
 type: paper
 title: 'Dark Distillation: Backdooring Distilled Datasets without Accessing Raw Data'
+short: Dark Distillation
 arxiv: '2502.04229'
 url: null
 date: '2025-02-06'
@@ -63,3 +64,5 @@ affiliations:
 venue_checked_on: '2026-12-15'
 studies:
 - gradient-matching
+- distribution-matching
+- trajectory-matching

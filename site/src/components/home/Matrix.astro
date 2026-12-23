@@ -7,10 +7,10 @@ const cells = pds.map((pd) => ss.map((s) => matrixCell(s.id, pd.id).length));
 const maxCell = Math.max(1, ...cells.flat());
 ---
 <section class="home-section">
-  <h2 class="home-h2">Setting × paradigm</h2>
+  <h2 class="home-h2">Where the papers are, and where they are not</h2>
   <p class="measure muted home-intro">
     Rows are the five paradigms, ordered by how tightly the learner is coupled to synthesis. Columns are settings,
-    meaning what is being condensed. Each cell counts the papers in the atlas, and empty cells are open territory. Click a
+    meaning what is being condensed. Each cell counts the papers in the atlas, and an empty cell means no paper in the atlas yet. Click a
     cell to open those papers.
   </p>
   <div class="card table-wrap matrix-wrap">
@@ -25,17 +25,17 @@ const maxCell = Math.max(1, ...cells.flat());
         {pds.map((pd, i) => (
           <tr style={`--pc:${paradigmColor(pd.id)};`}>
             <td class="matrix-row">
-              <a href={`/families#${pd.id}`}><span class="mono matrix-code">{pd.code}</span> {pd.name}</a>
+              <a href={`/families#${pd.id}`}>{pd.name}</a>
               <div class="muted matrix-fams">{familiesIn(pd.id).map((f) => f.name).join(" · ")}</div>
             </td>
             {ss.map((s, j) => {
               const n = cells[i][j];
-              const a = n === 0 ? 0 : 0.12 + 0.78 * Math.sqrt(n / maxCell);
+              const a = n === 0 ? 0 : 0.12 + 0.86 * Math.sqrt(n / maxCell);
               return (
-                <td class:list={["matrix-cell", { strong: a > 0.55 }]} style={`--a:${a.toFixed(2)};`}>
+                <td class:list={["matrix-cell", { mid: a > 0.6, strong: a > 0.9 }]} style={`--a:${a.toFixed(2)};`}>
                   {n > 0 ? (
                     <a href={`/papers?setting=${s.id}&paradigm=${pd.id}`} class="mono">{n}</a>
-                  ) : <span class="muted" title="No papers yet: open territory">·</span>}
+                  ) : <span class="muted" title="No paper in the atlas yet">·</span>}
                 </td>
               );
             })}

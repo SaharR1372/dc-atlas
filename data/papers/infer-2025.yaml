@@ -59,34 +59,19 @@ explained:
     labels.
   method: >-
     Teacher ensemble (also used for relabeling): ResNet-18, MobileNetV2, EfficientNet-B0 (+ShuffleNetV2
-    for CIFAR/Tiny-ImageNet). The base set is one unoptimized real image per class; the only optimized
+    for CIFAR/Tiny-ImageNet). Each subset has one unoptimized real image per class; the only optimized
     quantity is the additive compensator $u_j$, trained with the same BN-statistics-plus-classification
     recovery loss as SRe2L on $\tilde s_i=x_i+u_j$, so $M$ compensators over $C$ real images yield
     $C\times M$ synthetic instances. Soft labels are computed once per instance as the teacher ensemble's
     average prediction $\tilde y_i=\frac1M\sum_m f^m_{\theta_{\mathcal T}}(\tilde s_i)$ and stored
     statically; MixUp at student-training time linearly combines these stored labels rather than
-    recomputing them, cutting label storage up to 99.3%. Budget/compression is reported both as IPC
-    (counting UFC-generated instances) and as a compression ratio that includes the UFC's own storage
-    bits, so comparisons to SRe2L are at equal total stored bits, not equal image count. Post-eval:
-    AdamW, 300 epochs (static labels) or 75 epochs (dynamic-label variant, reduced 4x for fair
-    comparison), RandomResizedCrop+Flip+MixUp; students ResNet-18/50/101 for ImageNet-1K, plus
+    recomputing them, cutting label storage up to 99.3%. Budget is reported as IPC, which counts the stored real images plus the compensators (the network trains on M times more combined images), and as a compression ratio that also includes the stored labels. Table 2 therefore compares with SRe2L twice: at the same stored size (one label per image) and with SRe2L's full label set. Post-eval on ImageNet-1K: AdamW, 300 epochs (static labels) or 75 epochs (dynamic-label variant, reduced 4x for fair comparison); CIFAR uses AdamW with 400 or 80 epochs and Tiny-ImageNet uses SGD with 200 or 50 epochs. Training uses RandomResizedCrop+Flip+MixUp; students ResNet-18/50/101 for ImageNet-1K, plus
     MobileNetV2/EfficientNet-B0/ShuffleNetV2 for CIFAR-100 cross-architecture tests.
   evidence: >-
-    ImageNet-1K, ResNet-18 (Table 2): IPC=10, INFER 37.0% vs SRe2L 21.3%; IPC=50, 54.3% vs 46.8% (a 7.5
-    point gain at IPC=50, ResNet-18 — the abstract's "34.5% at IPC=50" figure does not correspond to any
-    ResNet-18 or ResNet-101 cell found in the paper's own tables and could not be reconciled). On
-    ResNet-50, IPC=50: 62.5% vs 55.6%. CIFAR-100, ResNet-18: IPC=10, INFER 50.2% vs SRe2L 31.6%; IPC=50,
-    65.1% vs 49.5% (a 15.6-point gain, and with dynamic labels, INFER+Dyn reaches 68.9%, a 19.4-point
-    gain). Storage: SRe2L needs 25.9GB of dynamic soft labels on ImageNet-1K versus 0.7GB of images;
-    INFER's static labels cut this by up to 99.3%. Key ablation (Table 4, ImageNet-1K IPC=10): adding
-    architectures to the UFC-optimization ensemble raises INFER from 45.0% (ResNet-18 only) to 50.2%
-    (four architectures), and INFER+Dyn from 38.1% to 53.4%, isolating ensemble diversity as the
-    mechanism, not just the UFC idea itself. No hard-label result is reported.
+    ImageNet-1K, ResNet-18 (Table 2): IPC=10, INFER 28.7% vs SRe2L 21.3%; IPC=50, 51.8% vs 46.8% (5.0 points). On ResNet-50, IPC=50: 53.3% vs 55.6%, so SRe2L with stored per-crop labels is ahead there. G-VBSM with stored labels reaches 31.4% (IPC=10) and 51.8% (IPC=50) on ResNet-18, so INFER is not ahead of it without per-crop labels; with them (INFER+Dyn) it reaches 36.3% and 55.6%. On CIFAR-10 at IPC=10 with ResNet-18, G-VBSM is ahead (53.5% vs 32.0%, Table 1). CIFAR-100, ResNet-18: 45.2% (IPC=10) and 62.8% (IPC=50); with per-crop labels, 53.4% and 68.9%. The headline 34.5-point gain compares both methods at the same storage (51.8% vs 17.3% for SRe2L with one fixed label per image). Storage: SRe2L needs 25.9GB of dynamic soft labels on ImageNet-1K versus 0.7GB of images;
+    INFER's static labels cut this by up to 99.3%. Key ablation (Table 3, CIFAR-100, IPC=10): using four networks instead of one raises INFER from 40.9% to 45.2%, and from 38.1% to 53.4% with per-crop labels, so network diversity explains part of the gain, not only the UFC idea. No hard-label result is reported.
   limitations: >-
-    States the single-UFC-per-subset design likely will not scale to ImageNet-21K-sized label spaces
-    since one compensator must represent generality across all classes in the subset, and that its
-    two-level structure (real per-class images for intra-class, UFC for inter-class) is not jointly
-    optimized, left as future work. Compression-ratio accounting that folds in UFC storage is reported
+    The paper has no limitations section; it names scaling to extremely large datasets as future work. The real base images are chosen at random and are not optimized. Compression-ratio accounting that folds in UFC storage is reported
     only for ImageNet-1K, not for the CIFAR/Tiny-ImageNet tables, leaving the fairness of those
     comparisons less transparent.
 builds_on:
@@ -94,7 +79,7 @@ builds_on:
 summary: Breaks the one-hot, per-class synthesis barrier of prior distillation with a Universal Feature
   Compensator (UFC) that enhances feature integration across classes and can generate multiple additional
   synthetic instances from a single UFC input, plus label interpolation across classes that shrinks stored
-  soft-label size toward zero; reports outperforming SRe2L by 34.5% at IPC=50 on ImageNet-1K with ResNet-18.
+  soft-label size toward zero; on ImageNet-1K at IPC=50 with ResNet-18 it beats SRe2L by 34.5 points when both use the same storage, and by 5.0 points against SRe2L with its full label set.
 abstract: Dataset distillation has emerged as a technique aiming to condense informative features from
   large, natural datasets into a compact and synthetic form. While recent advancements have refined this
   technique, its performance is bottlenecked by the prevailing class-specific synthesis paradigm. Under

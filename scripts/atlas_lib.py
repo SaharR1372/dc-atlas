@@ -115,7 +115,8 @@ def admission(p: dict, evidence: set[str], today: date | None = None, data_dir: 
         return True, "baseline"
     if p["id"] in evidence:
         return True, "cited as evidence"
-    if p["venue"].get("status") == "preprint" and _months_old(p["date"], today) < 12:
+    # A recent workshop paper is a preprint that also had a workshop; it should not drop out for that.
+    if p["venue"].get("status") in ("preprint", "workshop") and _months_old(p["date"], today) < 12:
         org = strong_org(p.get("affiliations"), data_dir)
         if org:
             return True, f"recent preprint from {org}"

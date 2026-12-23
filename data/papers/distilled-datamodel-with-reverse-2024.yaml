@@ -1,6 +1,7 @@
 id: distilled-datamodel-with-reverse-2024
 type: paper
 title: Distilled Datamodel with Reverse Gradient Matching
+short: Distilled datamodel
 arxiv: '2404.14006'
 url: null
 date: '2024-04-22'
@@ -28,11 +29,11 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Approximates each training sample's influence on a pretrained model without leave-one-out retraining,
-  by first distilling the training set into a synset via reverse gradient matching (offline) and then
-  using that synset to speed up leave-one-out evaluation and compute an attribution matrix (online). Reports
-  training-data-attribution and data-quality evaluations comparable to direct retraining at substantially
-  lower cost.
+summary: Approximates the influence of groups (clusters) of training samples on a pretrained model without
+  retraining, by first distilling the training set into a synset via reverse gradient matching (offline) and
+  then using that synset to speed up leave-one-out evaluation and compute an attribution matrix (online). Reports
+  training-data-attribution and data-quality evaluations comparable to direct retraining at substantially lower
+  cost.
 abstract: The proliferation of large-scale AI models trained on extensive datasets has revolutionized
   machine learning. With these models taking on increasingly central roles in various applications, the
   need to understand their behavior and enhance interpretability has become paramount. To investigate
@@ -54,3 +55,6 @@ notes: ''
 affiliations:
 - National University of Singapore
 venue_checked_on: '2026-12-18'
+facets:
+  scale:
+  - mnist-cifar

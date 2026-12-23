@@ -6,7 +6,8 @@ group: other-modalities
 order: 5
 one_line: >-
   Graph condensation: synthesize a small graph (or a few small graphs) on which a graph neural
-  network trains to the accuracy it reaches on the original large graph.
+  network trains to the accuracy it reaches on the original large graph. Coverage here is fullest up to
+  2024; many graph papers from 2025 and 2026 are not listed yet.
 sample: Synthetic node features and labels with a synthetic or omitted adjacency structure.
 evaluation: >-
   Train a GNN (GCN, SGC, APPNP, …) on the condensed graph and evaluate node classification on the
@@ -21,5 +22,5 @@ what_is_different:
   - The subfield has its own surveys and benchmarks and is often organized alongside graph sparsification and coarsening.
 pitfalls:
   - Transductive and inductive settings, and differing definitions of the condensation ratio, make results hard to compare.
-key_papers: [gcond-2022, doscond-2022, sfgc-2023, geom-2024, gc-bench-2024, survey-graph-condensation-2025]
+key_papers: [gcond-2022, doscond-2022, sfgc-2023, geom-2024, gc-bench-2024, gc4nc-2024, graph-condensation-reset-2026, survey-graph-condensation-2025]
 explanation: null

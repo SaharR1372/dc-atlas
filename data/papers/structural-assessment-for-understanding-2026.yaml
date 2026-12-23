@@ -1,6 +1,7 @@
 id: structural-assessment-for-understanding-2026
 type: paper
 title: Structural Assessment for Understanding and Guiding Dataset Distillation in Discrete Token Space
+short: Discrete-token assessment
 arxiv: '2606.21705'
 url: null
 date: '2026-06-19'
@@ -27,11 +28,12 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: Analyzes distilled datasets through discrete visual tokenizers, introducing a structural score that measures
-  how balanced a distilled dataset's token-level composition is, and finds that balanced token composition — not
-  divergence from the original data distribution — correlates with higher validation performance; shows that samples
-  with high structural scores can guide diffusion-based dataset distillation toward more effective synthetic sets.
+  depth: full-text
+summary: Analyzes distilled datasets through discrete visual tokenizers, introducing a structural score that
+  measures how balanced a distilled dataset's token-level composition is, and finds that balanced token composition
+  — not divergence from the original data distribution — correlates with higher validation performance; shows
+  that samples with high structural scores can guide diffusion-based dataset distillation toward more effective
+  synthetic sets. On ImageNet-1K the gain over MGD3 is small (45.8 against 45.6 at 10 images per class).
 abstract: Dataset distillation (DD) has proven to reduce training cost while preserving accuracy. While promising,
   the factors that make one distilled dataset more effective than another remain poorly understood. In this work,
   we investigate this question through the lens of discrete visual tokenizers. Whereas many prior DD efforts emphasize
@@ -52,6 +54,7 @@ studies:
 - autoregressive-flow-synthesis
 affiliations:
 - Czech Technical University in Prague
+- TerraSense Analytics
 - The Ohio State University
 - University of British Columbia
 - University of British Columbia, Okanagan Campus

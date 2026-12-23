@@ -71,21 +71,15 @@ explained:
   method: Optimizes synthetic pixel images against a class-wise MMD loss computed in an RKHS (Gaussian
     RBF kernel by default; polynomial/linear kernels give similar results) using several randomly initialized,
     untrained encoder networks. No bi-level loop and no classification loss -- the MMD term is the sole
-    objective. For the high-resolution ImageNet experiments, M3D is combined with idc-2022's downsampled-multiformation
-    parameterization (factor l=3) rather than plain pixels.
-  evidence: 'CIFAR-10, IPC=10: 63.5% vs. DM 58.6% (Table 2). CIFAR-10, IPC=50: 69.9%, on par with IDM''s
-    69.9%. ImageNet-10, IPC=10 (ResNetAP-10): 73.4% vs. IDC 72.8%, DM 52.3% (Table 3); IPC=20: 76.8% vs.
+    objective. M3D uses idc-2022's downsampled multi-formation parameterization in all main results (factor l=2 for the low-resolution datasets, l=3 for the ImageNet subsets).
+  evidence: 'CIFAR-10, IPC=10: 63.5% vs. IDM 58.6% and DM 48.9% (Table 2); IPC=50: 69.9% vs. IDM 67.5%. On CIFAR-100, IPC=10, M3D is behind IDM (42.4% vs. 45.1%). ImageNet-10, IPC=10 (ResNetAP-10): 73.4% vs. IDC 72.8%, DM 52.3% (Table 3); IPC=20: 76.8% vs.
     IDC 76.6%. ImageNet-100, IPC=10: 46.9% vs. IDC 46.7%; IPC=20: 55.5% vs. IDC 53.7% -- the first DM-family
     result to surpass the optimization-oriented IDC at ImageNet scale. Cost (Table 3): ImageNet-10 IPC=10,
     M3D 1.1h vs. DM 1.4h vs. IDC 70.1h; IPC=20, M3D 3.1h vs. IDC 92.8h (about 30x faster than IDC, slightly
     faster than DM). Ablation (Table 1, CIFAR-10, IPC=10): first/second/third-order moment distances shrink
-    from DM''s 4.91/7.37/6.76 to M3D''s 0.82/1.23/1.64 as accuracy rises from 48.9% to 63.5%, directly
-    linking higher-moment alignment to the accuracy gain.'
+    from DM''s 4.91/7.37/6.76 to M3D''s 0.82/1.23/1.64 as accuracy rises from 48.9% to 63.5%, but M3D also uses the multi-formation parameterization here. Adding second- and third-moment terms to DM alone gives 53.9%, so moment matching explains only part of the gain.'
   limitations: No full ImageNet-1K evaluation is reported, only subsets of up to 100 classes. Kernel choice
-    is ablated only lightly (roughly a 1-point spread across Gaussian/polynomial/linear). The ImageNet-scale
-    results combine M3D's MMD objective with IDC's multi-formation parameterization, so the isolated contribution
-    of higher-moment matching at that scale is entangled with the parameterization gain rather than cleanly
-    separated.
+    is ablated only lightly (no visible difference between Gaussian, polynomial and linear in Fig. 6b, which gives no numbers). The main results combine the MMD loss with the multi-formation parameterization, so part of the 63.5% on CIFAR-10 (IPC=10) comes from the latter; with the M3D loss alone, DM rises from 48.9% to 54.7% (Table 5). There is no such test on ImageNet.
 builds_on:
 - dm-2023
 - idm-2023

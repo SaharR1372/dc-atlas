@@ -19,6 +19,7 @@ authors:
 kind: method
 settings:
 - image-classification
+- video
 families:
 - trajectory-matching
 - parameterization
@@ -36,9 +37,9 @@ status:
   source: arxiv-api
   depth: abstract
 summary: Parameterizes each synthetic image as a set of 2D Gaussian splats rendered with CUDA-based batched
-  splatting operators, giving a sparse yet expressive per-image representation that increases dataset
-  diversity under a fixed storage budget; reports gains on standard benchmarks, ImageNet-1K, and video
-  distillation.
+  splatting operators, giving a sparse yet expressive per-image representation that increases dataset diversity
+  under a fixed storage budget; reports competitive results on standard benchmarks and gains on ImageNet-1K
+  and video distillation.
 abstract: Dataset distillation aims to compress training data while preserving training-aware knowledge,
   alleviating the reliance on large-scale datasets in modern model training. Dataset parameterization
   provides a more efficient storage structure for dataset distillation, reducing redundancy and accommodating
@@ -56,12 +57,6 @@ abstract: Dataset distillation aims to compress training data while preserving t
   is available on https://github.com/j-cyoung/GSDatasetDistillation
 awesome_sections:
 - Main / Distilled Dataset Parametrization
-notes: 'TITLE MISMATCH with arXiv: Parameterizing Dataset Distillation via Gaussian Splatting Draft''s ''TITLE MISMATCH''
-  note was a false positive: data/cache/arxiv.json confirms the same title, authors and date; treated as a normal
-  verified arXiv draft.
-
-  Venue updated 2026-12-15 from ''arXiv 2025'': OpenAlex source ''ACM International Conference on Multimedia (ACM
-  MM)'' (2026).'
 affiliations:
 - Harbin Institute of Technology
 - Peng Cheng Laboratory

@@ -22,8 +22,14 @@ settings:
 families:
 - diffusion-guided-synthesis
 facets:
-  prior: [diffusion, llm]
+  prior:
+  - diffusion
+  - llm
+  - vision-language-model
   regime: training-free
+  scale:
+  - imagenet-subsets
+  - imagenet-1k
 tier: catalogued
 links:
   code: https://github.com/vimar-gu/CONCORD
@@ -33,10 +39,11 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Retrieves fine-grained, distinguishable concepts from a large language model for each class label and feeds
-  them into the diffusion denoising process to correct missing or incorrect object detail at the instance level,
-  addressing a gap left by prior generative distillation methods that match only dataset-level statistics. Reports
-  state-of-the-art results on ImageNet-1K and its subsets without relying on a pretrained classifier.
+summary: Retrieves fine-grained, distinguishable concepts from a large language model for each class label
+  and feeds them into the diffusion denoising process to correct missing or incorrect object detail at the
+  instance level, addressing a gap left by prior generative distillation methods that match only dataset-level
+  statistics. Added to Minimax and unCLIP sampling, it raises their ResNet-18 accuracy on ImageNet-100 and
+  ImageNet-1K without a pretrained classifier; RDED stays better at some small budgets.
 abstract: Dataset distillation (DD) has witnessed significant progress in creating small datasets that encapsulate
   rich information from large original ones. Particularly, methods based on generative priors show promising performance,
   while maintaining computational efficiency and cross-architecture generalization. However, the generation process
@@ -60,3 +67,5 @@ affiliations:
 - Virginia Tech
 - Zhejiang University
 venue_checked_on: '2026-12-15'
+builds_on:
+- minimax-2024

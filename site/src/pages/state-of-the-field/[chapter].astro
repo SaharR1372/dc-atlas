@@ -39,7 +39,7 @@ const toc = headings.filter((h) => h.depth === 2);
   <nav class="chapter-pager" aria-label="Chapters">
     {prev ? (
       <a class="card pager-link" href={chapterHref(prev)}>
-        <span class="eyebrow">&larr; Previous · {prev.data.order}</span>
+        <span class="eyebrow">&larr; Previous: chapter {prev.data.order}</span>
         <span class="pager-title">{prev.data.title}</span>
       </a>
     ) : (
@@ -50,7 +50,7 @@ const toc = headings.filter((h) => h.depth === 2);
     )}
     {next ? (
       <a class="card pager-link next" href={chapterHref(next)}>
-        <span class="eyebrow">Next · {next.data.order} &rarr;</span>
+        <span class="eyebrow">Next: chapter {next.data.order} &rarr;</span>
         <span class="pager-title">{next.data.title}</span>
       </a>
     ) : (

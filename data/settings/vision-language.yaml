@@ -33,12 +33,12 @@ what_is_different:
     dataset.
 pitfalls:
   - >-
-    Evaluation protocols are not shared across papers: pretrained versus frozen image backbones,
+    Evaluation protocols are not shared across papers: trained versus frozen image backbones,
     frozen BERT versus CLIP text encoders, trainable versus fixed text towers. Numbers from different
     protocols are not comparable, and the difference for a single method can be large.
-  - Extra stored structure (similarity matrices, soft labels) is rarely counted against the pair budget.
+  - Extra stored structure is counted in some papers (LoRS drops one pair to pay for its similarity matrix) and not in others.
   - >-
-    Recall at 100–1000 pairs remains far below full-data recall; gains over weak coreset baselines can
+    R@1 at 100–1000 pairs remains well below full-data R@1; gains over weak coreset baselines can
     overstate practical usefulness.
 key_papers:
 - mtt-vl-2024

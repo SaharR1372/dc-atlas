@@ -28,20 +28,16 @@ status:
   verified_on: '2026-09-13'
   source: cvf
   depth: abstract
-summary: >-
-  RDC is an end-to-end dataset-condensation method that mitigates label noise without a separate noise-reduction
-  preprocessing step, using a "golden MixUp contrast" that applies contrastive learning tailored for
-  robust condensation: synthetic samples sharpen class boundaries and reduce noisy representations, while
-  an augmentation strategy pulls clean samples out of the noisy training data to enrich the synthetic
-  images with real-data diversity. Reports outperforming other condensation approaches on CIFAR-10/100
-  across symmetric, asymmetric and real-world noise.
+summary: 'RDC is an end-to-end dataset-condensation method that mitigates label noise without a separate noise-reduction
+  preprocessing step, using a "golden MixUp contrast" that applies contrastive learning tailored for robust
+  condensation: synthetic samples sharpen class boundaries and reduce noisy representations, while an augmentation
+  strategy pulls clean samples out of the noisy training data to enrich the synthetic images with real-data
+  diversity. Reports outperforming other condensation approaches on CIFAR-10/100 and Tiny-ImageNet across symmetric,
+  asymmetric and real-world noise.'
 abstract: null
 awesome_sections:
 - Applications / Learning with Noisy Labels
-notes: 'Full author list not confirmed beyond the first author.
-
-  Authors corrected from the CVF open-access page metadata. Date is the conference start (no preprint found); the
-  earlier placeholder 01-01 was removed 2026-12-16.'
+notes: Authors from the CVF open-access page. Date is the conference start (no preprint found).
 facets:
   regime: single-level
 builds_on:

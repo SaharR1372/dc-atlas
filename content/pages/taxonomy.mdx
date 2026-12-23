@@ -4,12 +4,12 @@ title: Taxonomy rationale
 
 ## Why not an existing organization?
 
-Seven surveys and the community index were read in full before this taxonomy was fixed. They organize the field along different
+Seven surveys and the community index were consulted before this taxonomy was fixed. They organize the field along different
 axes, and they disagree on basic placements.
 
 | Survey | Organizing axis | Covers decoupled, soft-label, generative, multimodal work? |
 |---|---|---|
-| [Yu, Liu & Wang](/papers/survey-yu-2023), TPAMI 2023 | Optimization objective: performance, parameter, distribution matching | No |
+| [Yu, Liu & Wang](/papers/survey-yu-2023), TPAMI 2023 | Four aspects per method: objective, how networks are updated, what is stored, how labels are learned; the tree is drawn by objective | Learned labels only |
 | [Lei & Tao](/papers/survey-lei-2023), TPAMI 2023 | Meta-learning versus data-matching frameworks; factorized variants marked across the tree | No |
 | [Sachdeva & McAuley](/papers/survey-sachdeva-2023), TMLR 2023 | Approach family, then data modality | No |
 | [Geng et al.](/papers/survey-geng-2023), IJCAI 2023 | Learning frameworks plus common enhancements; rich applications | No |
@@ -17,12 +17,13 @@ axes, and they disagree on basic placements.
 | [Gao et al.](/papers/survey-graph-condensation-2025), TKDE 2025 | Graphs only; by evaluation criterion | Graphs only |
 | [Hashemi et al.](/papers/survey-graph-reduction-2024), IJCAI 2024 | Graphs only; condensation as a sibling of sparsification and coarsening | Graphs only |
 
+The atlas builds on this work. Yu et al. already describe each method by four aspects. The atlas adds what is condensed (Q1), the decoupled and generative paradigms (P3, P4) and the kind of contribution (Q4).
+
 **Where they disagree.**
 - *Are kernel methods meta-learning or matching?* Lei & Tao and Geng et al. put kernel ridge
   regression under meta-learning, Yu et al. under performance matching, and Sachdeva & McAuley
   merge unrolled and kernel methods into one "meta-model matching" family. The atlas groups them as
-  **P1 bi-level performance matching**, with two families: *unrolled* and *closed-form*. What the
-  two share is that the inner training problem is solved, not approximated by a surrogate network.
+  **P1 bi-level performance matching**, with two families: *unrolled* and *closed-form*. What the two share is the objective: the loss on real data after training on the synthetic set. They differ in how they handle the inner training: by unrolling it, often truncated, or by replacing the network with a kernel model that has a closed-form solution.
 - *Is parameterization a family or an axis?* Yu et al. and Geng et al. treat it as a cross-cutting
   enhancement; Sachdeva & McAuley and Lei & Tao give factorization a top-level section. The atlas
   treats **what is stored** as an orthogonal design choice (Q3), because it is combined with gradient,
@@ -62,12 +63,18 @@ The word is used for two different things, and related-work sections often mix t
    papers are in the image-classification setting, with a vision–language *prior* recorded as a
    design facet.
 
+## Borderline cases, and how the atlas decides
+
+A method goes to P3 when a network trained on the real data is the only source of the signal. Some papers sit on a border:
+
+- [WMDD](/papers/wmdd-2025) uses a pretrained classifier and teacher soft labels, like P3. It stays in P2 because its objective is a distance between distributions.
+- [RDED](/papers/rded-2024) is in P3 because a teacher scores the patches and labels them, but it optimizes no pixels, so it is close to selection.
+- [GLaD](/papers/glad-2023) runs P2 matching inside a generator. It is in P4 because the generator is what makes it different.
+
 ## Why the paradigms are ordered by coupling
 
 The ladder P1 → P4 removes the learner from the synthesis loop one piece at a time. P1 differentiates
 through training itself. P2 keeps one network in the loop but replaces training with a proxy
 (gradients, trajectory segments, feature distributions). P3 keeps only a frozen teacher. P4 keeps
-only a frozen generator and often no classifier at all. Cost fell and achievable scale rose in the
-same order, which is why the order also reads as a history of the field. It also points to where the
-field's current weakness comes from: the less the learner is involved in synthesis, the more the
+only a frozen generator and often no classifier at all. From P1 to P3, synthesis cost fell and scale rose. P4 is not a further step on that line: latent optimization keeps the full matching cost, and guided diffusion sampling costs more than most P3 methods. What P4 adds is a strong image prior. The order also points to where the field's current weakness comes from: the less the learner is involved in synthesis, the more the
 evaluation-time teacher has to supply. See [Evaluation](/evaluation).

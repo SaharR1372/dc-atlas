@@ -1,11 +1,12 @@
 id: textual-dataset-distillation-via-2024
 type: paper
 title: Textual Dataset Distillation via Language Model Embedding
+short: Text via embeddings
 arxiv: null
 url: https://aclanthology.org/2024.findings-emnlp.733/
-date: 2024-01
+date: 2024-11
 venue:
-  name: EMNLP 2024
+  name: EMNLP 2024 Findings
   status: conference
 authors:
 - Yefan Tao
@@ -15,8 +16,7 @@ authors:
 kind: method
 settings:
 - text
-families:
-- distribution-matching
+families: []
 tier: catalogued
 links:
   code: null
@@ -25,18 +25,15 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: aclanthology
-  depth: abstract
-summary: >-
-  This method distills text classification datasets into language-model embeddings rather than into
-  embeddings tied to one specific model, aiming for a model-agnostic, data-efficient distilled
-  representation with better transferability than prior embedding-space text distillation. On IMDB and
-  AG-News the paper reports results comparable to or better than parameter-efficient fine-tuning (LoRA)
-  and than prior model-dependent text distillation methods, with faster processing.
+  depth: full-text
+summary: Turns each text into a language-model embedding, takes k-means cluster centers as the distilled set,
+  and decodes them back into readable text with a vec2text model, so that any classifier can be trained on
+  it. At 0.1% of the data it beats the earlier method TDD on AG-News (88.3% against 85.6% with TextCNN) but
+  not on IMDB (69.8% against 73.9%). The authors report accuracy comparable to LoRA fine-tuning with much faster
+  training.
 abstract: null
-notes: >-
-  Non-arXiv (ACL Anthology); full author list and abstract content read from the landing page (abstract
-  left null per policy). The exact matching mechanism (which of gradient/distribution matching underlies
-  the embedding-space distillation) is not clear from the available text, so families is left empty.
+notes: Clusters language-model embeddings with k-means and decodes the centers into text; there is no matching
+  objective.
 facets:
   prior: [llm]
   regime: training-free

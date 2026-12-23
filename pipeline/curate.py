@@ -254,9 +254,8 @@ def reviewers_of(log: dict) -> list[str]:
 
 
 def provenance(depth: str, reviewers: list[str], extra: str = "") -> str:
-    return (f"Added {date.today().isoformat()} by the weekly pipeline from the {depth.replace('-', ' ')}: "
-            f"written by Claude {config.WRITER_MODEL}, reviewed by {', '.join(reviewers) or 'nobody'}, "
-            f"approved by Claude {config.JUDGE_MODEL}.{extra}")
+    # The public record says when and from what; which models wrote and reviewed it stays in the run log.
+    return f"Added {date.today().isoformat()} by the weekly update, from the {depth.replace('-', ' ')}.{extra}"
 
 
 def build_entry(item: dict, draft: dict, depth: str, reviewers: list[str], taken: set[str],

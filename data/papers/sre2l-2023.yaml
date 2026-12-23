@@ -36,6 +36,7 @@ facets:
   scale:
   - imagenet-1k
   - tiny-imagenet
+  - mnist-cifar
 explained:
   before: >-
     Names four prior categories it responds to: meta-model matching (DD, KIP, RFAD, FRePo, LinBa),
@@ -72,17 +73,16 @@ explained:
     ImageNet-1K, ResNet-18 student, soft (FKD) labels, Table 4: IPC=10 21.3%, IPC=50 46.8%, IPC=100
     52.8%, IPC=200 57.0%; ResNet-101 student reaches 60.8% at IPC=50. Tiny-ImageNet IPC=50, ResNet-18:
     41.1%. No hard-label (one-hot) number is reported anywhere. Synthesis cost (Table 1, one RTX-4090,
-    Tiny-ImageNet, ConvNet-4): 52x faster and 11.6x less memory than MTT; on ResNet-18, 16x faster and
-    6.4x less memory. Key ablation (Table 8): removing the TV/$\ell_2$ image-prior regularizers and
-    adding the per-iteration random crop lifts ImageNet-1K accuracy from 40.4% to 46.7% (ResNet-18,
-    IPC=50) — the multi-crop optimization, not the pixel-prior terms, is the dominant lever. A separate
+    Tiny-ImageNet, ConvNet-4): 52x faster and 11.6x less memory than MTT; with ResNet-18 it is still 16x faster and uses 6.4x less memory than MTT on
+    ConvNet-4 (time per image and iteration). Key ablation (Table 8): on ImageNet-1K (ResNet-18, IPC=50), dropping the TV term raises accuracy from about 23% to 40%, and adding the random crop raises it to 46.7%. On Tiny-ImageNet the crop is the main lever (30.3% to 37.9%). A separate
     ablation (Table 3) shows recovery budget matters: 0.5k/1k/2k/4k iterations give 38.9/43.7/46.7/46.7%.
   limitations: >-
     States a persistent accuracy gap to full-data training and flags the extra storage needed for soft
     labels as a cost, without quantifying it. No results below IPC=10 and no ImageNet-21K results are
     reported (scaling to 21K and to other modalities is left as future work, later taken up by CDA).
-    ViT/DeiT-Tiny students perform far worse than convolutional students on the same condensed data
-    (15-33% vs 47-61%), and recovering from a larger or more heavily-trained teacher (ResNet-50 vs
+    A DeiT-Tiny student gets only 15.4% on data recovered from ResNet-18 (ResNet students get 47-61%). Data recovered from a DeiT-Tiny teacher is better for a DeiT-Tiny student (25.4%) but much worse
+    for ResNet students (25-33%). On CIFAR-100 the method is weak at a small budget (23.5% at IPC=10 with ResNet-18,
+    against 41.7% for TESLA; at IPC=50 it is ahead, 51.4% vs 47.9%), and the authors report a clear gap on CIFAR-10. Recovering from a larger or more heavily-trained teacher (ResNet-50 vs
     ResNet-18, or longer squeeze schedules) is shown to produce worse, not better, synthetic data —
     an architecture- and training-recipe-dependence that the paper surfaces but does not resolve.
 builds_on: []
@@ -90,9 +90,7 @@ summary: 'Introduces Squeeze, Recover and Relabel (SRe2L), decoupling the bileve
   model and synthetic data: a teacher is trained once on the real data (squeeze), synthetic images are
   then optimized by matching the frozen teacher''s batch-norm statistics and predictions (recover), and
   student networks are trained against the teacher''s soft labels (relabel); the pipeline that first made
-  ImageNet-1K-scale condensation practical, reaching 60.8% top-1 accuracy on ImageNet-1K and 42.5% on
-  Tiny-ImageNet at IPC=50, more than 30 points above prior methods, and 16-52x faster than MTT with far
-  less memory.'
+  ImageNet-1K-scale condensation practical, reaching 60.8% on ImageNet-1K and 42.5% on Tiny-ImageNet at IPC=50 with a ResNet-101 student and teacher soft labels (46.8% and 41.1% with ResNet-18); the paper reports margins of 32.9 and 14.5 points over earlier methods, which used smaller networks, and says synthesis is 16-52x faster than MTT with far less memory.'
 abstract: We present a new dataset condensation framework termed Squeeze, Recover and Relabel (SRe$^2$L)
   that decouples the bilevel optimization of model and synthetic data during training, to handle varying
   scales of datasets, model architectures and image resolutions for efficient dataset condensation. The

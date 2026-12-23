@@ -28,11 +28,12 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Studies representation learning for tabular dataset distillation, where feature heterogeneity and non-differentiable
-  learners (tree ensembles, nearest-neighbor predictors) break image-style pipelines, and proposes TDColER, a column-embedding
-  representation-learning framework layered on top of existing distillation schemes, evaluated on TDBench, a new
-  benchmark of 226,890 distilled tabular datasets and 548,880 downstream models. Reports TDColER improving distilled-data
-  quality by 0.5-143% across seven tabular learning models.
+summary: Studies representation learning for tabular dataset distillation, where feature heterogeneity and
+  non-differentiable learners (tree ensembles, nearest-neighbor predictors) break image-style pipelines, and
+  proposes TDColER, a column-embedding representation-learning framework layered on top of existing distillation
+  schemes, evaluated on TDBench, a new benchmark of 226,890 distilled tabular datasets and 548,880 downstream
+  models. Reports TDColER improving distilled-data quality by 0.5-143% across seven tabular learning models.
+  K-means with a fine-tuned transformer autoencoder works best on average.
 abstract: Dataset distillation generates a small set of information-rich instances from a large dataset, resulting
   in reduced storage requirements, privacy or copyright risks, and computational costs for downstream modeling,
   though much of the research has focused on the image data modality. We study tabular data distillation, which
@@ -43,10 +44,7 @@ abstract: Dataset distillation generates a small set of information-rich instanc
   Based on an elaborate evaluation on ${{\sf \small TDBench}}$, resulting in 226,890 distilled datasets and 548,880
   models trained on them, we demonstrate that $\texttt{TDColER}$ is able to boost the distilled data quality of
   off-the-shelf distillation schemes by 0.5-143% across 7 different tabular learning models.
-notes: 'Boosts existing distillation schemes via representation learning rather than proposing a new matching mechanism
-  itself; families left empty.
-
-  Venue updated 2026-12-15 from ''arXiv 2025'': OpenAlex source ''Transactions on machine learning research'' (2025).'
+notes: Improves existing distillation schemes through representation learning rather than a new matching objective.
 affiliations:
 - IBM (United States)
 - IBM Research - Thomas J. Watson Research Center

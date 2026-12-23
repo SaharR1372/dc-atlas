@@ -66,33 +66,31 @@ explained:
     Relabel averages logits across all candidate backbones (optionally Frobenius-normalized) into a
     single ensemble soft label per crop, stored via FKD. Evaluation replaces SRe2L's KL loss with
     MSE plus a small one-hot cross-entropy term (weight 0.1), argued to be the $\tau\to\infty$ limit of
-    KL. Post-eval: ImageNet-1K/Tiny-ImageNet largely follow SRe2L's 300-epoch recipe; CIFAR-10/100 use
+    KL. Post-eval: ImageNet-1K trains for 300 epochs and Tiny-ImageNet for 100; CIFAR-10/100 use
     1000 epochs on a 128-width ConvNet to match prior DC baselines.
   evidence: >-
     ImageNet-1K, ResNet-18 (Table 4): IPC=10, G-VBSM 31.4% vs SRe2L's own reported 21.3%; IPC=50, 51.8%
     vs 46.8%; ResNet-50/101 also improve at both budgets (e.g. IPC=50 ResNet-101: 61.0% vs 60.8%).
-    Tiny-ImageNet IPC=50, ResNet-18: 47.6% vs SRe2L 41.1% (Table 4). CIFAR-100 IPC=10, 128-width ConvNet:
-    38.7% vs a G-VBSM-run SRe2L baseline of 31.6% (Table 5) — SRe2L never reported CIFAR results itself,
-    so this is a first application rather than a re-run discrepancy; ImageNet-1K/Tiny-ImageNet SRe2L
-    numbers are cited verbatim from SRe2L's own paper. Cross-architecture generalization at IPC=50 on
+    Tiny-ImageNet IPC=50, ResNet-18: 47.6% vs SRe2L 41.1% (Table 4). CIFAR-100 IPC=10 (Table 5): with a
+    128-width ConvNet 38.7% vs 34.8% for DataDAM; with ResNet-18 59.5% vs 31.6% for SRe2L. That SRe2L value is the
+    G-VBSM authors' own run (SRe2L's paper reports 23.5% with ResNet-18); the ImageNet-1K and Tiny-ImageNet SRe2L
+    numbers are cited from SRe2L's own paper. Cross-architecture generalization at IPC=50 on
     unseen students (Table 2): DeiT-Tiny 29.4% vs SRe2L 15.4%; Swin-Tiny 57.4% vs 39.2%. Key ablation
-    (Table 3), number of teacher backbones at IPC=10: 1 backbone 25.7%/30.2% (ResNet-18/50 eval) rising
-    to 31.4%/34.5% with all 4 backbones — a +5.7/+4.3 point gain from ensembling backbones alone. No
+    (Table 3), number of networks that make the soft labels at IPC=10: 1 network 25.7%/30.2% (ResNet-18/50 eval) rising
+    to 31.4%/34.5% with all 4 — a +5.7/+4.3 point gain from the label ensemble. No
     hard-label result is reported; all evaluations use soft or MSE+GT-distilled labels.
   limitations: >-
     No dedicated limitations section. Parallel multi-backbone matching is acknowledged as "extremely
     expensive," mitigated by random single-backbone sampling per iteration rather than solved; the extra
     convolutional-statistics matching adds computational burden, mitigated with a random dropout
-    probability rather than removed; logit normalization helps small models but is shown to hurt
-    ResNet-50/101 (Table 6), so it must be selectively toggled per architecture — the design space is not
+    probability rather than removed; logit normalization helps small models but hurts larger networks such as ResNet-50 (Table 6), so it must be selectively toggled per architecture — the design space is not
     architecture-agnostic despite the paper's stated goal of generalization.
 builds_on:
 - sre2l-2023
 summary: Argues that SRe2L's single-backbone, single-layer 'local-match-global' matching limits generalization,
   and generalizes it to match densities across many backbones, layers and statistics at once; the first
   algorithm to perform well at both small and large scale, reporting 38.7% on CIFAR-100 (IPC 10), 47.6%
-  on Tiny-ImageNet (IPC 50), and 31.4% on full 224x224 ImageNet-1K (IPC 10), beating prior state of the
-  art by 3.9-10.1 points.
+  on Tiny-ImageNet (IPC 50), and 31.4% on full 224x224 ImageNet-1K (IPC 10). The authors report gains of 3.9-10.1 points over selected earlier results; on CIFAR-10 and CIFAR-100 with a small ConvNet some earlier methods in their own table are still higher.
 abstract: The lightweight "local-match-global" matching introduced by SRe2L successfully creates a distilled
   dataset with comprehensive information on the full 224x224 ImageNet-1k. However, this one-sided approach
   is limited to a particular backbone, layer, and statistics, which limits the improvement of the generalization

@@ -3,7 +3,7 @@ type: paper
 title: 'ROME is Forged in Adversity: Robust Distilled Datasets via Information Bottleneck'
 short: ROME
 arxiv: null
-url: https://openreview.net/forum?id=agtwOsnLUB
+url: https://proceedings.mlr.press/v267/zhou25d.html
 date: '2025-07-13'
 venue:
   name: ICML 2025
@@ -30,20 +30,17 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: openreview
-  depth: abstract
-summary: >-
-  Applies the Information Bottleneck principle to distillation robustness with two loss terms — a
-  performance-aligned term to preserve clean accuracy and a robustness-aligned term that aligns feature
-  distributions between synthetic and adversarially perturbed images — and introduces an Improved Robustness
-  Ratio (I-RR) metric to evaluate DD robustness more precisely. Reports up to roughly 40% and 35% I-RR
-  improvements over existing DD methods under white-box and black-box attacks respectively on CIFAR-10/100.
+  depth: full-text
+summary: Applies the Information Bottleneck principle to distillation robustness with two loss terms — a performance-aligned
+  term to preserve clean accuracy and a robustness-aligned term that aligns feature distributions between synthetic
+  and adversarially perturbed images — and introduces an Improved Robustness Ratio (I-RR) metric to evaluate
+  DD robustness more precisely. On CIFAR-10/100 its I-RR is up to 23.5 points above the second-best method
+  under white-box attacks and 15.2 points under black-box attacks (up to 38 and 35 points above the weakest
+  method).
 abstract: null
 awesome_sections:
 - Applications / Robustness
-notes: 'Full author list not confirmed beyond the first author (Zheng Zhou).
-
-  Authors corrected from the PMLR 267 proceedings page. Date is the conference start (no preprint found); the earlier
-  placeholder 01-01 was removed 2026-12-16.'
+notes: Date is the conference start (no preprint found).
 facets:
   regime: single-level
 affiliations:

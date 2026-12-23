@@ -54,6 +54,6 @@ facets:
   parameterization: [pixels]
 builds_on:
 - dd-2018
-tier_reason: 'A notable step and the atlas-listed origin of label distillation: per its abstract, learns soft labels
+tier_reason: 'The origin of label distillation: learns soft labels
   for a fixed set of real images instead of distilling images; a workshop paper, with label-worth-2024 as the family''s
   landmark.'

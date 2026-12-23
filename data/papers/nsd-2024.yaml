@@ -30,11 +30,11 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Represents the whole distilled dataset as a shared set of spectrum tensors combined pairwise with per-image
-  transformation matrices, rather than as independent images, so information is shared across the synthetic set
-  through simple matrix multiplication, and optimizes this low-rank representation with a trajectory-matching objective
-  guided by the real distribution, reporting state-of-the-art results on CIFAR-10/100, Tiny-ImageNet and an ImageNet
-  subset.
+summary: Represents the whole distilled dataset as a shared set of spectrum tensors and transformation matrices
+  whose pairwise products give the images, rather than as independent images, so information is shared across
+  the synthetic set through simple matrix multiplication, and optimizes this low-rank representation with a
+  trajectory-matching objective guided by the real distribution, reporting state-of-the-art results on CIFAR-10/100,
+  Tiny-ImageNet and an ImageNet subset.
 abstract: In this paper, we propose Neural Spectrum Decomposition, a generic decomposition framework for dataset
   distillation. Unlike previous methods, we consider the entire dataset as a high-dimensional observation that is
   low-rank across all dimensions. We aim to discover the low-rank representation of the entire dataset and perform

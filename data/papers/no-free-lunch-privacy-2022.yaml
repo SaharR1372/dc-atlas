@@ -54,5 +54,8 @@ notes: 'kind: analysis-theory — this is a critique/rebuttal note, not a new tr
 venue_checked_on: '2026-12-15'
 studies:
 - distribution-matching
-tier_reason: 'A notable analysis rebutting Privacy for Free: per its abstract, argues the original evaluation and
+tier_reason: 'A notable analysis rebutting Privacy for Free: argues the original evaluation and
   theory do not show a statistically significant privacy benefit.'
+affiliations:
+- Apple (United States)
+- Google (United States)

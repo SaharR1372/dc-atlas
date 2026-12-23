@@ -67,7 +67,7 @@ explained:
     backbones, and evaluated datasets, and several dimensions relevant to real deployment — behavior under
     a much broader ratio sweep, transfer to non-node-classification tasks, transfer across backbone
     architectures (including graph transformers), sensitivity to initialization, and actual memory/time
-    cost — are not reported by the original papers at all.
+    cost — were little studied before.
   idea: >-
     Build one open library and evaluation harness that runs 12 representative methods across 6 mechanism
     categories (coreset, gradient matching, trajectory matching, distribution matching, kernel ridge
@@ -90,8 +90,7 @@ explained:
     Citeseer r=0.18%, ACM r=0.003%, DBLP r=0.002%), and distribution-matching methods (GCDM, DM) underperform
     gradient- and trajectory-matching methods on 6/7 datasets. Critically, at the largest ratios tested
     (e.g. ogbn-arxiv r=5.00%, Flickr r=5.00%, DBLP r=0.186%, Reddit r=5.00%), GCDM, DM, DosCond, GCond and
-    SGDD all hit out-of-memory (OOM) errors, while SFGC and (mostly) GEOM survive — directly contradicting
-    the impression from individual papers that these methods scale gracefully to larger budgets; GEOM
+    SGDD all hit out-of-memory (OOM) errors, while SFGC and (mostly) GEOM survive — so the authors call the gradient- and distribution-matching methods unsuitable for large-scale use; GEOM
     itself OOMs on Reddit r=5.00% and r=1.00% despite reporting a "lossless" ogbn-arxiv r=5% result in its
     own paper. Table 3 (graph classification, GIN): KiDD (kernel ridge regression) wins 18/25 cases but
     depends entirely on structure rather than the backbone, so its results collapse when the downstream
@@ -107,8 +106,7 @@ explained:
   limitations: >-
     Evaluates only node classification and graph classification as condensation objectives (explicitly
     named as the study's own scope limit); Mirage cannot directly hit the paper's target condensation
-    ratios and had to be matched to DosCond's disk usage instead; some KRR/CTC configurations return no
-    result due to search recursion limits ("-" entries); and, like any benchmark, its conclusions are only
+    ratios and had to be matched to DosCond's disk usage instead; Mirage (computation-tree compression) returns no result for some sizes on DD and ogbg-molbace because of recursion limits; and, like any benchmark, its conclusions are only
     as current as the 12 methods and hyperparameter settings it reproduced (e.g. no diffusion- or
     generative-prior graph condensation method is included).
 studies:
@@ -117,8 +115,7 @@ studies:
 - distribution-matching
 - kernel-closed-form
 - coreset-selection
-tier_reason: 'A notable graph-condensation benchmark: finds several leading methods run out of memory at realistic
-  scale.'
+tier_reason: 'A notable graph-condensation benchmark: finds several leading methods run out of memory at larger condensation ratios.'
 affiliations:
 - Beihang University
 - Guangxi Normal University

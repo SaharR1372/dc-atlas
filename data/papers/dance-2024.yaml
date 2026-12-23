@@ -32,6 +32,7 @@ status:
 facets:
   parameterization:
   - pixels
+  - downsampled-multiformation
   labels: hard
   prior:
   - random-networks
@@ -43,17 +44,17 @@ facets:
   - imagenet-subsets
 explained:
   before: >-
-    dm-2023 and its refinements idm-2023 and cafe-2022 rely on random or lightly-trained embeddings that
-    the paper argues fail in two ways: "Persistent Training" (a single random/briefly-trained snapshot
-    cannot proxy the long trajectory a real classifier goes through) and "Distribution Shift" (unconstrained
-    synthetic features can drift outside the real class region).
+    dm-2023 and its refinements idm-2023 and cafe-2022 have two problems, the paper argues. First, DM's random encoders do not keep the real and synthetic sets
+    aligned through a whole training run, and IDM and CAFE fix this only by "Persistent Training" (updating
+    many networks during condensation, which is slow and needs tuning). Second, "Distribution Shift":
+    unconstrained synthetic features can drift outside the real class region.
   problem: >-
     Fixes like IDM's model queue or CAFE's feature alignment require training multiple models from scratch
     during condensation -- expensive and hyperparameter-heavy -- and still do not correct for synthetic
     features leaving their class region, which changes the decision boundary a downstream classifier learns.
   idea: >-
-    Use a handful of pretrained, reusable "expert" encoders at intermediate stages of training to give
-    distribution matching both a pseudo long-term view of feature evolution (inner-class) and a
+    Use a handful of fully trained, reusable "expert" encoders, and mix their weights with their random
+    starting weights to imitate intermediate stages of training. This gives distribution matching both a pseudo long-term view of feature evolution (inner-class) and a
     classification-based calibration that keeps synthetic features inside the correct class region
     (inter-class), while keeping distribution matching's single-level optimization.
   method: >-
@@ -63,14 +64,14 @@ explained:
     random mixing coefficient (lambda ~ U(0,1)) and matches class-wise mean features under this "middle"
     encoder. The inter-class Distribution Calibration loss is a cross-entropy loss from a fully trained
     expert classifier evaluated on the synthetic images, pulling them back toward the correct decision
-    region. No bi-level loop -- only the synthetic images are updated.
+    region. Stored images are split into tiles and up-sampled, as in idc-2022. No bi-level loop -- only the synthetic images are updated.
   evidence: >-
     CIFAR-10, IPC=10, ConvNet-3: DANCE 70.8% vs. DM 48.9%. CIFAR-100, IPC=50: 52.8% vs. DM 43.6%.
     TinyImageNet, IPC=10: 26.4% vs. IDM 21.9%. ImageSquawk (128x128), IPC=10: 77.2% vs. DM 50.4%. Cost:
     per-iteration 0.12s / 3045MB vs. DM's 0.08s / 3455MB on CIFAR-10 -- about 50% slower per step but
-    slightly lower peak memory, since expert pretraining is amortized offline and reused across IPC settings
-    rather than counted against each run. Ablation (CIFAR-10, IPC=10): PLTDA alone 64.8%, calibration alone
-    65.6%, both 70.8% -- the inner- and inter-class views are complementary. A single expert already gives
+    slightly lower peak memory; the offline training of the experts is not counted. The closest baseline on
+    CIFAR-10 is DREAM (69.4% at IPC=10), which is ahead of DANCE at IPC=1 on CIFAR-10 (51.1% vs. 47.1%) and
+    CIFAR-100 (29.5% vs. 27.9%). Ablation (CIFAR-10, IPC=10): the full method reaches 70.8%, against 56.1% without the factoring and up-sampling step, 64.8% without PLTDA and 65.6% without calibration (Table 5) -- storing tiled images is the largest single effect at this budget. A single expert already gives
     69.2%, with only marginal gains up to 15+ experts.
   limitations: >-
     Requires dataset-specific pretrained expert models before condensation can even start -- an offline but
@@ -78,8 +79,8 @@ explained:
     cheaper since only a few checkpoints (not full trajectories) are needed. The paper does not quantify or
     directly compare this offline pretraining cost against MTT-style expert-trajectory generation. New
     datasets or domains require re-pretraining the experts before DANCE can be applied.
-summary: Improves distribution matching with an inner-class 'pseudo long-term' alignment through several intermediate
-  pretrained encoders and an inter-class distribution-calibration term from expert models, addressing the persistent-training
+summary: Improves distribution matching with an inner-class 'pseudo long-term' alignment through 'middle' encoders, made by mixing
+  the weights of random and fully trained encoders, and an inter-class distribution-calibration term from expert models, addressing the persistent-training
   and distribution-shift weaknesses of plain distribution matching while keeping its efficiency.
 abstract: Dataset condensation addresses the problem of data burden by learning a small synthetic training set that
   preserves essential knowledge from the larger real training set. To date, the state-of-the-art (SOTA) results

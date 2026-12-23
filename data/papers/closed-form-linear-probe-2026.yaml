@@ -27,39 +27,42 @@ facets:
   parameterization: [pixels]
 tier: catalogued
 links:
-  code: null
+  code: https://github.com/Guang000/CLP-DD
   project: null
 status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: 'Proposes CLP-DD for distilling data used to train linear probes on frozen pretrained vision
-  encoders: a sample-space kernel-ridge solver gives the linear probe induced by the synthetic set in
-  closed form (exploiting that frozen-feature linear probing has an exact solution, with no NTK approximation
-  or inner-loop trajectory), and the synthetic images are then updated by a temperature-scaled cross-entropy
-  evaluating that induced classifier on real features. Reports that pairing the closed-form solver with
-  a discriminative outer loss (rather than MSE) is decisive, and that on ImageNet-1K, CLP-DD matches or
-  surpasses trajectory-based LGM-with-DSA on three of four backbones while running about 14x faster and
-  using under one-eighth the GPU memory.'
-abstract: 'Dataset distillation compresses a large training set into a small synthetic set that preserves
-  downstream training utility. While most existing methods target training networks from scratch, modern
-  visual transfer learning often uses frozen pre-trained encoders followed by lightweight linear probing.
-  Existing distillation methods for this setting either unroll iterative linear-probe updates with trajectory-based
-  gradient matching, or rely on closed-form formulations originally designed for from-scratch training
-  with neural-tangent-kernel (NTK) approximations. Neither route exploits the fact that frozen-feature
-  linear probing admits a closed-form solution determined directly by the pre-trained features themselves,
-  with no infinite-width approximation and no inner-loop trajectory. We propose Closed-Form Linear-Probe
-  Dataset Distillation (CLP-DD), a bilevel formulation that computes the linear probe induced by the synthetic
-  set with a sample-space kernel ridge solver. The synthetic images are then updated by evaluating this
-  induced classifier on real features through a temperature-scaled softmax cross-entropy, where the classifier
-  columns act as learned class anchors in feature space. We further show that the choice of outer objective
-  is decisive: pairing the closed-form inner solver with a standard MSE outer loss substantially underperforms
-  trajectory-based methods, while the discriminative outer loss closes most of the gap. On ImageNet-100
-  with four pre-trained backbones, CLP-DD substantially improves over LGM without DSA and approaches LGM
-  with DSA at a fraction of the computational cost. On ImageNet-1K, CLP-DD matches or surpasses LGM with
-  DSA on three of four backbones while running roughly $14\times$ faster and using less than one-eighth
+summary: 'Proposes CLP-DD for distilling data used to train linear probes on frozen pretrained vision encoders:
+  a sample-space kernel-ridge solver gives the linear probe induced by the synthetic set in closed form (exploiting
+  that frozen-feature linear probing has an exact solution, with no NTK approximation or inner-loop trajectory),
+  and the synthetic images are then updated by a temperature-scaled cross-entropy evaluating that induced classifier
+  on real features. Reports that pairing the closed-form solver with a discriminative outer loss (rather than
+  MSE) is decisive, and that on ImageNet-1K at 1 image per class, CLP-DD matches or surpasses LGM (linear gradient
+  matching) with DSA on three of four backbones; with DINOv2 it runs about 14x faster and uses under one-eighth
   of the GPU memory.'
+abstract: >-
+  Dataset distillation compresses a large training set into a small synthetic set that preserves
+  downstream training utility. While most existing methods target training networks from scratch,
+  modern visual transfer learning often uses frozen pre-trained encoders followed by lightweight
+  linear probing. Existing distillation methods for this setting either unroll iterative
+  linear-probe updates with trajectory-based gradient matching, or rely on closed-form formulations
+  originally designed for from-scratch training with neural-tangent-kernel (NTK) approximations.
+  Neither route exploits the fact that frozen-feature linear probing admits a closed-form solution
+  determined directly by the pre-trained features themselves, with no infinite-width approximation
+  and no inner-loop trajectory. We propose Closed-Form Linear-Probe Dataset Distillation (CLP-DD), a
+  bilevel formulation that computes the linear probe induced by the synthetic set with a
+  sample-space kernel ridge solver. The synthetic images are then updated by evaluating this induced
+  classifier on real features through a temperature-scaled softmax cross-entropy, where the
+  classifier columns act as learned class anchors in feature space. We further show that the choice
+  of outer objective is decisive: pairing the closed-form inner solver with a standard MSE outer
+  loss substantially underperforms trajectory-based methods, while the discriminative outer loss
+  closes most of the gap. On ImageNet-100 with four pre-trained backbones, CLP-DD substantially
+  improves over LGM without DSA and approaches LGM with DSA at a fraction of the computational cost.
+  On ImageNet-1K, CLP-DD matches or surpasses LGM with DSA on three of four backbones while running
+  roughly $14\times$ faster and using less than one-eighth of the GPU memory. The code is available
+  at https://github.com/Guang000/CLP-DD.
 awesome_sections:
 - Main / Self-Supervised Distillation
 notes: 'Venue updated 2026-12-15 from ''arXiv 2026'': arXiv comment: NeurIPS 2026.'
@@ -67,3 +70,5 @@ affiliations:
 - Hokkaido University
 - University of Nevada, Reno
 venue_checked_on: '2026-12-15'
+builds_on:
+- linear-gradient-matching-2025

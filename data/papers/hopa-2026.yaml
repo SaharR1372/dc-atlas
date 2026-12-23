@@ -73,8 +73,7 @@ explained:
     objectives and produces similarity tensors of size $\mathcal O(k^2N^2)$, which the paper calls
     computationally prohibitive and poorly scalable as more modalities are added.
   idea: >-
-    Instead of modeling every modality pair, extract a single scalar "unified semantic feature" per
-    instance - the leading singular vector of the SVD of the per-instance cross-modality Gram matrix -
+    Instead of modeling every modality pair, extract a single vector, the "unified semantic feature", per instance - the leading singular vector of the SVD of the per-instance cross-modality Gram matrix -
     and use it as a compact proxy for the instance's full high-order cross-modal structure; this proxy
     slots into trajectory matching with minimal changes to the bimodal recipe (LoRS-style trajectory
     matching plus a learned similarity matrix) while avoiding the combinatorial pairwise blow-up.
@@ -103,31 +102,22 @@ explained:
     Three omnimodal (video+audio+text) benchmarks: MSR-VTT, VGGSound-S, DiDeMo, evaluated by average
     R@1/R@5 retrieval. MSR-VTT@500 (Table 1): HoPA R@1/R@5 22.1/42.9 vs LoRS 21.8/42.4, vs full-data
     22.6/44.8. VGGSound-S@500 (Table 2): HoPA 13.4/36.4 vs LoRS 13.3/35.6, vs full-data 13.7/37.7.
-    DiDeMo@100 (Table 3): HoPA 18.4/37.2 vs LoRS (at 500, 5x the budget) 17.3/37.6 - HoPA beats LoRS's
-    larger-budget number with a fifth of the pairs, the paper's strongest compression claim. Cost:
+    DiDeMo@100 (Table 3): HoPA 18.4/37.2 vs LoRS (at 500, 5x the budget) 17.3/37.6 - HoPA beats LoRS's larger-budget R@1 with a fifth of the triplets, while its R@5 is slightly lower. Cost:
     despite added SVD overhead, HoPA distillation wall-clock is roughly half of LoRS's at comparable
     budgets (e.g. MSR-VTT@500: HoPA 57.6 min vs LoRS 120.4 min) because it distills all modalities
-    jointly rather than pairwise. Cross-architecture transfer (Table 4): data distilled on ImageBind
-    transfers well to OmniBind (R@1 13.13 vs ImageBind-source 13.15) but poorly to LanguageBind (R@1
-    5.93), a large drop. The key ablation (Table 5, MSR-VTT@500) compares the omniwise (joint) proxy
+    jointly rather than pairwise. Cross-architecture transfer (Table 4): on VGGSound-S, training on 200 triplets distilled with ImageBind raises the average R@1 of ImageBind from 12.25 (zero-shot) to 13.15, of LanguageBind from 4.91 to 5.93 and of OmniBind from 12.92 to 13.13. The key ablation (Table 5, MSR-VTT@500) compares the omniwise (joint) proxy
     against three pairwise variants: HoPA 22.25% vs a 3-pair baseline 18.11%, a text-anchored ("T-bind")
     variant 20.19%, and a vision-anchored ("V-bind") variant 19.85%, with pairwise variants degrading
     further as the budget grows while HoPA improves. A rank ablation (Table 6) shows rank-1 beats
     rank-2 (MSR-VTT R@1 22.25% vs 20.48%), supporting the single-leading-singular-vector design choice
-    over a richer multi-mode proxy. An SVD-cost ablation (Table 7) reports the SVD/backprop-through-SVD
-    overhead as 3.5% extra cost during expert-trajectory (buffer) generation but 39.1% extra during the
-    distillation step itself, due to higher-order derivatives through the SVD.
+    over a richer multi-mode proxy. An SVD-cost ablation (Table 7) shows that the SVD takes about 3.5% of the time in expert-trajectory (buffer) generation but 39.1% of the time in distillation (53.28 s without it, 87.48 s with it, per 100 iterations), due to higher-order derivatives through the SVD.
   limitations: >-
     The paper states (Appendix F) that the underlying TESLA-style trajectory-matching algorithm has a
-    non-trivial memory footprint that limits scalability to very large synthetic datasets. The 39.1%
-    per-iteration overhead of differentiating through the SVD could become a bottleneck at higher
+    non-trivial memory footprint that limits scalability to very large synthetic datasets. Differentiating through the SVD takes 39.1% of the distillation time and could become a bottleneck at higher
     embedding dimensions or larger modality counts $k$. The method assumes frozen pretrained encoders
     throughout and does not explore end-to-end fine-tuning. All experiments use exactly three modalities
     (video, audio, text); generalization to four or more modalities simultaneously, which motivates the
-    paper's framing, is not empirically tested. Cross-architecture transfer to a different pretrained
-    joint-embedding backbone (LanguageBind) shows a large accuracy drop relative to transferring to a
-    closely related one (OmniBind), suggesting the proxy's benefit is tied to the specific embedding
-    geometry it was distilled in.
+    paper's framing, is not empirically tested. The gain on unseen models is small (R@1 +1.02 on LanguageBind, +0.21 on OmniBind).
 notes: ''
 affiliations:
 - National University of Singapore

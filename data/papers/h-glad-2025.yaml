@@ -32,22 +32,22 @@ facets:
   regime: single-level
   scale:
   - mnist-cifar
+  - tiny-imagenet
   - imagenet-subsets
   - imagenet-1k
 tier: notable
 links:
-  code: https://github.com/ndhg1213/H-GLaD
+  code: https://github.com/ndhg1213/H-PD
   project: null
 status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: full-text
-summary: Extends GLaD-style generative-prior distillation by systematically exploring hierarchical feature
+summary: H-GLaD (named H-PD in the latest version of the paper) extends GLaD-style generative-prior distillation by systematically exploring hierarchical feature
   layers within a pretrained GAN, rather than a single fixed latent space, since different layers offer
   different informative guidance for distillation; also introduces a class-relevant feature-distance metric
-  that lowers the cost of evaluating synthetic sets. Matches or surpasses diffusion-based generative distillation
-  at extreme compression (IPC=1, IPC=10) at comparable time cost.
+  that lowers the cost of evaluating synthetic sets. On ImageNet subsets with hard labels it is ahead of the diffusion-based methods Minimax and D4M at IPC=1; the paper also claims this for IPC=10, but its comparison table covers only IPC=1. The time cost is comparable to GLaD.
 abstract: Dataset distillation is an emerging dataset reduction method, which condenses large-scale datasets
   while maintaining task accuracy. Current parameterization methods achieve enhanced performance under
   extremely high compression ratio by optimizing determined synthetic dataset in informative feature domain.
@@ -102,8 +102,7 @@ explained:
     as $z_i^*$ and passed through $G_i$ to initialize the next layer. After traversing all layers to the
     pixel domain, the single best-performing intermediate synthetic set (by real validation accuracy,
     tracked only across the small number of per-layer candidates) is output. The generator itself is
-    never fine-tuned; only the latents are optimized, exactly as in GLaD. The framework is validated on
-    top of DC, DSA, DM, MTT/TESLA (bilevel/matching methods) and, separately, on top of SRe2L (decoupled,
+    never fine-tuned; only the latents are optimized, exactly as in GLaD. The framework is tested on top of DSA, DM and TESLA (matching methods) and, separately, on top of SRe2L (decoupled,
     BN-statistics-matching synthesis) to reach Tiny-ImageNet and full ImageNet-1K.
   evidence: >-
     ImageNet-Subset (128x128) · IPC=1 · same architecture as backbone · hard labels (Table 1): H-PD beats
@@ -129,7 +128,7 @@ explained:
     GLaD's generator-availability dependency and does not test out-of-distribution/random generators as
     GLaD did; the per-layer greedy search with early stopping by a proxy metric is not guaranteed to find
     the jointly optimal layer/latent combination; absolute accuracy at full ImageNet-1K IPC=1 remains very
-    low (2.6%) even though it triples GLaD's number; the paper notes the released GLaD code lacks TESLA's
+    low (2.6%) even though it is more than double GLaD's number; the paper notes the released GLaD code lacks TESLA's
     CIFAR-10 augmentation/hyperparameters, which depresses the ConvNet baseline it compares against on
     CIFAR-10 (Table 4).
 tier_reason: 'A notable step in generative-latent optimization: optimizes across a hierarchy of GAN layers rather

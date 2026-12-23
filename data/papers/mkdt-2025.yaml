@@ -53,7 +53,7 @@ facets:
   prior: [trained-experts]
 builds_on:
 - mtt-2022
-tier_reason: 'A notable step in self-supervised condensation: per its abstract, shows direct trajectory matching
+tier_reason: 'A notable step in self-supervised condensation: shows direct trajectory matching
   fails under SSL gradient variance and matches trajectories of a knowledge-distilled student instead.'
 affiliations:
 - University of California, Los Angeles

@@ -52,3 +52,7 @@ tier_reason: 'A notable step bridging trajectory matching and coreset selection:
 affiliations:
 - Korea Advanced Institute of Science and Technology
 venue_checked_on: '2026-12-18'
+facets:
+  scale:
+  - mnist-cifar
+  - tiny-imagenet

@@ -31,12 +31,12 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: TimeDC condenses time series with two-fold modal matching, decomposition-driven frequency
-  matching to preserve spectral structure and curriculum training-trajectory matching (with a buffer of
-  precomputed expert trajectories) to preserve temporal dependencies, aiming for effective and generalized
-  condensation rather than a single-domain surrogate objective. The paper reports effectiveness and
-  efficiency gains over prior time-series condensation baselines across real datasets.
+  depth: full-text
+summary: TimeDC condenses time series with two-fold modal matching, decomposition-driven frequency matching
+  to preserve spectral structure and curriculum training-trajectory matching (with a buffer of precomputed
+  expert trajectories) to preserve temporal dependencies, aiming for effective and generalized condensation
+  rather than a single-domain surrogate objective. The paper reports lower forecasting error than coreset selection
+  and than the image methods DC and MTT applied to time series, by up to 13.5% in MAE on seven datasets.
 abstract: The expanding instrumentation of processes throughout society with sensors yields a proliferation
   of time series data that may in turn enable important applications, e.g., related to transportation
   infrastructures or power grids. Machine-learning based methods are increasingly being used to extract
@@ -58,3 +58,5 @@ affiliations:
 - East China Normal University
 - University of Electronic Science and Technology of China
 venue_checked_on: '2026-12-18'
+builds_on:
+- mtt-2022

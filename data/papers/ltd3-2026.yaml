@@ -21,16 +21,14 @@ families:
 facets:
   labels: mixed
   regime: decoupled
-  prior:
-  - trained-experts
-  scale:
-  - mnist-cifar
-  - imagenet-1k
+  prior: [trained-experts]
+  scale: [mnist-cifar, imagenet-1k]
+  parameterization: [pixels]
 applications:
 - long-tail
 tier: catalogued
 links:
-  code: null
+  code: https://github.com/koesnujmik/LTD3
   project: null
   pdf: https://arxiv.org/pdf/2612.16219
 status:
@@ -84,8 +82,8 @@ explained:
     two together give 67.3, the best overall and Few-group result. Removing diverse prior strengths drops overall
     accuracy from 67.3 to 58.7. K=3 gives the best Few-group accuracy and is chosen as the accuracy-efficiency trade-off,
     while K=4 has the highest overall accuracy (67.8).
-  limitations: On CIFAR-10-LT, compared with the authors' rerun EDC* in Table 2, the method does not fully recover
-    Many-group accuracy in every setting. In Table 1 it loses to RLDD at CIFAR-100-LT with IF=50 and IPC=50 (43.7
+  limitations: On CIFAR-10-LT, compared with the authors' rerun EDC* in Table 2, the method is still lower on the Many group in
+    five of six settings (by 3.0 to 10.0 points). In Table 1 it loses to RLDD at CIFAR-100-LT with IF=50 and IPC=50 (43.7
     versus 44.2). The authors list adaptive expert selection and aggregation, and extension beyond image classification,
     as future work.
 builds_on:
@@ -95,5 +93,4 @@ builds_on:
 affiliations:
 - Konkuk University
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
-  (Codex CLI), approved by Claude opus. Held by the reviewers, then resolved by hand.'
+notes: 'Added 2026-12-16 by the weekly update, from the full text. Checked by hand.'

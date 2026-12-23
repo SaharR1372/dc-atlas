@@ -4,7 +4,7 @@ title: Sparse Parameterization for Epitomic Dataset Distillation
 short: SPEED
 arxiv: null
 url: https://papers.nips.cc/paper_files/paper/2023/hash/9e8889198d16fb79926e71adbe38cae4-Abstract-Conference.html
-date: 2023-01
+date: '2023-12-10'
 venue:
   name: NeurIPS 2023
   status: conference
@@ -31,11 +31,12 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: other
-  depth: abstract
+  depth: full-text
 summary: 'Applies dictionary learning and sparse coding to dataset distillation: Spatial-Agnostic Epitomic
   Tokens and Sparse Coding Matrices represent and select the most significant features, decoded by a Feature-Recurrent
   Network into hierarchical, high-compression synthetic images; reports state-of-the-art results on high-resolution
-  benchmarks and downstream applications, compatible with a variety of matching objectives.'
+  benchmarks and downstream applications, compatible with a variety of matching objectives. On six ImageNet
+  subsets it gains 11.2 points on average over HaBa at the storage of 1 image per class.'
 abstract: null
 awesome_sections:
 - Main / Distilled Dataset Parametrization

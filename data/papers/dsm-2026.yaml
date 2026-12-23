@@ -93,7 +93,7 @@ explained:
     and logit difficulty scores, and SUA plus ISS together beating either alone.
   limitations: At IPC=1 there is a single group, so SUA gives no differentiated supervision and DSM and FADRM perform
     similarly on most datasets, though some settings gain and some drop. Results drop on ImageWoof with a ResNet50
-    student at IPC 1 and 10. SUA and ISS each hurt ImageWoof when used alone. The best forward-epoch ratio and screening
+    student at IPC 1 and 10. Used alone, SUA and ISS each hurt ImageWoof, and ISS also hurts CIFAR-10 a little (47.6% vs. 48.2%, Table 5). At 50 IPC, DSM is slightly below FADRM on ImageNet-1K with a ResNet101 student (65.2% vs. 65.5%, Table 3) and on Tiny-ImageNet with a ResNet50 student (56.6% vs. 57.8%). The best forward-epoch ratio and screening
     method depend on the dataset. Screening methods were not studied on Tiny-ImageNet or ImageNet-1K for lack of
     compute.
 builds_on:
@@ -109,5 +109,4 @@ affiliations:
 - The University of Queensland
 - Zhejiang University
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
-  (Codex CLI), approved by Claude opus.'
+notes: 'Added 2026-12-16 by the weekly update, from the full text.'

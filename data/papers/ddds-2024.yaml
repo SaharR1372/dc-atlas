@@ -21,6 +21,7 @@ settings:
 - image-classification
 families:
 - coreset-selection
+- decoupled-synthesis
 facets:
   labels: mixed
   regime: selection
@@ -35,7 +36,7 @@ facets:
   - imagenet-1k
 tier: catalogued
 links:
-  code: null
+  code: https://github.com/ndhg1213/DDDS
   project: null
   pdf: https://arxiv.org/pdf/2412.09959
 status:
@@ -87,8 +88,8 @@ explained:
     is trained or fine-tuned during dataset construction; evaluation then trains five randomly initialized student
     networks on the distilled data, with soft labels from a pretrained teacher.
   evidence: The main protocol uses teacher soft labels, with ResNet-18 as the backbone for high-resolution data.
-    In Table 1 (ResNet-18 teacher and student, soft labels) the paper reports 61.0% on ImageNet-1K at 50 IPC and
-    63.0% at 100 IPC, against 60.3% and 61.4% for IGD in the same table. On ImageWoof at 10 IPC it reports 44.5%,
+    In Table 1 (ResNet-18 teacher and student, soft labels) the paper reports 61.0% on ImageNet-1K at 50 IPC
+    (best baseline IGD, 60.3%) and 63.0% at 100 IPC (best baseline D3HR, 62.5%). On ImageWoof at 10 IPC it reports 44.5%,
     against 39.8% for IGD. In Table 2 with soft labels and a ResNet-18 backbone, it reports 63.8% on CIFAR-100 at
     50 IPC against 62.3% for D4M, 58.5% on TinyImageNet at 50 IPC against 52.7% for D4M, and 61.0% on CIFAR-10 at
     50 IPC against 60.9% for D4M. In the ConvNet block of Table 2 (ConvNet-3 for CIFAR-10/100 and ConvNet-4 for
@@ -112,5 +113,4 @@ affiliations:
 - Peng Cheng Laboratory
 - Shanghai Jiao Tong University
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
-  (Codex CLI), approved by Claude opus.'
+notes: 'Added 2026-12-16 by the weekly update, from the full text.'

@@ -1,8 +1,9 @@
 id: an-efficient-dataset-condensation-2023
 type: paper
 title: An Efficient Dataset Condensation Plugin and Its Application to Continual Learning
+short: Continual-learning plugin
 arxiv: null
-url: https://openreview.net/forum?id=Murj6wcjRw
+url: https://proceedings.neurips.cc/paper_files/paper/2023/hash/d5f34e7e70d80f5037ab16a48e2d186e-Abstract-Conference.html
 date: '2023-12-10'
 venue:
   name: NeurIPS 2023
@@ -21,8 +22,12 @@ families:
 - distribution-matching
 - parameterization
 facets:
-  parameterization: [factorized-bases]
+  parameterization:
+  - factorized-bases
   regime: single-level
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
 applications:
 - continual-learning
 tier: catalogued
@@ -33,13 +38,12 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: openreview
-  depth: abstract
-summary: >-
-  Observes that dataset-condensation matching objectives operate in high-dimensional pixel space
-  even though natural images are locally connected and have lower intrinsic dimension, and proposes
-  a plugin that instead condenses images into two low-rank matrices, matching raw and synthetic data
-  in this low-dimensional manifold for higher condensation efficiency. Demonstrated as a continual-learning
-  replay buffer, presented at NeurIPS 2023.
+  depth: full-text
+summary: Observes that dataset-condensation matching objectives operate in high-dimensional pixel space even
+  though natural images are locally connected and have lower intrinsic dimension, and proposes a plugin that
+  instead condenses images into two low-rank matrices, matching raw and synthetic data in this low-dimensional
+  manifold for higher condensation efficiency. With the same storage, adding it to DM raises CIFAR-10 accuracy
+  from 48.9% to 59.8% at 10 images per class. It is also tested as a continual-learning replay buffer.
 abstract: null
 awesome_sections:
 - Applications / Continual Learning
@@ -48,3 +52,8 @@ venue_checked_on: '2026-12-15'
 builds_on:
 - dc-2021
 - dm-2023
+affiliations:
+- JD Explore Academy
+- Northeastern University (China)
+- The University of Sydney
+- University of Maryland, College Park

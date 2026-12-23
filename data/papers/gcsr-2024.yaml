@@ -29,7 +29,7 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: GCSR (GCSR) condenses a graph by reconstructing an interpretable, closed-form self-expressive
+summary: GCSR condenses a graph by reconstructing an interpretable, closed-form self-expressive
   adjacency for the condensed nodes (each node reconstructed from a sparse combination of the others
   in its feature subspace) instead of learning a structure generator or dropping structure entirely,
   while node features are refined by multi-step gradient matching against the full graph's training
@@ -50,8 +50,6 @@ abstract: With the increasing demands of training graph neural networks (GNNs) o
   of the proposed method across diverse GNN models and datasets. Our code is available at \url{https://github.com/zclzcl0223/GCSR}.
 builds_on:
 - gcond-2022
-notes: Family assigned from secondary sources (paper text/GitHub description via search), since the
-  abstract alone does not name the matching mechanism.
 short: GCSR
 affiliations:
 - Shanghai Jiao Tong University

@@ -17,13 +17,13 @@ settings:
 families: []
 tier: notable
 links:
-  code: null
+  code: https://github.com/SPOC-group/dataset-distillation-memorization
   project: null
 facets:
   labels: soft-static
   regime: decoupled
   prior:
-  - trained-experts
+  - pretrained-classifier
 status:
   verified: true
   verified_on: '2026-09-13'
@@ -64,8 +64,7 @@ explained:
     transformer on modular addition ($p{=}113$, the grokking/delayed-generalization setup of Nanda et
     al.), with teachers checkpointed at different points to obtain memorizing-only, partially- and
     fully-generalizing teachers; (2) multinomial logistic regression on i.i.d. Gaussian inputs with
-    i.i.d. random labels, where three sample-complexity thresholds $\alpha=n/d$ are derived in closed
-    form in the high-dimensional proportional limit — teacher memorization capacity
+    i.i.d. random labels, where three sample-complexity thresholds $\alpha=n/d$ are studied, the first two with a closed form (in the high-dimensional limit for the teacher) — teacher memorization capacity
     $\alpha^{\text{T}}_{\text{label}}\le 2$ (Cover's theorem), student identifiability
     $\alpha^{\text{S}}_{\text{id}}(\rho)=1/\rho$, and student memorization capacity
     $\alpha^{\text{S}}_{\text{label}}(\rho)$; (3) matched-capacity single-hidden-layer ReLU MLPs
@@ -84,15 +83,14 @@ explained:
     task-generalization data $\mathcal{D}_{\text{val}}$ stays near the (low) teacher's own validation
     accuracy — the leaked information is specific to what the teacher memorized, not the underlying
     modular-addition structure. Binary logistic regression, $d{=}1600$, $\rho{=}0.8$ (Fig. 3): held-out
-    test accuracy on memorized data grows monotonically with $\alpha{=}n/d$ and reaches $\ge$99% at
-    $\alpha^{\text{S}}_{\text{id}}(\rho{=}0.8)\simeq1.26$ — a fifth of the "memorized" data is recovered
-    essentially perfectly from soft labels alone, just above the identifiability threshold. GPT-2 on
+    test accuracy on memorized data grows with $\alpha{=}n/d$ (it falls again at larger $\alpha$) and reaches $\ge$99% at
+    $\alpha^{\text{S}}_{\text{id}}(\rho{=}0.8)\simeq1.26$ — the held-out fifth of the memorized data, never seen by the student, is recovered almost perfectly just above the identifiability threshold. In this setting the student is solved from the teacher's logits with the pseudo-inverse, not trained on softmax labels. GPT-2 on
     random sequences (Sec. 5.3, Fig. 7): teacher fits 6000 memorized sequence-class pairs (1000
     possible classes, random-guess baseline $\approx$0.1%); students trained on soft labels for
     $\rho=\{0.2,0.5,0.8\}$ of that set reach held-out test accuracy $\{21.3\%,52.4\%,65.2\%\}$ while
     training accuracy is $\approx$99.5% in all three cases — at $\rho{=}0.8$ the student recovers
     >60% accuracy on sequences it never saw, from a teacher whose only "knowledge" is memorization by
-    construction. Multi-class scaling (Fig. 4B, $\rho{=}0.8$, $\tau{=}10$): the four relevant capacity/
+    construction. Multi-class scaling (Fig. 4B, $\tau{=}10$; the text says $\rho{=}0.8$, the caption $\rho{=}0.55$): the four relevant capacity/
     leakage thresholds scale differently with class count $c$
     ($\alpha^{\text{S}}_{\text{id}}\sim1/c$; $\alpha^{\text{T}}_{\text{label}}\sim\alpha^{\text{S}}_{\text{label}}\sim1/\log c$;
     a class-shuffled control threshold $\alpha^{\text{S-shuffle}}_{\text{label}}\sim1/\sqrt{c}$).
@@ -102,8 +100,7 @@ explained:
     simple models (logistic regression, one-hidden-layer ReLU MLPs, small transformers) chosen for
     theoretical tractability, plus a single GPT-2 experiment whose leakage thresholds are not shown to
     generalize to deeper architectures; does not explore regularization or optimizer choices as factors
-    in capacity; teachers are constructed to either purely memorize or purely generalize, not the
-    realistic mixture large models exhibit; no privacy defense or mitigation is proposed or evaluated,
+    in capacity; most teachers purely memorize, and a mix of memorized facts and real structure is studied only in the small modular-addition task; no privacy defense or mitigation is proposed or evaluated,
     left as future work ("whether it can be hidden for privacy reasons").
 summary: Shows that students trained on a teacher's soft labels can achieve non-trivial, sometimes near-perfect,
   accuracy on held-out data the teacher memorized but never generalized to, including on i.i.d. random datasets

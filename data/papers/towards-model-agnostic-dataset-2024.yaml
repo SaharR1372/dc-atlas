@@ -29,8 +29,7 @@ status:
 summary: Addresses the tendency of condensed images to overfit to the particular network used during distillation
   by condensing with multiple heterogeneous models simultaneously, using a Gradient Balance Module to equalize each
   model's contribution and a Mutual Distillation with spatial-semantic decomposition to keep their semantics aligned,
-  improving the cross-architecture usability of condensed images built on distribution-alignment and trajectory-tracking
-  methods.
+  improving how well the condensed images work across different networks; the method itself uses gradient matching.
 abstract: Abstract. The advancement of deep learning has coincided with the proliferation of both models and available
   data. The surge in dataset sizes and the subsequent surge in computational requirements have led to the development
   of the Dataset Condensation (DC). While prior studies have delved into generating synthetic images through methods
@@ -53,3 +52,4 @@ builds_on:
 affiliations:
 - Kyung Hee University
 venue_checked_on: '2026-12-18'
+short: HMDC

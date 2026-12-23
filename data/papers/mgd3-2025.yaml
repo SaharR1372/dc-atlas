@@ -27,6 +27,7 @@ facets:
   regime: training-free
   scale:
   - imagenet-1k
+  - imagenet-subsets
 tier: notable
 links:
   code: https://github.com/jachansantiago/mode_guidance/
@@ -79,7 +80,7 @@ explained:
     A frozen DiT-XL/2 (or, in a robustness check, LDM's U-Net, or a general-purpose text-to-image Stable
     Diffusion model) generates class-conditioned samples via classifier-free guidance (scale 4.0, 50 steps).
     Mode Discovery: K-means (k=IPC) clusters real images' VAE-encoder latents per class into $N$ modes
-    $\mathbf{M_c}=\{m_1,...,m_N\}$ (any clustering algorithm works per the paper's own ablation). Mode
+    $\mathbf{M_c}=\{m_1,...,m_N\}$ (GMM and k-means work best; DBSCAN is about 5 points lower on ImageNette at IPC=10, Table 7). Mode
     Guidance: at each reverse step, a guidance vector $\mathbf{g}_t=(m_i-\hat{x}_0^t)$ (the direction from
     the model's current denoised-latent estimate toward the assigned target mode $m_i$) is added to the
     noise prediction, $\hat{\epsilon}_\theta(x_t,t,c)=\tilde\epsilon_\theta(x_t,t,c)+\lambda\cdot
@@ -96,7 +97,7 @@ explained:
     points over the prior SOTA the abstract cites; on IDC, MGD3 55.9%/61.9%/72.1% vs. MinMax 53.1%/59.0%/
     69.6%. ImageNet-100, hard-label, IPC=20 (Table 2): MGD3 beats MinMaxDiff by 1.3-1.6 points across
     ConvNet-6/ResNetAP-10/ResNet-18 (e.g. ResNetAP-10: 33.9% vs. 32.3%); at IPC=10, IDC-1 (a
-    pixel-optimization method) edges out MGD3 slightly but at far higher cost. ImageNet-1K, soft-label
+    pixel-optimization method) edges out MGD3 slightly with ConvNet-6 and ResNet-18, but at far higher cost. ImageNet-1K, soft-label
     (RDED-style region soft labels, ResNet-18 teacher/student), IPC=10/50: MGD3 beats prior SOTA by 1.3/1.6
     points (Fig. 4d); scaling to larger student backbones at IPC=50 (Table 3): MGD3 ResNet-101 67.7% vs.
     EDC 64.9% vs. D4M 63.4% vs. RDED 61.2%. Generative-prior comparison, ImageNet-A-E, IPC=10, hard-label
@@ -109,19 +110,13 @@ explained:
     vs. Minimax's ~10 hours (fine-tuning) and IDC-1's >100 hours. Key ablation (Table 5, ImageNette IPC=10):
     Mode Discovery alone gives 53.2%/57.1%/53.5% (ConvNet-6/ResNetAP-10/ResNet-18); +Mode Guidance raises
     it to 57.5%/63.8%/62.0%; +Stop Guidance further to 59.6%/66.4%/64.4% — each of the three stages adds
-    measurable accuracy, with Mode Guidance contributing the largest single jump. Sampler-agnosticism (Table
-    6): the method improves both DDPM and DDIM samplers, and both LDM (U-Net) and DiT (Transformer)
-    backbones, similarly.
+    measurable accuracy, with Mode Guidance contributing the largest single jump. ImageWoof (Table 8, hard labels) is mixed: MGD3 is ahead of Minimax at 100 IPC with ResNet-18 (68.8% vs 65.7%), but behind at 20 IPC with ResNetAP-10 (43.6% vs 45.8%) and ResNet-18 (41.9% vs 42.5%). For ImageWoof the DiT was first trained on ImageWoof itself (Appendix E), so this is not the no-fine-tuning setting. Sampler-agnosticism (Table 6): on ImageNette at IPC=10 the method helps with both DDPM and DDIM samplers, but much more on DiT (+7.6/+5.2 points) than on LDM (+1.6/+1.9).
   limitations: >-
     The headline numbers use a DiT pretrained on ImageNet-1K, i.e. matched to the target distribution for
-    every ImageNet-derived experiment; the off-target Stable Diffusion test (Fig. 4c) is real but shows a
-    smaller improvement and is reported only for ImageNet-1K, not for ImageNette/IDC/ImageNet-100, so its
-    generality across datasets is untested; hard-label and soft-label protocols are used for different
-    dataset groups within the same paper (ImageNette/IDC/ImageNet-100 hard, ImageNet-1K soft), so results
-    are not directly comparable across the paper's own tables; mode discovery uses K-means with k fixed
+    every ImageNet-derived experiment; the off-target Stable Diffusion test is reported for ImageNette, ImageIDC and ImageNet-1K (Fig. 4a-c, soft labels), but not for ImageNet-100; hard-label and soft-label protocols are used for different
+    dataset groups within the same paper (ImageNette/IDC/ImageNet-100 hard, ImageNet-1K soft), so results are not directly comparable across the paper's own tables; only ImageNet-100 is reported under both with the same DiT generator (Table 10); mode discovery uses K-means with k fixed
     equal to IPC, which ties the number of distinct modes assumed to the budget rather than to the true
-    number of underlying data clusters; the paper does not report results below IPC=10 or above IPC=100/
-    IPC=50 for ImageNet-1K's largest backbones.
+    number of underlying data clusters; the paper reports nothing below IPC=10 or above IPC=100, and the larger ImageNet-1K backbones only at IPC=50.
 tier_reason: 'A notable step in diffusion-guided synthesis: drops distillation-loss fine-tuning and guides sampling
   toward discovered modes to raise intra-class diversity.'
 affiliations:

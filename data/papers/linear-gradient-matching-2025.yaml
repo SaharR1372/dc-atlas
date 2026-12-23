@@ -20,6 +20,8 @@ families:
 facets:
   prior: [pretrained-classifier]
   regime: single-level
+  labels: hard
+  scale: [imagenet-1k, imagenet-subsets]
 builds_on:
 - dc-2021
 - dsa-2021
@@ -37,9 +39,9 @@ status:
 summary: Linear Gradient Matching distills a dataset for training linear probes on top of a frozen,
   pretrained self-supervised vision model, optimizing synthetic images so that gradients they induce in
   the linear classifier match those from real data. The paper reports that the resulting synthetic sets
-  outperform all real-image baselines, generalize across pretrained backbones (e.g. a set distilled via
-  DINO trains a competitive linear CLIP probe), and are effective for fine-grained classification and
-  for interpretability probes such as measuring embedding-space similarity between models.
+  outperform the real-image baselines on ImageNet and on fine-grained datasets (on Spawrious they only match
+  class centroids, 48.3% vs 48.4%), generalize across pretrained backbones (e.g. a set distilled via
+  DINO trains a competitive linear CLIP probe), and are useful for interpretability probes such as measuring embedding-space similarity between models.
 abstract: The task of dataset distillation aims to find a small set of synthetic images such that training
   a model on them reproduces the performance of the same model trained on a much larger dataset of real
   samples. Existing distillation methods focus on synthesizing datasets that enable training randomly
@@ -99,12 +101,13 @@ explained:
     single image per class. Table 2 (cross-model transfer): images distilled with one backbone train
     competitive linear probes on a different backbone's embeddings in most cells (e.g. DINO-v2-distilled
     ImageNet-1k evaluated on EVA-02: 65.4%), with one notable failure pair (CLIP ↔ MoCo-v3, attributed to
-    poor model alignment, Sec. 4.6). Table 3 / Fig. 3, 5 (ablation, ImageNet-100): removing the pyramid
-    representation causes the largest cross-model performance drop (high-frequency overfitting artifacts
-    visibly appear in Fig. 5); removing color decorrelation has the smallest quantitative effect but the
-    largest visual effect (oversaturated, incorrect colors); increasing the number of differentiable-
+    poor model alignment, Sec. 4.6). Table 3 / Fig. 3, 5 (ablation, ImageNet-100): removing augmentation causes by far the largest cross-model drop (77.8% to 33.3% on average), followed by
+    removing the pyramid (67.1%, with high-frequency artifacts in Fig. 5); removing color decorrelation costs little
+    (76.4%), but the colors become oversaturated and wrong; increasing the number of differentiable-
     augmentation rounds per step monotonically improves both same-model and cross-model performance
-    (Fig. 3). Cost (Compute Budget, Appendix): distilling ImageNet-100 takes ~3 hours on 1 H200 GPU;
+    (Fig. 3). On fine-grained data the lead over Centroids is larger (Table 5, average of the four backbones: Stanford Dogs
+    69.9% vs. 58.1%, CUB 66.2% vs. 55.7%). On Spawrious, a test for false background cues, there is no gain (48.3%
+    vs. 48.4%, Table 4). Cost (Compute Budget, Appendix): distilling ImageNet-100 takes ~3 hours on 1 H200 GPU;
     ImageNet-1k takes ~12 hours on 4 H200 GPUs (limited to 3 augmentation rounds instead of 10 due to a data
     loading bottleneck); the paper notes trained linear probes converge in minutes vs. up to a full day
     training on the full dataset.

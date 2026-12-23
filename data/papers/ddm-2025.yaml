@@ -22,7 +22,7 @@ applications:
 - continual-learning
 tier: notable
 links:
-  code: null
+  code: https://github.com/SaharR1372/DM_Style_matching
   project: null
 status:
   verified: true
@@ -82,11 +82,9 @@ explained:
     gives a further gain, with the paper noting ICD is irrelevant at IPC=1 (no intra-class diversity to exploit)
     where the accuracy gain (Table 1) is attributed entirely to style matching.
   limitations: >-
-    No GPU-hour, wall-clock or memory comparison is reported anywhere in the paper despite adding two extra
+    The paper does not report the cost of making the condensed set (GPU hours, time or memory) despite adding two extra
     loss terms (per-layer moments, per-layer Gram matrices over multiple layers, plus a k-NN search for ICD)
-    on top of DM's single MMD term, so the added compute cost relative to plain DM is not quantified. Hard
-    labels only; no soft-label or teacher-relabeling variant is tested, unlike most other 2024-2025 entries in
-    this group. Evaluated only against DM-family baselines (DM, CAFE, DataDAM, IDM) plus DD/DG/DSA and coreset
+    on top of DM's single MMD term, so the added compute cost relative to plain DM is not quantified. At 1 IPC it is below older methods on CIFAR-10 (27.9% vs. 31.6% for CAFE and 28.8% for DSA), CIFAR-100 (13.5% vs. 14.0% for CAFE and 13.9% for DSA) and Tiny-ImageNet (4.9% vs. 5.7% for DSA). Hard labels only; no soft-label or teacher-relabeling variant is tested. Evaluated only against DM-family baselines (DM, CAFE, DataDAM, IDM) plus DD/DG/DSA and coreset
     selection; no comparison to trajectory matching (MTT) or to the richer-statistics distribution-matching
     methods (M3D, WMDD, NCFM) that were concurrent or slightly earlier. Random networks only (no pretrained or
     partially trained embeddings), so it does not test whether style matching helps or is redundant once
@@ -94,9 +92,7 @@ explained:
 summary: 'Decomposes the dataset distribution that distribution matching targets into content and style, and identifies
   two shortcomings of the plain distribution-matching objective: a style mismatch between real and condensed data,
   and limited intra-class diversity in the condensed set. Matches per-layer feature-map statistical moments as a
-  style term and maximizes intra-class KL divergence among synthetic samples as a content-diversity term, reporting
-  accuracy gains of up to 4.1% on CIFAR-10, 4.2% on CIFAR-100, 4.3% on Tiny-ImageNet, 2.0% on ImageNet-1K, 3.3%
-  on ImageWoof, 2.5% on ImageNette, and 5.5% in continual-learning accuracy over the distribution-matching baseline.'
+  style term and maximizes intra-class KL divergence among synthetic samples as a content-diversity term, reporting gains over DM, at 10 images per class, of 4.1 points on CIFAR-10, 4.2 on CIFAR-100, 4.3 on Tiny-ImageNet, 2.0 on ImageNet-1K, 3.3 on ImageWoof and 2.5 on ImageNette, and 5.5 points in continual learning.'
 abstract: 'Dataset Condensation (DC) aims to reduce deep neural networks training efforts by synthesizing a small
   dataset such that it will be as effective as the original large dataset. Conventionally, DC relies on a costly
   bi-level optimization which prohibits its practicality. Recent research formulates DC as a distribution matching

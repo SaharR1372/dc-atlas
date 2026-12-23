@@ -23,7 +23,7 @@ settings:
 families: []
 tier: core
 links:
-  code: https://github.com/Guang000/Awesome-Dataset-Distillation
+  code: null
   project: null
 status:
   verified: true

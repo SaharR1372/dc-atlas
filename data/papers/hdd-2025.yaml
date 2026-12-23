@@ -30,8 +30,7 @@ status:
   depth: abstract
 summary: Embeds pretrained-network features into Lorentz hyperbolic space and matches the hyperbolic (geodesic)
   distance between synthetic and real class centroids instead of Euclidean distribution matching, explicitly encoding
-  the data's hierarchical structure into the distilled set; pruning in hyperbolic space is shown to retain model
-  performance with only 20% of the distilled set.
+  the data's hierarchical structure into the distilled set; distilling from only 20% of the original training images, picked in hyperbolic space, is shown to keep performance.
 abstract: To address the computational and storage challenges posed by large-scale datasets in deep learning, dataset
   distillation has been proposed to synthesize a compact dataset that replaces the original while maintaining comparable
   model performance. Unlike optimization-based approaches that require costly bi-level optimization, distribution

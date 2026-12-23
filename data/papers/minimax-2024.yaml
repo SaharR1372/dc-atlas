@@ -27,6 +27,7 @@ facets:
   - diffusion
   regime: generator-fine-tuning
   scale:
+  - imagenet-subsets
   - imagenet-1k
 tier: landmark
 links:
@@ -95,24 +96,22 @@ explained:
     per-sample optimization.
   evidence: >-
     ImageWoof, hard labels, ResNet-18/ResNetAP-10/ConvNet-6 (Table 1, all methods reproduced under the same
-    protocol): at IPC=100, Ours 65.7%/64.5%/61.1% vs. second-best DiT baseline 58.9%/56.4%/53.4%
-    (+5.5-8.1 points, the headline gain the abstract cites); at IPC=10, Ours 39.2%/39.2%/37.0% vs. DiT
+    protocol): at IPC=100, Ours 65.7%/64.5%/61.1% against the DiT baseline 58.9%/58.3%/53.4%; the best other results are 61.5% with ResNet-18 (random real images), 61.7% with ResNetAP-10 (Herding) and 55.0% with ConvNet-6 (DM); at IPC=10, Ours 37.6%/39.2%/37.0% vs. DiT
     34.7%/34.7%/34.2%; full-dataset upper bound ~86-89%. ImageNette/ImageIDC (Table 3, hard labels,
-    ResNet-10): consistent smaller but positive margins over DiT and DM at all IPC 10/20/50. ImageNet-1K
+    ResNet-10): smaller margins over DiT and DM, positive in every cell except ImageIDC at IPC=10, where plain DiT is ahead (54.1% against 53.1%). ImageNet-1K
     (Table 4, RDED's validation protocol, 224x224): IPC=10 Ours 44.3% vs. RDED 42.0% vs. SRe2L 21.3% vs. DiT
     baseline 39.6%; IPC=50 Ours 58.6% vs. RDED 56.5% vs. SRe2L 46.8% — a decoupled-synthesis (SRe2L/RDED)
     head-to-head under a protocol the paper adopts but does not fully restate (RDED's own protocol
     typically trains with teacher soft-label relabeling, so this comparison may not be a hard-label-only
     one, unlike the paper's own ImageWoof/Nette/IDC tables). Distribution-matching quality (Table 2, MMD to
-    real features): Ours lowest (4.0 at IPC=50) vs. DM 4.8, DiT 5.4, IDC-1 6.7. Cost: under 1 hour to
+    real features): Ours lowest (4.0 at IPC=50) vs. DM 4.8, DiT 5.4, IDC-1 6.7; at IPC=100 DM is lower (4.0 vs. 4.3). Cost: under 1 hour to
     fine-tune+generate IPC=100 for a 10-class subset on a single RTX 4090, vs. IDC-1's >90 hours (the
     "under one-twentieth" claim), with GPU memory constant across IPC (unlike IDC-1/GLaD). Key ablation
     (Table 5, ResNet-10, ImageWoof/ImageIDC): naive representativeness alignment (Eq. 2, pulling to the
     distribution center rather than the minimax version) *degrades* accuracy at every IPC relative to plain
     Difffit fine-tuning (e.g. ImageWoof IPC=50: 47.1% vs. 51.0% baseline); the minimax diversity term alone
     gives the largest single gain (54.9%/68.4% at IPC=50 on Woof/IDC); combining minimax representativeness
-    + minimax diversity (the full method) gives the best result (56.3%/69.6%), confirming the minimax
-    formulation (not naive centroid-matching) is what makes the representativeness term useful at all.
+    + minimax diversity (the full method) gives the best result (56.3%/69.6%), so the minimax form of the representativeness term helps alone at IPC=10 (37.4% vs. 35.6% on ImageWoof), and at IPC=50 only together with the diversity term.
   limitations: >-
     The diffusion model (DiT) is pretrained on ImageNet-1K, i.e. matched to the target distribution for
     every experiment in the paper (ImageWoof/Nette/IDC/100/1K are all ImageNet subsets or ImageNet-1K
@@ -123,9 +122,8 @@ explained:
     classification setting and leaves other data domains to future work; fine-tuning still requires a class-
     conditional generator pretrained at the target's scale/resolution, so the "under 1 hour" distillation
     cost excludes the (much larger) upfront DiT-pretraining cost; the ImageNet-1K comparison follows RDED's
-    protocol by reference without the paper independently confirming its own label regime there.
-tier_reason: 'Co-origin of diffusion-guided synthesis: fine-tunes a diffusion model with minimax representativeness
-  and diversity criteria and samples the distilled set from it; listed with D4M as the family''s origin.'
+    protocol by reference without the paper independently confirming its own label regime there. On ImageNet-100 at 10 images per class it is below IDC-1 on all three test networks (e.g. 22.5% vs. 25.1% on ResNet-18, Table 7); at 20 images per class it is ahead.
+tier_reason: 'One of the two origins of diffusion-guided synthesis, with D4M: fine-tunes a diffusion model with minimax representativeness and diversity criteria and samples the distilled set from it.'
 affiliations:
 - Czech Technical University in Prague
 - Duke University

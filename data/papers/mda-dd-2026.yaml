@@ -19,11 +19,11 @@ settings:
 families:
 - distribution-matching
 facets:
-  scale:
-  - flickr30k-coco
+  scale: [flickr30k-coco, large-scale-other]
+  regime: single-level
 tier: catalogued
 links:
-  code: null
+  code: https://github.com/Jun-Shen04-Jia/MDA-DD
   project: null
   pdf: https://arxiv.org/pdf/2611.16418
 status:
@@ -75,12 +75,11 @@ explained:
     mean recall is 60.9 for MDA-DD against 54.8 for equally sized real subsets and 51.7 for CovMatch. In the cross-architecture
     test on Flickr30K with 100 pairs, all methods are distilled with NFNet+BERT and evaluated on an unseen NF-ResNet50
     image encoder with the BERT text encoder held fixed; MDA-DD reaches 13.3 IR@1 against 4.7 for CovMatch. On MS-COCO
-    with 100 pairs (RTX 5090), distillation takes 1.3 h against 2.8 h for CovMatch, and neither stores expert checkpoints,
-    whereas RepBlend needs 16.6 GB of expert storage. In the ablation on Flickr30K with the dynamic queue enabled
+    with 100 pairs (RTX 5090), distillation takes 1.3 h against 2.8 h for CovMatch, and neither stores expert checkpoints, whereas RepBlend needs 16.6 GB of expert storage. The paper's cost table also lists an expert time of 2.0 h for both CovMatch and MDA-DD, and 78.6 h for RepBlend. On LLaVA-CC3M (334K training pairs, Table 7), MDA-DD is best at 200 and 500 pairs, with 7.92 and 8.88 IR@1. In the ablation on Flickr30K with the dynamic queue enabled
     and asymmetric dual projection disabled, replacing covariance with SOCM changes mean recall by +0.10, -0.23
     and -0.13 points at 100, 200 and 500 pairs. The paper states that the queue provides the largest retrieval gains
     among the components.
-  limitations: The paper concedes that current multimodal distillation, including MDA-DD, depends on CLIP-style
+  limitations: Part of the gain comes from how the final model is trained, not from the synthetic pairs. On Flickr30K with 500 pairs, giving that model the dual projection raises mean recall from 35.1 to 39.4 with the original distillation design (Table 4). With the same downstream model, MDA-DD still leads CovMatch (55.7 against 41.0). The paper concedes that current multimodal distillation, including MDA-DD, depends on CLIP-style
     dual-encoder architectures, which limits use with native multimodal LLMs and transfer to unified autoregressive
     generation. Its queue analysis holds for a fixed synthetic set with independent model trajectories and assumed
     bounded losses, and it does not show convergence of the joint optimization. The stage-averaged distribution
@@ -92,5 +91,4 @@ builds_on:
 affiliations:
 - National University of Singapore
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
-  (Codex CLI), approved by Claude opus.'
+notes: 'Added 2026-12-16 by the weekly update, from the full text.'

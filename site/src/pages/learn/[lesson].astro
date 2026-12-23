@@ -22,20 +22,28 @@ export async function getStaticPaths() {
 }
 interface Props { l: Lesson; prev?: Lesson; next?: Lesson }
 const { l, prev, next } = Astro.props;
-const { Content } = await render(l);
+const { Content, headings } = await render(l);
+const sections = headings.filter((h) => h.depth === 2 && !/^(Remember|Go deeper)/.test(h.text));
+const ls = await lessons();
 const n = OUTLINE.findIndex((o) => o.id === l.id) + 1;
 const part = partOf(l.data.part);
 const upcoming = OUTLINE[n];
 ---
-<Base title={`${l.data.title} · Learn`} noindex={PREVIEW} description={`${l.data.question} ${l.data.answer}`}>
+<Base title={`${l.data.title} · Learn`} noindex={PREVIEW} ogImage="learn/og-learn.png" ogAlt="Dataset condensation, step by step: a visual course for images and image-text pairs. Ten random real photos train a network to 14.7% on CIFAR-10; ten condensed images reach 44.3%." description={`${l.data.question} ${l.data.answer}`}>
   <div class={`part-${part.id}`}>
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href={LEARN}>Learn</a> <span aria-hidden="true">/</span> <span>{part.name}</span>
-      <span aria-hidden="true">/</span> <span>Lesson {n} of {OUTLINE.length}</span>
+      <a href={LEARN}>Learn</a><span aria-hidden="true">/</span><a href={`${LEARN}#part-${part.id}`}>{part.name}</a><span aria-hidden="true">/</span><span aria-current="page">Lesson {n} of {OUTLINE.length}</span><span aria-hidden="true">·</span><span>{minutes(l)} min</span>
     </nav>
-    <div class="lesson-progress" aria-hidden="true">
-      {OUTLINE.map((_, i) => <i class={i + 1 < n ? "done" : i + 1 === n ? "here" : ""} />)}
-    </div>
+    <nav class="lesson-progress" aria-label="All lessons">
+      {OUTLINE.map((o, i) => {
+        const cls = [i + 1 < n ? "done" : i + 1 === n ? "here" : "", i === 2 || i === 6 ? "gap" : ""].join(" ").trim();
+        const ready = ls.some((x) => x.id === o.id);
+        return ready
+          ? <a class={cls} href={lessonHref(o.id)} title={`Lesson ${i + 1}: ${o.title}`} aria-current={i + 1 === n ? "page" : undefined}><span class="sr-only">Lesson {i + 1}: {o.title}</span></a>
+          : <i class={cls} />;
+      })}
+    </nav>
+    <article>
     <header class="lesson-head">
       <h1 class="lesson-title">{l.data.title}</h1>
       <p class="lesson-question">{l.data.question}</p>
@@ -43,11 +51,17 @@ const upcoming = OUTLINE[n];
         <p class="eyebrow">The short answer</p>
         {l.data.answer}
       </div>
-      <p class="muted chapter-time" style="margin-top:0.8rem">{minutes(l)} min read{l.id === "what-is-open" ? "" : ", plus figures to play with"}</p>
+      {sections.length >= 3 && (
+        <nav class="lesson-toc" aria-label="In this lesson">
+          <span class="eyebrow">In this lesson</span>
+          <ol role="list">{sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
     </header>
 
-    <article class="prose lesson-body">
+    <div class="prose lesson-body">
       <Content components={{ MethodFilm, DrawCompare, MixLabel, SampleGrid, OneChange, PairSearch, RecallBySize, PairMatrix, GenPair, GapChart }} />
+    </div>
     </article>
 
     <nav class="chapter-pager" aria-label="Lessons">
@@ -58,14 +72,15 @@ const upcoming = OUTLINE[n];
         </a>
       ) : (
         <a class="card pager-link" href={LEARN}>
-          <span class="eyebrow">&larr; All lessons</span>
-          <span class="pager-title">{COURSE_TITLE}</span>
+          <span class="eyebrow">&larr; Back</span>
+          <span class="pager-title">All lessons</span>
         </a>
       )}
       {next ? (
         <a class="card pager-link next" href={lessonHref(next.id)}>
-          <span class="eyebrow">Next lesson &rarr;</span>
+          <span class="eyebrow">Next · lesson {n + 1} &rarr;</span>
           <span class="pager-title">{next.data.title}</span>
+          <span class="pager-q muted">{next.data.question}</span>
         </a>
       ) : (
         <a class="card pager-link next" href={LEARN}>

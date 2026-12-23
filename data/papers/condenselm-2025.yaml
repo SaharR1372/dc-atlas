@@ -4,7 +4,7 @@ title: 'CondenseLM: LLMs-driven Text Dataset Condensation via Reward Matching'
 short: CondenseLM
 arxiv: null
 url: https://aclanthology.org/2025.emnlp-main.65/
-date: 2025-01
+date: 2025-11
 venue:
   name: EMNLP 2025
   status: conference
@@ -25,11 +25,11 @@ status:
   verified_on: '2026-09-13'
   source: aclanthology
   depth: abstract
-summary: Proposes CondenseLM, which uses an LLM-driven pipeline guided by reward matching to generate
-  condensed text-classification datasets directly rather than optimizing embedding-level synthetic samples,
-  aiming to improve representability and coverage over prior text condensation methods; reports it substantially
-  outperforms coreset-selection and dataset-condensation baselines on SST-2, MNLI, AG News and IMDB while
-  reducing computational cost.
+summary: Proposes CondenseLM, which uses an LLM-driven pipeline guided by reward matching to generate condensed
+  text-classification datasets directly rather than optimizing embedding-level synthetic samples, aiming to
+  improve representability and coverage over prior text condensation methods; reports higher accuracy than
+  coreset selection on SST-2, MNLI, AG News and IMDB at 5 to 20 texts per class, and than earlier condensation
+  methods where those could be run (not on IMDB), at a lower computational cost.
 abstract: null
 awesome_sections:
 - Applications / Text
@@ -38,3 +38,6 @@ venue_checked_on: '2026-12-15'
 facets:
   prior: [llm]
   regime: training-free
+affiliations:
+- Agency for Science, Technology and Research
+- Nanyang Technological University

@@ -96,7 +96,7 @@
 .sky-noscript a { color: #8fb3ea; }
 
 /* Hero copy inside the sky. */
-.hero-badge { margin-bottom: 1rem; color: #b7bccb; border-color: #3a3f52; }
+.hero-badge { margin: 0 0 1rem; color: #b7bccb; font-size: 0.85rem; letter-spacing: 0.02em; }
 .hero-title { font-size: 2.75rem; line-height: 1.1; margin: 0 0 1.1rem; max-width: 15ch; color: #f1f2f5; }
 .hero-lede { font-size: 1.06rem; line-height: 1.62; margin: 0 0 1.6rem; color: #c3c8d4; max-width: 42ch; }
 .hero-lede strong { color: #eceef0; font-weight: 600; }

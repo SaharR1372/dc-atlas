@@ -50,19 +50,14 @@ abstract: >-
   achieves state-of-the-art on video datasets at different scales, with a notably smaller memory storage
   budget. Our code is available at https://github.com/yuz1wan/video_distillation.
 notes: >-
-  Per secondary sources, the dynamic fine-tuning stage can also use trajectory or distribution matching;
-  gradient-matching is listed as the primary/static-stage backbone.
+  The dynamic stage works with distribution matching (DM), trajectory matching (MTT) or FRePo; the static stage uses gradient matching (DC).
 explained:
   before: >-
     Naive video distillation directly ports image-domain matching (DC's gradient matching, DM's
     distribution matching, MTT's trajectory matching, FRePo's kernel closed-form regression) to video by
-    treating every synthetic clip as a small stack of frames matched against a bipartite set of real
-    frames, with no special handling of the time axis.
+    treating every synthetic clip as a small stack of frames with every synthetic frame matched to every real frame, with no special handling of the time axis.
   problem: >-
-    The paper's own pre-analysis (Sec. 3) shows this naive approach wastes most of its budget: increasing
-    the number of real/synthetic frames matched, or the number of temporal segments, gives at most a few
-    points of accuracy while multiplying compute and memory (16x GPU memory going from 1 to 16 frames),
-    and distilling to a single still frame per class already recovers most of the achievable accuracy —
+    The paper's own pre-analysis (Sec. 3) shows this naive approach wastes most of its budget: matching more real or synthetic frames gives at most about 3 points of accuracy while multiplying memory (16x GPU memory going from 1 to 16 frames), cutting the video into more temporal segments saves memory but lowers accuracy, and distilling to a single still frame per class already recovers most of the achievable accuracy —
     meaning the temporal dimension of naively distilled synthetic clips contributes little of what is
     learned.
   idea: >-
@@ -87,13 +82,11 @@ explained:
     at 82% storage. HMDB51 IPC=1: FRePo+Ours 8.6% vs. FRePo 7.2% (full data 28.6%). Table 3 (top-5,
     large-scale): Kinetics-400 IPC=5, MTT+Ours 11.5% vs. MTT 9.1% (full 34.6%); SSv2 IPC=1, MTT+Ours 5.5%
     vs. MTT 3.9% (full 29.0%). Table 4 (cross-architecture, MiniUCF IPC=1): MTT+Ours transfers much better
-    to unseen CNN+GRU (14.8% vs. 8.4%) and CNN+LSTM (13.4% vs. 7.3%) architectures than naive MTT. Key
-    ablation (Table 1, Sec. 3.3): distilling to a single still frame per class already reaches >17%
-    accuracy on MiniUCF with DM, and increasing real/synthetic frame counts from 1 to 8 gains under 3
-    points while using up to 16x more GPU memory, directly motivating the disentangled design; a second
+    to unseen CNN+GRU (14.8% vs. 8.4%) and CNN+LSTM (13.4% vs. 7.3%) architectures than naive MTT. The gain is not general: DM+Ours is below DM on Kinetics-400 at IPC=5 (7.0% vs. 9.1%), and MTT+Ours is level with MTT on MiniUCF at IPC=5 and HMDB51 at IPC=1. Key ablation (Fig. 5, Sec. 3.3): distilling to a single still frame per class already reaches >17%
+    accuracy on MiniUCF with DM, and going from 1 to 16 real and synthetic frames gains under 3 points (17.4% to 20.3%) while using about 16x more GPU memory, directly motivating the disentangled design; a second
     ablation (Fig. 8, Table 8) shows the disentangled method specifically improves accuracy on the
     "dynamic" (high inter-frame-change) half of MiniUCF classes relative to a "Static-DC" (frame
-    duplication only) baseline, isolating that the dynamic memory is capturing real motion information.
+    duplication only) baseline, which the authors read as better motion learning. In Table 8, however, adding dynamic memory helps static classes at least as much (14.9% to 23.1%, against 13.0% to 19.5% for dynamic classes).
   limitations: >-
     Gains shrink on the largest, most class-rich dataset (Kinetics-400, 400 classes) because the
     integrator network $\mathcal{H}$ is shared across all classes and the paper explicitly declines to
@@ -107,3 +100,8 @@ tier_reason: 'Core to video condensation: finds naive frame-wise matching barely
 affiliations:
 - Shanghai Jiao Tong University
 venue_checked_on: '2026-12-18'
+builds_on:
+- dc-2021
+- dm-2023
+- mtt-2022
+- frepo-2022

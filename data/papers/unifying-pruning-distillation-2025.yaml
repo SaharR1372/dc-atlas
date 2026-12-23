@@ -1,0 +1,42 @@
+id: unifying-pruning-distillation-2025
+type: paper
+title: Unifying Dataset Pruning and Distillation for Efficient Large-scale Compression
+short: PCA (pruning and distillation benchmark)
+arxiv: '2502.06434'
+url: null
+date: '2025-02-10'
+venue:
+  name: ICML 2026
+  status: conference
+authors:
+- Lingao Xiao
+- Songhua Liu
+- Yang He
+- Xinchao Wang
+kind: evaluation-benchmark
+settings:
+- image-classification
+families: []
+studies:
+- decoupled-synthesis
+- coreset-selection
+tier: notable
+links:
+  code: https://github.com/ArmandXiao/Unifying-Dataset-Pruning-and-Distillation
+  project: null
+facets:
+  labels: mixed
+status:
+  verified: true
+  verified_on: '2026-12-22'
+  source: arxiv-api
+  depth: abstract
+summary: >-
+  Puts dataset pruning (choosing real images) and dataset distillation (making new ones) into one
+  benchmark. The abstract reports that with soft labels, distilled images do not always beat random
+  real subsets, and that pruning beats distillation when the kept set is small. It then proposes
+  PCA (Prune, Combine, Augment), a hard-label method that selects easy real images by pruning
+  scores, combines them, and trains with limited augmentation.
+tier_reason: >-
+  A notable evaluation study: one of the few benchmarks that compares distilled sets with selected
+  real subsets under the same protocol.

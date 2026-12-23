@@ -4,12 +4,14 @@ statement: At large scale, it is not established that synthesized sets beat well
 why: >-
   The case for synthesis is that a subset of real images cannot express as much as optimized data.
   Under hard labels and standardized protocols on ImageNet-scale benchmarks, recent re-evaluations
-  find coresets comparable or better at far lower construction cost.
+  find coresets comparable or better, at a cost that does not grow with the budget.
 status: contested
 settings: [image-classification]
 evidence:
   - paper: dd-vs-coresets-2026
-    note: State-of-the-art distilled sets are comparable to or worse than coresets on ImageNet-1K, ImageNet-100 and ImageNette under standardized protocols, and cost substantially more.
+    note: State-of-the-art distilled sets are worse than coresets on ImageNet-1K and, in most settings, on ImageNet-100. On ImageNette they lead only at 10 IPC, and only in some protocols.
   - paper: hard-truths-soft-labels-2026
     note: With hard labels, only RDED reliably beats random selection on ImageNet-1K among the methods tested, and it can still trail strong coresets.
+  - paper: unifying-pruning-distillation-2025
+    note: In one benchmark for pruning and distillation, distilled images trained with soft labels do not always beat random real subsets, and pruning wins when the kept set is small.
 attacked_by: [hard-truths-soft-labels-2026]

@@ -29,9 +29,10 @@ status:
   verified_on: '2026-09-13'
   source: acm
   depth: abstract
-summary: Matches both class-wise Gaussian prototypes and covariance matrices of pretrained-model features between
-  real and synthetic data, rather than means alone, to increase within-class diversity of the distilled set, reporting
-  state-of-the-art distribution-matching results on both image and speech datasets.
+summary: Matches both the class prototypes (mean features) and the covariance matrices of pretrained-model
+  features between real and synthetic data, rather than means alone, to increase the diversity of the distilled
+  set, and uses a history of prototypes to keep the synthesis stable, reporting state-of-the-art distribution-matching
+  results on both image and speech datasets.
 abstract: null
 awesome_sections:
 - Main / Distribution/Feature Matching Surrogate Objective

@@ -1,9 +1,10 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { splitLead } from "../../lib/split-lead";
 import PaperRow from "../../components/PaperRow.astro";
 import {
   papers, paper, family, setting, paradigm, paradigmColor, primaryUrl, papersCiting, label, shortName,
-  dateLabel, truncate, facetValue, KIND_LABEL, DEPTH_LABEL, VENUE_TIER_LABEL, linkIds, nameIds, mathText,
+  dateLabel, truncate, facetValue, KIND_LABEL, DEPTH_LABEL, TIER_NOTE, VENUE_TIER_LABEL, linkIds, nameIds, mathText,
 } from "../../lib/atlas";
 
 export function getStaticPaths() {
@@ -14,15 +15,16 @@ const p = paper(id as string)!;
 const url = primaryUrl(p);
 const fams = p.families.map((f) => family(f)).filter(Boolean);
 const lead = fams[0];
-const pdc = lead ? paradigmColor(lead.paradigm) : "var(--border-strong)";
+const pdc = lead ? paradigmColor(lead.paradigm) : "var(--text-muted)";
 const EX = [
   ["before", "What came before"], ["problem", "The problem"], ["idea", "The idea"],
   ["method", "How it works"], ["evidence", "Evidence"], ["limitations", "Limitations"],
 ] as const;
 const FACET_LABEL: Record<string, string> = {
   parameterization: "What is stored", labels: "Labels", prior: "Prior / networks used",
-  regime: "Optimization regime", scale: "Largest scale evaluated",
+  regime: "Optimization regime", scale: "Datasets evaluated",
 };
+const [evLead, evRest] = p.explained?.evidence ? splitLead(p.explained.evidence) : ["", ""];
 const facets = Object.entries(p.facets ?? {}).filter(([, v]) => v && (!Array.isArray(v) || v.length));
 const followUps = papersCiting(p.id);
 // Families a non-method paper (analysis, benchmark, survey, ...) is about, when recorded.
@@ -57,7 +59,7 @@ const bib = `@${bibType}{${bibKey},\n${bibFields.map(([k, v]) => `  ${k.padEnd(b
     <p class="muted" style="margin:0 0 1.2rem; font-size:0.92rem;">
       <strong style="color:var(--text); font-weight:600;">{p.venue.name}</strong>
       {p.venue_tier && <span class={`vt-badge vt-${p.venue_tier}`} title={VENUE_TIER_LABEL[p.venue_tier]} data-pagefind-ignore>{p.venue_tier}</span>}
-      {" "}· first public {dateLabel(p.date)}
+      {" "}· first public {!p.arxiv && /-01$/.test(String(p.date)) ? String(p.date).slice(0, 4) : dateLabel(p.date)}
       {p.arxiv && <> · arXiv <a href={`https://arxiv.org/abs/${p.arxiv}`}>{p.arxiv}</a></>}
     </p>
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.8rem;">
@@ -65,8 +67,8 @@ const bib = `@${bibType}{${bibKey},\n${bibFields.map(([k, v]) => `  ${k.padEnd(b
       {p.links?.code && <a class="badge" href={p.links.code}>code ↗</a>}
       {p.links?.project && <a class="badge" href={p.links.project}>project page ↗</a>}
       {p.links?.openreview && <a class="badge" href={p.links.openreview}>OpenReview ↗</a>}
-      <span class="badge" style={`border-color:var(--tier-${p.tier}); color:var(--tier-${p.tier});`}>{p.tier}</span>
-      <span class="badge" title={p.status.verified ? `checked against ${p.status.source} on ${p.status.verified_on}` : "not yet verified"}>
+      <span class="badge" title={TIER_NOTE[p.tier]} style={`border-color:var(--tier-${p.tier}); color:var(--tier-${p.tier});`}>{p.tier}</span>
+      <span class="badge" title={`How much of this paper was read to write this page. ${p.status.verified ? `Title and authors checked on ${p.status.verified_on}.` : "Not yet checked."}`}>
         {p.status.verified ? "✓ " : "unverified · "}{DEPTH_LABEL[p.status.depth]}
       </span>
     </div>
@@ -84,7 +86,15 @@ const bib = `@${bibType}{${bibKey},\n${bibFields.map(([k, v]) => `  ${k.padEnd(b
         {EX.filter(([k]) => p.explained?.[k]).map(([k, t]) => (
           <div class="measure">
             <p class="eyebrow">{t}</p>
-            <p style="margin:0;" set:html={linkIds(p.explained![k])} />
+            {k === "evidence" && evRest ? (
+              <Fragment>
+                <p style="margin:0;" set:html={linkIds(evLead)} />
+                <details class="more-numbers">
+                  <summary>More numbers</summary>
+                  <p set:html={linkIds(evRest)} />
+                </details>
+              </Fragment>
+            ) : <p style="margin:0;" set:html={linkIds(p.explained![k])} />}
           </div>
         ))}
       </div>

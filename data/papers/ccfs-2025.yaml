@@ -28,11 +28,12 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: Addresses the accuracy decay of dataset distillation at high images-per-class by curriculum-selecting real
-  images to combine with the synthetic set at each stage, coarse-to-fine and conditioned on the current synthetic
-  data rather than choosing real data once and independently, reporting gains of up to 6.6 points on CIFAR-10 and
-  5.8 on CIFAR-100 over prior real+synthetic combination methods at high IPC.
+  depth: full-text
+summary: Addresses the accuracy decay of dataset distillation at high images-per-class by curriculum-selecting
+  real images to combine with the synthetic set at each stage, coarse-to-fine and conditioned on the current
+  synthetic data rather than choosing real data once and independently, reporting 92.5% on CIFAR-10 and 71.5%
+  on CIFAR-100 with ResNet-18 at a 10% compression ratio, 6.6 and 5.8 points above the best earlier method
+  in its table.
 abstract: 'Dataset distillation (DD) excels in synthesizing a small number of images per class (IPC) but struggles
   to maintain its effectiveness in high-IPC settings. Recent works on dataset distillation demonstrate that combining
   distilled and real data can mitigate the effectiveness decay. However, our analysis of the combination paradigm

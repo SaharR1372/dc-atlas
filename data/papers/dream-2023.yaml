@@ -49,7 +49,10 @@ awesome_sections:
 - Main / Better Optimization
 facets:
   regime: single-level
-  scale: [mnist-cifar, tiny-imagenet]
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-1k
 builds_on:
 - idc-2022
 affiliations:

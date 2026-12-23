@@ -1,6 +1,7 @@
 id: on-divergence-measures-for-2022
 type: paper
 title: On Divergence Measures for Bayesian Pseudocoresets
+short: Pseudocoreset divergences
 arxiv: '2210.06205'
 url: null
 date: '2022-10-12'
@@ -27,11 +28,11 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Casts two representative dataset-distillation algorithms as approximations to Bayesian-pseudocoreset
+summary: Casts two dataset-distillation algorithms, DC and MTT, as approximations to Bayesian-pseudocoreset
   construction that minimize reverse KL divergence and Wasserstein distance respectively, giving a unifying
-  view of divergence measures for pseudocoreset construction, and proposes a new pseudocoreset algorithm
-  that instead minimizes forward KL divergence; shows empirically that pseudocoresets built this way better
-  reflect the true posterior even in high-dimensional Bayesian inference problems.
+  view of divergence measures for pseudocoreset construction, and proposes a new pseudocoreset algorithm that
+  instead minimizes forward KL divergence; shows empirically that pseudocoresets built this way better reflect
+  the true posterior even in high-dimensional Bayesian inference problems.
 abstract: 'A Bayesian pseudocoreset is a small synthetic dataset for which the posterior over parameters
   approximates that of the original dataset. While promising, the scalability of Bayesian pseudocoresets
   is not yet validated in realistic problems such as image classification with deep neural networks. On
@@ -47,12 +48,14 @@ abstract: 'A Bayesian pseudocoreset is a small synthetic dataset for which the p
   methods reflect the true posterior even in high-dimensional Bayesian inference problems.'
 awesome_sections:
 - Main / Distilled Dataset Parametrization
-notes: Bayesian-pseudocoreset paper, not a mainstream image-classification DD method; classified under
-  distribution-matching because it casts DC/DM-style methods as divergence-minimizing pseudocoreset construction.
-  Flagged as a classification doubt for senior review.
+notes: 'Not a mainstream distillation method: it links DC (gradient matching) to reverse KL divergence and
+  MTT (trajectory matching) to Wasserstein distance.'
 studies:
 - gradient-matching
 - trajectory-matching
 affiliations:
+- AITRICS
 - Korea Advanced Institute of Science and Technology
+- NAVER AI Lab
+- Stanford University
 venue_checked_on: '2026-12-18'

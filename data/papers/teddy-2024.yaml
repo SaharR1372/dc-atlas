@@ -27,11 +27,11 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: Replaces the multi-step-gradient dependence of bi-level, trajectory-style dataset distillation with a memory-efficient
-  first-order Taylor approximation, and replaces repeated per-iteration model training with a pre-cached pool of
-  weak models generated from a single base model, reporting up to 12.8-point gains and 46.6% less runtime over prior
-  methods on Tiny-ImageNet and full-size ImageNet-1K.
+  depth: full-text
+summary: Replaces the multi-step-gradient dependence of bi-level, trajectory-style dataset distillation with
+  a memory-efficient first-order Taylor approximation, and replaces repeated per-iteration model training with
+  a pre-cached pool of weak models generated from a single base model, reporting gains over SRe2L of up to
+  12.8 points on ImageNet-1K (10 images per class) and up to 4.1 on Tiny-ImageNet, with 46.6% less runtime.
 abstract: 'Dataset distillation or condensation refers to compressing a large-scale dataset into a much smaller
   one, enabling models trained on this synthetic dataset to generalize effectively on real data. Tackling this challenge,
   as defined, relies on a bi-level optimization algorithm: a novel model is trained in each iteration within a nested
@@ -56,3 +56,5 @@ facets:
 affiliations:
 - National University of Singapore
 venue_checked_on: '2026-12-18'
+builds_on:
+- sre2l-2023

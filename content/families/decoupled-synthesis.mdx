@@ -2,7 +2,7 @@
 title: Decoupled teacher-driven synthesis
 ---
 
-## The decoupling
+## Separating the network from the images
 
 Every surrogate-matching method couples the synthetic data to a network being trained on it, and that coupling
 made ImageNet-1K expensive. In 2023 the best ImageNet-1K result tabulated in a TPAMI review was TESLA's 27.9% at 50
@@ -45,7 +45,7 @@ With teacher relabeling, which is how nearly every paper reports results, tuned 
 RDED. At 10 IPC with ResNet-18 they cluster around 46–50% (EDC 48.6%, CV-DD 49.5%, PRISM 49.4%, CIM 48.7%), and at
 50 IPC around 58–61%. These rankings are fragile, for three reasons.
 
-**The same method, reported five ways.** SRe2L at 10 IPC with ResNet-18 is reported as 21.3% in its own paper, 31.1%
+**The same method, reported four ways.** SRe2L at 10 IPC with ResNet-18 is reported as 21.3% in its own paper, 31.1%
 when CIM re-runs it, 41.9% when DELT re-runs it with CDA's configuration, and 43.1% as CV-DD's tuned baseline. That
 20-point spread from recipe alone is larger than most improvements claimed in the family. [RD³](/papers/rd3-2026)
 unifies batch size and learning-rate schedule across methods and finds the published 27.3-point gap shrinks to 6.7.
@@ -60,7 +60,7 @@ reliably beats random real images under hard labels, though it can still trail t
 that the teacher's predictions on them stay meaningful. Inverted images drift; images built from real content do not.
 Realism is therefore not cosmetic in this family. It decides whether the teacher's labels are valid.
 
-## The label bill
+## What the labels cost to store
 
 The relabel stage has a cost that images-per-class does not count. Soft labels exceed the images by more than 30×
 on ImageNet-1K ([LPLD](/papers/lpld-2024)); [HALD](/papers/hald-2026) puts per-crop labels at 28.33 GB against
@@ -69,7 +69,7 @@ on ImageNet-1K ([LPLD](/papers/lpld-2024)); [HALD](/papers/hald-2026) puts per-c
 - Batching synthesis within classes raises diversity enough that labels can be pruned at random by 40× ([LPLD](/papers/lpld-2024)).
 - Static labels on real images plus a learned compensator cut label storage by up to 99% ([INFER](/papers/infer-2025)).
 - Two scalars per crop recover about 70% of the soft-vs-hard gap at roughly 500× less storage ([NRR-DD](/papers/nrr-dd-2025)).
-- A storage-free, label-smoothed hard-label phase between soft phases beats pruned labels by 9 points at equal storage ([HALD](/papers/hald-2026)).
+- A storage-free, label-smoothed hard-label phase between soft phases beats pruned labels at equal storage, by 2.9 points on the same images and by 9 points with better images ([HALD](/papers/hald-2026)).
 
 ## Where the family stands
 
@@ -77,5 +77,4 @@ Decoupled synthesis made ImageNet-scale condensation practical and remains the r
 datasets. The evidence from 2025–2026 suggests reading its headline numbers as measurements of the whole
 teacher-plus-recipe pipeline. The images contribute most clearly when they stay anchored to real data. The open
 problems are hard-label evaluation, which only two papers in the family report for their own method; honest
-accounting of label storage; and cross-architecture robustness, where batch-norm inversion methods degrade sharply on
-vision transformers ([RD³](/papers/rd3-2026)). See [Evaluation](/evaluation).
+accounting of label storage; and cross-architecture robustness, where SRe2L, CDA and DWA lose accuracy on a vision transformer ([RD³](/papers/rd3-2026)). See [Evaluation](/evaluation).

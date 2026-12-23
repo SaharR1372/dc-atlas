@@ -1,6 +1,7 @@
 id: rethinking-backdoor-attacks-on-2024
 type: paper
 title: 'Rethinking Backdoor Attacks on Dataset Distillation: A Kernel Method Perspective'
+short: Kernel view of backdoor attacks
 arxiv: '2311.16646'
 url: null
 date: '2023-11-28'
@@ -22,7 +23,7 @@ applications:
 - backdoor
 tier: catalogued
 links:
-  code: null
+  code: https://github.com/Mick048/KIP-based-backdoor-attack
   project: null
 status:
   verified: true

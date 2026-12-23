@@ -1,6 +1,7 @@
 id: a-discrepancy-based-perspective-2025
 type: paper
 title: A Discrepancy-Based Perspective on Dataset Condensation
+short: Discrepancy view of condensation
 arxiv: '2509.10367'
 url: null
 date: '2025-09-12'
@@ -24,8 +25,9 @@ status:
   source: arxiv-api
   depth: abstract
 summary: Recasts dataset condensation as minimizing a discrepancy between the real and synthetic data distributions,
-  showing that gradient-, distribution- and trajectory-matching objectives are instances of one framework and extending
-  the objective beyond test accuracy to robustness and privacy criteria.
+  and places gradient-, distribution- and trajectory-matching methods in one framework, stating for each whether
+  it fits exactly or only as an estimate, a relaxation or an analogy. It also discusses objectives beyond test
+  accuracy, such as robustness and differential privacy.
 abstract: Given a dataset of finitely many elements $\mathcal{T} = \{\mathbf{x}_i\}_{i = 1}^N$, the goal of dataset
   condensation (DC) is to construct a synthetic dataset $\mathcal{S} = \{\tilde{\mathbf{x}}_j\}_{j = 1}^M$ which
   is significantly smaller ($M \ll N$) such that a model trained from scratch on $\mathcal{S}$ achieves comparable
@@ -45,3 +47,4 @@ notes: 'Venue updated 2026-12-15 from ''arXiv 2025'': OpenAlex source ''Transact
 studies:
 - gradient-matching
 - distribution-matching
+- trajectory-matching

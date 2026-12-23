@@ -20,6 +20,7 @@ settings:
 families:
 - trajectory-matching
 - parameterization
+- distribution-matching
 facets:
   parameterization: [color-quantized]
   regime: single-level

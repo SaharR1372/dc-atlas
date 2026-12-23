@@ -78,7 +78,7 @@ explained:
     43.2%, RDED 41.1%, WMDD 38.2%, G-VBSM 35.7%, CIM's own re-run of SRe2L 31.1% (note: this SRe2L
     re-run differs both from SRe2L's own-reported 21.3% and from DELT's re-run of 41.9% at the same
     cell -- a third, still different value for the same nominal baseline); IPC=50 CIM 60.4% vs NRR-DD
-    60.1%, WMDD 57.6%, DELT 59.2%; IPC=100 CIM 62.4%, tied with DELT. ResNet-50 (Table 3): IPC=10 CIM
+    60.1%, WMDD 57.6%, DELT 59.2%; IPC=100 CIM 62.4%, tied with DELT. CIM is behind NRR-DD at IPC=1 (7.3% vs 11.6%). ResNet-50 (Table 3): IPC=10 CIM
     54.3% vs EDC 54.1%, CV-DD 51.3%, RDED 46.2%; IPC=50 CIM 65.9% vs EDC 64.3%. Cross-architecture at
     IPC=10 (Table 4, ResNet-18-distilled data transferred): CIM leads on all 6 tested architectures
     including ViT-T/16 (10.8% vs RDED 8.5%, SRe2L 3.2%). Cost: distills ImageNet-1K IPC=10 in 80 minutes
@@ -86,10 +86,9 @@ explained:
     25.34s / 1.56GB vs SRe2L 191.14s / 3.62GB and G-VBSM 259.84s / 4.94GB, but RDED remains faster and
     lighter (2.78s / 0.92GB) as the optimization-free reference. Genuine hard-label result (Table 7, App.
     E, ResNet-18, IPC=10, no relabel): ImageNet-1K -- CIM 22.0% vs RDED 19.7%, SRe2L 1.1%, G-VBSM 0.8%;
-    CIFAR-10 -- CIM 51.6% vs RDED 35.2%, G-VBSM 32.3%, SRe2L 10.9%. Key ablation: removing Relabel
-    collapses SRe2L/G-VBSM to near-chance on ImageNet-1K (Table 7) while CIM and RDED (both
-    real-content-anchored) degrade far less, isolating distributional proximity to real data, not the
-    relabeling mechanism itself, as what makes Relabel effective.
+    CIFAR-10 -- CIM 51.6% vs RDED 35.2%, G-VBSM 32.3%, SRe2L 10.9%. Key ablation: removing Relabel drops SRe2L and G-VBSM to about 1% on ImageNet-1K (Table 7) while CIM (48.7% to 22.0%) and RDED (41.1% to
+    19.7%), which stay close to real images, keep a little under half of their accuracy. This fits the
+    paper's claim that Relabel is reliable only when the images stay close to the real data.
   limitations: >-
     The paper's own stated limitation (App. A) is that CIM cannot match RDED's optimization-free
     efficiency despite being much faster than inversion-based methods. The 80-minute headline cost
@@ -97,10 +96,10 @@ explained:
     ranking and the feature-gap objective, so it inherits a dependence on that model's own training
     recipe (a dependency this family's other papers, e.g. sre2l-2023, already flag as unresolved).
     Soft-label storage across the multiple transformed views per image is not quantified. Gains over the
-    next-best methods (NRR-DD, DELT) are modest at IPC=50/100 (roughly 0.3-2.8 points) even though the
-    IPC=10 margin is larger, and the hard-label advantage over RDED (Table 7) is smaller than the
-    relabel+KD advantage, suggesting part of CIM's edge still comes from the relabeling step it argues
-    is only reliable once distribution shift is fixed.
+    next-best methods (NRR-DD, DELT) on ImageNet-1K with ResNet-18 are small at IPC=50 (0.3 and 1.2 points)
+    and zero at IPC=100 (tied with DELT), even though the IPC=10 margin is larger. At IPC=10 on ImageNet-1K
+    the advantage over RDED is smaller without relabeling (2.3 points, Table 7) than with it (7.6 points);
+    on CIFAR-100 and Tiny-ImageNet it is the other way round.
 summary: Argues that the squeeze-recover-relabel pipeline's implicit dual compression (data to model,
   model back to images) causes a distribution shift that makes the pretrained model an unreliable relabeler;
   CIM instead directly quantifies and minimizes a metric-driven information gap between real and synthetic
@@ -123,6 +122,8 @@ abstract: 'Recent advancements in scaling dataset distillation rely heavily on d
   previous SOTA approaches, such as NRR-DD and DELT, by 2.6% and 2.9%, respectively. Our code is available
   at https://github.com/LINs-lab/CIM.'
 builds_on:
+- rded-2024
+- sre2l-2023
 - nrr-dd-2025
 - delt-2025
 awesome_sections:
@@ -133,6 +134,4 @@ affiliations:
 - Westlake University
 - Zhejiang University
 venue_checked_on: '2026-12-15'
-tier_reason: 'Core to decoupled synthesis today: anchors a feature objective on real images, and its no-relabeling
-  ablation (inversion methods collapse, real-anchored ones survive) is the basis of the atlas''s argument that realism
-  is what makes teacher labels valid.'
+tier_reason: 'Core to decoupled synthesis today: anchors a feature objective on real images, and shows that methods anchored in real images keep accuracy without relabeling, while inversion methods collapse.'

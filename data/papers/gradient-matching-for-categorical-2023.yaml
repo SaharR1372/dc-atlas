@@ -4,7 +4,7 @@ title: Gradient Matching for Categorical Data Distillation in CTR Prediction
 short: CGM
 arxiv: null
 url: https://dl.acm.org/doi/10.1145/3604915.3608769
-date: 2023-01
+date: '2023-09-14'
 venue:
   name: RecSys 2023
   status: conference
@@ -30,9 +30,9 @@ status:
   depth: abstract
 summary: Proposes CGM (Categorical data distillation with Gradient Matching), which extends gradient-matching
   dataset distillation to the high-dimensional, sparse categorical features of click-through-rate prediction
-  data, addressing the blocked gradient flow through categorical embeddings and the cost of the resulting
-  bi-level optimization; distills a small synthetic dataset that trains CTR models from scratch toward
-  performance close to training on the full data.
+  data, addressing the blocked gradient flow through categorical embeddings and the cost of the bi-level optimization,
+  which it reduces with one-step gradient matching; distills a small synthetic dataset that trains CTR models
+  from scratch and reports better results than coreset selection and earlier distillation methods.
 abstract: null
 awesome_sections:
 - Applications / Recommender Systems

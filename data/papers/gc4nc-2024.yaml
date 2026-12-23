@@ -27,9 +27,11 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Introduces GC4NC, a benchmark that evaluates graph-condensation methods for node classification
-  across performance, efficiency, privacy preservation, denoising ability, NAS effectiveness and transferability,
-  reporting new insights into which design choices drive condensed-graph quality along these dimensions.
+summary: Introduces GC4NC, a benchmark that evaluates graph-condensation methods for node classification across
+  performance, efficiency, privacy preservation, denoising ability, NAS effectiveness and transferability,
+  and finds that trajectory matching usually gives the best accuracy but is costly, that methods without a
+  learned structure are cheaper but remove noise less well, and that condensed graphs lose their advantage
+  at larger sizes.
 abstract: Graph condensation (GC) is an emerging technique designed to learn a significantly smaller graph
   that retains the essential information of the original graph. This condensed graph has shown promise
   in accelerating graph neural networks while preserving performance comparable to those achieved with
@@ -49,10 +51,11 @@ notes: ''
 studies:
 - gradient-matching
 - trajectory-matching
-tier_reason: 'A notable graph-condensation benchmark: per its abstract, evaluates node-classification condensation
+- distribution-matching
+- kernel-closed-form
+tier_reason: 'A notable graph-condensation benchmark: evaluates node-classification condensation
   across performance, efficiency, privacy, denoising, NAS and transferability.'
 affiliations:
 - Emory University
-- Emory and Henry College
 - Google DeepMind (United Kingdom)
 venue_checked_on: '2026-12-18'

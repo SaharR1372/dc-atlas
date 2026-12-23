@@ -1,23 +1,22 @@
 ---
-title: "The ImageNet wall and the teacher"
+title: "Scaling up to ImageNet"
 order: 4
 part: images
 question: "Why did matching stop at small images, and what got past it?"
-answer: "The matching methods grew too costly, each in its own way, long before full-size ImageNet. The way past was to train one teacher network first, freeze it, make the images against it, and let it write the labels."
+answer: "Two of the matching methods grew too costly. The third could run, but only on shrunken images and with low accuracy. The way past was to train one teacher network first, freeze it, make the images against it, and let it write the labels."
 ---
 
-## The wall
+## Why matching stops at ImageNet
 
 ImageNet-1K has 1.28 million photos in 1,000 classes, usually used at 224×224 pixels. A CIFAR-10 image has
 about 3,000 numbers. An ImageNet image has about 150,000.
 
 The methods of [lesson 3](/learn/three-ways-to-match) did not get there in their own papers. Each hit a different limit. Trajectory matching
-keeps every training step of its fresh network in memory, and needed up to 144 GB for its largest runs. Gradient
+keeps every training step of its student network in memory, and needed up to 144 GB for its largest runs. Gradient
 matching needs gradients of gradients, class by class. Distribution matching avoids both and did run on all 1,000
 classes, but only on images shrunk to 64×64 pixels, and it reached 11.4% with 50 images per class.
 
-Before 2023, results on all 1,000 classes existed only on such shrunken images, and they were low. Two papers of
-2023 moved this, in two different ways.
+Before 2023, results on all 1,000 classes existed only on such shrunken images, and they were low. In 2023, two papers got past this limit in two different ways.
 
 ## First way: keep matching, fix the memory
 
@@ -75,8 +74,7 @@ The networks in this lesson are mostly ResNet-18, a standard 18-layer image netw
 This works at the full 224×224 size. Below is a recording of stage 2, made with the authors' code and settings:
 one image for each of 100 ImageNet classes, ten of them shown.
 
-*Guess before you press play: the method never sees a real photo at this stage. Will the images look like
-anything?*
+<p class="guess"><b>Guess before you press play:</b> the method never sees a real photo at this stage. Will the images look like anything?</p>
 
 <MethodFilm method="sre2l">
 The authors' recover script with the settings of their instructions: a ResNet-18 teacher (a standard 18-layer
@@ -89,18 +87,16 @@ network trained on the same photos.
 
 ### What to notice
 
-- **Drag to the middle of the run.** Shapes and colours come first, then a recognisable subject: a rooster, an
-  eagle over water, a frog. The pictures come out of the teacher alone. The stripes and repeats are normal for
+- **Drag to about step 1,000, three quarters along the slider.** Before that you see noise, then lines and colors.
+  By now most subjects can be recognized: a rooster, an ostrich, a tarantula. The pictures come out of the teacher alone. The stripes and repeats are normal for
   this method; these are not meant to pass as photos.
-- **Watch the two meters.** The image is asked for two things. The teacher must name the right class. Over the
-  100 images that happens early, with dips for single images, because every update sees a different cut-out. And
-  the statistics inside the teacher must look like those it stored from real photos. That gap gets worse for the
-  first few dozen updates, then keeps shrinking to the end, where about a tenth of it is left.
+- **Watch the two meters.** The image is asked for two things. The teacher must name the right class. Over the 100 images this happens early, with some setbacks on the way. And
+  the statistics inside the teacher must look like those it stored from real photos. That gap first gets wider, for about 70 updates. Then it shrinks, with ups and downs. At the end about a tenth of it is left.
 - **Follow the curve.** A second network that took no part in the run cannot name any image at first. At the end
   it names 94 of the 100. So a second convolutional network, trained on the same photos, reads them too. That is
   one check, with one kind of network, on one run.
 
-The stored statistics are worth a few more sentences. While a network trains, each of its layers keeps a running
+What are the stored statistics? While a network trains, each of its layers keeps a running
 average and spread of the values passing through it (in the layers called batch normalization). They are a
 compact record of what real photos look like inside the network, one average and one spread per channel, for all
 classes together. Recover uses that record in place of the photos, so the teacher must be a network that has
@@ -113,11 +109,11 @@ trained with the teacher's soft labels. The teacher itself, trained on all the p
 reports no result with hard labels.
 
 **What the recording does not show.** That 46.8% needs ImageNet itself to check. The recording shows that the
-images form and that a second network recognises them. It does not show how well they teach.
+images form and that a second network recognizes them. It does not show how well they teach.
 
 ## What the teacher writes down
 
-In stage 3 the student never gets a class name. At every training step each image is cut out at random (a
+In stage 3 the student never gets a class name. At every training step, a random part of each image is cut out and used (a
 random crop, as in ordinary training), and part of another image is pasted into it. The teacher is shown exactly
 that picture, and its whole answer is stored as the label. The student trains for 300 passes, each with new
 cut-outs, so there are a great many labels.
@@ -127,7 +123,7 @@ Try the pasting on the images from the recording.
 <MixLabel>
 The images are the final ones from the recording above. The teacher is the same ResNet-18. In the authors' code
 the image is first cropped at random (between 8% and 100% of it), and the pasted box has a random place and size.
-Here there is no crop, and the box is centred with three fixed sizes, so it always covers the middle of the
+Here there is no crop, and the box is centered with three fixed sizes, so it always covers the middle of the
 picture, where the subject usually is. That makes the effect stronger than with a random box. The answers shown
 are the teacher's raw ones. For training, the authors' settings divide the teacher's scores by a temperature of
 20, which flattens the answer: on these 100 images the right class then gets 0.25% on average, where a plain
@@ -145,10 +141,13 @@ ranks high.
 - **Go on to a half.** For nine of the ten images the teacher now names the pasted class first, although by area
   the two are equal.
 
-The teacher's answer is not the truth about the picture. It is what the student will be asked to copy. A stored
-label is the teacher's opinion of one exact picture, and that is why a new one is made for every cut-out.
+The teacher's answer is not the truth about the picture. It is what the student will be asked to copy. A stored label is the teacher's opinion of one exact picture, and that is why a new one is made for every cut-out.
 
-## The price of the labels
+One more step is not shown. Before the student copies the answer, SRe²L flattens it a lot: the scores are divided
+by 20 (the **temperature**). The right class is still on top, but only just. What the student copies is mostly the
+order of the classes and the small differences between them.
+
+## What the labels cost to store
 
 A soft label is 1,000 numbers, and a new one is stored for every cut-out in every pass of training.
 [A later study](/papers/lpld-2024) (NeurIPS 2024) counted: for ImageNet-1K the stored labels take over 30 times
@@ -162,7 +161,9 @@ else. Now the student also gets the teacher's answers, and the teacher saw all t
 Lesson 1 also said condensation makes images and does not pick them. [RDED](/papers/rded-2024) (CVPR 2024)
 picks. It does not optimize pixels at all. It takes crops of real photos that a trained network classifies most confidently, puts four of them
 into one image, and stores soft labels for them. On ImageNet-1K with ten images per class and a ResNet-18 it
-reports 42.0% against 21.3% for SRe²L, RDED builds the set in 7 minutes where SRe²L takes 6 hours. Both times assume the trained network already exists. Note what "ten images per class" means here: each image holds four real crops.
+reports 42.0%. SRe²L reported 21.3%, but with a different training recipe; [lesson 6](/learn/reading-results) shows how
+much of such a gap can come from the recipe. The paper's own test is more telling: random crops with the same
+teacher labels already reach 37.9%. RDED builds the set in 7 minutes. SRe²L takes 6 hours. Both times assume the trained network already exists. Note what "ten images per class" means here: each image holds four real crops.
 
 Later methods of this family combine both ideas. [EDC](/papers/edc-2024) starts the recover stage from real
 photos instead of noise and reports 48.6% with the same data, budget and network, and its own training recipe.
@@ -178,8 +179,8 @@ should it draw? That is [lesson 5](/learn/generating-images).
 
 ## Remember
 
-- The matching methods of lesson 3 each grew too costly before full-size ImageNet. For trajectory matching the
-  limit was memory that grew with every step.
+- None of the matching methods of lesson 3 reached full-size ImageNet. Two were too costly, and one ran only at
+  64×64 with low accuracy.
 - One way past keeps matching and fixes the memory, on 64×64 images (TESLA). The other trains a teacher once and
   makes full-size images against it, frozen (SRe²L).
 - Both rely on soft labels written by a trained network. On ImageNet the labels are a large part of the result,

@@ -1,6 +1,7 @@
 id: rethinking-data-distillation-do-2023
 type: paper
 title: 'Rethinking Data Distillation: Do Not Overlook Calibration'
+short: Calibration in distillation
 arxiv: '2307.12463'
 url: null
 date: '2023-07-24'
@@ -51,10 +52,10 @@ awesome_sections:
 - Applications / Robustness
 notes: ''
 affiliations:
+- CertiK
 - North Carolina State University
 - Purdue University West Lafayette
 - Texas A&M University
-- University of California San Diego
 - University of Maryland, College Park
 - Zhejiang University
 venue_checked_on: '2026-12-18'

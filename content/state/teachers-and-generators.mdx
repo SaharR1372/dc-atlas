@@ -34,7 +34,7 @@ Generative condensation went through three spending choices.
    manifold: generators trained on unrelated data, or even randomly initialized, keep most of it. It still paid the full
    matching cost.
 2. **Storing a generator** ([DiM](/papers/dim-2023), [D2M](/papers/d2m-2024)) made redeploying at a new budget nearly
-   free, but stayed at 128×128.
+   free, but its ImageNet-1K results stop at 128×128.
 3. **Sampling a diffusion model** broke the scale ceiling. [Minimax](/papers/minimax-2024) fine-tuned for
    representativeness and diversity, [D4M](/papers/d4m-2024) used latent prototypes, and training-free guidance followed
    ([MGD³](/papers/mgd3-2025), [D3HR](/papers/d3hr-2025), [CaO₂](/papers/cao2-2025), [IGD](/papers/igd-2025)).
@@ -49,6 +49,4 @@ model trained for likelihood over-represents dense regions and under-covers the 
 Visual autoregressive and flow priors ([HIERAMP](/papers/hieramp-2026), [path-guided flow matching](/papers/path-guided-fm-2026))
 bring cheaper sampling and new control points, but have not yet been compared head-to-head with the strongest diffusion methods.
 
-Under matched soft labels, diffusion methods consistently beat decoupled baselines in their own tables. Under matched
-**hard** labels at very low budgets, GAN-latent optimization beats them decisively (ImageNette at 1 IPC: 45.4% for H-GLaD
-against 22.8% for Minimax and 15.2% for D4M).
+With relabeling, most diffusion methods report better numbers than SRe2L and RDED. Against stronger decoupled methods the picture is mixed: in CaO₂'s own appendix, EDC leads at 10 IPC (48.6% against 46.1%) and CaO₂ leads at 50 IPC (60.0% against 58.0%). With **hard** labels the answer seems to depend on the budget. At 1 IPC, GAN-latent optimization is far ahead (ImageNette: 45.4% for H-GLaD, 22.8% for Minimax, 15.2% for D4M). At 10 IPC a later diffusion method is ahead: on a different subset, ImageNet-A, MGD³ reports 63.4% against 55.1% for H-GLaD.

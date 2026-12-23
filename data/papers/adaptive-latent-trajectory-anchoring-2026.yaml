@@ -1,6 +1,7 @@
 id: adaptive-latent-trajectory-anchoring-2026
 type: paper
 title: Adaptive Latent Trajectory Anchoring for Action Segmentation Dataset Condensation
+short: Latent trajectory anchoring
 arxiv: '2607.09081'
 url: null
 date: '2026-07-10'
@@ -19,7 +20,7 @@ families:
 facets:
   prior: [diffusion]
   parameterization: [generative-latent]
-  regime: training-free
+  regime: generator-fine-tuning
 tier: catalogued
 links:
   code: null
@@ -28,11 +29,12 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
+  depth: full-text
 summary: Condenses action-segmentation video datasets by replacing VAE-based iterative latent optimization
-  with deterministic DDIM latent trajectories anchored by sparse latent points on the noise manifold,
-  and adaptively reallocates the anchoring budget across segments by per-segment reconstruction difficulty;
-  reports performance parity with full-data training at a 2.4% condensation ratio on the Breakfast dataset.
+  with deterministic DDIM latent trajectories anchored by sparse latent points on the noise manifold, and adaptively
+  reallocates the anchoring budget across segments by per-segment reconstruction difficulty; reports accuracy
+  close to full-data training (68.0% against 70.7% with ASFormer) at a 2.4% condensation ratio on the Breakfast
+  dataset.
 abstract: Dataset condensation for action segmentation synthesizes compact, informative representations
   of long, untrimmed video datasets. The existing approach relies on Variational Autoencoders and an iterative
   latent optimization; it is computationally expensive and suffers from over-smoothed reconstructions
@@ -51,3 +53,5 @@ affiliations:
 - ETH Zurich
 - National University of Singapore
 venue_checked_on: '2026-12-15'
+builds_on:
+- condensing-action-segmentation-datasets-2025

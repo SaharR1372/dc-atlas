@@ -32,7 +32,7 @@ const ROW_NAME: Record<string, string> = {
 const pds = paradigms();
 const ROWS = pds.map((p) => ({
   id: p.id,
-  name: /^P\d$/.test(p.code) ? `${p.code} ${ROW_NAME[p.id] ?? p.name}` : ROW_NAME[p.id] ?? p.name,
+  name: ROW_NAME[p.id] ?? p.name,
 }));
 const rowOf = (id: string) => ROWS.findIndex((r) => r.id === id);
 const LENS = Math.max(0, rowOf("lens"));

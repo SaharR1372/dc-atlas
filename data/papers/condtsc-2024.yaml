@@ -23,6 +23,10 @@ builds_on:
 - mtt-2022
 - dm-2023
 - dc-2021
+facets:
+  labels: hard
+  prior: [trained-experts]
+  regime: single-level
 tier: notable
 links:
   code: https://github.com/zhyliu00/TimeSeriesCond
@@ -35,8 +39,7 @@ status:
 summary: CondTSC adapts image-style dataset condensation to time series classification with dual surrogate
   matching objectives computed in both the time and frequency domains (rather than time domain alone),
   combined with multi-view data augmentation and dual-domain training, to better capture the temporal
-  and spectral structure that direct adaptations of image condensation methods miss. The paper reports
-  outperforming other time-series and adapted image/graph condensation baselines, producing a condensed
+  and spectral structure that direct adaptations of image condensation methods miss. The paper reports outperforming three coreset methods and seven image condensation methods adapted to time series, producing a condensed
   set that better matches the real data's distribution.
 abstract: Time series data has been demonstrated to be crucial in various research fields. The management
   of large quantities of time series data presents challenges in terms of deep learning tasks, particularly
@@ -99,12 +102,10 @@ explained:
     Table 2 (5 datasets — HAR, Electric, Insect, FD, Sleep — CNN+BN evaluator, hard labels, 10 baselines
     including DD/DC/DSA/DM/MTT/IDC/HaBa and coreset methods): CondTSC beats every baseline at every
     spc/ratio with statistical significance (t-test p<0.01), e.g. HAR spc=1 (0.1%): 61.38% vs. best baseline
-    (DC) 58.30% (full data 93.14%); Insect spc=1 (0.05%): 45.15% vs. best baseline (K-means) 16.70% (full
-    70.78%) — the largest margin in the paper, on the dataset where frequency structure matters most; FD
+    (DC) 58.30% (full data 93.14%); Insect spc=1 (0.05%): 45.15% vs. best baseline (K-means) 16.70% (full 70.78%); the largest margin in the table is also on Insect, at spc=10 (63.75% vs. MTT 28.17%); FD
     spc=20 (0.72%): 90.78% vs. best baseline (MTT) 74.63% (full 98.51%). NAS downstream task (Table 3, HAR,
     324-ConvNet search space, 1% ratio): CondTSC's condensed-set accuracy ranking correlates best with
-    full-data ranking (Spearman 0.665 vs. next-best MTT 0.582) at comparable time cost (~24.5 min for all
-    methods). Ablation (Table 4, Base=MTT-only, +A=augmentation, +T=dual-domain training, +M=dual-objective
+    full-data ranking (Spearman 0.665 vs. 0.587 for random selection and 0.582 for MTT) at the same time cost (about 24.5 min for every method except HaBa, 144.89 min; full data 667.91 min). Ablation (Table 4, Base=MTT-only, +A=augmentation, +T=dual-domain training, +M=dual-objective
     matching): each module adds accuracy monotonically; the Dual Domain Training module (+T) gives the
     largest jump on frequency-friendly datasets (Insect spc=1: 18.58%→44.64%, FD spc=1: 51.41%→69.62%),
     directly isolating the frequency domain as the dominant source of CondTSC's advantage over MTT.
@@ -116,9 +117,7 @@ explained:
     results are relegated to an appendix); only classification is addressed, not forecasting (the
     complementary time-series problem condtsf-2024 targets); the frequency-domain augmentations (LPF, phase/
     magnitude perturbation) are hand-designed and dataset-agnostic hyperparameters (e.g. 50% low-pass cutoff)
-    rather than learned or tuned per dataset; cost is reported only as aggregate wall-clock in the NAS
-    experiment (~24.5 min, comparable to baselines) without a breakdown of the added frequency-domain
-    computation's overhead.
+    rather than learned or tuned per dataset; condensation time is shown only for HAR at spc=5 (about 10 minutes to converge, Appendix B, Fig. 6), without a breakdown of the added frequency-domain computation.
 tier_reason: 'A notable step in time-series classification condensation: dual-domain matching in which the frequency
   domain matters.'
 affiliations:

@@ -4,7 +4,7 @@ statement: Graph condensation needs full-graph training to produce a small graph
 why: >-
   The dominant gradient-matching approach trains on the full graph to build the condensed one, so the efficiency
   it reports excludes the most expensive step. Node compression ratios do not reflect true resource savings or
-  the cost of condensation itself, and there has been no unified framework for comparing methods. This mirrors the
+  the cost of condensation itself, and until 2024 there was no unified framework for comparing methods. This mirrors the
   evaluation reckoning in image condensation.
 status: open
 settings: [graph]
@@ -15,4 +15,4 @@ evidence:
     note: A unified evaluation framework for graph condensation on node classification (performance, efficiency, privacy, denoising, NAS, transferability), built because no such framework existed to compare methods.
   - paper: gcond-2022
     note: The founding method imitates GNN training on the original graph via gradient matching, the design the position paper critiques.
-attacked_by: []
+attacked_by: [gc4nc-2024, gc-bench-2024]

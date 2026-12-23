@@ -8,7 +8,7 @@ const kinds = Object.entries(KIND_LABEL).map(([k, v]) => [k, v, papers().filter(
 ---
 <Base title="Taxonomy" description="How the atlas organizes dataset condensation: four independent questions every paper answers.">
   <p class="eyebrow">How this atlas is organized</p>
-  <h1 style="font-size:2.3rem; margin:0 0 0.6rem;">Four questions, not one tree</h1>
+  <h1 style="font-size:2.3rem; margin:0 0 0.6rem;">Taxonomy: four questions about every paper</h1>
   <p class="measure" style="font-size:1.1rem; margin:0 0 2rem;">
     A paper on trajectory matching for image–text pairs with a factorized representation belongs under
     three headings in a conventional list, and loses two of them. The atlas instead places every paper by
@@ -39,7 +39,7 @@ const kinds = Object.entries(KIND_LABEL).map(([k, v]) => [k, v, papers().filter(
     </p>
     <div style="display:flex; flex-direction:column; gap:0.7rem;">
       {paradigms().filter((p) => p.id !== "lens").map((pd, i) => (
-        <div id={pd.id} class="card" style={`border-left:4px solid ${paradigmColor(pd.id)}; display:grid; grid-template-columns:minmax(200px, 1fr) 2fr; gap:1rem; ${pd.id === "orthogonal" ? "margin-top:0.8rem; border-style:dashed;" : ""}`}>
+        <div id={pd.id} class="card ladder-card" style={`border-left:4px solid ${paradigmColor(pd.id)}; display:grid; grid-template-columns:minmax(200px, 1fr) 2fr; gap:1rem; ${pd.id === "orthogonal" ? "margin-top:0.8rem; border-style:dashed;" : ""}`}>
           <div>
             <p class="mono" style={`margin:0; color:${paradigmColor(pd.id)}; font-size:0.85rem;`}>{pd.code}</p>
             <h3 style="font-size:1.1rem; margin:0.1rem 0 0.3rem;">{pd.name}</h3>

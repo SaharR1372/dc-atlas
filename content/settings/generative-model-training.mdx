@@ -11,8 +11,7 @@ the quality and coverage of the generated samples, not by accuracy. [D2C](/paper
 presents itself as the first framework to investigate dataset condensation for diffusion models systematically,
 noting that earlier condensation methods mainly targeted discriminative architectures.
 
-Both papers in the atlas have been read at abstract level only, so this page describes what they state, not how
-they work in detail.
+This page is based on the abstracts of both papers and on their main comparison tables.
 
 ## Two papers, both selecting real images
 
@@ -24,7 +23,7 @@ new learner, and differ in what they add to selection.
    *Attach* augments each selected image with rich semantic and visual representations to strengthen the conditional
    signal. Its experiments span 0.8–8% of ImageNet, several model architectures and image resolutions. On ImageNet
    256×256 with SiT-XL/2 it reports an FID of 4.3 after 40k training steps using 0.8% of the training images, which
-   it describes as about 233× faster training than vanilla SiT-XL/2 and about 100× faster than SiT-XL/2 + REPA.
+   it describes as about 233× faster training than vanilla SiT-XL/2 and about 100× faster than SiT-XL/2 + REPA. The speed-up counts training steps, and does not include training the diffusion model that scores the images.
 2. **Select to preserve the distribution's geometry.** [GADC](/papers/gadc-2026) argues that both routes taken from
    classifier condensation fall short here: synthetic data generation often yields low-fidelity samples unsuitable
    for authentic modeling, and real-subset selection typically fails to preserve the distributional geometry that
@@ -47,15 +46,12 @@ new learner, and differ in what they add to selection.
 ## Reading results
 
 D2C reports FID at a fixed number of training steps and a speed-up over full-data training. GADC reports fidelity
-and distributional-coverage metrics. The two abstracts do not share a stated protocol, so their results are not
-placed side by side. FID depends on the generator, its training length, the resolution and the sampling settings,
+and distributional-coverage metrics. GADC compares with D2C under D2C's setup: with 10,000 ImageNet images and DiT-L/2, FID is 4.63 for random images with the same attach phase, 4.20 for D2C and 3.43 for GADC. This means that most of the gain comes from *attach*, not from *select*. FID depends on the generator, its training length, the resolution and the sampling settings,
 and comparisons hold only when those are matched.
 
 ## Open questions
 
 - **Size of the evidence.** Two papers, from 2025 and 2026. Whether their conclusions hold for other generators,
   datasets or text-to-image training is not yet shown.
-- **Synthesis versus selection.** GADC argues that synthetic data is ill-suited to training a generator. Neither
-  abstract reports a head-to-head comparison against a synthesis-based condensed set under the same protocol.
-- **Cost accounting.** Scoring, attaching representations and solving the transport problem all cost compute that a
-  training speed-up should be weighed against; at abstract depth, how much is not known.
+- **Synthesis versus selection.** D2C tests this directly. With 10,000 images and DiT-L/2, its selected real images give an FID of 4.2, SRe2L images 104.2 and RDED images 166.2 (lower is better). Those two methods were built for classifiers, so a synthesis method designed for generators is still untested.
+- **Cost accounting.** Scoring, attaching representations and solving the transport problem all cost compute that a training speed-up should be weighed against. GADC measures selection at 41.9 hours for D2C and 5.5 hours for GADC.

@@ -1,6 +1,6 @@
 id: generator-as-dataset
 type: family
-name: The generator as the distilled artifact
+name: Storing a generator instead of images
 paradigm: generative
 regimes: [generator-fine-tuning]
 order: 10

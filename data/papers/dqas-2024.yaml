@@ -30,7 +30,7 @@ summary: Shows that uniform per-class sample counts are unnecessary for dataset 
   tolerate large reductions with little performance loss -- and proposes an active-learning-based adaptive
   sampling strategy (DQAS) that reallocates samples from stable to sensitive classes, plus a revised pipeline
   that uses final-stage quantization features to build more precise bins; outperforms prior dataset compression
-  methods across multiple datasets.
+  methods in almost all settings on CIFAR-10/100 and Tiny-ImageNet.
 abstract: 'Deep learning has made remarkable progress recently, largely due to the availability of large,
   well-labeled datasets. However, the training on such datasets elevates costs and computational demands.
   To address this, various techniques like coreset selection, dataset distillation, and dataset quantization

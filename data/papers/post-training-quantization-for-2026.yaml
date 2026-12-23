@@ -1,6 +1,7 @@
 id: post-training-quantization-for-2026
 type: paper
 title: Post Training Quantization for Efficient Dataset Condensation
+short: Post-training quantization
 arxiv: '2603.13346'
 url: null
 date: '2026-03-07'
@@ -18,6 +19,10 @@ families:
 facets:
   parameterization:
   - color-quantized
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-subsets
 tier: catalogued
 links:
   code: null
@@ -31,8 +36,8 @@ summary: 'Applies post-training quantization to already-condensed images to cut 
   scheme keeps quantization localized to avoid the severe degradation plain quantization causes at extreme
   bit-widths (e.g. 2-bit), quantization-aware clustering groups similar patches to reduce parameter overhead,
   and a refinement module aligns dequantized images back toward the originals; plugs into any dataset-condensation
-  method''s output, nearly doubling test accuracy at 2-bit compression on some methods (e.g. 26.0% to
-  54.1% for DM at IPC=1).'
+  method''s output, and at the storage of 1 full image per class, which now holds more 2-bit images, DM goes
+  from 26.0% to 54.1% on CIFAR-10.'
 abstract: Dataset Condensation (DC) distills knowledge from large datasets into smaller ones, accelerating
   training and reducing storage requirements. However, despite notable progress, prior methods have largely
   overlooked the potential of quantization for further reducing storage costs. In this paper, we take

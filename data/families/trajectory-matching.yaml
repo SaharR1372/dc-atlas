@@ -84,5 +84,4 @@ arc:
   note: Adapts the synthetic trajectory length automatically to counter accumulated mismatching (per its abstract).
 - paper: pad-2024
   role: improvement
-  note: 'Filters misaligned information: prunes the target data according to the compression ratio and distills
-    through deep layers only.'
+  note: 'Filters misaligned information: schedules which real samples the experts see (easy first, hard later, the easiest dropped at the end) and distills through deep layers only.'

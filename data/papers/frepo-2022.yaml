@@ -22,7 +22,7 @@ facets:
   labels: mixed
   prior: [random-networks]
   regime: bilevel
-  scale: [tiny-imagenet, imagenet-subsets, imagenet-1k]
+  scale: [mnist-cifar, tiny-imagenet, imagenet-subsets, imagenet-1k]
 tier: core
 links:
   code: https://github.com/yongchao97/FRePo
@@ -78,11 +78,10 @@ explained:
     matched against, unlike a single periodically-reset model. Stored artifact: only the synthetic images
     and (optionally) learned labels; the pool is discarded after training.
   evidence: >-
-    CIFAR-100 x 1 IPC x FRePo x learned labels x 28.7% (Table 1) vs. MTT 24.3%, KIP 15.7%, DSA 16.8%, DM
+    CIFAR-100 at 1 IPC with learned labels (Table 1): FRePo 28.7% vs. MTT 24.3%, KIP 15.7%, DSA 16.8%, DM
     12.2%; Tiny-ImageNet x 1 IPC: 15.4% (FRePo) vs. MTT 8.8%, DSA 6.6%; CUB-200 x 1 IPC: 12.4% (FRePo) vs.
-    MTT 2.2% -- the paper's headline claim that FRePo is exceptionally strong on complex, many-class label
-    spaces at 1 IPC. Cross-architecture transfer (Table 2, CIFAR-10 x 10 IPC, trained on Conv-BN): FRePo
-    beats DSA/DM/MTT/KIP on every unseen evaluation architecture (Conv-NN 65.5% vs. MTT's 41.6%; AlexNet
+    MTT 2.2% -- the paper's headline claim that FRePo is exceptionally strong on complex, many-class label spaces at 1 IPC. It does not win everywhere: at CIFAR-100 x 50 IPC MTT is better (47.7% vs. 44.3%). Cross-architecture transfer (Table 2, CIFAR-10 x 10 IPC, trained on Conv-BN): FRePo
+    beats DSA/DM/MTT/KIP on every unseen evaluation architecture (Conv-NN 65.5% vs. KIP's 58.2%; AlexNet
     61.9% vs. KIP's 57.2%; VGG-BN 59.4% vs. MTT's 46.6%), and the paper notes instance normalization --
     used by DSA/DM/MTT -- specifically hurts their cross-architecture transfer, while FRePo's images
     "look natural" and carry less architectural bias. Resized ImageNet-1K (64x64): 1-2 IPC (1k/2k images)
@@ -90,9 +89,7 @@ explained:
     is given at this scale in-paper). Cost: on CIFAR-100 at 1 IPC, FRePo matches MTT's accuracy (~24%) in
     38 seconds vs. MTT's 3,805 seconds (~100x faster) and reaches 92% of its own final accuracy in 385
     seconds, with roughly 10x lower peak GPU memory (Fig. 3). Downstream: 5-/10-step class-incremental
-    continual learning on CIFAR-100 (41.6%/38.0% final accuracy vs. DM's 33.9%/34.0%) and membership-
-    inference defense (attack AUC near 0.5, i.e., near random guessing, on MNIST/FashionMNIST at 500
-    images) both improve over DSA/DM at matched budget. Ablation: label learning is unnecessary on
+    continual learning on CIFAR-100 improves over DSA/DM (41.6%/38.0% final accuracy vs. DM's 33.9%/34.0%). In membership-inference defense (MNIST/FashionMNIST, 500 images) the attack AUC is near 0.5 (random guessing), the same as for DSA and DM. Ablation: label learning is unnecessary on
     simple, few-class datasets (MNIST) but becomes crucial on complex many-class datasets (CIFAR-100,
     Tiny-ImageNet), isolating label richness as the mechanism behind the many-class gains.
   limitations: >-
@@ -102,11 +99,8 @@ explained:
     evaluation), unlike dsa-2021/mtt-2022. Diversifying the model pool with multiple architectures (rather
     than just different seeds/stages of one architecture) was tried but found unstable, since meta-gradients
     from different architectures can disagree sharply -- so the reported cross-architecture generalization
-    comes from a single-architecture pool, not explicit multi-architecture training. Splitting per-class
-    distillation across sequential continual-learning steps was observed to underperform distilling the
-    same total budget in one pass, suggesting the joint, whole-dataset view is important. ImageNet-1K
-    results are at only 1-2 IPC and use hard evaluation without any teacher-relabeling or soft-label
-    scheme (unlike tesla-2023's contemporaneous ImageNet-1K soft-label approach), leaving unclear how far
+    comes from a single-architecture pool, not explicit multi-architecture training. Distilling groups of classes separately in the continual-learning steps was observed to underperform distilling the
+    same total budget in one pass, suggesting the joint, whole-dataset view is important. ImageNet-1K results are only at 1-2 IPC and at 64x64 pixels, with labels learned together with the images (7.5% at 1 IPC; only 1.6% with fixed labels, Appendix C.4), leaving unclear how far
     the closed-form-KRR proxy scales past very low IPC on datasets with 1,000 classes.
 tier_reason: 'Core to the kernel/closed-form family: neural feature regression with a pool of models, a truncated
   alternative to differentiating through the whole inner loop.'

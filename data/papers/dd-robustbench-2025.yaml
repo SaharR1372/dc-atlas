@@ -30,22 +30,25 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Extends adversarial-robustness benchmarking of distilled datasets to a wider range of methods
-  (including TESLA and SRe2L) and to ImageNet-1K, evaluating against PGD and AutoAttack and analyzing
-  robustness from a frequency perspective; finds that mixing distilled data into standard training batches
-  on the original dataset can improve robustness.
-abstract: Dataset distillation is an advanced technique aimed at compressing datasets into significantly
-  smaller counterparts, while preserving formidable training performance. Significant efforts have been
-  devoted to promote evaluation accuracy under limited compression ratio while overlooked the robustness
-  of distilled dataset. In this work, we introduce a comprehensive benchmark that, to the best of our
-  knowledge, is the most extensive to date for evaluating the adversarial robustness of distilled datasets
-  in a unified way. Our benchmark significantly expands upon prior efforts by incorporating a wider range
-  of dataset distillation methods, including the latest advancements such as TESLA and SRe2L, a diverse
-  array of adversarial attack methods, and evaluations across a broader and more extensive collection
-  of datasets such as ImageNet-1K. Moreover, we assessed the robustness of these distilled datasets against
-  representative adversarial attack algorithms like PGD and AutoAttack, while exploring their resilience
-  from a frequency perspective. We also discovered that incorporating distilled data into the training
-  batches of the original dataset can yield to improvement of robustness.
+summary: Benchmarks the adversarial robustness of models trained on distilled data, covering DC, DSA, DM, MTT,
+  TESLA, IDM, DREAM, SRe2L and D4M on datasets up to ImageNet-1K and attacks such as FGSM, PGD, CW and AutoAttack.
+  Finds that models trained on distilled data are generally more robust than models trained on the full data,
+  that robustness falls as the number of images per class grows, and that some augmentations and stronger downsampling
+  make it worse.
+abstract: >-
+  Dataset distillation is an advanced technique aimed at compressing datasets into significantly
+  smaller counterparts, while preserving formidable training performance. Significant efforts have
+  been devoted to promote evaluation accuracy under limited compression ratio while overlooked the
+  robustness of distilled dataset. In this work, we introduce a comprehensive benchmark that, to the
+  best of our knowledge, is the most extensive to date for evaluating the adversarial robustness of
+  distilled datasets in a unified way. Our benchmark significantly expands upon prior efforts by
+  incorporating a wider range of dataset distillation methods, including the latest advancements
+  such as TESLA and SRe2L, a diverse array of adversarial attack methods, and evaluations across a
+  broader and more extensive collection of datasets such as ImageNet-1K. Moreover, we assessed the
+  robustness of these distilled datasets against representative adversarial attack algorithms like
+  PGD and AutoAttack, while exploring their resilience from a frequency perspective. We also
+  discovered that incorporating distilled data into the training batches of the original dataset can
+  yield to improvement of robustness.
 awesome_sections:
 - Main / Benchmark
 notes: ''
@@ -54,6 +57,7 @@ studies:
 - decoupled-synthesis
 - diffusion-guided-synthesis
 - gradient-matching
+- distribution-matching
 affiliations:
 - Agency for Science, Technology and Research
 - Brookhaven National Laboratory

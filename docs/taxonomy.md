@@ -99,7 +99,7 @@ it follows the paradigm of the family rather than each paper's own vocabulary:
 | `bilevel` | the objective is performance after the full inner training, obtained by differentiating through it, by implicit or first-order hypergradients, by zeroth-order (evolutionary) search, or in closed form | meta-learning (BPTT), kernel / closed-form |
 | `single-level` | a surrogate loss computed through a network or a short segment of its training (gradients, trajectory segments, features), or directly on data statistics (e.g. graph spectra) | gradient, trajectory and distribution matching; latent optimization |
 | `decoupled` | a frozen teacher drives synthesis; no student in the loop | decoupled synthesis |
-| `training-free` | no optimization of the synthetic set: sampling, selection in a generator's output space, or a closed-form statistic | diffusion / autoregressive / flow sampling; some distribution matching |
+| `training-free` | no network is trained: sampling, selection in a generator's output space, a closed-form statistic, or a short refinement of each sample against fixed pretrained models (CaO₂) | diffusion / autoregressive / flow sampling; some distribution matching |
 | `generator-fine-tuning` | a generator is trained or fine-tuned, and the generator (or its samples) is the artifact | generator-as-dataset; fine-tuned diffusion |
 | `selection` | real samples or patches are selected or quantized | coreset selection, dataset quantization, realistic decoupled selection |
 

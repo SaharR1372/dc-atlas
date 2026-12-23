@@ -20,7 +20,12 @@ families:
 facets:
   prior:
   - diffusion
-  regime: generator-fine-tuning
+  regime: training-free
+  scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-subsets
+  - imagenet-1k
 tier: catalogued
 links:
   code: https://github.com/528why/Dataset-Condensation-with-Color-Compensation
@@ -30,11 +35,11 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: After a calibrated real-image selection, fine-tunes a pretrained latent diffusion model on the
-  condensed set to enhance the color diversity of the selected images rather than generating new ones
-  from scratch, arguing color is both an information carrier and a semantic unit that prior condensation
-  methods overlook; FID/IS results show the enhanced images avoid model collapse, and DC3 outperforms
-  state-of-the-art methods across benchmarks.
+summary: Selects real images with K-means bins and a submodular gain, then edits them with a pretrained latent
+  diffusion model, which is not trained further, to make their colors more varied, instead of generating new
+  images from scratch. It argues that color carries information that earlier methods lose, reports higher accuracy
+  than earlier methods on CIFAR, ImageNet subsets and ImageNet-1K, and shows in a separate test that diffusion
+  models can be fine-tuned with the condensed set mixed into the original data without model collapse.
 abstract: 'Dataset condensation always faces a constitutive trade-off: balancing performance and fidelity
   under extreme compression. Existing methods struggle with two bottlenecks: image-level selection methods
   (Coreset Selection, Dataset Quantization) suffer from inefficiency condensation, while pixel-level optimization
@@ -59,3 +64,5 @@ affiliations:
 - University of Chinese Academy of Sciences
 venue_checked_on: '2026-12-15'
 short: DC3
+builds_on:
+- dq-2023

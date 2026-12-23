@@ -63,5 +63,5 @@ venue_checked_on: '2026-12-15'
 facets:
   regime: single-level
   scale: [mnist-cifar, imagenet-subsets]
-tier_reason: 'A notable step in gradient matching efficiency: per its abstract, samples early-stage and perturbed
+tier_reason: 'A notable step in gradient matching efficiency: samples early-stage and perturbed
   models instead of many random initializations, reporting up to 20x faster synthesis.'

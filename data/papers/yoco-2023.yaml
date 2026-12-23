@@ -26,10 +26,11 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Introduces two pruning rules — a Low LBPE (Loss-Based Prediction Error) Score and Balanced Construction
-  — that shrink an already-condensed dataset to smaller sizes on demand without any extra condensation runs, for
-  on-device settings with varying and limited compute; on CIFAR-10 at IPC-10, reports 6.98-8.89 point gains over
-  condensation baselines and 6.31-23.92 point gains over pruning baselines.
+summary: Introduces two pruning rules — a Low LBPE (Logit-Based Prediction Error) Score and Balanced Construction
+  — that shrink an already-condensed dataset to smaller sizes on demand without any extra condensation runs,
+  for on-device settings with varying and limited compute; when a CIFAR-10 set with 10 images per class is
+  cut down to 1, 2 or 5, it is on average 6.98-8.89 points better than condensation methods and 6.31-23.92
+  points better than pruning methods.
 abstract: 'Dataset condensation is a crucial tool for enhancing training efficiency by reducing the size of the
   training dataset, particularly in on-device scenarios. However, these scenarios have two significant challenges:
   1) the varying computational resources available on the devices require a dataset size different from the pre-defined

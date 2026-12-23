@@ -61,8 +61,7 @@ awesome_sections:
 explained:
   before: >-
     MTT-VL and LoRS both apply trajectory matching to image-text pairs but freeze the pretrained
-    text encoder during distillation, training only a projection layer and (in LoRS) the image
-    encoder, following the multimodal-DD convention set by MTT-VL that a full text-encoder trajectory
+    text encoder during distillation, training only the image encoder and the projection layers, following the multimodal-DD convention set by MTT-VL that a full text-encoder trajectory
     is too costly to match.
   problem: >-
     The paper diagnoses that a frozen text encoder plus a linear projection lacks the expressiveness
@@ -96,23 +95,16 @@ explained:
     11.8/35.8/49.2, mean 27.4. @500: IR 14.7/38.4/51.4, TR 19.9/46.7/59.5, mean recall 38.4, vs LoRS's
     published 10.0/28.9/41.6, 15.5/39.8/53.7, mean 31.6 (a 6.8-point absolute gain). COCO@500: IR
     5.4/18.0/28.2, TR 8.1/23.5/34.6, mean recall 19.6, vs LoRS's published mean 13.5 (a 6.1-point gain).
-    The MTT-VL and LoRS columns equal the LoRS paper's numbers and keep their frozen-text-encoder protocol ("following their original protocols"), while the coreset baselines and CovMatch fine-tune the whole network; full-data reference under CovMatch's protocol is IR@1 48.7 / TR@1 61.6, against 27.3 / 33.9 under the frozen protocol. Cost (Table 1): the multimodal-MTT baseline needs 132 GPU-hours of expert training
+    The MTT-VL and LoRS columns equal the LoRS paper's numbers and keep their frozen-text-encoder protocol ("following their original protocols"), while the coreset baselines and CovMatch fine-tune the whole network; full-data reference under CovMatch's protocol is IR@1 48.7 / TR@1 61.6, against 27.3 / 33.9 under the frozen protocol as reported in the LoRS paper. Cost (Table 1): the multimodal-MTT baseline needs 132 GPU-hours of expert training
     plus 120GB expert-trajectory storage plus 71GB distillation memory; CovMatch needs 0 hours of
     expert preparation, 0GB storage, 15GB distillation memory, 1.2s/iteration. The key ablations
-    (Table 9, Figure 5c) isolate two mechanisms: freezing the text encoder during distillation (i.e.
-    reverting to the LoRS-style protocol) drops Flickr30K@500 mean recall from 38.4 to 29.4 (about a
-    29% relative loss); and disabling the "online model update" (periodically refreshing the fixed
-    encoders with a real-data gradient step) costs about 6 points, with updating on synthetic data
-    instead giving worse results than either. A cross-architecture ablation (Table 3, distilled on
+    (Table 9, Figure 5c) isolate two mechanisms: freezing the text encoder during distillation only drops mean recall from 38.4 to 29.4 (about 23%); freezing it in both stages, as in the LoRS-style protocol, gives 16.1; and disabling the "online model update" (periodically refreshing the fixed
+    encoders with a real-data gradient step) costs about 6 points, while updating on the synthetic data instead recovers most of that loss but stays below updating on real data. A cross-architecture ablation (Table 3, distilled on
     NFNet+BERT, evaluated on NF-ResNet/NF-RegNet/ViT image encoders and DistilBERT) shows CovMatch
-    reaches 15.5-16.1 average recall on unseen encoders versus 7-9 for MTT-VL/LoRS.
+    reaches 13.4 to 16.1 average recall on unseen image encoders. MTT-VL (7.0 to 9.6) and LoRS (8.3 to 9.3) are no better there than random real pairs (8.3 to 11.5).
   limitations: >-
     The method assumes pretrained image and text encoders are available in the first place and does
-    not address distilling data for from-scratch pretraining. The closed-form step relies on a
-    high-temperature linearization of the contrastive loss, an approximation that may diverge from
-    the low-temperature InfoNCE ($\tau\le0.07$) used in practice. The periodic reinitialization/online
-    update of the "fixed" encoders introduces some instability, since the synthetic data is optimized
-    against a moving target. Absolute retrieval remains far below full-data training even at 500
+    not address distilling data for from-scratch pretraining. The closed-form step relies on a high-temperature linearization of the contrastive loss, so it only approximates the InfoNCE loss. Absolute retrieval remains far below full-data training even at 500
     pairs (COCO IR@1 5.4% vs a full-data ceiling around 25.1% reported in the paper's own table).
 notes: ''
 affiliations:

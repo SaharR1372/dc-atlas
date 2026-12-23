@@ -46,9 +46,7 @@ abstract: Training neural networks on a large dataset requires substantial compu
   performances than existing baselines.
 awesome_sections:
 - Main / Gradient/Trajectory Matching Surrogate Objective
-notes: Family corrected from the draft's trajectory-matching guess to gradient-matching (curvature is a second-order
-  generalization of a single-point gradient match, not a multi-step trajectory match); also touches coreset-selection
-  since the method targets both paradigms — flagged for review.
+notes: Covers both coreset selection and synthesis; the curvature match extends gradient matching.
 facets:
   regime: single-level
 affiliations:

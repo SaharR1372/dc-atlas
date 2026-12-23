@@ -30,10 +30,10 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Introduces conditional mutual information, estimated in the feature space of pretrained networks, as a
-  class-aware complexity regularizer added to an existing dataset-distillation loss to counter synthetic sets that
-  are needlessly hard to learn from, reporting improved accuracy and training efficiency as a general add-on to
-  distribution-matching-based methods.
+summary: Introduces conditional mutual information, estimated in the feature space of pretrained networks,
+  as a class-aware complexity regularizer added to an existing dataset-distillation loss to counter synthetic
+  sets that are needlessly hard to learn from, reporting improved accuracy and training efficiency as a general
+  add-on to existing methods (it is tested on gradient, trajectory and distribution matching and on SRe2L).
 abstract: Dataset distillation (DD) aims to minimize the time and memory consumption needed for training deep neural
   networks on large datasets, by creating a smaller synthetic dataset that has similar performance to that of the
   full real dataset. However, current dataset distillation methods often result in synthetic datasets that are excessively
@@ -51,6 +51,8 @@ builds_on:
 - idc-2022
 - idm-2023
 - mtt-2022
+- dsa-2021
+- sre2l-2023
 affiliations:
 - Harbin Institute of Technology
 - Peng Cheng Laboratory

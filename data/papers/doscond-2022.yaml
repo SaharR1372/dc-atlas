@@ -95,8 +95,7 @@ explained:
     0.657 ROC-AUC vs. 0.714 whole-dataset (92% retained); ogbg-molhiv at 0.3% budget reaches 0.731 vs. 0.757
     whole (96.5% retained); DD dataset at 0.2%/2.1%/10.6% budgets retains 89%/93%/98% of whole-dataset
     accuracy. Table 3 (node classification, ported into GCond's protocol): DosCond matches GCond within ~2
-    points on Cora/Citeseer/Pubmed/Arxiv/Flickr while running up to 40x faster per 100 epochs (e.g. Cora
-    3.5s vs. 75.9s). Table 2: on CIFAR10 (50 graphs/class) DosCond takes ~5 minutes to reach the accuracy
+    points on Cora/Citeseer/Pubmed/Arxiv/Flickr while running up to 40x faster per 100 epochs (Pubmed 1.3s vs. 51.7s; Cora 3.5s vs. 75.9s). Fig. 1b (Sec. 3.3.2): on CIFAR10 (50 graphs/class) DosCond takes ~5 minutes to reach the accuracy
     DosCond-Bi (the bi-level ablation) takes 75 minutes to reach — 6.7% of the training cost. Key ablation:
     DCG (a DC variant that only learns features on randomly-selected, i.e. non-learned, structure) trails
     DosCond by a large margin on graph classification, showing that learning discrete structure jointly
@@ -106,8 +105,7 @@ explained:
     more synthetic parameters than the tested budgets provide; datasets are still small-to-modest scale
     (molecular graphs, TU datasets, one 1,109-graph e-commerce set) with no ImageNet-scale or web-scale
     graph tested; the one-step approximation is justified by a bound that assumes the largest gradient gap
-    occurs at initialization, an assumption not directly verified beyond the two loss-term-scale plots; and
-    the paper's own future work flags a lack of interpretability for the learned discrete structures.
+    occurs at initialization, an assumption the paper does not test; and the paper names interpretable condensation as future work.
 tier_reason: 'A notable step in graph condensation: one-step gradient matching for condensing graphs.'
 affiliations:
 - Amazon (United States)

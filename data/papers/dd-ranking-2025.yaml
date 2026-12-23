@@ -6,8 +6,8 @@ arxiv: '2505.13300'
 url: null
 date: '2025-05-19'
 venue:
-  name: arXiv 2025
-  status: preprint
+  name: NeurIPS 2026
+  status: conference
 authors:
 - Zekai Li
 - Xinhao Zhong
@@ -82,9 +82,7 @@ status:
 explained:
   before: >-
     DC-BENCH (2022) standardized augmentation/architecture for hard-label matching methods (DC, DSA,
-    DM, MTT), but by 2025 the field's frontier (SRe2L, RDED, CDA, DWA, D4M, EDC, G-VBSM, DATM) all
-    train evaluation models with epoch-wise teacher soft labels and method-specific augmentation
-    recipes (Table 1 catalogs wildly different epochs, batch sizes, optimizers and LR schedules across
+    DM, MTT), but by 2025 the field's frontier had moved to soft labels: SRe2L, RDED, CDA, DWA, D4M, EDC and G-VBSM mostly train evaluation models with epoch-wise teacher soft labels, and DATM learns one soft label per image. Each method also has its own training and augmentation recipe (Table 1 catalogs wildly different epochs, batch sizes, optimizers and LR schedules across
     13 methods), none of which DC-BENCH's protocol controls for.
   problem: >-
     Test accuracy conflates three things that DD papers report as one number: the informativeness of
@@ -106,22 +104,17 @@ explained:
     since both are relative to their own random-selection control); LRS = a normalized (via
     100%*(e^alpha - e^-1)/(e - e^-1)) combination alpha = lambda*IOR - (1-lambda)*HLR, lambda=0.5 by
     default. ARS is defined analogously from IOR computed both with and without the method's
-    augmentation (beta = gamma*IOR_aug + (1-gamma)*IOR_noaug). Benchmarks 13 methods (DC, DSA, MTT,
-    DM, DataDAM as hard-label; SRe2L, DATM, EDF, DWA, RDED, CDA, EDC, G-VBSM as soft-label) on
+    augmentation (beta = gamma*IOR_aug + (1-gamma)*IOR_noaug). Benchmarks 14 methods (DC, DSA, MTT, DM, DataDAM as hard-label; SRe2L, DATM, EDF, DWA, D4M, RDED, CDA, EDC, G-VBSM as soft-label) on
     CIFAR-10, CIFAR-100, TinyImageNet and ImageNet-1K, each under its own reported architecture, then
     cross-checked on AlexNet/ResNet-50/VGG-11/Swin-Tiny/ViT-Base for robustness; 5 seeds per number.
   evidence: >-
     ImageNet-1K, soft-label/relabel+KD regime (Table 6, Section "Findings" i): current DD methods
     "consistently underperform random selection" (negative IOR) across most IPC settings once random
-    images are given the same soft labels, and the gap widens as IPC grows. CIFAR-10, IPC1 (Table 3,
-    lambda=0.5): SRe2L has IOR = -1.9 (worse than random under its own soft-label recipe) and RDED
-    IOR = -0.5, while hard-label MTT has IOR = +16.7 and LRS 23.1, the best on CIFAR-10; at IPC50,
-    SRe2L IOR = -11.5, RDED IOR = -1.5 — soft-label decoupled methods lose to random selection at every
-    tested IPC on CIFAR-10 despite far higher raw accuracy. Augmentation-robust score, ImageNet-1K
+    images are given the same soft labels, and the gap widens as IPC grows. CIFAR-100, IPC1 (Table 4, lambda=0.5): SRe2L has IOR = -1.9 (worse than random under its own soft-label recipe) and RDED
+    IOR = -0.5, while hard-label MTT has IOR = +16.7 and LRS 23.1 (DATM, with learned soft labels, is highest: +18.5 and 25.7); at IPC50,
+    SRe2L IOR = -11.5, RDED IOR = -1.5. These two decoupled methods lose to random selection at every tested IPC on CIFAR-100; on CIFAR-10 (Table 3) SRe2L also loses at every IPC, while RDED is slightly ahead at IPC1 (+2.4) and IPC10 (+1.1) and behind at IPC50 (-1.6). Augmentation-robust score, ImageNet-1K
     (Table 7): most decoupled/generative methods (SRe2L, D4M, DWA, CDA, G-VBSM) show negative IOR both
-    with and without augmentation at IPC50 (e.g. SRe2L: -13.2 with aug, -21.0 without), and the gap to
-    random widens as augmentation is removed and as IPC grows, meaning their accuracy edge is
-    substantially manufactured by the augmentation recipe, not the images. Cross-architecture
+    with and without augmentation at IPC50 (e.g. SRe2L: -13.2 with aug, -21.0 without), and for SRe2L, DWA, CDA, G-VBSM and EDC the gap to random at IPC50 widens when augmentation is removed, a sign that part of their accuracy comes from the augmentation recipe, not the images. RDED is the exception: without augmentation it beats random at every IPC (+0.8/+5.6/+2.0 at IPC 1/10/50). Cross-architecture
     stability (Fig. 2) and cross-teacher stability (Fig. 3): LRS varies little across 4 evaluation
     architectures and across different teacher models used for relabeling, validating LRS as a more
     stable metric than raw accuracy. Among soft-label methods, DATM/EDF (soft labels *jointly
@@ -134,12 +127,10 @@ explained:
     each method's disclosed hyperparameters (Table 1 shows several methods use non-default optimizers
     without motivation). The paper reports ARS only for ImageNet-1K "due to space limit," leaving
     CIFAR/TinyImageNet augmentation-robustness less thoroughly documented. LRS's normalization
-    (lambda=0.5 default) is a design choice; the appendix explores other lambda values (Tables 10-19)
-    but the main paper does not argue lambda=0.5 is uniquely correct. Matching-based (hard-label)
-    methods score best on LRS but the paper does not resolve whether this reflects genuinely more
-    informative images or simply that hard-label evaluation has a smaller ceiling to close (full-dataset
-    hard-label accuracy is lower, so HLR is easier to shrink). Does not evaluate coreset-selection
-    methods (K-Center, forgetting) as first-class baselines with LRS/ARS, only as the "random" control.
+    (lambda=0.5 default) is a design choice; the appendix explores other lambda values (Tables 8-19)
+    but the main paper does not argue lambda=0.5 is uniquely correct. Matching-based methods score best on LRS, both with hard labels and with learned soft labels (DATM), but the paper does not resolve whether this reflects genuinely more
+    informative images or partly a difference in networks: HLR is measured on the network each paper used (ConvNets or ResNet-18, Sec. 4.1), so the full-data accuracy to recover is not the same for all methods. Does not evaluate coreset-selection
+    methods (K-Center, forgetting) as first-class baselines with LRS/ARS, only as the "random" control. The authors state that the benchmark supports only image classification.
 summary: Shows that reported accuracy gains from decoupled dataset-distillation pipelines largely come
   from soft labels and stronger post-hoc augmentation rather than the intrinsic quality of the distilled
   images themselves, since even randomly sampled images can match state-of-the-art distilled sets under

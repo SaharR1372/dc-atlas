@@ -19,6 +19,7 @@ kind: method
 settings:
 - image-classification
 families:
+- decoupled-synthesis
 - distribution-matching
 tier: catalogued
 links:
@@ -36,6 +37,11 @@ summary: Reframes large-scale dataset distillation as a domain-shift problem bet
 abstract: null
 awesome_sections:
 - Main / Better Optimization
-notes: Non-arXiv; family assignment (distribution-matching) is a best fit for the domain-shift framing, not stated
-  verbatim in the abstract — flagged for review.
+notes: Matches full-covariance feature statistics of trained classifiers and labels the images with the same
+  classifiers.
 venue_checked_on: '2026-12-15'
+facets:
+  prior: [pretrained-classifier]
+  labels: soft-relabel
+  scale: [tiny-imagenet, imagenet-1k, imagenet-21k]
+  regime: decoupled

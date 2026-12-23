@@ -20,6 +20,7 @@ settings:
 families:
 - diffusion-guided-synthesis
 facets:
+  labels: mixed
   prior:
   - diffusion
   regime: training-free
@@ -30,7 +31,7 @@ facets:
   - imagenet-1k
 tier: notable
 links:
-  code: null
+  code: https://github.com/solomonWQC/DMGD
   project: null
 status:
   verified: true
@@ -102,24 +103,21 @@ explained:
     RDED 42.0+/-0.2 (IPC10) and MGD3 60.2+/-0.1 (IPC50), Minimax 44.3+/-0.5 (IPC10); ResNet-101 IPC10/50:
     50.6+/-1.2 / 68.4+/-0.4 vs RDED 48.3+/-1.0 (IPC10) / MGD3 67.7+/-0.4 (IPC50). D3HR, CaO2 and IGD are
     not included in the main numerical comparison tables (IGD is discussed only in related work, criticized
-    for needing extra classifier-trajectory training); baselines are re-run under the paper's own
-    hard-label/soft-label protocols on a shared DiT/ResNet10-AP or ResNet-18/101 setup rather than quoted
-    verbatim from each source paper. Cost: Minimax's fine-tuning takes ~0.7 GPU-hours versus DMGD's
+    for needing extra classifier-trajectory training); baseline numbers are taken from the original papers (the Table 2 caption says missing values were not reported there). Cost: Minimax's fine-tuning takes ~0.7 GPU-hours versus DMGD's
     Distribution Approximate Matching at 0.03s per class; a full ImageNet-Woof IPC50 set generates in 0.26
     hours; per-image sampling cost is 1.65s vs the unguided DiT baseline's 1.49s. Ablation (Table 3, Woof):
     Semantic Matching alone 38.9+/-1.2 (IPC10) / 59.3+/-0.4 (IPC50); Distribution Matching alone 41.6+/-1.1
-    / 56.8+/-0.2; combined 40.8+/-1.1 / 60.1+/-0.8 -- showing SM dominates at low IPC (where per-sample
-    semantic fidelity matters most) and DM dominates at high IPC (where distribution coverage matters
-    most), and combining them is not simply additive.
+    / 56.8+/-0.2; combined 40.8+/-1.1 / 60.1+/-0.8 -- so on ImageWoof distribution matching helps more at low IPC and semantic matching more at high IPC, and at IPC10 the combination is slightly below distribution matching alone. On ImageNette at IPC10 the combination is best (68.4%, against 67.1% and 66.8%). With a ConvNet-6 student on
+    ImageWoof at IPC10, DMGD is below Minimax (34.5% vs 37.0%); at IPC20 and IPC50 it is best (appendix).
   limitations: >-
-    Stated: the paper's own limitations discussion is brief and mostly frames the per-image sampling
-    overhead (1.65s vs 1.49s baseline) as the main cost of adding two guidance terms. Observed: no
+    Stated: the test datasets cover only a narrow set of subjects; general-purpose diffusion models and more complex datasets still need study, and the method does not carry over to audio, video or time-series data. Observed: no
     comparison to D3HR, CaO2 or IGD with numbers under a shared protocol, so its ranking against the
     inversion/latent-statistics and influence-guided branches of the family is untested; the OT-based
     Distribution Matching term still requires access to the full target dataset's latents at synthesis
     time (via K-means over real data), so it does not remove the family's general dependence on real-data
     statistics even though it removes fine-tuning; K=10 clusters and the timestep boundaries (25, 45) are
-    fixed hyperparameters not shown to transfer across datasets without retuning.
+    fixed hyperparameters not shown to transfer across datasets without retuning, and the guidance strength is set
+    per dataset (0.05 for ImageWoof, 0.5 for ImageNette).
 tier_reason: 'A notable step in diffusion-guided synthesis: training-free semantic-distribution matching inside
   a diffusion model.'
 affiliations:

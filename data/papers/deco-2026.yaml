@@ -6,8 +6,8 @@ arxiv: '2608.25480'
 url: null
 date: '2026-08-26'
 venue:
-  name: arXiv 2026
-  status: preprint
+  name: NeurIPS 2026 Workshop
+  status: workshop
 authors:
 - Chuixuan Fan
 - Guang Li
@@ -107,5 +107,4 @@ affiliations:
 - The University of Queensland
 - University of Science and Technology of China
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
-  (Codex CLI), approved by Claude opus.'
+notes: 'Added 2026-12-16 by the weekly update, from the full text.'

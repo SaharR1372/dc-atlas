@@ -2,6 +2,7 @@ id: dataset-distillation-efficiently-encodes-2026
 type: paper
 title: Dataset Distillation Efficiently Encodes Low-Dimensional Representations from Gradient-Based Learning of
   Non-Linear Tasks
+short: Low-dimensional encoding
 arxiv: '2603.14830'
 url: null
 date: '2026-03-16'

@@ -54,5 +54,5 @@ notes: 'Venue updated 2026-12-15 from ''arXiv 2026'': OpenAlex source ''Internat
   (2026).'
 studies:
 - gradient-matching
-tier_reason: 'A notable position paper on graph condensation: per its abstract, argues mainstream methods need full-graph
+tier_reason: 'A notable position paper on graph condensation: argues mainstream methods need full-graph
   training, generalize poorly across GNNs and are judged by misleading compression ratios.'

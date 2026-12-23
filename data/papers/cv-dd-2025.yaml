@@ -28,6 +28,9 @@ facets:
   parameterization:
   - pixels
   scale:
+  - mnist-cifar
+  - tiny-imagenet
+  - imagenet-subsets
   - imagenet-1k
 tier: notable
 links:
@@ -58,11 +61,9 @@ explained:
     labels used to train students.
   method: >-
     Builds SRe2L++ first: real-image initialization (instead of Gaussian noise), RandomResizedCrop
-    augmentation during recovery, a smoothed cosine learning-rate schedule and smaller evaluation batch
-    size. On top of this, Algorithm 1 pretrains each committee model $\Phi$, distills a set with it
+    augmentation during recovery, a smoothed cosine learning-rate schedule and smaller evaluation batch size; the reported SRe2L++ numbers also include the batch-specific soft labels described below. On top of this, Algorithm 1 pretrains each committee model $\Phi$, distills a set with it
     alone, trains a student on that set with KD, and records the student's held-out accuracy as
-    $\alpha_\Phi$ ("prior performance"). During synthesis, a random subset of $N{=}2$ committee members
-    is sampled per step and their per-model losses are combined with a softmax-over-$\alpha_\Phi$
+    $\alpha_\Phi$ ("prior performance"). During synthesis, a random pair of committee members ($N{=}2$) is sampled once for each optimization run (Algorithm 2) and their per-model losses are combined with a softmax-over-$\alpha_\Phi$
     weighting (temperature $T{=}5$, Eq. 4) instead of equal averaging; the same prior-weighted
     softmax combines committee predictions into soft labels. Batch-Specific Soft Labeling (BSSL)
     recomputes batch-norm mean/variance (Eqs. 6-7) from the current synthetic batch's own activations,
@@ -93,10 +94,7 @@ explained:
     No hard-label evaluation is reported, so the accuracy gains cannot be separated from the paper's
     own soft-label/relabeling machinery. The committee's "prior performance" scores must be computed
     once per backbone via a full distill-train-evaluate cycle (Algorithm 1) before any synthesis can
-    begin, an upfront cost (84.7 h on ImageNet-1K, Table 9a) the headline efficiency comparison folds
-    into total time but that is not amortizable across datasets. $N{>}2$ experts per step actively hurts
-    accuracy (Table 3c), so the diversity benefit of the committee is capped by how many models can be
-    combined per step, not by committee size $|S|$ itself. Soft-label storage size is not reported. The
+    begin, an upfront cost (84.7 h on ImageNet-1K, Table 9a) the headline efficiency comparison folds into total time; it can be reused for later runs on the same dataset but must be repeated for a new one. Using three experts instead of two in one optimization run lowers accuracy (Table 3c; more than three is not tested), while a larger committee $|S|$ to draw from still helps (Table 3d). Soft-label storage size is not reported. The
     conclusion flags a general risk: committee members inherit and can propagate biases of the
     pretrained models used to build the committee.
 summary: Aggregates distributions and predictions from a committee of multiple pretrained models to produce

@@ -4,7 +4,7 @@ title: Herding Dynamical Weights to Learn
 short: Herding
 arxiv: null
 url: https://icml.cc/Conferences/2009/papers/447.pdf
-date: 2009-01
+date: 2009-06
 venue:
   name: ICML 2009
   status: conference
@@ -32,8 +32,7 @@ summary: 'Defines herding, a deterministic weakly-chaotic dynamical system that 
 abstract: null
 notes: No arXiv version; verified against the ICML 2009 proceedings PDF (title, sole author). Abstract not reproduced
   (non-arXiv source).
-tier_reason: A standard selection baseline in condensation papers, listed as an origin of coreset selection in the
-  atlas arc (metadata depth only).
+tier_reason: A standard selection baseline in condensation papers and an origin of coreset selection.
 affiliations:
 - University of California, Irvine
 venue_checked_on: '2026-12-18'

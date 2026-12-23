@@ -1,6 +1,7 @@
 id: dataset-distillation-generative-model-2024
 type: paper
 title: Dataset-Distillation Generative Model for Speech Emotion Recognition
+short: Speech-emotion distillation
 arxiv: '2406.02963'
 url: null
 date: '2024-06-05'
@@ -32,12 +33,13 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
+  depth: full-text
 summary: 'Introduces the first dataset-distillation approach for speech, applied to Speech Emotion Recognition
-  on IEMOCAP: a GAN is trained not to reconstruct real utterances but to distill discriminative information
-  useful for downstream training, then replaces the dataset as a sampler of any desired synthetic size;
-  reports comparable performance under the original class imbalance and a 0.3-point absolute UAR gain
-  under balanced classes, with about 95% less storage and faster downstream training.'
+  on IEMOCAP: a GAN that generates HuBERT speech features (not audio) is trained not to reconstruct real utterances
+  but to distill discriminative information useful for downstream training, then replaces the dataset as a
+  sampler of any desired synthetic size; reports comparable performance under the original class imbalance
+  and a 0.3-point UAR gain over the full real data when the synthetic classes are balanced (64.50 against 64.20),
+  with about 95% less storage and faster downstream training.'
 abstract: Deep learning models for speech rely on large datasets, presenting computational challenges.
   Yet, performance hinges on training data size. Dataset Distillation (DD) aims to learn a smaller dataset
   without much performance degradation when training with it. DD has been investigated in computer vision

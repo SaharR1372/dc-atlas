@@ -62,17 +62,16 @@ awesome_sections:
 notes: ''
 explained:
   before: >-
-    Parameter-matching dataset condensation methods (DC's gradient matching, MTT's trajectory matching,
-    and kernel-closed-form methods KIP/FRePo) were designed for classification, where a synthetic set is
+    Dataset condensation methods (DC's gradient matching, MTT's trajectory matching, and the kernel methods
+    KIP and FRePo) were designed for classification, where a synthetic set is
     "well-distilled" once a model trained on it assigns the same discrete class label as a model trained on
-    the full data, regardless of logit magnitude; applying them unmodified to time-series forecasting only
-    matches model parameters, not what the paper argues actually matters for forecasting.
+    the full data, regardless of logit magnitude; applied unmodified to time-series forecasting, matching methods such as DC and MTT only bring
+    the model parameters close, not the predictions, which the paper argues is what matters for forecasting.
   problem: >-
     Forecasting has no discrete label to match — its correctness criterion is the pointwise distance
     between the two models' continuous predictions, which the paper calls a strictly more rigorous
     similarity criterion than classification's label-only agreement. Naively imported condensation methods
-    only optimize a term implicitly related to overall parameter closeness and miss a separate term the
-    paper identifies as the dominant contributor at low condensation ratios.
+    only optimize a term implicitly related to overall parameter closeness and miss a second term, the distance between the two models' predictions on the synthetic input.
   idea: >-
     Derive (via a first-order Taylor expansion around the synthetic data point) an upper bound on the
     forecasting test-error objective that splits cleanly into two additive terms — a "gradient term"
@@ -86,26 +85,21 @@ explained:
     $\|(\nabla\mathcal{M}_{\theta_{s,test}}(s)-\nabla\mathcal{M}_{\theta_{f,test}}(s))^\top(x-s)\|^2$,
     derived assuming (or first-order-approximating) a linear forecaster so gradient = model parameters.
     The gradient term is what existing trajectory/gradient-matching methods already minimize (proven via
-    Cauchy-Schwarz, reducing to $\|\theta_s-\theta_f\|^2$). For the value term, Theorem 2 shows $\theta_
-    {f,test}$'s prediction on synthetic input $s$ (though $\theta_{f,test}$ itself is unavailable at
-    condensation time, since it is only sampled at test time) can be approximated by the prediction of any
-    "expert" model $\theta_f^i$ from the offline-trained parameter buffer, because all such experts predict
-    similarly on a given input regardless of their random initialization (empirically confirmed via MDS
-    visualization, Fig. 3). CondTSF is then a one-line, gradient-free additive update applied every $G$
+    Cauchy-Schwarz, reducing to $\|\theta_s-\theta_f\|^2$). For the value term, Theorem 2 bounds it by
+    two times the label error, the distance between the synthetic labels and the prediction of the full-data
+    model $\theta_{f,test}$. That model is not available during condensation, so the paper uses any "expert"
+    model $\theta_f^i$ from the offline-trained parameter buffer instead: it observes (MDS plot, Fig. 3) that
+    all experts give similar predictions on the same input, whatever their random initialization. CondTSF is then a one-line, gradient-free additive update applied every $G$
     epochs, interleaved with the backbone method's normal matching steps: $s^{(i+1)}_{label} = (1-\beta)
     s^{(i)}_{label} + \beta\,\mathcal{M}_{\theta_f^i}(s^{(i)}_{input})$, which is proven to shrink the label
     error exponentially at rate $(1-\beta)^2$ per update. No new network, generator, or label scheme is
     introduced; CondTSF only touches how the synthetic sequence's target/label values are updated.
   evidence: >-
-    Table 1 (ExchangeRate/Weather/Electricity/Traffic, distilled length 48, MAE and MSE, backbones DC and
-    presumably others, 5 synthetic datasets averaged): CondTSF reduces test error for every backbone on
-    every dataset, e.g. DC on ExchangeRate: MSE drops 27.8% (0.875→0.632); smallest gains on DC specifically
-    (1.7-11.7% MSE reduction) versus larger gains reported for direct parameter-matching backbones like
-    MTT, because (per Sec. 5.2) DC only indirectly matches gradients-of-gradients each iteration, so its
+    Table 1 (eight datasets: ExchangeRate, Weather, Electricity, Traffic, ETTm1, ETTm2, ETTh1, ETTh2; distilled length 48, MAE and MSE, backbones DC, MTT, PP, TESLA, FTD and DATM, 5 synthetic datasets averaged): CondTSF reduces test error for every backbone on every dataset. The gain is large for trajectory matching (MTT on ExchangeRate: MSE 0.964 to 0.061) and smaller for DC (0.875 to 0.632 on ExchangeRate), because (per Sec. 5.2) DC matches the loss gradient in each iteration, not the parameters themselves, so its
     parameter error accumulates and CondTSF's value-term fix has less room to help. Table 3
     (cross-architecture, DLinear-distilled synthetic data evaluated by training MLP/LSTM/CNN from scratch):
-    MTT+CondTSF outperforms Random, DC, KIP, FRePo, and plain MTT across ExchangeRate and Weather on both
-    architectures shown. Figure 4 (ExchangeRate, MTT vs. MTT+CondTSF): parameter error (gradient term)
+    MTT+CondTSF has the lowest error of all compared methods (Random, DC, KIP, FRePo, MTT, PP, TESLA, FTD,
+    DATM) on all eight datasets with all three test architectures. Figure 4 (ExchangeRate, MTT vs. MTT+CondTSF): parameter error (gradient term)
     converges similarly with or without CondTSF, confirming CondTSF does not interfere with gradient-term
     optimization, while label error (value term) rises under plain MTT but stays low under MTT+CondTSF,
     and test error tracks the value-term difference — direct evidence the value term, not the gradient
@@ -118,8 +112,8 @@ explained:
     non-parameter-matching backbones, that generalization is empirical, not covered by the theorem; CondTSF
     consistently helps least on DC among the backbones tested, and the paper attributes this to a mechanism
     (indirect, per-iteration gradient matching accumulating parameter error) it does not fully resolve;
-    evaluation uses fairly short forecasting windows (24-in, 24-out) and small synthetic-set sizes (length
-    48, one training pair per synthetic set).
+    evaluation uses fairly short forecasting windows (24-in, 24-out) and small synthetic sets (length 48, one training pair, in the main table; up to length 345 in App. B, where
+    the gain over most trajectory-matching backbones is much smaller).
 affiliations:
 - Shanghai Jiao Tong University
 venue_checked_on: '2026-12-15'

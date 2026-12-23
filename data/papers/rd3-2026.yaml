@@ -40,7 +40,7 @@ explained:
     time: optimization-based (SRe2L, CDA, G-VBSM, DWA, EDC — pixel optimization against a pretrained
     classifier's cross-entropy and BN statistics), selection-based (RDED — crop/score/stitch real
     patches), and generation-based (D4M, Minimax — fine-tuned generative models or optimized
-    visual-textual embeddings). Each paper's own post-evaluation recipe (batch size, LR schedule,
+    visual-textual embeddings). PCA (Xiao et al. 2025) had already re-evaluated optimization-based decoupled methods under one setting on ImageNet-1K and found them often below random sampling. Each paper's own post-evaluation recipe (batch size, LR schedule,
     epochs) differs; DC-BENCH (2022) and DD-Ranking (2025) had flagged augmentation and soft labels
     as confounds but had not isolated batch size/LR-decay-style protocol differences specifically
     within the decoupled family, nor quantified how much of the SRe2L-to-newer-method accuracy climb
@@ -58,8 +58,7 @@ explained:
   method: >-
     No new synthesis method (despite the RD3 name, the contribution is the standardized evaluation
     framework, not a new distillation algorithm). Re-implements/re-evaluates SRe2L, CDA, G-VBSM, DWA,
-    EDC (optimization-based), RDED (selection-based), D4M and Minimax (generation-based) under a single
-    fixed post-evaluation recipe across CIFAR-10/100, TinyImageNet, ImageNette, ImageWoof and
+    EDC (optimization-based), RDED (selection-based), D4M and Minimax (generation-based) under a fixed post-evaluation recipe (one setting for ResNet-18, one for all other networks) across CIFAR-10/100, TinyImageNet, ImageNette, ImageWoof and
     ImageNet-1K at multiple IPCs; also cross-evaluates on ResNet-18/50/101, MobileNet-V2,
     EfficientNet-B0, Swin-V2-T and ViT-B-16, and measures per-method synthesis wall-clock time
     (IPC=100, single RTX-3090) alongside accuracy. Separately reruns every method with hard labels and
@@ -67,7 +66,7 @@ explained:
   evidence: >-
     ImageNet-1K, ResNet-18, IPC10, relabel+KD regime (Fig. 1 / Table 2): before unification, published
     numbers span a 27.3-point range across methods; after RD3's unified protocol, the gap shrinks to
-    6.7 points, and every method's own accuracy rises substantially once evaluated under RD3's setting
+    6.7 points, and at IPC10 most methods rise (SRe2L +18.9, D4M +17.5, G-VBSM +10.1, CDA +7.7, DWA +4.6, RDED +4.3) but EDC, the best published one, falls slightly (48.6% to 46.9%)
     (Table 2 deltas: SRe2L +8.4, CDA +3.2, G-VBSM +3.9, DWA +4.0, EDC +2.1, RDED +2.4, D4M +5.0 at
     IPC50 — i.e. the *original* papers were themselves under-tuned relative to what a good but fixed
     protocol can achieve). Cross-architecture generalization at IPC50 (Table 3, single ResNet-18
@@ -75,25 +74,19 @@ explained:
     sharply on MobileNet-V2 and ViT-B-16, where SRe2L/CDA/DWA degrade substantially (attributed to low
     image diversity) while D4M (generation-based, high diversity) reaches SOTA across most
     architectures. Efficiency (Fig. 3, IPC100, single RTX-3090, excluding classifier-training time):
-    synthesis time varies by up to 100x across methods despite near-identical accuracy — the paper
+    synthesis time varies by up to 100x across methods (the paper's words; the figure shows about 1 hour for RDED and 694 hours for G-VBSM) despite near-identical accuracy — the paper
     argues efficiency, not accuracy, is now the more informative axis of comparison. Overlooked
-    baseline (Section 5, Table 7): under the soft-label (relabel+KD) regime, simple random real-image
-    sampling *beats every tested decoupled method* on CIFAR-10/100, ImageNette and ImageNet-1K
-    (coarse-grained datasets, where random sampling maximizes diversity while staying consistent with
-    the teacher's knowledge), though decoupled methods still win on fine-grained datasets
+    baseline (Section 5, Table 7): under the soft-label (relabel+KD) regime, random real images with soft labels beat every tested method on CIFAR-10/100, ImageNette and ImageNet-1K at IPC50 and IPC100; at IPC1 and IPC10 the best methods are still ahead on several of them (ImageNet-1K IPC10: random 45.8%, EDC 46.9%). The authors explain that on such coarse-grained datasets random sampling gives the most diversity while staying consistent with the teacher, though decoupled methods still win on fine-grained datasets
     (TinyImageNet, ImageWoof) where representative image selection matters more. Under hard labels,
     only Minimax and RDED (both producing realistic, class-representative images) beat random sampling
-    across most datasets/ratios; optimization-based methods and D4M, which rely on soft-label alignment
-    rather than hard-label-correlated images, fall far below random sampling with hard labels.
+    across most datasets/ratios; ImageNette is the exception, where random sampling is ahead of both from IPC10 on. SRe2L, CDA, G-VBSM and DWA mostly fall far below random sampling with hard labels. The paper says the same of EDC and D4M, but its tables are mixed for these two: EDC beats random on TinyImageNet at every budget (Table 15 vs Table 7).
   limitations: >-
     Confirms rather than resolves the underlying tension: the paper shows evaluation protocol explains
     most of the *inter-method* gap, but does not fully explain why *any* decoupled method beats hard-
     label random sampling in the first place (it attributes this to soft-label/teacher effects, echoing
     label-worth-2024 and DD-Ranking without adding a new mechanism). Efficiency comparisons explicitly
     exclude classifier/teacher training time, understating optimization- and selection-based methods'
-    true deployment cost. Only covers the decoupled-synthesis paradigm (not gradient/trajectory/
-    distribution matching or coreset selection as first-class comparators, only as an appendix
-    hard-label check). Single-GPU (RTX-3090) timing may not reflect cost at other hardware scales. The
+    true deployment cost. Only covers decoupled methods and random selection; gradient, trajectory and distribution matching are not tested. Single-GPU (RTX-3090) timing may not reflect cost at other hardware scales. The
     "unified protocol" is itself one specific choice of batch size/LR schedule among many plausible
     ones; the paper does not claim this specific choice is optimal, only that fixing *some* consistent
     choice collapses most of the reported gap.

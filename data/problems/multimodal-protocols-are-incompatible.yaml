@@ -10,7 +10,7 @@ status: open
 settings: [vision-language]
 evidence:
   - paper: covmatch-2025
-    note: Makes the BERT text encoder trainable; its ablation shows freezing BERT alone drops Flickr30K mean recall at 500 pairs from 38.4 to 29.4, so the protocol choice is worth more than many method differences.
+    note: Makes the BERT text encoder trainable. In its ablation (Flickr30K, 500 pairs), mean recall falls from 38.4 to 29.4 when BERT is frozen during distillation, and to 17.8 when it is frozen at evaluation. The protocol choice is worth more than many method differences.
   - paper: pds-2026
     note: Evaluates with a frozen CLIP text encoder and non-CLIP image backbones, re-implementing LoRS and TESLA-VL with a CLIP text tower; its numbers cannot be pooled with BERT-based tables.
   - paper: ptm-st-2026

@@ -42,8 +42,7 @@ summary: >-
   low-dimensional range, with the remainder in a weakly correlated residual subspace), and instead lifts
   representations to hyperbolic space, optimizing distilled pairs with asymmetric objectives that enforce
   geodesic alignment on the shared range while regularizing the residual subspace to keep modality-private
-  diversity. The paper reports competitive cross-modal retrieval and improved transfer robustness under
-  fixed budgets versus prior similarity-level low-rank alignment (LoRS).
+  diversity. Against LoRS, RAHA is ahead in retrieval at every budget on Flickr8K, but only at 500 pairs on Flickr30K and COCO; at 100 and 200 pairs LoRS is ahead there. In transfer to unseen encoders (Flickr8K) RAHA also passes LoRS only at 500 pairs.
 abstract: >-
   Vision-language dataset distillation (VLDD) compresses a large image-text paired dataset into
   a small set of synthetic pairs that can efficiently train contrastive vision-language models under strict
@@ -85,13 +84,11 @@ explained:
     orthogonal residual subspace so it can retain modality-private diversity instead of being
     over-compressed toward cross-modal agreement.
   method: >-
-    Synthetic image pixels and continuous text-token embeddings (with an attention mask, no discrete
-    tokens) are optimized; a pretrained NFNet image encoder and BERT text encoder with projection heads
-    are held frozen throughout distillation (only the synthetic parameters are trained), following an
+    Synthetic image pixels and one 768-dimensional text embedding per pair are optimized (Sec. 4.1; Sec. 3.1 describes token-level embeddings instead); a pretrained NFNet image encoder and BERT text encoder with projection heads are fixed only while the synthetic data are updated; between these updates they are trained on real data, and they are reset to the pretrained weights at the start of each iteration. This follows an
     alternating procedure (Algorithm 1: 50 synthetic-update steps per 1 real-data model-update step,
     up to 200 iterations, real-batch features computed under stop-gradient) similar in spirit to
     CovMatch's fixed-per-step scheme. Projected features are lifted onto a Lorentz-model hyperboloid via
-    an exponential map with a learnable curvature-scale factor $s$ (Eq. 3-4); pairwise geodesic distance
+    an exponential map with a scale factor $s$ (Eq. 3-4; fixed to 1.0, as is the curvature $c$); pairwise geodesic distance
     is $d^c(u,v)=\frac1{\sqrt c}\,\text{arcosh}(-c\langle u,v\rangle_{\mathcal L})$ (Eq. 5), and a
     hyperbolic InfoNCE contrastive loss on synthetic pairs uses $-d^c(h^v_i,h^t_j)/\tau$ as logits (Eq.
     6-7). Rank-aware capacity control (Eq. 9-11): the real batch's tangent-space cross-covariance
@@ -100,8 +97,7 @@ explained:
     energy, splitting features into a $k$-dimensional range and an orthogonal-complement residual. The
     range loss (Eq. 21) combines Sinkhorn-matched relevance distributions with an energy regularizer
     penalizing synthetic range coupling falling below the real range coupling; the residual loss (Eq.
-    24) matches residual relevance distributions but adds a compression regularizer penalizing residual
-    energy exceeding range energy. The total objective (Eq. 25) is $\mathcal L_{total}=\mathcal
+    24) matches residual relevance distributions but adds a small compression term (weight 0.1) that shrinks residual energy relative to range energy, with an extra penalty when it is larger. The total objective (Eq. 25) is $\mathcal L_{total}=\mathcal
     L_{hitc}+\lambda_{range}\mathcal L_{range}+\lambda_{residual}\mathcal L_{residual}$
     ($\lambda_{range}=0.8$, $\lambda_{residual}=0.4$).
   evidence: >-
@@ -110,30 +106,21 @@ explained:
     RAHA trails at this smallest budget. @200: RAHA 23.5/27.9/25.7 vs CovMatch 20.2/23.7/22.0 - RAHA
     ahead. @500: RAHA 30.0/35.9/32.9 vs CovMatch 26.3/31.5/28.9 - RAHA ahead by a larger margin. COCO@100:
     RAHA 6.6/7.7/7.2 vs CovMatch 6.5/7.4/7.0 (near tie). @200: RAHA 9.3/11.0/10.2 vs CovMatch 7.4/9.2/8.3.
-    @500: RAHA 12.6/14.9/13.7 vs CovMatch's own table row 9.9/8.3/11.2 (the paper's own printed mean of
-    11.2 does not arithmetically match the average of 9.9 and 8.3, an inconsistency in the source table
-    that could not be resolved from the text). At 1000 pairs (their appendix Table A6): Flickr30K mean
+    @500: RAHA 12.6/14.9/13.7 vs CovMatch's own table row 9.9/8.3/11.2 (8.3 looks like a typo: Appendix Table A6 gives 12.6, which fits the printed mean). LoRS is ahead of RAHA at 100 and 200 pairs on Flickr30K (27.4 and 29.5 vs 20.7 and 25.7) and COCO (9.4 and 11.4 vs 7.2 and 10.2); at 500 pairs RAHA is slightly ahead (32.9 vs 31.6 and 13.7 vs 13.5). At 1000 pairs (their appendix Table A6): Flickr30K mean
     RAHA 38.0 vs CovMatch 28.4; COCO mean RAHA 18.6 vs CovMatch 14.2. A reproduction note (their
-    Appendix Table A4) states published CovMatch numbers often exceed the authors' own reproduction by
-    7-12 points, and RAHA is reported as outperforming CovMatch under the reproduced protocol at 200/500
+    Appendix Table A4) states published CovMatch numbers exceed the authors' own reproduction by about 7.7-12.4 points on Flickr30K and 4.5-8.4 on COCO, and RAHA is reported as outperforming CovMatch under the reproduced protocol at 200/500
     pairs. Cross-architecture transfer (Table 5, Flickr8K, mean recall on NF-ResNet/NF-RegNet/ViT-B):
-    RAHA improves from 9.9 (N=100) to 12.7 (N=500) while CovMatch stays roughly flat (9.6 to 8.7).
+    the mean over unseen encoders is 6.9 / 8.7 / 12.7 for RAHA and 7.3 / 7.2 / 8.7 for CovMatch at 100 / 200 / 500 pairs. RAHA is behind at 100 and ahead from 200. LoRS has 10.2 / 10.8 / 11.0, so RAHA passes it only at 500.
     Cost: the paper states that at batch size 1 RAHA and CovMatch are similar (~25s/iteration), but the
     gap grows with batch size due to the SVD/lifting overhead - at batch size 64, RAHA takes ~400s versus
     CovMatch's ~55s per iteration, i.e. RAHA is substantially slower at scale. The key ablation (Figure
-    2, Flickr8K N=100) is additive: hyperbolic InfoNCE alone gives ~18 mean recall; adding range matching
-    raises it to ~19; adding residual regularization on top reaches ~20 - both the range and residual
-    terms contribute, and residual matching without range anchoring is reported as weak on its own.
+    2, Flickr8K N=100) adds the two subspace losses: hyperbolic InfoNCE alone gives about 19.0 mean recall, adding only the range loss about 19.1, adding only the residual loss about 18.1, and both together about 20.4 (read from the bars), so the gain appears only when the two are combined.
   limitations: >-
     The paper states performance may degrade under domain-shifted or noisy captions, and that datasets
     with weak semantic hierarchy may see limited gains from the hyperbolic geometry (their Appendix A5).
-    RAHA underperforms CovMatch at the smallest budget tested (100 pairs, both Flickr30K and about-tied
-    on COCO), so the rank-aware hyperbolic approach is not uniformly better under the most extreme
+    RAHA underperforms CovMatch at the smallest budget tested (100 pairs on Flickr30K; about tied on COCO), so the rank-aware hyperbolic approach is not uniformly better under the most extreme
     compression. The per-iteration cost is substantially higher than CovMatch's at realistic batch sizes
-    (~400s vs ~55s at batch 64) due to the SVD and hyperbolic-lifting overhead, a cost not weighed
-    against the accuracy gain in the paper. The method inherits CovMatch's dependence on already-
-    pretrained encoders and, like the rest of the group, is bounded by the expressivity of the teacher
-    encoder used.
+    (~400s vs ~55s at batch 64) due to the SVD and hyperbolic-lifting overhead. Like CovMatch, the method depends on pretrained encoders and is limited by their quality.
 notes: ''
 tier_reason: 'A notable step in vision-language condensation: aligns a low-rank shared image-text subspace in hyperbolic
   space.'

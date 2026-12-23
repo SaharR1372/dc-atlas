@@ -47,5 +47,5 @@ abstract: In the vision domain, dataset distillation arises as a technique to co
   In this report, we review past and recent advances in dataset distillation for text, highlighting different
   distillation strategies, key contributions, and general challenges.
 venue_checked_on: '2026-12-15'
-tier_reason: 'A notable report on text dataset distillation: per its abstract, traces the area from embedding-space
-  methods to discrete text generation and names benchmark standardization as the main gap.'
+tier_reason: 'A notable report on text dataset distillation: traces the area from embedding-space
+  methods to discrete text generation and lists the open gaps, among them benchmark standards.'

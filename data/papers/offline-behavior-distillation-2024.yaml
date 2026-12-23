@@ -1,6 +1,7 @@
 id: offline-behavior-distillation-2024
 type: paper
 title: Offline Behavior Distillation
+short: Offline behavior distillation
 arxiv: '2410.22728'
 url: null
 date: '2024-10-30'
@@ -53,3 +54,5 @@ affiliations:
 - Nanyang Technological University
 - The University of Sydney
 venue_checked_on: '2026-12-18'
+facets:
+  regime: bilevel

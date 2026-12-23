@@ -22,6 +22,7 @@ settings:
 families:
 - diffusion-guided-synthesis
 facets:
+  labels: mixed
   prior:
   - diffusion
   - text-to-image-diffusion
@@ -33,7 +34,7 @@ facets:
   - imagenet-1k
 tier: notable
 links:
-  code: null
+  code: https://github.com/suduo94/Diffusion-As-Prior
   project: https://suduo94.github.io/Diffusion-As-Priors
 status:
   verified: true
@@ -96,9 +97,9 @@ explained:
   evidence: >-
     ImageNet-1K, DiT backbone, ResNet-18 soft-label protocol (Table 2), IPC10/50: 49.1±1.2 / 62.7±1.5,
     beating IGD 45.5±0.5/59.8±0.3, MGD3 45.6±0.8/60.2±0.1, D3HR 44.3±0.3/59.4±0.1, VLCP 46.7±0.4/60.5±0.2
-    and Minimax 44.3±0.5/58.6±0.3 under one shared protocol. ImageNette/ImageWoof, hard-label protocol
+    and Minimax 44.3±0.5/58.6±0.3 (baselines the authors did not re-run are copied from the original papers). ImageNette/ImageWoof, hard-label protocol
     (Table 3), IPC10 ResNet-18: Nette 66.4±0.5 (IGD 67.7±0.3 slightly ahead, attributed by the authors to
-    IGD's architecture-specific influence guidance baked in for ResNet-18); Woof IPC50 ResNetAP-10:
+    IGD's architecture-specific influence guidance baked in for ResNet-18); Woof IPC10 ResNet-18: 43.9±0.9, behind IGD 44.8±0.8; Woof IPC50 ResNetAP-10:
     63.3±0.5 vs IGD 62.7±1.2, Minimax 59.8±0.8, MGD3 56.5±1.9. Isolating ablation (Fig. 5): feature-layer
     choice matters (mid U-Net layer / early DiT transformer blocks are best; final layers, which favor
     distribution alignment over representativeness, are worse) and increasing guidance scale $\gamma$
@@ -106,8 +107,7 @@ explained:
     up to a point, after which it distorts the diversity/generalization gradient field and accuracy drops
     -- directly isolating the representativeness-guidance mechanism from the base model's inherent priors.
     t-SNE (Fig. 4) shows synthetic features matching real train/test manifolds with intra-class diversity
-    preserved. Cost: training-free (no fine-tuning), so its added cost is only extra backbone forward/
-    backward passes for guidance at each sampling step; exact wall-clock not extracted from the main text.
+    preserved. Cost: no training, but the guidance makes sampling slower. With DiT on one A40, using 1,500 real samples takes 32.3 s per iteration and gives 49.1% on ImageNet-1K at IPC10; using 500 takes 15.3 s and gives 44.6% (Table 11).
   limitations: >-
     Stated: future work needed to extend to newer generators (FLUX, SD3.5) and beyond vision. Observed:
     when applied to DiT, the backbone (DiT-XL/2-256) is itself pretrained on the full ImageNet target

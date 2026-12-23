@@ -1,6 +1,7 @@
 id: a-comprehensive-study-on-2023
 type: paper
 title: 'A Comprehensive Study on Dataset Distillation: Performance, Privacy, Robustness and Fairness'
+short: Trustworthiness study
 arxiv: '2305.03355'
 url: null
 date: '2023-05-05'
@@ -33,10 +34,10 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Runs membership-inference, robustness, and per-class fairness evaluations across several dataset-distillation
-  methods and reports that distillation reduces but does not eliminate privacy leakage, can degrade adversarial
-  robustness to varying degrees, and can amplify unfairness across classes; proposes a large-scale benchmarking
-  framework covering these axes.
+summary: Runs membership-inference, robustness and per-class fairness tests on four distillation methods (DSA,
+  DM, MTT, IDC) on CIFAR-10 and CIFAR-100. It reports that distillation gives no natural privacy protection
+  (attack success depends on the distillation rate, the initialization and the number of classes), that robustness can get better or worse, and is sometimes better under strong noise, and that distillation increases unfairness
+  between classes; it offers the tests as a large benchmark.
 abstract: The aim of dataset distillation is to encode the rich features of an original dataset into a
   tiny dataset. It is a promising approach to accelerate neural network training and related studies.
   Different approaches have been proposed to improve the informativeness and generalization performance
@@ -60,5 +61,5 @@ studies:
 - distribution-matching
 - trajectory-matching
 - parameterization
-tier_reason: 'A notable evaluation study: per its abstract, finds distillation reduces but does not remove membership-inference
-  leakage, can degrade robustness, and can amplify class unfairness.'
+tier_reason: 'A notable evaluation study: finds that distillation does not protect against membership inference,
+  changes robustness to varying degrees, and can amplify class unfairness.'

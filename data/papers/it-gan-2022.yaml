@@ -50,8 +50,7 @@ abstract: Remarkable progress has been achieved in synthesizing photo-realistic 
   images. We also show that our method is a promising solution to dataset condensation problem.
 explained:
   before: >-
-    Bilevel meta-learning distillation (DD, GTN) and the then-new single-level matching methods DC and
-    DSA and DM (Zhao & Bilen) all optimize pixels directly; separately, GAN-based data generators (BigGAN)
+    Bilevel meta-learning distillation (DD, GTN) and the then-new matching methods DC, DSA and DM (Zhao & Bilen) all optimize pixels directly; separately, GAN-based data generators (BigGAN)
     and GAN inversion had been used to make training-sample generators, but only to look realistic, not
     to be informative.
   problem: >-
@@ -71,8 +70,7 @@ explained:
     still frozen) to minimize a class-wise distribution-matching loss $\mathcal{L}_{con}$ between real
     and generated features under randomly sampled embedding networks $\psi_{\vartheta}$ and differentiable
     Siamese augmentation, plus a per-sample regularizer $R$ that keeps a generated image's features close
-    to its paired real image's features so that independently-trained latent batches stay diverse rather
-    than homogenizing. Because $|\mathcal{Z}|\approx|\mathcal{T}|$, the set is split into batches (e.g.
+    to its paired real image's features so that independently-trained latent batches stay diverse rather than homogenizing (the weight of $R$ is set to 0 when the batches are large enough). Because $|\mathcal{Z}|\approx|\mathcal{T}|$, the set is split into batches (e.g.
     1250/class for CIFAR-10, 500/class for CIFAR-100) trained independently and then pooled ("latent
     vector ensemble"). At evaluation, latent vectors are decoded through the frozen BigGAN to produce
     images with their original hard labels, and a fresh network is trained on these generated images from
@@ -85,15 +83,12 @@ explained:
     DM 50.5% (upper bound 56.2%); CIFAR-100 ResNet18 60.1% vs. DM 56.7%. Cross-architecture (Table 3,
     latents learned with ConvNet only): 82.8-86.0% on CIFAR-10 and 55.7-60.4% on CIFAR-100 across ConvNet,
     VGG19, ResNet18, WRN-16-8, MobileNetV2, i.e. no architecture-specific collapse. Key ablation (Table
-    T6, appendix): with latent batches mixed/re-split randomly every iteration, accuracy without the
-    regularizer $R$ ($\lambda=0$) is 69.7% vs. 71.3% with tuned $\lambda$, confirming $R$ is what prevents
+    T6, appendix): with latent batches mixed/re-split randomly every iteration, accuracy without the regularizer $R$ ($\lambda=0$) is 69.7% vs. 71.1% with the best $\lambda$ (with fixed batches: 70.6% vs. 71.3%), so $R$ helps prevent
     independently-optimized latent batches from becoming redundant copies of each other. No GPU-hour or
     wall-clock cost is reported; storage cost is quantified instead (40.8MB total: 16.4MB frozen BigGAN
     + 24.4MB of 128-d latents, vs. 162MB raw CIFAR).
   limitations: >-
-    Tested only at CIFAR resolution (32x32) and only at a very large "25% of dataset" budget (roughly
-    1000+ latents/class), not the low-IPC regime (1/10/50 images per class) that dominates the field's
-    tables, so it is unclear how IT-GAN behaves at small budgets; the generator is a BigGAN trained from
+    Tested only at CIFAR resolution (32x32) and compared with dataset condensation (DM) only at a very large "25% of dataset" storage budget. Smaller sets (50 to 1250 latent vectors per class on CIFAR-10, Fig. 5) are compared only with GAN and GAN inversion, so it is unclear how IT-GAN stands against condensation methods at the usual 1/10/50 images per class; the generator is a BigGAN trained from
     scratch on the exact target dataset (CIFAR-10 or CIFAR-100), so none of the reported gain is attributable
     to a generator pretrained on other data, and the paper does not test transferring one dataset's GAN
     to another; evaluation uses only hard labels with no teacher relabeling; the cost of pretraining and
@@ -108,6 +103,4 @@ awesome_sections:
 affiliations:
 - University of Edinburgh
 venue_checked_on: '2026-12-15'
-tier_reason: 'Core to generative-latent optimization as its arc origin: freezes a pretrained GAN and learns latent
-  vectors whose images are informative for training rather than realistic; a workshop paper, with GLaD as the family''s
-  landmark.'
+tier_reason: 'The origin of generative-latent optimization: freezes a pretrained GAN and learns latent vectors whose images are informative for training rather than realistic.'

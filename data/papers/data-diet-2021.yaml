@@ -19,17 +19,19 @@ families:
 - coreset-selection
 tier: notable
 links:
-  code: null
+  code: https://github.com/mansheej/data_diet
   project: null
 status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: Introduces two per-example difficulty scores computable early in training, the Gradient Norm (GraNd) and
-  the Error L2-Norm (EL2N), and shows they identify which training examples can be pruned without hurting generalization.
-  Reports pruning half of CIFAR-10 with EL2N scores from a few epochs of training while slightly improving test
-  accuracy, and that scores computed with one architecture generalize to others.
+summary: 'Introduces two per-example difficulty scores computable early in training, the Gradient Norm (GraNd)
+  and the Error L2-Norm (EL2N), and shows they identify which training examples can be pruned without hurting
+  generalization. Reports pruning half of CIFAR-10 with EL2N scores from a few epochs of training while slightly
+  improving test accuracy, and that scores computed with one architecture generalize to others. The arXiv version
+  of March 2023 corrects the NeurIPS paper: the claim that GraNd works already at initialization came from
+  a software bug.'
 abstract: 'Recent success in deep learning has partially been driven by training increasingly overparametrized networks
   on ever larger datasets. It is therefore natural to ask: how much of the data is superfluous, which examples are
   important for generalization, and how do we find them? In this work, we make the striking observation that, in
@@ -48,11 +50,10 @@ affiliations:
 - Meta (United States)
 - Mila - Quebec Artificial Intelligence Institute
 - Stanford University
-- University of Cambridge
 venue_checked_on: '2026-12-15'
 facets:
   regime: selection
   labels: hard
   scale: [mnist-cifar]
-tier_reason: 'A notable step in coreset selection: per its abstract, scores example importance early in training
+tier_reason: 'A notable step in coreset selection: scores example importance early in training
   (GraNd, EL2N), making training-dynamics pruning far cheaper.'

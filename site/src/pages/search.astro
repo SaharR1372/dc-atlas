@@ -4,15 +4,24 @@ import Base from "../layouts/Base.astro";
 <Base title="Search" description="Full-text search across every page of the Dataset Condensation Atlas.">
   <h1 style="font-size:2rem; margin:0 0 0.6rem;">Search</h1>
   <p class="muted measure" style="margin:0 0 1.4rem;">
-    Full-text search over papers, families, settings and essays. To filter by facet instead, use the{" "}
-    <a href="/papers">paper explorer</a>.
+    Search papers, families, settings, lessons and essays. To filter by facet instead, use the{" "}
+    <a href="/papers">Papers</a> page.
   </p>
   <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <style is:global>
+    #search {
+      --pagefind-ui-scale: 0.95; --pagefind-ui-primary: var(--link); --pagefind-ui-text: var(--text);
+      --pagefind-ui-background: var(--bg-raised); --pagefind-ui-border: var(--border-strong);
+      --pagefind-ui-tag: var(--bg-sunk); --pagefind-ui-border-width: 1px; --pagefind-ui-font: var(--font-body);
+    }
+    #search mark { background: color-mix(in srgb, var(--link) 22%, transparent); color: inherit; border-radius: 2px; }
+    #search .pagefind-ui__search-input::placeholder { color: var(--text-muted); opacity: 1; }
+  </style>
   <div id="search"></div>
   <script is:inline src="/pagefind/pagefind-ui.js"></script>
   <script is:inline>
     window.addEventListener("DOMContentLoaded", function () {
-      if (window.PagefindUI) new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
+      if (window.PagefindUI) new PagefindUI({ element: "#search", showSubResults: true, showImages: false, translations: { placeholder: "Search papers, methods and lessons" } });
       else document.getElementById("search").textContent = "Search index is generated at build time (npm run build).";
     });
   </script>

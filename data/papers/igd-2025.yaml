@@ -21,12 +21,14 @@ settings:
 families:
 - diffusion-guided-synthesis
 facets:
-  labels: soft-relabel
+  labels: mixed
   prior:
   - diffusion
   regime: training-free
   scale:
   - imagenet-1k
+  - imagenet-subsets
+  - mnist-cifar
 tier: notable
 links:
   code: https://github.com/mchen725/DD_IGD
@@ -84,12 +86,10 @@ explained:
     ImageNette/ImageWoof, hard labels, cross-architecture (ConvNet-6/ResNetAP-10/ResNet-18), Table 1: at
     IPC>=50, DiT-IGD improves over raw DiT by 5.8% (Nette) and 6.6% (Woof) on average; Minimax-IGD improves
     over Minimax by 4.7% (Nette) and 5.1% (Woof); e.g. Woof/ResNetAP-10/IPC=50: Minimax-IGD 65.0% vs.
-    Minimax 59.8% vs. DiT-IGD 62.7% vs. raw DiT 55.1%. ImageNet-1K (Table 2, RDED's protocol, soft-label
+    Minimax 59.8% vs. DiT-IGD 62.7% vs. raw DiT 55.8%. ImageNet-1K (Table 2, RDED's protocol, soft-label
     teacher relabeling with a real-data-trained ResNet-18): IPC=50 Minimax-IGD 60.3% vs. RDED 56.5% vs.
-    G-VBSM 51.8% vs. SRe2L 46.8% vs. raw DiT 52.9% (a +4.0-point gain over RDED, the state-of-the-art
-    image-based baseline, cited in the abstract); IPC=10 DiT-IGD 45.5% vs. DiT 39.6% (+5.9). Cross-
-    architecture on ImageNet-1K (Table 3, unseen ResNet101/MobileNet-V2/EfficientNet-B0/Swin-T): DiT-IGD
-    and Minimax-IGD beat RDED by an average 4.6% and 5.0% at IPC=50. Key ablations: (1) Table 5 — on
+    G-VBSM 51.8% vs. SRe2L 46.8% vs. raw DiT 52.9% (3.8 points over RDED; the 4.0% in the paper's text is the mean over IPC 10 and 50); IPC=10 DiT-IGD 45.5% vs. DiT 39.6% (+5.9). Cross-
+    architecture on ImageNet-1K (Table 3, unseen ResNet101/MobileNet-V2/EfficientNet-B0/Swin-T): DiT-IGD and Minimax-IGD beat RDED by an average 4.6% and 5.0% at IPC=50, but on MobileNet-V2 at IPC=10 RDED is ahead (40.4% vs. 39.2% and 39.7%). Key ablations: (1) Table 5 — on
     ImageNette/ResNet-18, adding only influence guidance to raw DiT gives 76.5%/79.1% (IPC50/100) vs.
     75.2%/77.8% baseline; only deviation guidance gives 78.2%/80.7%; combining both gives the best
     81.0%/84.4% — the two guidance terms are complementary, and deviation guidance alone recovers much of
@@ -103,15 +103,12 @@ explained:
     matched checkpoint counts (e.g. 4 similarity-selected checkpoints beat 10 regularly-spaced ones, 82.0%
     vs. 81.1%), and the selected indices cluster in early training epochs.
   limitations: >-
-    The DiT backbone is pretrained on ImageNet-1K, i.e. matched to the target distribution for every
-    reported experiment (ImageNette, ImageWoof, ImageNet-1K are all ImageNet-derived); the influence-
+    The DiT backbone is pretrained on ImageNet-1K, i.e. matched to the target data in the main experiments (ImageNette, ImageWoof, ImageNet-1K); the appendix also tests Food-101 and CIFAR; the influence-
     guidance mechanism itself additionally requires training a surrogate ConvNet-6 on the real target
     dataset for 50 epochs purely to compute guidance gradients, which is a real-data-dependent cost the
     paper does not fold into its "no diffusion retraining" framing; the ImageNet-1K headline numbers use
     teacher soft-label relabeling (RDED's protocol) while the ImageNette/Woof numbers use hard labels, so
-    the two tables are not on a common label regime; the paper has no explicit stated-limitations section,
-    and does not test IPC=1 or CIFAR/MNIST-scale settings, nor a diffusion model pretrained on non-target
-    data.
+    the two tables are not on a common label regime; the paper states its main limitation in Appendix A.2: guided sampling is 5 to 6 times slower (about 8.2 s against 1.5 s per 256x256 image on an RTX 4090). It does not test IPC=1. On CIFAR-10 (IPC 50/500/1000) and CIFAR-100 (IPC 10/50/100) with a ConvNet, DiT-IGD stays below DATM at every budget (Table 8).
 tier_reason: 'A notable step in diffusion-guided synthesis: guides diffusion sampling with influence on training
   to select useful samples.'
 affiliations:

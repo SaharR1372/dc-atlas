@@ -23,7 +23,7 @@ const items = PICK.map((n) => ({ n, caption: g.items[n].caption }));
   </div>
   <div class="pairmatrix-main">
     <div>
-      <div class="pairmatrix-grid" role="group" aria-label="Rows are captions, columns are photos. A stronger colour means a better fit. Arrow keys move between cells.">
+      <div class="pairmatrix-grid" role="group" aria-label="Rows are captions, columns are photos. A stronger color means a better fit. Arrow keys move between cells.">
         <span class="pairmatrix-corner muted">caption ↓ photo →</span>
         {items.map((it, j) => <span class="pairmatrix-col" aria-hidden="true" style={pos(it.n)}><b>{j + 1}</b></span>)}
         {items.map((it, i) => (
@@ -37,7 +37,7 @@ const items = PICK.map((n) => ({ n, caption: g.items[n].caption }));
           </>
         ))}
       </div>
-      <p class="pairmatrix-legend muted"><span>fits less</span><span class="pairmatrix-key" aria-hidden="true"></span><span>fits more</span><span class="pairmatrix-scale">(colour runs from the lowest to the highest value in this table)</span></p>
+      <p class="pairmatrix-legend muted"><span>fits less</span><span class="pairmatrix-key" aria-hidden="true"></span><span>fits more</span><span class="pairmatrix-scale">(color runs from the lowest to the highest value in this table)</span></p>
     </div>
     <div class="pairmatrix-read">
       <h3 class="film-h">Selected cell</h3>
@@ -47,7 +47,7 @@ const items = PICK.map((n) => ({ n, caption: g.items[n].caption }));
     </div>
   </div>
   <p class="mix-note muted">
-    Cells on the diagonal are the true pairs. Neighbouring pairs (1 and 2, 3 and 4, and so on) were chosen because they look alike.
+    Cells on the diagonal are the true pairs. Neighboring pairs (1 and 2, 3 and 4, and so on) were chosen because they look alike.
   </p>
   <figcaption class="film-caption">
     <details class="film-recipe muted">

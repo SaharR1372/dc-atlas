@@ -18,6 +18,7 @@ settings:
 families:
 - trajectory-matching
 - optimization-recipes
+- gradient-matching
 tier: catalogued
 links:
   code: https://github.com/shqii1j/seqmatch
@@ -52,3 +53,6 @@ affiliations:
 - Agency for Science, Technology and Research
 - Institute of High Performance Computing
 venue_checked_on: '2026-12-18'
+builds_on:
+- mtt-2022
+- idc-2022

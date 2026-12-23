@@ -29,6 +29,7 @@ facets:
   parameterization: [pixels]
   regime: decoupled
   scale: [large-scale-other]
+  labels: hard
 builds_on:
 - sre2l-2023
 - dim-2023
@@ -99,10 +100,9 @@ explained:
     from real annotations throughout.
   evidence: >-
     Table 1 (Pascal VOC, YOLOv3-SPP condensation+evaluation network, hard labels, compression ratios
-    0.5%/1%/2%): DCOD reaches mAP 23.7%, AP50 50.7% at ratio 2% (full dataset 46.5% mAP, 76.4% AP50), vs.
-    best coreset baseline (Herding) 8.5% mAP/28.1% AP50 at the same ratio — roughly 3x the coreset mAP.
+    0.5%/1%/2%): DCOD reaches mAP 23.7%, AP50 50.7% at ratio 2% (full dataset 46.5% mAP, 76.4% AP50), vs. the best selection baseline (Uniform) at 15.9% mAP/40.6% AP50 at the same ratio, about 1.5 times its mAP; at 1% it reaches 19.8% vs. 8.8% mAP.
     Table 2 (MS COCO, same setup, ratios 0.25%/0.5%/1%): at 1%, DCOD reaches 12.1% mAP, 24.7% AP50 (full
-    36.1% mAP, 63.6% AP50) vs. best coreset baseline (Herding) 4.1% mAP/12.5% AP50. Table 3 (VOC, 1% ratio,
+    36.1% mAP, 63.6% AP50) vs. the best selection baseline (Uniform) at 8.4% mAP/19.7% AP50. Table 3 (VOC, 1% ratio,
     ablation): removing both $\mathcal{F}_{BD}$ and $\mathcal{I}_{PE}$ (baseline = plain model-inversion
     Forge) gives only 8.3% mAP/25.9% AP50; adding $\mathcal{I}_{PE}$ alone raises this to 17.7% mAP; adding
     $\mathcal{F}_{BD}$ alone gives 10.0% mAP; combined they reach 19.8% mAP/46.4% AP50 — an 11.5-point mAP
@@ -120,10 +120,9 @@ explained:
     "might require more specialized designs to accommodate their structures"; cross-architecture transfer
     (YOLO-condensed data evaluated with Faster R-CNN) remains substantially weaker than same-architecture
     evaluation, especially at low compression ratios, and the paper states this "remains an area that needs
-    improvement"; all experiments use a single detector family (YOLOv3-SPP) for condensation; labels/boxes
-    are fixed from real annotations rather than learned or relabeled, so the method inherits whatever
+    improvement"; all experiments use a single detector family (YOLOv3-SPP) for condensation; the evaluated detectors start from pretrained backbone weights, not from random weights; labels/boxes are fixed from real annotations rather than learned or relabeled, so the method inherits whatever
     localization noise exists in the original dataset; only a single GPU (V100) wall-clock/memory budget is
     implied by the experimental setup but not explicitly quantified as a cost table.
 venue_checked_on: '2026-12-15'
 tier_reason: 'A notable step in detection condensation: an inversion-based condensation method for object detection,
-  later overtaken by training-free copy-paste-and-filter.'
+  followed by training-free copy-paste-and-filter (OD3), which uses a different detector.'

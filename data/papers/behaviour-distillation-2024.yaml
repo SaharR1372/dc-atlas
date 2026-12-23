@@ -1,6 +1,7 @@
 id: behaviour-distillation-2024
 type: paper
 title: Behaviour Distillation
+short: Behaviour distillation
 arxiv: '2406.15042'
 url: null
 date: '2024-06-21'
@@ -29,10 +30,10 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: 'Formalizes behaviour distillation: discovering and condensing the information needed to train
-  an expert policy into a synthetic set of state-action pairs without access to expert data. Introduces
-  HaDES, which searches such datasets with evolution strategies rather than backpropagation, and reports
-  that as few as four state-action pairs can train continuous-control agents to competitive performance,
+summary: 'Formalizes behaviour distillation: discovering and condensing the information needed to train an
+  expert policy into a synthetic set of state-action pairs without access to expert data. Introduces HaDES,
+  which searches such datasets with evolution strategies rather than backpropagation, and reports that sets
+  of 64 state-action pairs (as few as four in some tasks) train continuous-control agents to competitive performance,
   generalizing out of distribution to other architectures and hyperparameters, and to zero-shot multi-task
   training.'
 abstract: Dataset distillation aims to condense large datasets into a small number of synthetic examples

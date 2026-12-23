@@ -1,9 +1,10 @@
 id: dataset-distillation-with-attention-2023
 type: paper
 title: Dataset Distillation with Attention Labels for Fine-tuning BERT
+short: Attention labels for BERT
 arxiv: null
 url: https://aclanthology.org/2023.acl-short.12/
-date: 2023-01
+date: 2023-07
 venue:
   name: ACL 2023
   status: conference
@@ -26,16 +27,15 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: aclanthology
-  depth: abstract
-summary: Proposes an attention-label distillation method for fine-tuning BERT on condensed text data,
-  transferring attention-probability supervision from a teacher alongside a small number of learned synthetic
-  examples in a bi-level, few-gradient-step distillation setup; reports 98.5% of full-dataset performance
-  from a single example per class and a single gradient step, including 93.2% accuracy on AG News.
+  depth: full-text
+summary: 'Distills text data for fine-tuning BERT. Besides input embeddings and class labels, it learns attention
+  labels: target attention probabilities that are optimized as part of the distilled set and that guide the
+  attention of BERT during fine-tuning. On AG News, one example per class and one gradient step give 93.2%
+  accuracy, 98.5% of the full-data result; the gap is larger on SST-2, QNLI and MRPC (97.2%, 94.1% and 88.9%
+  of the full-data result).'
 abstract: null
 awesome_sections:
 - Applications / Text
-notes: Family assignment (meta-learning-bptt + label-distillation) inferred from a secondary summary of
-  the paper, not the primary PDF; flagged as a classification doubt for verification.
 venue_checked_on: '2026-12-15'
 facets:
   regime: bilevel
@@ -43,3 +43,5 @@ facets:
   parameterization: [embedding-features]
 builds_on:
 - sldd-2021
+affiliations:
+- Tokyo Institute of Technology

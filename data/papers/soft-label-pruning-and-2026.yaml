@@ -1,6 +1,7 @@
 id: soft-label-pruning-and-2026
 type: paper
 title: Soft Label Pruning and Quantization for Large-Scale Dataset Distillation
+short: Soft-label pruning
 arxiv: '2604.18135'
 url: null
 date: '2026-04-20'

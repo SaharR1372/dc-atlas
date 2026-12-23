@@ -1,6 +1,7 @@
 id: group-distributionally-robust-dataset-2025
 type: paper
 title: Group Distributionally Robust Dataset Distillation with Risk Minimization
+short: Group-robust distillation
 arxiv: '2402.04676'
 url: null
 date: '2024-02-07'

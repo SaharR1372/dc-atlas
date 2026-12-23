@@ -21,8 +21,10 @@ settings:
 families:
 - distribution-matching
 facets:
-  labels: soft-static
+  labels: mixed
   regime: single-level
+  scale:
+  - mnist-cifar
 applications:
 - federated-learning
 tier: catalogued
@@ -34,10 +36,11 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: abstract
-summary: FedAF replaces iterative model aggregation with a collaborative distribution-matching condensation
-  step, where clients jointly learn condensed data and soft labels from peer knowledge that the server
-  then trains the global model on directly. It reports faster convergence and higher global-model accuracy
-  than prior one-shot and iterative FL baselines under label- and feature-skew heterogeneity.
+summary: 'FedAF replaces iterative model aggregation with collaborative data condensation: clients learn condensed
+  data with a distribution-matching loss guided by the averaged logits of the other clients, and send them
+  with soft labels taken from their real data; the server then trains the global model directly on both. It
+  reports faster convergence and higher global-model accuracy than aggregation-based federated-learning baselines
+  and the earlier aggregation-free FedDM under label- and feature-skew heterogeneity.'
 abstract: The performance of Federated Learning (FL) hinges on the effectiveness of utilizing knowledge
   from distributed datasets. Traditional FL methods adopt an aggregate-then-adapt framework, where clients
   update local models based on a global model aggregated by the server from the previous training round.
@@ -57,3 +60,6 @@ affiliations:
 - Agency for Science, Technology and Research
 - Institute of High Performance Computing
 venue_checked_on: '2026-12-15'
+builds_on:
+- feddm-2023
+- dm-2023

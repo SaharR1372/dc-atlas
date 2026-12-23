@@ -41,7 +41,7 @@ const VIEW = {
     title: "What the method compares",
     real: "real photos of this class (16 of the 5,000)",
     syn: "one of the ten synthetic images",
-    note: "A network's weights are one point in a space with hundreds of thousands of dimensions. This is a flat picture of it for one expert and one starting point. It is exact only at the end of the run. Trust the number, not the drawing.",
+    note: "A network's weights are one point in a space with hundreds of thousands of dimensions. This is a flat picture of it for one expert and one starting point. It is exact only at the end of the run. The number is exact. The drawing is only a sketch.",
     kind: "path",
   },
   sre2l: {
@@ -168,7 +168,7 @@ const kicker = method === "dit" ? "Ten of the 100 generated images, one per clas
         )}
         {VIEW.kind === "path" && (
         <div class="film-angle film-path">
-          <svg viewBox="0 0 200 150" role="img" aria-label="Grey line: how far a network's weights move in two passes of training on the real data. Coloured line: where 50 steps on the ten synthetic images take the same network. The dashed line is the gap between the two end points.">
+          <svg viewBox="0 0 200 150" role="img" aria-label="Gray line: how far a network's weights move in two passes of training on the real data. Colored line: where 50 steps on the ten synthetic images take the same network. The dashed line is the gap between the two end points.">
             <path class="expert" d="" fill="none" />
             <path class="gap" d="" fill="none" />
             <path class="student" d="" fill="none" />
@@ -294,7 +294,9 @@ const kicker = method === "dit" ? "Ten of the 100 generated images, one per clas
       t.setAttribute("x", String(x(i))); t.setAttribute("y", String(Y0 + 15)); t.setAttribute("text-anchor", "middle"); t.textContent = s.toLocaleString("en-US");
       grid.append(t);
     }
-    q<SVGPathElement>(".line").setAttribute("d", d.acc.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(""));
+    // The curve grows with the slider, so the answer to "guess before you press play" is not on screen in advance.
+    const accLine = q<SVGPathElement>(".line");
+    const drawAcc = (upto: number) => accLine.setAttribute("d", d.acc.slice(0, upto + 1).map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(""));
     const ref = q<SVGLineElement>(".ref");
     ref.setAttribute("y1", String(y(d.random))); ref.setAttribute("y2", String(y(d.random)));
     q<SVGTextElement>(".ref-label").setAttribute("y", String(d.random / YMAX < 0.15 ? y(d.random) - 6 : y(d.random) + 14));   // a low line gets its label above, clear of the axis
@@ -311,6 +313,7 @@ const kicker = method === "dit" ? "Ten of the 100 generated images, one per clas
 
     function render() {
       const i = Number(range.value);
+      drawAcc(i);
       tiles.forEach((t, c) => pix(t.querySelector("canvas")!).drawImage(sprite, c * T, i * T, T, T, 0, 0, T, T));
       synCtx.drawImage(sprite, cls * T, i * T, T, T, 0, 0, T, T);
       out.textContent = `${unit} ${d.steps[i].toLocaleString("en-US")} of ${d.total.toLocaleString("en-US")}`;
@@ -350,7 +353,7 @@ const kicker = method === "dit" ? "Ten of the 100 generated images, one per clas
         q<SVGPathElement>(".arc").setAttribute("d", `M${24 + r} 128 A${r} ${r} 0 0 0 ${(24 + r * Math.cos(a)).toFixed(1)} ${(128 - r * Math.sin(a)).toFixed(1)}`);
         q("[data-match]").textContent = m.toFixed(2); meter(m);
       } else if (root.dataset.kind === "path") {
-        // Weight-space view: the expert's two epochs (grey), the student's 50 steps on the synthetic images (colour).
+        // Weight-space view: the expert's two epochs (grey), the student's 50 steps on the synthetic images (color).
         const v = d.view as { expert: number[][]; paths: number[][][] };
         const px = (p: number[]) => [22 + 150 * p[0], 118 - 150 * p[1]];
         const line = (pts: number[][]) => pts.map((p, k) => `${k ? "L" : "M"}${px(p).map((n) => n.toFixed(1)).join(" ")}`).join("");
@@ -362,7 +365,8 @@ const kicker = method === "dit" ? "Ten of the 100 generated images, one per clas
         put(".start", st[0], st[1]); put(".target", tg[0], tg[1]); put(".g-syn-head", end[0], end[1]);
         put(".t-start", st[0] - 4, st[1] + 16, "x", "y"); put(".t-target", 198, tg[1] + 16, "x", "y");
         put(".g-syn-label", Math.min(40, end[0] - 20), Math.max(10, end[1] - 10), "x", "y");
-        q("[data-match]").textContent = Math.round((1 - d.match[i]) * 100) + "%"; meter(1 - d.match[i]);
+        const closedT = Math.max(0, 1 - d.match[i]);   // the first reading is taken on a different batch and can sit a little above the start
+        q("[data-match]").textContent = Math.round(closedT * 100) + "%"; meter(closedT);
       } else if (d.view) {
         // Fingerprint view: 24 feature numbers. Bars = average over the class's real photos, dots = the synthetic image.
         const v = (d.view as { mean: number[]; syn: number[][] }[])[cls], W = 190 / v.mean.length, top = Math.max(...v.mean) * 2.1;

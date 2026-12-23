@@ -26,11 +26,11 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: abstract
-summary: Replaces Dataset Quantization's uniform bin sampling with an adaptive strategy that scores each
-  generated bin's representativeness (texture level), diversity (contrastive-learning based) and importance,
-  then samples accordingly; reports an average 3% accuracy gain over DQ across benchmarks with better
-  cross-architecture generalization.
+  depth: full-text
+summary: Replaces Dataset Quantization's uniform bin sampling with an adaptive strategy that scores each generated
+  bin's representativeness (texture level), diversity (contrastive-learning based) and importance, then samples
+  accordingly; reports gains over DQ of 2.6 to 3.3 points on CIFAR-10 (average of five architectures, keeping
+  10 to 30% of the data) and says the gains on ImageNet-1K are similar.
 abstract: Contemporary deep learning, characterized by the training of cumbersome neural networks on massive
   datasets, confronts substantial computational hurdles. To alleviate heavy data storage burdens on limited
   hardware resources, numerous dataset compression methods such as dataset distillation (DD) and coreset
@@ -56,6 +56,8 @@ venue_checked_on: '2026-12-15'
 short: ADQ
 facets:
   regime: selection
-  scale: [mnist-cifar, tiny-imagenet, imagenet-1k]
-tier_reason: 'A notable step in dataset quantization: per its abstract, replaces DQ''s uniform bin sampling with
+  scale:
+  - mnist-cifar
+  - imagenet-1k
+tier_reason: 'A notable step in dataset quantization: replaces DQ''s uniform bin sampling with
   adaptive sampling scored by representativeness, diversity and importance.'

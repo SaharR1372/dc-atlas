@@ -31,10 +31,10 @@ status:
   source: arxiv-api
   depth: abstract
 summary: Observes that parameter-/gradient-matching distillation treats every network parameter as equally
-  important and proposes IADD, which automatically assigns importance weights to different parameters
-  during distillation to synthesize more robust distilled sets. Reports outperforming other parameter-matching
-  SOTA methods on multiple benchmarks and in cross-architecture generalization, and validates the method
-  on real-world COVID-19 detection.
+  important and proposes IADD, which automatically assigns importance weights to different parameters during
+  distillation to synthesize more robust distilled sets. Reports outperforming other parameter-matching methods
+  in almost all settings on CIFAR-10/100 and Tiny-ImageNet and in cross-architecture generalization, and validates
+  the method on real-world COVID-19 detection.
 abstract: Herein, we propose a novel dataset distillation method for constructing small informative datasets
   that preserve the information of the large original datasets. The development of deep learning models
   is enabled by the availability of large-scale datasets. Despite unprecedented success, large-scale datasets

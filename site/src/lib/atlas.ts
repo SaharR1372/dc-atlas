@@ -59,9 +59,17 @@ const linkText = (s: string) =>
   });
 // Inline math written as $...$ is rendered with KaTeX; a span that fails to parse stays as text.
 const MATH_RE = /\$([^$\n]+?)\$/g;
-export const linkIds = (s: string) => withMath(s, linkText);
+/** Typed "--" and "+/-" become a dash and a plus-minus sign; math and verbatim abstracts are left alone. */
+const typography = (s: string) => s.replace(/\s--\s/g, " — ").replace(/\s?\+\/-\s?/g, " ± ");
+export const linkIds = (s: string) => withMath(s, (x) => linkText(typography(x)));
 /** Text with $...$ math rendered and everything else escaped (verbatim abstracts: no id linking). */
-export const mathText = (s: string) => withMath(s, latexText);
+export const mathText = (s: string) => withMath(plainMacros(s), latexText);
+// Authors' own macros left in arXiv abstracts, shown as the name they stand for.
+const plainMacros = (s: string) => s
+  .replace(/\$\\href\{([^{}]*)\}\{\\text\{[^{}]*\}\}\$/g, "$1")
+  .replace(/\\href\{([^{}]*)\}\{\1\}/g, "$1")
+  .replace(/\\algopt\b/g, "ReLA").replace(/\\libn?\b/g, "DP-GENG").replace(/\\mymethod(\{\})?/g, "NCFM")
+  .replace(/\\textasciitilde/g, "\u223C").replace(/``([^`']+)''/g, "\u201C$1\u201D");
 // Text-mode LaTeX found in arXiv abstracts (\textbf{..}, \emph{..}, \url{..}) as HTML; applied
 // innermost-first so nested commands work. An unknown one-argument macro keeps its argument.
 const TEXT_CMDS: [RegExp, string][] = [
@@ -157,7 +165,7 @@ export function tex(src: string, display = true): string {
 
 export const KIND_LABEL: Record<string, string> = {
   method: "Method", "analysis-theory": "Analysis & theory", "evaluation-benchmark": "Evaluation & benchmark",
-  trustworthy: "Trustworthy DD", application: "Application", survey: "Survey", baseline: "Selection baseline",
+  trustworthy: "Privacy, robustness and fairness", application: "Application", survey: "Survey", baseline: "Selection baseline",
 };
 /** Readable names for design-choice facet values (schema/paper.schema.json `facets`). */
 export const FACET_VALUE_LABEL: Record<string, Record<string, string>> = {
@@ -183,7 +191,7 @@ export const FACET_VALUE_LABEL: Record<string, Record<string, string>> = {
   },
   regime: {
     bilevel: "Bi-level", "single-level": "Single-level surrogate", decoupled: "Decoupled (frozen teacher)",
-    "training-free": "Training-free", "generator-fine-tuning": "Generator training / fine-tuning",
+    "training-free": "Training-free (no network is trained)", "generator-fine-tuning": "Generator training / fine-tuning",
     selection: "Selection of real data",
   },
   scale: {
@@ -199,8 +207,15 @@ export const ROLE_LABEL: Record<string, string> = {
 };
 export const ROLE_ORDER = ["precursor", "origin", "evidence", "improvement", "scaling", "extension", "challenge"];
 export const TIER_ORDER = ["landmark", "core", "notable", "catalogued"];
+/** What each tier means, shown as a tooltip wherever a tier badge appears. */
+export const TIER_NOTE: Record<string, string> = {
+  landmark: "Started a family or changed its direction",
+  core: "Needed to understand a family today",
+  notable: "A meaningful step inside a family",
+  catalogued: "Checked and classified, not discussed in the text",
+};
 export const VENUE_TIER_LABEL: Record<string, string> = {
-  A: "Tier A: one of the field's main venues", B: "Tier B: a strong venue of a neighbouring community",
+  A: "Tier A: one of the field's main venues", B: "Tier B: a strong venue of a neighboring community",
   C: "Tier C: preprint, workshop or other venue",
 };
 /** The base path ("/dc-atlas/") for URLs built in client-side code, which base-href.mjs cannot rewrite. */

@@ -106,7 +106,7 @@ explained:
     With NFNet image encoder and BERT text encoder, Flickr30K at 100 pairs: IR@1/5/10 =
     11.5/32.0/44.5, TR@1/5/10 = 16.2/41.7/55.5 (Table 1), versus LoRS's 8.3/24.1/35.1 and
     11.8/35.8/49.2 at the same budget; at 500 pairs IR@1/5/10 = 17.0/42.5/55.9, TR@1/5/10 =
-    22.5/53.2/66.7 versus LoRS 10.0/28.9/41.6 and 15.5/39.8/53.7. On COCO at 100/500 pairs (Table 2):
+    22.5/53.2/66.7 versus LoRS 10.0/28.9/41.6 and 15.5/39.8/53.7 (training on the full dataset gives IR@1 23.2 and TR@1 33.8). On COCO at 100/500 pairs (Table 2):
     IR@1 = 4.1/6.2, TR@1 = 5.2/7.0, versus LoRS 1.8/2.8 and 3.3/5.3. The baseline columns (coreset methods, MTT-VL, TESLA-VL, LoRS) are digit-for-digit those of the LoRS paper, measured with a trained image encoder, whereas RepBlend freezes both encoders at evaluation; the paper does not state their provenance. Cost (Table 4, single comparison against LoRS): buffer generation 40 vs 70
     min/trajectory (1.75x), buffer memory 0.73 vs 1.63 GB (2.23x), distillation step time 1.71 vs 11.5
     s/iteration (6.7x), peak VRAM 10.17 vs 21.78 GB (2.14x). The key ablation (Figure 5) removes
@@ -120,9 +120,8 @@ explained:
     fine-grained token-to-object correspondence within a pair or cross-instance interactions beyond
     the blending step. All experiments use frozen, ImageNet/BERT-pretrained encoders, so results are a
     property of that backbone pair as much as of the method. Evaluation is centered on Flickr30K and
-    MS-COCO; an audio-text (AudioCaps) extension is included but only briefly. An appendix comparison
-    to a unimodal decoupled method (SRe2L) on ImageNet-100 shows a very large gap that the authors note
-    is not a fair comparison since the setups differ. The claimed 6.7x speedup is for the distillation
+    MS-COCO; an audio-text (AudioCaps) extension is reported only briefly (500 pairs: audio-to-text recall@10 46.8% vs 36.7% for LoRS). An appendix comparison
+    to a unimodal decoupled method (SRe2L) on ImageNet-100 shows a very large gap (65.8% against 2.5% top-1 at one image per class). The authors call the added complexity comparable to SRe2L's soft labels, but the method also stores text embeddings and a similarity matrix, so read it with care. The claimed 6.7x speedup is for the distillation
     step only, not buffer/expert-trajectory generation, which is cut by a smaller 1.75x.
 notes: ''
 tier_reason: 'A notable step in vision-language condensation: names modality collapse under heavy compression and

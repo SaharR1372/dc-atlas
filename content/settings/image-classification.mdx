@@ -8,15 +8,13 @@ Nearly every idea in the field was first tried on labeled image classification, 
 history of the paradigms.
 
 - **2018, posing the task.** [Dataset Distillation](/papers/dd-2018) compressed MNIST's 60,000 training
-  images into 10 synthetic images that train a network to near-original accuracy with a few gradient
-  steps, but only from a fixed initialization.
+  images into 10 synthetic images that train a network to 94% with a few gradient steps, from one fixed initialization. Random initializations were much harder.
 - **2020–2021, surrogates.** [Gradient matching](/papers/dc-2021) and its augmentation-aware successor
   [DSA](/papers/dsa-2021) trained networks from scratch on condensed sets. [KIP](/papers/kip-2021) solved the
   inner problem in closed form with neural tangent kernels. [DM](/papers/dm-2023) dropped the inner loop.
 - **2022, the accuracy race.** [Trajectory matching](/papers/mtt-2022) matched long stretches of expert
   training. Parameterizations such as [IDC](/papers/idc-2022) and [HaBa](/papers/haba-2022) stored more
-  images per byte, and [IT-GAN](/papers/it-gan-2022) and [GLaD](/papers/glad-2023) moved optimization into
-  generator latent spaces.
+  images per byte, and [IT-GAN](/papers/it-gan-2022) moved optimization into a GAN's latent space ([GLaD](/papers/glad-2023) followed in 2023).
 - **2023, reaching ImageNet-1K.** [TESLA](/papers/tesla-2023) made trajectory matching fit in constant
   memory, reaching 50 images per class on ImageNet-1K on one GPU. [SRe2L](/papers/sre2l-2023) decoupled
   synthesis from the student entirely.

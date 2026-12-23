@@ -6,8 +6,8 @@ arxiv: '2605.25022'
 url: null
 date: '2026-05-24'
 venue:
-  name: arXiv 2026
-  status: preprint
+  name: NeurIPS 2026
+  status: conference
 authors:
 - Wenjie Zheng
 - Haoji Hu
@@ -21,11 +21,11 @@ families:
 - diffusion-guided-synthesis
 facets:
   prior:
-  - diffusion
+  - text-to-image-diffusion
   regime: training-free
 tier: catalogued
 links:
-  code: null
+  code: https://github.com/zwj084/D3S2
   project: null
 status:
   verified: true

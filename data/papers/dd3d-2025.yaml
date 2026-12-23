@@ -3,8 +3,8 @@ type: paper
 title: Point Cloud Dataset Distillation
 short: DD3D
 arxiv: null
-url: https://openreview.net/forum?id=Us8v5tDOFd
-date: 2025-01
+url: https://proceedings.mlr.press/v267/bo25a.html
+date: 2025-07
 venue:
   name: ICML 2025
   status: conference
@@ -24,20 +24,18 @@ links:
 status:
   verified: true
   verified_on: '2026-09-13'
-  source: openreview
-  depth: full-text
-summary: This paper adapts dataset distillation to unstructured 3D point clouds by theoretically showing
-  that matching rotation-invariant features between real and synthetic data matters for 3D distillation,
-  introducing a plug-and-play point cloud rotator that aligns point clouds to a canonical orientation, and
-  replacing fixed-size synthetic data with a point-wise generator that produces point clouds at multiple
-  resolutions instead of optimizing one fixed set directly.
+  source: pmlr
+  depth: abstract
+summary: This paper adapts dataset distillation to unstructured 3D point clouds by theoretically showing that
+  matching rotation-invariant features between real and synthetic data matters for 3D distillation, introducing
+  a plug-and-play point cloud rotator that aligns point clouds to a canonical orientation, and replacing fixed-size
+  synthetic data with a point-wise generator that produces point clouds at multiple resolutions instead of
+  optimizing one fixed set directly. It is tested on shape classification and part segmentation.
 abstract: null
-notes: Non-arXiv (OpenReview access was blocked for direct fetch); title, authors and mechanism confirmed
-  via independent search excerpts of the ICML listing.
 facets:
   regime: single-level
   parameterization: [neural-field]
-tier_reason: 'A notable step in point-cloud condensation: per its abstract, shows rotation-invariant feature matching
+tier_reason: 'A notable step in point-cloud condensation: shows rotation-invariant feature matching
   matters for 3D distillation and adds a plug-and-play point-cloud rotator.'
 affiliations:
 - National University of Singapore

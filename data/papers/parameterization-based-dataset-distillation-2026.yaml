@@ -4,13 +4,14 @@ title: Parameterization-Based Dataset Distillation of 3D Point Clouds through Le
 short: 3DDP
 arxiv: null
 url: https://openreview.net/forum?id=Qe7dKZOtWM
-date: 2026-01
+date: 2026-04
 venue:
   name: ICLR 2026
   status: conference
 authors:
 - Dongwook Kim
 - Jae-Young Yim
+- Jae-Young Sim
 kind: method
 settings:
 - other-data
@@ -35,8 +36,7 @@ summary: This method extends parameterization-based dataset distillation to 3D p
   structurally consistent with the originals. The paper reports outperforming existing dataset distillation
   methods on ModelNet10, ModelNet40, ShapeNet, ScanObjectNN and OmniObject3D.
 abstract: null
-notes: Non-arXiv (OpenReview access was blocked for direct fetch); title, mechanism and benchmarks confirmed
-  via independent search excerpts of the paper.
+notes: Non-arXiv; the full text is in the ICLR 2026 proceedings.
 affiliations:
 - Ulsan National Institute of Science and Technology
 venue_checked_on: '2026-12-18'

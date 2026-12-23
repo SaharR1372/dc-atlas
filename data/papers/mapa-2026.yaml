@@ -18,6 +18,7 @@ families:
 - distribution-matching
 - generative-latent-optimization
 facets:
+  labels: hard
   regime: single-level
   prior:
   - random-networks
@@ -27,7 +28,7 @@ applications:
 - medical
 tier: catalogued
 links:
-  code: null
+  code: https://github.com/WeiqiZhang1999/MAPA
   project: null
   pdf: https://arxiv.org/pdf/2611.09956
 status:
@@ -75,7 +76,7 @@ explained:
   evidence: IPC denotes the voxel-space reference budget, and latent methods store IPC × ρ prototypes per class.
     Under the main byte-equivalent protocol with a 3D ConvNet, MAPA reaches 73.42 balanced accuracy on MosMedData
     at IPC=10 (320 prototypes per class) against 69.64 for latent DM. On MRNet at IPC=10 (640 prototypes per class
-    for MAPA, 10 volumes per class for voxel 3D-DM) it reaches 80.63 against 62.91 for voxel-space 3D-DM. 3D-DC
+    for MAPA, 10 volumes per class for voxel 3D-DM) it reaches 80.63 against 62.91 for voxel-space 3D-DM and 77.94 for the best latent baselines at the same prototype count. 3D-DC
     and 3D-MTT run out of memory on the 96 GB GPU there. Over the 11 storage-equivalent task-budget settings, the
     unweighted mean balanced accuracy is 74.06 against 69.91 for Latent-DM, and MAPA ranks first in all 11 in the
     ranking computed within the latent methods only (voxel baselines are not in that ranking). In a MosMedData IPC=10
@@ -94,5 +95,4 @@ builds_on:
 affiliations:
 - Chiba University
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly pipeline from the full text: written by Claude sonnet, reviewed by GPT gpt-6.2-sol
-  (Codex CLI), approved by Claude opus.'
+notes: 'Added 2026-12-16 by the weekly update, from the full text.'

@@ -54,6 +54,7 @@
 .matrix-fams { font-size: 0.74rem; line-height: 1.35; }
 .matrix-cell { text-align: center; vertical-align: middle; background: rgba(var(--heat-rgb), var(--a, 0)); }
 .matrix-cell a { color: var(--text); font-weight: 500; }
+.matrix-cell.mid a { color: var(--heat-mid-ink); }
 .matrix-cell.strong a { color: var(--bg); }
 
 /* Paradigm cards. */
@@ -79,7 +80,7 @@
 .year-bar:hover { text-decoration: none; }
 .year-bar:hover .year-fill { filter: brightness(1.15); }
 .year-fill { width: 100%; height: var(--h); min-height: 2px; background: var(--p-surrogate-matching); border-radius: 2px; }
-.year-n, .year-y { font-size: 0.66rem; }
+.year-n, .year-y { font-size: 0.72rem; }
 .year-y { margin-top: 2px; }
 
 /* Newest list. */

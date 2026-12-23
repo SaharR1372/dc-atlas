@@ -6,7 +6,7 @@ question: "How can training examples themselves be learned?"
 answer: "Treat the synthetic examples as the numbers being optimized: train a model on them, check that model on real training data, and move the examples in the direction that lowers its loss there."
 ---
 
-## Two loops
+## One loop inside another
 
 Ordinary training keeps the data fixed and changes the model. Condensation turns this around. The model is
 disposable, and the **data** are what is learned.
@@ -25,7 +25,7 @@ Below is a recording of exactly this, made with the code of the paper that start
 [Dataset Distillation](/papers/dd-2018) (2018). The data are MNIST: 60,000 handwritten digits. The ten synthetic
 images start as noise.
 
-*Guess before you press play: will the ten images end up looking like digits?*
+<p class="guess"><b>Guess before you press play:</b> will the ten images end up looking like digits?</p>
 
 <MethodFilm method="dd">
 The authors' code with the settings from their instructions: MNIST, a small network called LeNet whose starting weights are
@@ -42,7 +42,7 @@ the full data is the paper's number.
 - **Watch the tiles, not the network.** The network is reset to the same starting weights at every step. Only
   the ten images are kept and improved.
 - **Compare an image at the start and at the end.** To a person the final images still look like noise. They are
-  the pixels the search found for this one network. This is special to the fixed-network case: some of the condensed images in the next lesson keep their subject.
+  the pixels the search found for this one network. This goes with the fixed network. When the same paper trains for random starting weights, some of its images begin to look like real digits.
 - **Follow the curve.** Accuracy jumps up and down from one moment to the next. The search is noisy; the trend is
   what matters.
 
@@ -59,11 +59,11 @@ This is called a **bi-level** problem: the outer loss depends on the result of a
 
 ## Why this was hard to scale
 
-To know which way to move a pixel, the method has to trace its effect through every inner training step. In
+To know how to change a pixel, the method must follow the pixel's effect through every step of the inner training. In
 [Dataset Distillation](/papers/dd-2018) this is done by backpropagating through the training itself. This means
 taking gradients of gradients (second-order computation), and the cost grows with every extra inner step.
 
-The cost showed in what the paper could reach. For networks trained from scratch it shows only MNIST and
+This cost limited the paper's experiments. For networks trained from scratch it shows only MNIST and
 CIFAR-10, with 10 to 100 images, and its results depend on how the network is initialized.
 
 The recording above is the easy case: one network whose starting weights are known in advance. When the weights
@@ -71,13 +71,13 @@ are random instead, the same paper reaches 79.5% (± 8) on MNIST. That is with 1
 
 ## Two ways out
 
-The rest of the early field is two answers to this cost.
+Much of the early work gives one of two answers to this cost.
 
 - **Solve the inner loop exactly.** Replace the network by a simpler model, kernel ridge regression, a classic
   model whose trained result is one formula. Then nothing needs to be traced back through training steps. The
   formula is exact for that simpler model; how well the images then teach a real network has to be tested. This is the idea of
   [KIP](/papers/kip-2021) and the [kernel family](/families/kernel-closed-form). A later method of this family,
-  [FRePo](/papers/frepo-2022), made it fast: on CIFAR-100 at one image per class it reports 28.7%. FRePo learns the labels too. Trajectory matching, with fixed labels, reports 24.3% ([lesson 3](/learn/three-ways-to-match)).
+  [FRePo](/papers/frepo-2022), made it fast: on CIFAR-100 at one image per class it reports 28.7%. FRePo learns the labels too. [Trajectory matching](/papers/mtt-2022) (lesson 3) reports 24.3% with fixed labels.
 - **Do not train to the end.** Replace "performs like the real data" with something cheaper that a small set can
   copy from a big one.
 

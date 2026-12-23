@@ -22,11 +22,10 @@ set in three ways:
 - **True class + teacher.** The new network does both, with equal weight.
 
 Everything else is identical: the training recipe (number of passes, batch size, augmentation, learning rate)
-and the test images. The pattern you are about to see is not a new claim. Published studies found it on
+and the test images. Other studies have already found the pattern you will see. Published studies found it on
 ImageNet, and they follow below.
 
-*Guess before you look. With hard labels, do the condensed images lead random photos by 5, 15 or 30 points? When
-both get a teacher, does the lead grow, stay or shrink?*
+<p class="guess"><b>Guess before you look.</b> With hard labels, do the condensed images lead random photos by 5, 15 or 30 points? When both get a teacher, does the lead grow, stay or shrink?</p>
 
 <OneChange>
 The training recipe is the evaluation routine of the distribution-matching authors' code (1,000 passes over the
@@ -68,7 +67,7 @@ full data, and it or its labels have to be stored.
 
 **What this chart cannot say.** It is one condensation method, and not the strongest at this budget:
 trajectory matching reports about 65% here with hard labels, well above anything in the chart. These images were
-also not made for this teacher, unlike in [lesson 4](/learn/the-imagenet-wall), where the images are made so that the teacher recognises
+also not made for this teacher, unlike in [lesson 4](/learn/the-imagenet-wall), where the images are made so that the teacher recognizes
 them. The runs are small and so is the teacher. The chart shows how far the conditions move a number. It does
 not show that a teacher erases the lead of every method.
 
@@ -86,13 +85,13 @@ image sets under more than one kind of label, at 50 images per class with a ResN
 | SRe²L synthetic | 9.8% | 52.6% |
 | Random real photos | 28.5% | 58.1% |
 
-With the teacher, every method and every selection of real photos it tested lands between 52% and 59%. The full training set gives 62.5% in the same set-up (65.9% with hard labels). That is below the 69.8% of lesson 4 because the study gives the full data the same computing budget as the small sets. SRe²L images were made to be used with a teacher, so they are expected to score low with hard labels.
+With the teacher, every method and every selection of real photos it tested lands between 52% and 59%. The full training set gives 62.5% with the same amount of computing as a 50-image set; the study uses this one number for every kind of label. It is below the 69.8% of lesson 4 because that training is much shorter. SRe²L images were made to be used with a teacher, so they are expected to score low with hard labels.
 
 Notice that random real photos with hard labels score 20.4% in the first study and 28.5% in the second. Their
 recipes differ. That is the next point.
 
-**The recipe.** The same method on the same benchmark is not reported with one number. SRe²L on ImageNet-1K with
-ten images per class and a ResNet-18 is 21.3% in its own paper, 31.1% and 41.9% in two later papers' re-runs. Lesson 4's "42.0% against 21.3%" for RDED and SRe²L is such a pair. [RD³](/papers/rd3-2026) (2026) re-ran eight methods, five of them from lessons 4 and 5, with one teacher and one training
+**The recipe.** Different papers report different scores for the same method on the same benchmark. SRe²L on ImageNet-1K with
+ten images per class and a ResNet-18 is 21.3% in its own paper, 31.1% in the table of [CIM](/papers/cim-2026) and 41.9% in the table of [DELT](/papers/delt-2025). Lesson 4's "42.0% against 21.3%" for RDED and SRe²L is such a pair. [RD³](/papers/rd3-2026) (2026) re-ran eight methods, five of them from lessons 4 and 5, with one teacher and one training
 recipe, at ten images per class: the gap between them shrank from 27.3 points, as published, to 6.7.
 
 **The baseline.** Lesson 1 named picking real images as the usual baseline. At ImageNet scale it is a strong
@@ -102,7 +101,7 @@ class, and 43.5% against 39.3% at fifty. The selection is not free either: it us
 data to score the photos. And most of the condensed sets in that test came from generators, as in [lesson 5](/learn/generating-images).
 
 Authors of recent methods claim other advantages: very low budgets, hard-label results, far fewer stored labels,
-faster construction. Those are the places to look for what the images add.
+faster construction. To see what the images add, look at these cases.
 
 ## Seven questions for any number
 
@@ -121,7 +120,7 @@ Before comparing two results, ask the same questions of both.
    method added. Ask also how many runs stand behind a number, and whether the other methods were run again or
    copied from their papers.
 
-If two numbers differ in any of the first six answers, they are not a comparison of the images.
+If any of the first six answers differ, the two numbers do not tell you which images are better.
 
 <div class="remember">
 
@@ -148,8 +147,7 @@ This is a judgment, not a result.
   stays close to real images, such as RDED from lesson 4. Test with hard labels as well as soft, and count the
   space the labels take.
 - Use made images when the dataset is small and the budget is very low. With hard labels they clearly beat
-  random photos there, as the chart above shows. They are also an option when the real photos cannot be passed
-  on, but condensed images are not private by default: privacy needs its own test.
+  random photos there, as the chart above shows. They are also an option when you are not allowed to share the real photos, but condensed images are not private by default: privacy needs its own test.
 - With a generator, check how much depends on its having been trained on your data (lesson 5).
 
 This closes the part on images. [Lesson 7](/learn/from-classes-to-pairs) moves to pairs of an image and a caption, where there are no classes at

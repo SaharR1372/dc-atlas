@@ -55,6 +55,7 @@ abstract: Though dataset distillation has witnessed rapid development in recent 
   data setup for image-text dataset distillation. Our code is available at https://github.com/silicx/LoRS_Distill.
 builds_on:
 - mtt-vl-2024
+- tesla-2023
 explained:
   before: >-
     MTT-VL was the first vision-language distillation method, but it (implicitly) treats each
@@ -77,7 +78,7 @@ explained:
     (pretrained, trained during distillation) and a BERT-base text encoder (pretrained, frozen for
     efficiency) plus a trainable projection produce embeddings. The outer objective is standard
     multi-step trajectory matching (MTT): $\|\tilde\theta_t-\theta_T^*\|^2/\|\theta_0^*-\theta_T^*\|^2$
-    on the image tower; the inner student loss on the synthetic batch is a weighted binary
+    on the trainable weights (image encoder and text projection); the inner student loss on the synthetic batch is a weighted binary
     cross-entropy (wBCE) over $\tilde S$ rather than the usual InfoNCE with an implicit identity
     target, so the student is trained to reproduce the learned soft affinities, not just match its own
     pairs.
@@ -85,24 +86,19 @@ explained:
     With NFNet+BERT on Flickr30K, LoRS$_{\text{wBCE}}$ reports IR@1/5/10 = 8.3/24.1/35.1 and TR@1/5/10
     = 11.8/35.8/49.2 at 100 pairs, rising to IR@1/5/10 = 10.0/28.9/41.6 and TR@1/5/10 = 15.5/39.8/53.7
     at 500 pairs (Table 2). On COCO at 100/500 pairs, IR@1 = 1.8/2.8 and TR@1 = 3.3/5.3 (Table 3).
-    Baselines (coreset methods, MTT-VL, and an author-adapted TESLA$_{\text{wBCE}}$) are re-run by the
-    authors under the same protocol rather than copied. The key ablation (Table 5, 200 pairs) isolates
-    the loss and the low-rank structure: replacing wBCE with plain BCE collapses IR@1 from 8.6 to 0.6;
-    removing the similarity matrix entirely (identity matrix, i.e. classic one-to-one matching) drops
-    performance further to IR@1 = 0.2; removing only the low-rank $L,R$ term (keeping diagonal $\omega$
+    The coreset and MTT-VL columns equal the numbers in the MTT-VL paper; the adapted TESLA$_{\text{wBCE}}$ baseline is new. The key ablation (Table 5, 200 pairs) isolates
+    the loss and the low-rank structure: replacing wBCE with plain BCE collapses IR@1 from 8.6 to 0.1;
+    removing the similarity matrix entirely (identity matrix, i.e. classic one-to-one matching) also collapses it, to IR@1 = 0.2; removing only the low-rank $L,R$ term (keeping diagonal $\omega$
     only) gives IR@1 = 7.4, still above the identity-matrix ablation but below the full factorization
     (8.6), showing both the learned similarity structure and its low-rank correction matter. Storage
     and time overhead are small: with $r=20$-$50$ the similarity matrix adds about 0.07-0.3% extra
-    storage and about 0.8% extra training time (6.35s/iteration vs 6.47s baseline at 100 pairs, Table
-    10), measured on one RTX 4090.
+    storage and no measurable extra time in Table 10 (6.35 s against 6.47 s per iteration); the text states 0.8%.
   limitations: >-
     The paper only distills text as continuous embeddings, not tokens, and states that direct
     distillation of text tokens is left to future work. It notes an explicit storage/performance
     trade-off in the rank $r$, and that the wBCE loss was chosen empirically and would need to be
     redesigned for other contrastive objectives. Absolute recall is still far below full-data training
-    (e.g. IR@1 = 10.0 vs a full-dataset ceiling around 23-27 reported by later papers using the same
-    protocol), and evaluation is limited to the NFNet+frozen-BERT encoder pair used during
-    distillation.
+    (on Flickr30K, IR@1 = 10.0 with 500 pairs against 27.3 with the full dataset, Table 2), and main results use NFNet with frozen BERT; transfer to other encoders is tested (Tables 4 and 9) and drops sharply.
 notes: ''
 tier_reason: 'Core to vision-language condensation: recognizes that a caption can describe many images and learns
   a low-rank similarity matrix alongside the pairs; the common baseline of the setting.'

@@ -12,4 +12,4 @@ evidence:
     note: Soft-label storage in ImageNet condensation exceeds the condensed images by over 30×; compressed from 113 GB to 2.8 GB at 200 IPC.
   - paper: helio-2025
     note: State-of-the-art methods rely on soft labels whose storage can approach that of the original dataset; replaces them with an image-to-label projector.
-attacked_by: [lpld-2024, helio-2025]
+attacked_by: [lpld-2024, helio-2025, infer-2025, nrr-dd-2025, hald-2026]

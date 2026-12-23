@@ -3,7 +3,7 @@ title: "From classes to pairs"
 order: 7
 part: image-text
 question: "What is left of the problem when there are no classes?"
-answer: "The data are pairs of a photo and a sentence, and the task is to find the partner. There are no classes to split the budget over, the score is retrieval, and whether a pair helps depends on the other pairs in the set."
+answer: "The data are pairs of a photo and a sentence, and the task is to find the partner. There are no classes, so the size of the small set is counted in pairs. The score is retrieval, and whether a pair helps depends on the other pairs in the set."
 ---
 
 ## A different kind of data
@@ -23,7 +23,7 @@ find the right photo among many, or give it a photo and ask for the right senten
 Below, a **pretrained** network of this kind (one already trained by others on a very large set of pairs) is
 tested on real photos. Nothing is condensed yet. The point is to see what the score means.
 
-*Guess before you try: when the network misses, what kind of photo does it pick?*
+<p class="guess"><b>Guess before you try:</b> when the network misses, what kind of photo does it pick?</p>
 
 <PairSearch>
 The photos and captions are from the validation part of COCO, a standard image-text dataset: 48 photos whose
@@ -37,7 +37,7 @@ question, all 48 candidates are ranked by how close their numbers are to the que
 - **Try the last six pairs.** The right partner is first, in both directions.
 - **Now the first four, starting from the caption.** The right photo is second each time. For the airplane
   caption (first tile) the network prefers the other airplane. For the stop sign (second tile) it prefers the
-  other stop sign. The misses are near-twins, not nonsense. Now start from the stop sign photo: the network finds the right caption.
+  other stop sign. The wrong photos look almost the same as the right ones. Now start from the stop sign photo: the network finds the right caption.
 - **Read the caption again.** "An airplane flying in the air during the day" is true of both airplane photos.
   The caption is not a label that belongs to one photo. It fits several.
 
@@ -59,8 +59,7 @@ There are two directions, and papers give them different names:
 So one result is six numbers: IR and TR, each at 1, 5 and 10. And all six depend on something that accuracy
 never depended on: how many candidates there are to choose from.
 
-*Guess before you look: the network above finds the right photo first for 83% of 48 captions. With 5,000
-candidate photos, will it still be about 80%, 50% or 30%?*
+<p class="guess"><b>Guess before you look:</b> the network above finds the right photo first for 83% of 48 captions. With 5,000 candidate photos, will it still be about 80%, 50% or 30%?</p>
 
 <RecallBySize>
 The same model on all 5,000 photos of the COCO validation set with their 25,000 captions (five per photo). For
@@ -81,7 +80,7 @@ counts photos; a photo question is ranked against five times as many captions.
 - **Switch to the top 5 and the top 10.** The numbers are much higher. A result at 10 and a result at 1 are not
   the same kind of number.
 
-Benchmarks fix this number. The usual Flickr30K test has 1,000 photos, the usual COCO test 5,000, each with
+Each benchmark uses a fixed number of candidates. The usual Flickr30K test has 1,000 photos, the usual COCO test 5,000, each with
 five captions. So scores are comparable only on the same test set.
 
 A retrieval score needs its own conditions next to it: which dataset and test set, which direction, and which K.

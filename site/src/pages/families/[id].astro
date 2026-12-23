@@ -32,19 +32,20 @@ const settingCounts = Object.entries(
   }, {}),
 ).sort((a, b) => b[1] - a[1]);
 const byYear = members.reduce<Record<string, number>>((acc, p) => ((acc[year(p)] = (acc[year(p)] ?? 0) + 1), acc), {});
-const years = Object.keys(byYear).sort();
+const seen = Object.keys(byYear).map(Number);
+const years = Array.from({ length: Math.max(...seen) - Math.min(...seen) + 1 }, (_, i) => String(Math.min(...seen) + i));
 const maxY = Math.max(1, ...Object.values(byYear));
 ---
 <Base title={f.name} description={f.one_line}>
   <div style={`--pc:${paradigmColor(f.paradigm)};`}>
     <p class="eyebrow">
-      <a href={`/taxonomy#${pd.id}`} style="color:var(--pc);">{pd.code} · {pd.name}</a> · since {f.since} · {f.status}
+      <a href={`/taxonomy#${pd.id}`} style="color:var(--pc);">{pd.name}</a> · since {f.since} · {f.status === "ascendant" ? "growing" : f.status}
     </p>
     <h1 style="font-size:2.2rem; margin:0 0 0.6rem;">{f.name}</h1>
     <p class="measure" style="font-size:1.12rem; margin:0 0 1.6rem;">{f.one_line}</p>
 
     <div class="card p-border" style="margin-bottom:1.6rem;">
-      <p class="eyebrow">The bet every member shares</p>
+      <p class="eyebrow">The shared idea</p>
       <p style="margin:0;">{f.core_bet}</p>
     </div>
 
@@ -110,13 +111,13 @@ const maxY = Math.max(1, ...Object.values(byYear));
     <section class="grid" style="--min:300px; margin-bottom:2.5rem;">
       {f.strengths && (
         <div class="card">
-          <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">What it gets right</h2>
+          <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">Strengths</h2>
           <ul style="margin:0; padding-left:1.15rem;">{f.strengths.map((s) => <li style="margin-bottom:0.4rem;">{s}</li>)}</ul>
         </div>
       )}
       {f.weaknesses && (
         <div class="card">
-          <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">Where it is weak</h2>
+          <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">Weaknesses</h2>
           <ul style="margin:0; padding-left:1.15rem;">{f.weaknesses.map((s) => <li style="margin-bottom:0.4rem;">{s}</li>)}</ul>
         </div>
       )}
@@ -136,11 +137,12 @@ const maxY = Math.max(1, ...Object.values(byYear));
     </div>
     <div>
       <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">Papers per year</h2>
-      <div style="display:flex; align-items:flex-end; gap:4px; height:70px;">
+      <div style="display:flex; align-items:flex-end; gap:4px; height:84px;">
         {years.map((y) => (
-          <div title={`${y}: ${byYear[y]}`} style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;">
-            <div style={`width:100%; height:${(byYear[y] / maxY) * 52}px; background:${paradigmColor(f.paradigm)}; border-radius:2px; opacity:0.85;`}></div>
-            <span class="mono muted" style="font-size:0.62rem;">{y.slice(2)}</span>
+          <div title={`${y}: ${byYear[y] ?? 0}`} style="flex:1; max-width:2.4rem; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;">
+            {byYear[y] && <span class="mono" style="font-size:0.72rem; line-height:1.2;">{byYear[y]}</span>}
+            <div style={`width:100%; height:${((byYear[y] ?? 0) / maxY) * 48}px; background:${paradigmColor(f.paradigm)}; border-radius:2px; opacity:0.85;`}></div>
+            <span class="mono muted" style="font-size:0.72rem;">{y.slice(2)}</span>
           </div>
         ))}
       </div>
@@ -148,7 +150,7 @@ const maxY = Math.max(1, ...Object.values(byYear));
     <div>
       {f.competes_with && f.competes_with.length > 0 && (
         <>
-          <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">Competing answers</h2>
+          <h2 style="font-size:1.02rem; margin:0 0 0.6rem;">Alternative families</h2>
           <ul style="margin:0 0 1rem; padding-left:1.15rem;">
             {f.competes_with.map((c) => <li><a href={`/families/${c}`}>{family(c)?.name ?? c}</a></li>)}
           </ul>
@@ -165,12 +167,14 @@ const maxY = Math.max(1, ...Object.values(byYear));
     </div>
   </section>
 
+  {(arc.length === 0 || rest.length > 0) && (
   <section>
-    <h2 style="font-size:1.35rem; margin:0 0 0.3rem;">All papers in this family <span class="muted mono" style="font-size:0.9rem;">{members.length}</span></h2>
+    <h2 style="font-size:1.35rem; margin:0 0 0.3rem;">{arc.length > 0 ? "More papers in this family" : "All papers in this family"} <span class="muted mono" style="font-size:0.9rem;">{(arc.length > 0 ? rest : members).length}</span></h2>
     <p class="muted" style="margin:0 0 1rem; font-size:0.9rem;">
-      {arc.length > 0 ? "Papers not already discussed above, " : ""}ordered by tier, then newest first.{" "}
-      <a href={`/papers?family=${f.id}`}>Open in the explorer &rarr;</a>
+      {arc.length > 0 ? "Not discussed above. Ordered" : "Ordered"} by importance, then newest first.{" "}
+      <a href={`/papers?family=${f.id}`}>See all {members.length} in the explorer &rarr;</a>
     </p>
     <div>{(arc.length > 0 ? rest : members).map((p) => <PaperRow p={p} />)}</div>
   </section>
+  )}
 </Base>

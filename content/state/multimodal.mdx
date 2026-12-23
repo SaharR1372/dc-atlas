@@ -2,18 +2,17 @@
 title: "Multimodal: a different problem"
 order: 4
 question: "What changes when there are no classes and the learner is contrastive?"
-dek: "Image–text condensation made four bets on cost, but has barely scaled past a thousand pairs, and its numbers cannot be pooled."
+dek: "Image–text condensation tried four approaches to cost, but has barely scaled past a thousand pairs, and its numbers cannot be pooled."
 ---
 
 ## What changes
 
 An image–caption corpus has no classes, so the per-class structure that powers image condensation disappears. The
 target is a joint distribution, the learner is contrastive (a pair's value depends on the pairs it is contrasted with),
-and the correspondence between images and captions is itself information that condensation can lose. Text is distilled as
-continuous embeddings rather than readable sentences. See the [vision–language setting](/settings/vision-language) for
+and the correspondence between images and captions is itself information that condensation can lose. In most methods, text is distilled as continuous embeddings, not as readable sentences. See the [vision–language setting](/settings/vision-language) for
 details.
 
-## Four bets
+## Four approaches
 
 **Trajectory matching** (2023–2026).
 - [MTT-VL](/papers/mtt-vl-2024) matched image- and text-encoder trajectories jointly under a contrastive loss.
@@ -21,41 +20,35 @@ details.
 - [RepBlend](/papers/repblend-2025) named *modality collapse*: under heavy compression, contrastive supervision
   concentrates each modality's representations while widening the gap between them. It fixed this while cutting
   per-iteration time about 6.7×.
-- [PTM-ST](/papers/ptm-st-2026) replaced a single unstable trajectory with phase-specific teachers.
+- [PTM-ST](/papers/ptm-st-2026) replaced unstable expert trajectories with phase-specific teachers.
 
 **Distribution matching** (2025–2026) argued that trajectory replay, not optimization, was the cost.
 - [CovMatch](/papers/covmatch-2025) matches image–text cross-covariance without expert trajectories, which makes a
-  trainable text encoder affordable. Its ablation shows freezing BERT alone drops Flickr30K mean recall at 500 pairs from
-  38.4 to 29.4.
-- [MDM](/papers/mdm-2026) reports 93–98% less distillation time than LoRS.
+  trainable text encoder affordable. Its ablation shows freezing BERT during distillation drops Flickr30K mean recall at 500 pairs from 38.4 to 29.4, and freezing it at evaluation instead drops it to 17.8.
+- [MDM](/papers/mdm-2026) reports 93–98% less time for the distillation step than LoRS on Flickr8K.
 - [RAHA](/papers/raha-2026) aligns a low-rank shared subspace in hyperbolic space.
 
-**Generative.** [EDGE](/papers/edge-2025) builds correspondence into a fine-tuned diffusion model. It is about 20× cheaper
-than LoRS but does not consistently beat it on recall.
+**Generative.** [EDGE](/papers/edge-2025) builds correspondence into a fine-tuned diffusion model. It reports 4× (Flickr30K) to 20× (COCO) fewer GPU-hours than LoRS but does not consistently beat it on recall.
 
 **Training-free.** [PDS](/papers/pds-2026) clusters CLIP image and text embeddings, matches the prototypes, and decodes with
 unCLIP, with no optimization at all.
 
-**Audio–visual and omnimodal** work compressed the same arc into four papers. [AVDD](/papers/avdd-2024) used explicit
+**Audio–visual and omnimodal** work compressed the same arc into a few papers. [AVDD](/papers/avdd-2024) used explicit
 cross-modal losses on random networks; [DAVDD](/papers/davdd-2025) moved to pretrained encoders;
-[ImageBindDC](/papers/imagebinddc-2026) condensed inside an already aligned joint space, beating its predecessor on accuracy
-and speed together; and [HoPA](/papers/hopa-2026) reached three modalities at once.
+[ImageBindDC](/papers/imagebinddc-2026) condensed inside an already aligned joint space, at lower cost; and [HoPA](/papers/hopa-2026) reached three modalities at once.
 
 ## Why the numbers cannot be pooled
 
 There are at least four evaluation recipes: NFNet trained with frozen BERT (LoRS, EDGE, PTM-ST), both encoders
 frozen with two trained projections (RepBlend), NFNet with trainable BERT (CovMatch, RAHA), and a CLIP text tower
 (PDS). Full-data training itself reaches text→image R@1 of 27.3 on Flickr30K under the first and 48.7 under the
-third. Even within one recipe, numbers for LoRS at 500 pairs disagree (LoRS publishes text→image R@1 of 10.0;
-PTM-ST's re-run reports 12.7), and no paper documents why.
+third. Even within one recipe, numbers for LoRS at 500 pairs disagree (LoRS publishes text→image R@1 of 10.0; PTM-ST's re-run reports 12.7, without an explanation).
 
 ## Where multimodal condensation ended up
 
-Cost has collapsed: expert trajectories no longer look necessary, and generative and training-free methods remove
+Cost has fallen sharply: expert trajectories no longer look necessary, and generative and training-free methods remove
 optimization almost entirely. **Accuracy and scale have not moved in the same way.** Almost every image–text method is shown
-at no more than about a thousand pairs of Flickr30K or COCO, and EDGE's CC3M result at 1,000 pairs sits near the random
-floor. One 2026 paper goes further on Flickr30K: at 5,000 pairs [MDA-DD](/papers/mda-dd-2026) reports a mean recall of
+at no more than about a thousand pairs of Flickr30K or COCO, and EDGE's CC3M result at 1,000 pairs is close to that of randomly chosen real pairs. One 2026 paper goes further on Flickr30K: at 5,000 pairs [MDA-DD](/papers/mda-dd-2026) reports a mean recall of
 60.9 against 54.8 for an equally sized real subset.
-Recall stays far below full-data training at every budget; MTT-VL reports a full-data image→text R@1 of 33.9 on
-Flickr30K against 13.3 for its best distilled set. Multimodal condensation has not had its SRe2L moment. None of the
+At these budgets R@1 stays well below full-data training: MTT-VL reports a full-data image→text R@1 of 33.9 on Flickr30K, against 13.3 at 1,000 pairs. It reaches 32.1 with 10% of the data. Multimodal condensation has not had its SRe2L moment. None of the
 2024–2026 evaluation studies that reshaped image condensation has yet been run for it.

@@ -25,7 +25,11 @@ facets:
   - text-to-image-diffusion
   regime: training-free
   scale:
+  - mnist-cifar
+  - tiny-imagenet
   - imagenet-1k
+  parameterization:
+  - pixels
 tier: landmark
 links:
   code: https://github.com/suduo94/D4M
@@ -68,7 +72,7 @@ explained:
     Every synthesis-time matching approach biases the synthetic image space toward whatever architecture
     supplies the loss, which the paper argues both caps cross-architecture generalization and produces
     images with degraded human-legible semantics (Fig. 2); STM also scales matching cost/GPU-memory with
-    the chosen architecture's size (MTT needs 79.9GB on ImageNet-1K at 128x128 over one V100-class setup),
+    the chosen architecture's size (MTT needs 79.9GB on ImageNet-1K at 128x128),
     making ImageNet-1K distillation impractical for the STM paradigm.
   idea: >-
     Remove architecture matching from the synthesis step entirely: extract per-category prototypes
@@ -102,8 +106,7 @@ explained:
     but underperforms TESLA on CIFAR-10 IPC=10 (56.2% vs. 66.4%), and the paper itself notes STM still wins
     at small category counts/IPC, TTM only becoming favorable as classes grow. Cost (Table 6): on ImageNet-
     1K, D4M synthesis is 2.7s/image at 6.1GB GPU memory (fixed, architecture-free) vs. SRe2L 5.2s/34.8GB and
-    MTT 45.0s/79.9GB (both architecture-dependent and rising with matching-network size) — D4M is 3.82x
-    faster than SRe2L end-to-end per the paper's own count. Key ablations: (1) Table 3 — applying an
+    MTT 45.0s/79.9GB (both architecture-dependent and rising with matching-network size) — about 1.9 times faster than SRe2L (the text also quotes a factor of 3.82). Key ablations: (1) Table 3 — applying an
     additional STM step (BN-distribution matching) on top of D4M's already-generated images *reduces*
     accuracy at every teacher (e.g. R18 teacher: 27.9%->23.6%, a 4.3-point drop), because it disrupts the
     fused image+text information already encoded by the diffusion conditioning — architecture matching is
@@ -112,11 +115,7 @@ explained:
     gap), confirming prototypes (not just "any diffusion sample") are the mechanism.
   limitations: >-
     The diffusion model (Stable Diffusion V1-5) is a general, off-the-shelf text-to-image model trained on
-    web-scale LAION data, never fine-tuned or trained on CIFAR/ImageNet/Tiny-ImageNet — this is the clearest
-    case in the group of a generator with zero target-dataset training, but also means all reported gains
-    are entangled with soft-label relabeling (TTM) at evaluation, so the paper does not isolate how much of
-    its advantage over SRe2L comes from image quality/diversity versus from label regime (both differ
-    simultaneously in every ImageNet-1K/Tiny-ImageNet comparison). The paper's own stated limitation is a
+    web-scale LAION data, never fine-tuned or trained on CIFAR/ImageNet/Tiny-ImageNet — so the generator has seen no target-dataset training. The accuracy depends on soft labels at evaluation: SRe2L and D4M both use ResNet-18 soft labels in Table 2, and no hard-label result on ImageNet-1K is reported, so the value of the images without soft labels is not known. The paper's own stated limitation is a
     "significant performance degradation" at extreme low budgets (IPC=1/10), where CIFAR-10 IPC=10 D4M
     (56.2%) trails TESLA (66.4%) by 10 points despite winning at larger IPC/more classes; text prompts are
     only class-name-level (no richer per-image captions, unlike later VLM-prompted successors); the

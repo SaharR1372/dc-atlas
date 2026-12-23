@@ -20,7 +20,9 @@ settings:
 families:
 - trajectory-matching
 facets:
-  labels: soft-static
+  labels: learned
+  scale: [mnist-cifar, tiny-imagenet, imagenet-1k]
+  regime: single-level
 applications:
 - long-tail
 tier: catalogued
@@ -33,10 +35,11 @@ status:
   source: arxiv-api
   depth: abstract
 summary: Identifies why trajectory-matching distillation fails on long-tailed data — biased expert trajectories
-  from imbalanced training propagate into biased synthetic sets, and experts trained on tail classes give
-  poor guidance and soft labels — then proposes Distribution-agnostic Matching, which keeps the student
-  trajectory away from the biased expert path, and Expert Decoupling, which matches backbone and classifier
-  separately to improve tail-class guidance and soft-label quality. Reported as the first effective method
+  from imbalanced training propagate into biased synthetic sets, and experts trained on tail classes give poor
+  guidance and soft labels — then proposes Distribution-agnostic Matching, which trains the student with a
+  deliberately imbalanced loss so that it can follow the biased expert without pushing that bias into the distilled
+  images, and Expert Decoupling, which trains separate experts for the backbone and the classifier and matches
+  both together to improve tail-class guidance and soft-label quality. Reported as the first effective method
   for long-tailed dataset distillation.
 abstract: 'Dataset distillation aims to synthesize a small, information-rich dataset from a large one
   for efficient model training. However, existing dataset distillation methods struggle with long-tailed

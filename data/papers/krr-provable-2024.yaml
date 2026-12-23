@@ -19,7 +19,7 @@ families:
 - kernel-closed-form
 tier: notable
 links:
-  code: null
+  code: https://github.com/Trustworthy-ML-Lab/provable-efficient-dataset-distill-KRR
   project: null
 status:
   verified: true
@@ -38,7 +38,7 @@ builds_on:
 facets:
   regime: bilevel
   scale: [mnist-cifar]
-tier_reason: 'A notable theoretical step in the kernel/closed-form family: per its abstract, proves when one point
+tier_reason: 'A notable theoretical step in the kernel/closed-form family: proves when one point
   per class suffices to exactly recover a kernel ridge regression model.'
 affiliations:
 - RIKEN Center for Advanced Intelligence Project

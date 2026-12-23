@@ -25,7 +25,7 @@ families:
 - optimization-recipes
 tier: catalogued
 links:
-  code: null
+  code: https://github.com/Guang000/FD2
   project: null
 status:
   verified: true
@@ -33,11 +33,11 @@ status:
   source: arxiv-api
   depth: abstract
 summary: Improves decoupled dataset distillation for fine-grained image datasets, where coarse class-label
-  supervision otherwise yields distilled samples with large intra-class variation and limited inter-class
-  separation; FD2 uses counterfactual attention learning during pretraining to build discriminative class
-  prototypes, then applies a fine-grained characteristic constraint that aligns each sample with its prototype
-  while repelling others, plus a similarity constraint that diversifies attention across same-class samples;
-  reports improvements when combined with existing decoupled methods on fine-grained and general benchmarks.
+  supervision otherwise yields distilled samples with large intra-class variation and limited inter-class separation;
+  FD2 uses counterfactual attention learning during pretraining to build discriminative class prototypes, then
+  applies a fine-grained characteristic constraint that aligns each sample with its prototype while repelling
+  others, plus a similarity constraint that diversifies attention across same-class samples; reports improvements
+  in most settings when combined with existing decoupled methods on fine-grained and general benchmarks.
 abstract: Dataset distillation (DD) compresses a large training set into a small synthetic set, reducing
   storage and training cost, and has shown strong results on general benchmarks. Decoupled DD further
   improves efficiency by splitting the pipeline into pretraining, sample distillation, and soft-label

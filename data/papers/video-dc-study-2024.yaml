@@ -37,8 +37,7 @@ summary: >-
   space-time domain. It finds that labeling method matters a great deal for condensation performance,
   that simple sliding-window sampling suffices for temporal processing, and that dataset-distillation
   methods win in harder scenarios while sample-selection methods win in easier ones; it also proposes a
-  unified evaluation protocol and reports state-of-the-art results on HMDB51, UCF101, SSv2 and K400 under
-  it.
+  unified evaluation protocol and reports state-of-the-art results on HMDB51, UCF101, SSv2 and K400.
 abstract: >-
   Recently, dataset condensation has made significant progress in the image domain. Unlike images,
   videos possess an additional temporal dimension, which harbors considerable redundant information, making
@@ -56,8 +55,7 @@ abstract: >-
 notes: ''
 explained:
   before: >-
-    Wang et al. (video-sdd-2024) gave the first systematic study of video distillation but used only
-    small-scale HMDB51/MiniUCF, segment-based temporal sampling, and did not investigate how evaluation
+    Wang et al. (video-sdd-2024) gave the first systematic study of video distillation but used mainly small-scale HMDB51/MiniUCF, segment-based temporal sampling, and did not investigate how evaluation
     settings (labeling, augmentation, loss) affect reported condensation performance — mirroring the
     label-regime confound already documented for image condensation (RDED, EDC, DATM, SRe2L-family
     methods), which this paper imports into the video setting essentially unstudied.
@@ -81,17 +79,17 @@ explained:
     and compares interpolation schemes (none, duplication, linear, learnable) for aligning condensed clip
     length to the evaluation model's input length. Systematically ablates labeling regime (hard, single
     soft label, Multi-SL — multiple augmented views of one clip each with their own teacher logits, as in
-    SRe2L/G-VBSM/EDC), CutMix augmentation, and loss function (KL vs. MSE against ground-truth), then fixes
-    a single evaluation protocol (Multi-SL, no CutMix, MSE-GT loss) for its head-to-head comparisons.
+    SRe2L/G-VBSM/EDC), CutMix augmentation, and loss function (KL vs. MSE against ground-truth), then fixes one evaluation protocol (Multi-SL, no CutMix, MSE-GT loss) for the ablations. The main
+    comparison (Table 8) uses a single soft label instead, to match earlier work.
   evidence: >-
-    Table 8 (HMDB51/UCF101 top-1, SSv2/K400 top-5, soft labels, MiniC3D eval, various IPC): the paper's
-    reimplementations outperform video-sdd-2024's numbers at matched IPC (e.g. HMDB51 IPC=1, DATM 9.0% vs.
+    Table 8 (HMDB51/UCF101 top-1, SSv2/K400 top-5, soft labels, MiniC3D eval, various IPC): the paper's versions of RDED and DATM outperform video-sdd-2024's numbers at matched IPC (e.g. HMDB51 IPC=1, DATM 9.0% vs.
     video-sdd-2024's best prior 8.6%; UCF101 IPC=5, DATM 20.8% vs. video-sdd-2024 not reported at that
-    scale) and reach new state-of-the-art on all four datasets, with RDED best on HMDB51/UCF101 and DATM
-    best on the larger, more class-diverse SSv2/K400 (full-dataset upper bounds: HMDB51 26.1%, UCF101
-    52.6%, SSv2 47.5%, K400 44.6%). Figure 4 / Tables 2-3 (UCF101, IPC=1): labeling method changes accuracy
-    by up to 8.6 points — more than augmentation (3.3 pts) or loss function (2.4 pts) combined — and can
-    reverse method rankings (DATM without CutMix, 12.1%, beats RDED with CutMix, 11.0%, under soft labels).
+    scale) and reach new state-of-the-art on all four datasets, while EDC does not always (6.9% vs. 8.6% on HMDB51 at
+    IPC=1), with RDED best on HMDB51/UCF101 and DATM
+    best on the larger, more class-diverse SSv2/K400 (full-dataset upper bounds: HMDB51 26.1%, UCF101 52.6%, SSv2 47.5%, K400 44.6%). Random real videos beat
+    both distillation methods on HMDB51 at IPC=5 and 10 (17.0% vs. 14.2% for DATM at IPC=10) and on UCF101 at IPC=10
+    (25.0% vs. 23.2%). Figure 4 / Tables 2-3 (UCF101, IPC=1): labeling method changes accuracy
+    by up to 8.6 points — more than augmentation (3.3) and loss function (2.4) together — and can make a weaker method look better when settings are mixed (DATM without CutMix, 12.1%, beats RDED with CutMix, 11.0%, under soft labels); under one fixed setting the ranking is stable.
     Table 4 (K400): sliding-window sampling beats segment sampling for all three methods (e.g. RDED 11.5%
     vs. 10.6%); Table 5 (SSv2): all training-free interpolators (duplication, linear) hurt accuracy
     relative to no interpolation. Cost: DATM uses up to 40GB GPU memory vs. EDC's under 10GB (Sec. 4.4),
@@ -111,5 +109,4 @@ venue_checked_on: '2026-12-15'
 studies:
 - decoupled-synthesis
 - trajectory-matching
-tier_reason: 'A notable evaluation study in video condensation: finds the labeling scheme changes accuracy more
-  than the algorithm.'
+tier_reason: 'A notable evaluation study in video condensation: finds the labeling scheme changes accuracy more than augmentation or the loss function.'

@@ -25,10 +25,11 @@ status:
   source: arxiv-api
   depth: abstract
 summary: Proposes a unified 'configuration-dynamics-error' framework that reformulates gradient-, distribution-
-  and trajectory-matching dataset distillation as interchangeable surrogates reducing the same generalization error,
-  deriving a scaling law bounding error against distilled sample size (explaining observed performance saturation)
-  and a coverage law showing the required sample size grows linearly with training-configuration diversity, both
-  with matching upper and lower bounds confirmed experimentally.
+  and trajectory-matching dataset distillation as interchangeable surrogates reducing the same generalization
+  error, deriving a scaling law that bounds error against distilled sample size (explaining observed performance
+  saturation) and a coverage law showing the required sample size grows linearly with training-configuration
+  diversity, where the scaling law is an upper bound and the coverage law has matching upper and lower bounds;
+  experiments support both.
 abstract: null
 awesome_sections:
 - Main / Better Understanding

@@ -99,14 +99,13 @@ explained:
     $\widetilde{\mathcal{Y}}$.
   evidence: >-
     Table 1 (GCN condensation/evaluation, node classification, 10 repeats): state-of-the-art in 18/19
-    settings; reports the first "lossless" graph condensation results — ogbn-arxiv r=5% reaches 71.4% vs.
+    settings; reports the first lossless results on all five datasets (SFGC was already lossless on Citeseer and Cora) — ogbn-arxiv r=5% reaches 71.4% vs.
     71.4% whole dataset (exact match, where GCond ran out of memory at this ratio); Cora r=2.6% reaches
     83.6% vs. 81.2% whole (exceeding the original graph); Citeseer r=1.8% reaches 74.3% vs. 71.7% whole.
-    Table 2 (cross-architecture, MLP/GAT/APPNP/Cheby/GCN/SAGE/SGC): lossless in 20/35 architecture x
-    dataset x ratio cells. Key ablation (Table 3): expanding-window matching beats two fixed-window
+    Table 2 (cross-architecture, MLP/GAT/APPNP/Cheby/GCN/SAGE/SGC): lossless in 20 of 35 cases (five datasets, seven
+    architectures). Key ablation (Table 3): expanding-window matching beats two fixed-window
     variants and a sliding-window variant on both Cora and Citeseer, with or without curriculum learning
-    (CL); CL alone gives smaller gains than expanding-window alone, but the combination is best (e.g. Cora
-    80.8->83.6 sliding-w/o-CL to expanding-with-CL); a separate ablation (Fig. 4) shows the KEE soft-label
+    (CL); CL alone gives smaller gains than expanding-window alone, but the combination is best (e.g. Cora rises from 80.8% with a sliding window and no curriculum to 83.6% with the expanding window and the curriculum); a separate ablation (Fig. 4) shows the KEE soft-label
     term gives further gains especially once the trajectory-matching loss plateaus.
   limitations: >-
     Explicitly stated: GEOM still requires deriving expert trajectories in advance, adding non-trivial

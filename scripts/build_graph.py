@@ -156,9 +156,12 @@ def main() -> int:
         "names": names,
     }
     payload = json.dumps(doc, indent=1, ensure_ascii=False, default=str) + "\n"
-    for out in (OUT, PUBLIC):
+    # The site needs names of every paper the prose mentions; the download lists only the papers it shows.
+    shown_now = {p["id"] for p in doc["papers"]}
+    public = dict(doc, names={k: v for k, v in names.items() if k in shown_now})
+    for out, body in ((OUT, payload), (PUBLIC, json.dumps(public, indent=1, ensure_ascii=False, default=str) + "\n")):
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(payload)
+        out.write_text(body)
 
     # Shields.io endpoint badges used by the README.
     badges = ROOT / "site" / "public" / "badges"

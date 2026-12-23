@@ -55,7 +55,7 @@ awesome_sections:
 notes: ''
 facets:
   regime: single-level
-tier_reason: 'A notable trustworthiness step: per its abstract, attributes fairness gaps in distilled data to subgroup
+tier_reason: 'A notable trustworthiness step: attributes fairness gaps in distilled data to subgroup
   predictive-pattern mismatch and distills toward a group-agnostic barycenter.'
 affiliations:
 - IE University

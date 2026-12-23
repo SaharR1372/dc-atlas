@@ -19,8 +19,7 @@ explanation: null
 arc:
 - paper: protovar-2026
   role: improvement
-  note: Guides a visual autoregressive model with multi-scale class prototypes and filters generated samples, reported
-    up to 70× faster than diffusion-based distillation.
+  note: Guides a visual autoregressive model with multi-scale class prototypes and filters generated samples; the paper says such a model generates images over 70× faster than the DiT diffusion model.
 - paper: path-guided-fm-2026
   role: origin
   note: 'Presented as the first flow-matching framework for generative distillation: class-conditional transport

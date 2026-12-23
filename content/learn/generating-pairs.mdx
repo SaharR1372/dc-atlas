@@ -8,15 +8,13 @@ answer: "Yes. A text-to-image model draws a picture for a caption. Used as it is
 
 ## The caption is the prompt
 
-[Lesson 5](/learn/generating-images) replaced optimization by a generator: ask a diffusion model for images of a class. For pairs the same
-move is even more natural. A text-to-image model takes a sentence and draws a picture for it. Give it a real
+[Lesson 5](/learn/generating-images) used a generator instead of optimization: ask a diffusion model for images of a class. For pairs the same idea fits even better. A text-to-image model takes a sentence and draws a picture for it. Give it a real
 caption, and it returns a pair: the caption and a new picture.
 
 The figure does exactly that, with nothing added. It takes the captions of the gallery from [lesson 7](/learn/from-classes-to-pairs) and gives
 each one to Stable Diffusion, a public text-to-image model, unchanged.
 
-*Guess before you look: will the model of lessons 7 and 8 find that a generated picture fits its caption better
-or worse than the real photo does?*
+<p class="guess"><b>Guess before you look:</b> will the model of lessons 7 and 8 find that a generated picture fits its caption better or worse than the real photo does?</p>
 
 <GenPair>
 Stable Diffusion v1.5 as published, 30 steps, guidance 7.5, 512 pixels. For each of the 48 captions one picture
@@ -35,8 +33,7 @@ lesson. Real photo credits are listed under the first figure of lesson 7.
 ### What to notice
 
 - **Look at the stop sign and the bird.** The generated pictures show what the caption says. The model scores
-  them as a better fit than the real photo. It is not always so: for the zebras the real photo is slightly
-  ahead, and for two more the scores are about the same. Over all 48 captions the generated picture wins 34
+  them as a better fit than the real photo. It is not always so: for the cows, the horses, the traffic sign and the zebras the two scores are about the same. Over all 48 captions the generated picture wins 34
   times.
 - **Look at the real stop sign photo.** The sign fills the frame and the forest is hardly there. The generated
   pictures show both things the caption names, a sign and a forest. The real photo came first and its caption was written later. The generated picture was made from the caption only.
@@ -44,14 +41,13 @@ lesson. Real photo credits are listed under the first figure of lesson 7.
   between two of them. Across the 48 captions the generated pictures are also somewhat more alike (0.56) than
   the real photos are (0.49).
 - **Pick the traffic sign, the ninth tile.** The letters on the generated signs are nonsense, and the caption's
-  surfer is missing or garbled. The model still scores the first one about as high as the real sign. A high
+  surfer is missing or badly drawn. The model still scores the first one about as high as the real sign. A high
   score is not the same as a correct picture.
 - **Remember lesson 7.** There, the model confused the two real airplane photos. Among generated pictures it is
   right for 96% of the captions, against 83% among the real ones. The pictures are easier than real photos. The
-  scoring model is not neutral, though: the generator reads its prompt through a model of the same family, so it draws
-  what this judge likes.
+  scoring model is not neutral, though: the generator reads its prompt through a model of the same family, so its pictures may suit this judge.
 
-## A picture that fits is not yet a pair that teaches
+## A good picture is not always good training data
 
 The generated pictures fit their captions, by one model's score. Are they good training data? The figure
 cannot say. The first paper on this route, [EDGE](/papers/edge-2025) (NeurIPS 2025), tested it. It trained on
@@ -65,12 +61,10 @@ set-up of LoRS from lesson 8 (image network trained, language network frozen, re
 
 About the same, in single runs with no spread reported. These networks learn matching from Flickr30K alone, so
 every number is far below the model in the figure. In this test a plain generator gave no more than picking
-real pairs at random. This is the catch of lesson 5 again: pictures that look right and are named right
-are not automatically useful to learn from.
+real pairs at random. This is the catch of lesson 5 again: a picture can look right and still teach a network little.
 
 Why not? EDGE's own explanation is that nothing in the generator's training ties a picture to its caption in
-the way contrastive training needs, and that nothing rewards variety across the set. Our figure can speak only
-to the second: the generated pictures were somewhat more alike than the real ones. Other candidates: the pictures are too easy and too typical, as in lesson 5, and they are generated pictures tested against real photos. None of
+the way contrastive training needs, and that nothing rewards variety across the set. Our figure tests only the second reason: the generated pictures were somewhat more alike than the real ones. Other candidates: the pictures are too easy and too typical, as in lesson 5, and they are generated pictures tested against real photos. None of
 this is proven here.
 
 ## Teach the generator, then caption again
@@ -100,18 +94,37 @@ Its results, in the same set-up:
 | LoRS | 15.5 / 10.0 | 14.4 / 11.2 |
 
 Each cell is photo → caption / caption → photo. EDGE is far above the unchanged generator and the random real
-pairs. At 500 pairs it equals the first matching method (lesson 7), which EDGE's table gives as 13.3 / 6.6. It is below LoRS at 500 pairs. At 1,000 pairs it is level photo to caption and 1.3 points lower caption
-to photo. The LoRS paper has no result at 1,000 pairs, so those numbers are EDGE's own run of LoRS. Against the LoRS paper's number at 500 pairs, that run is lower photo to caption and about a point higher caption to photo: little gain from twice the pairs, as in lesson 8. On COCO at 1,000 pairs EDGE is slightly ahead of its
-run of LoRS (3.9 / 2.8 against 3.6 / 2.5), a lead within what a re-run changes. EDGE also reports that its set
-keeps working when the image network is swapped, where its run of LoRS falls to near zero.
+pairs. It is below LoRS at 500 pairs. At 1,000 pairs it equals LoRS from photo to caption, and is 1.3 points lower from caption to photo. The paper also tests the sets on two other image networks (COCO, 1,000 pairs, photo to caption). The EDGE set keeps most of its score: 3.9% becomes 3.7% and 2.6%. The LoRS set falls to near zero: 3.6% becomes 0.4% and 0.1%.
 
-What it buys is time. For 500 pairs the paper counts 13.6 GPU-hours for EDGE and 54.2 for LoRS on Flickr30K, and
-7.7 against 151.6 on COCO, on one GPU. The "18 times faster" in its abstract refers to COCO. On Flickr30K it is
-four times. The paper does not say what these hours include. A 2026 paper, [MDM](/papers/mdm-2026), measured
+<details class="more">
+<summary>The comparison with matching, in detail</summary>
+
+At 500 pairs EDGE equals the first matching method (lesson 7), which EDGE's table gives as 13.3 / 6.6. At 1,000 pairs it is level with LoRS photo to caption and 1.3 points lower caption
+to photo. The LoRS paper has no result at 1,000 pairs, so those numbers are EDGE's own run of LoRS. Against the LoRS paper's number at 500 pairs, that run is lower photo to caption and about a point higher caption to photo: little gain from twice the pairs, as in lesson 8. On COCO at 1,000 pairs EDGE is slightly ahead of its
+run of LoRS (3.9 / 2.8 against 3.6 / 2.5), a lead within what a re-run changes.
+
+</details>
+
+What it buys is time. The paper's abstract says 18 times faster than LoRS. That is on COCO; on Flickr30K it is
+four times. A later paper also counts the hours for the generator's extra training. With those hours included, we estimate a saving of two to three times.
+
+<details class="more">
+<summary>The hours, in detail</summary>
+
+For 500 pairs the paper counts 13.6 GPU-hours for EDGE and 54.2 for LoRS on Flickr30K, and
+7.7 against 151.6 on COCO, on one GPU. The paper does not say what these hours include. A 2026 paper, [MDM](/papers/mdm-2026), measured
 the generator's extra training separately and puts EDGE's total at 26.1 hours on Flickr30K and 56.7 on COCO.
 That is still cheaper than LoRS, by two to three times.
 
-Three things to keep in mind when reading these numbers.
+</details>
+
+Three cautions when reading these numbers: the paper's own tests point to the new captions as the largest
+single gain, its LoRS row on COCO is lower than the LoRS paper's, and on a much larger dataset the method runs
+but does not work yet.
+
+<details class="more">
+<summary>The three cautions, with their numbers</summary>
+
 
 - **Which part helps.** The paper took its method apart on COCO, where every score is under 3%. Each of the two
   added goals moves caption to photo by about 0.1 point, with no spread reported. Writing new captions is the
@@ -124,6 +137,7 @@ Three things to keep in mind when reading these numbers.
 - **The larger dataset.** EDGE is the only method in its own tables that could be run on CC3M, a set of about
   three million photo and caption pairs collected from the web. With 1,000 pairs it reaches 0.1% and 0.2%,
   where random real pairs give 0.0% and 0.1%. The test has 1,000 pairs, so a blind guess scores 0.1%. The method can run on this dataset. It does not work on it yet.
+</details>
 
 ## No training at all
 
@@ -159,12 +173,24 @@ Flickr30K:
 Trained on all the real pairs, the same network scores 46.0 / 28.5. PDS alone is also reported at a budget of
 1,500, where it keeps 1,334 pairs and reaches 28.8 / 20.5.
 
+The paper's own tests show that the drawing, the closest caption and the dropping of unmatched pairs each add
+to the score.
+
+<details class="more">
+<summary>Those tests, with their numbers</summary>
+
 Three of its own tests take the method apart, all at 100 pairs. The real photo closest to each prototype, with
 no drawing, gives 8.0% and 5.5%. Drawing from the average photo feature alone gives 6.1% and 6.0%. Drawing with
 the closest caption as well gives 10.2% and 7.9%. And without dropping the pairs that fall outside the match,
 the score falls to 7.4% and 5.3%.
 
-Some cautions here too.
+</details>
+
+One caution matters most. The LoRS sets were made with one image network (NFNet) and tested here on another (ResNet-50). Lesson 7 showed that matching methods lose much of their score in such a test. So the table shows that PDS transfers better. It does not show that PDS is better in LoRS's own set-up.
+
+<details class="more">
+<summary>The cautions, one by one</summary>
+
 
 - LoRS is tested on a network it was not made for, which lesson 7 showed is hard on a matching method.
 - At 300 pairs the re-built LoRS scores below that earlier, simpler method. The baselines were run with the
@@ -175,6 +201,7 @@ Some cautions here too.
   test.
 - PDS does not compare itself with EDGE. The two papers use different set-ups, so their numbers cannot share a
   table.
+</details>
 
 ## Where this route stands
 
@@ -182,14 +209,13 @@ Put the two halves of the course next to each other.
 
 - **For classes**, lesson 5 ended with generative methods that are competitive on ImageNet-1K with a teacher's
   labels, and with the cost moved into a generator that others trained.
-- **For pairs**, the generative route is at the start. There are two papers. One is cheaper than LoRS, below it
-  at 500 pairs, and at 1,000 by its own runs level one way and behind the other on Flickr30K, slightly ahead on COCO. The other trains nothing. In its own
+- **For pairs**, the generative route is at the start. The atlas lists two papers. EDGE is cheaper than LoRS. With 500 pairs it scores lower. With 1,000 pairs, in EDGE's own runs, the two are close. The other trains nothing. In its own
   set-up it is ahead of its authors' re-builds of two matching methods.
 
 Neither paper reports a small set that matches the full data. Neither compares itself with the matching
 methods of 2026, but one of those did it for EDGE: [PTM-ST](/papers/ptm-st-2026) puts EDGE's reported numbers
 next to its own in the same set-up at 1,000 pairs, 23.8% and 17.5% against EDGE's 14.5% and 9.9% on Flickr30K.
-No paper has done this for PDS yet.
+We found no paper that does this for PDS.
 
 As in lesson 5, the large models are not counted. The generator, the captioner and the image-text model were
 trained by others on far more pairs than the dataset being condensed, and a row of random real pairs does not
@@ -230,8 +256,7 @@ these.
 <summary>Check yourself: EDGE's abstract says 18 times faster. What would you ask before repeating that?</summary>
 
 Faster than what, on which dataset, at what score, and counting which steps. It is the cost against LoRS on
-COCO. On Flickr30K the same comparison gives about four times, and a later paper that counts the generator's
-extra training gets two to three times. At 500 pairs EDGE scores below LoRS on Flickr30K, so the saving is paid
+COCO. On Flickr30K the same comparison gives about four times, and if the generator's extra training is added, our own estimate is two to three times. At 500 pairs EDGE scores below LoRS on Flickr30K, so the saving is paid
 for in recall.
 
 </details>

@@ -32,7 +32,7 @@
   coupling: a frozen (or lightly fine-tuned) generator; often no learner in the loop at all
 - id: orthogonal
   code: "+"
-  name: Orthogonal design choices
+  name: Design choices
   question: What is stored, what is the label, and how is it optimized?
   one_line: Choices that attach to a method in any paradigm — parameterization, label handling, optimization recipes.
   coupling: independent of paradigm

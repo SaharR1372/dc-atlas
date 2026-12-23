@@ -10,11 +10,11 @@ approximate a **joint** image–text distribution, and the model trained on it i
 pair depends on the other pairs it is contrasted with. Three consequences shape the whole setting:
 
 - The correspondence between images and captions is itself information that condensation can lose.
-- Text is almost always distilled as continuous token embeddings, not readable sentences.
+- In most methods the text side is one continuous sentence embedding per pair, fed directly to the projection head, not a readable sentence. CovMatch instead distills token-level inputs, because it trains the text encoder; EDGE keeps readable captions.
 - There is no shared evaluation recipe (see below), so results accumulate across papers far less reliably than in
   image classification.
 
-## Four bets, and what each generation fixed
+## Four approaches, and what each one fixed
 
 **Trajectory matching.** [MTT-VL](/papers/mtt-vl-2024) opened the setting in 2023 by matching expert trajectories of
 an image encoder and a text encoder jointly under a contrastive loss, with hard one-to-one pairs. Each successor
@@ -25,24 +25,22 @@ fixed the previous failure:
   concentrates each modality's representations while widening the gap between them. RepBlend countered it with
   representation blending and symmetric projection matching, and cut distillation time per iteration about 6.7×
   relative to LoRS.
-- [PTM-ST](/papers/ptm-st-2026) replaced a single unstable trajectory with phase-specific teachers and a smoothed
-  shortcut trajectory. Its ablation finds the shortcut trajectory contributes the most.
+- [PTM-ST](/papers/ptm-st-2026) replaced unstable expert trajectories with phase-specific teachers and a smoothed shortcut trajectory. Its ablation finds the shortcut trajectory contributes the most.
 
 **Distribution matching.** The next group argued that the expensive part was trajectory replay itself, not
 optimization.
 - [CovMatch](/papers/covmatch-2025) matches the cross-covariance of image and text features with encoders fixed per
-  step. It needs no expert trajectories (against 132 GPU-hours and 120 GB of expert storage for MTT-style methods),
+  step. It needs no expert trajectories (against 132 GPU-hours and 120 GB of expert storage when trajectory matching is extended to train both encoders on COCO),
   which makes a *trainable* text encoder affordable. Its ablation is the cleanest causal result in the setting:
-  freezing BERT during distillation drops Flickr30K mean recall at 500 pairs from 38.4 to 29.4.
+  freezing BERT during distillation drops Flickr30K mean recall at 500 pairs from 38.4 to 29.4. Freezing it at evaluation instead drops it to 17.8, and freezing it in both stages to 16.1, so the evaluation choice moves the number more than the distillation choice.
 - [MDM](/papers/mdm-2026) initializes pairs from clusters of the joint embedding space and replaces trajectories with
-  teachers interpolated in weight space, reporting 93–98% less distillation time than LoRS.
+  teachers interpolated in weight space, reporting 93–98% less time for the distillation step than LoRS on Flickr8K. It still trains experts on real data first.
 - [RAHA](/papers/raha-2026) argues that shared image–text semantics occupy a low-rank subspace and aligns it in
   hyperbolic space. It is stronger than its CovMatch reproduction at 200 and 500 pairs, weaker at 100, and much
   slower per iteration at large batch size.
 
 **Generative synthesis.** [EDGE](/papers/edge-2025) builds correspondence into the generator. It fine-tunes Stable
-Diffusion with contrastive and diversity losses, then samples pairs. Its total pipeline is about 20× cheaper than LoRS
-on COCO (7.7 vs 151.6 GPU-hours at 500 pairs), but it does not consistently beat LoRS on recall (Flickr30K, 500
+Diffusion with contrastive and diversity losses, then samples pairs. It reports lower cost than LoRS at 500 pairs: 7.7 against 151.6 GPU-hours on COCO, and 13.6 against 54.2 on Flickr30K. It does not consistently beat LoRS on recall (Flickr30K, 500
 pairs: image→text R@1 13.3 vs 15.5; text→image R@1 6.7 vs 10.0).
 
 **Training-free synthesis.** [PDS](/papers/pds-2026) optimizes nothing. It clusters CLIP image and text embeddings,
@@ -58,7 +56,7 @@ matches the two sets of prototypes, and decodes images with unCLIP, at about 10 
 | In a fine-tuned generator | EDGE |
 | After the fact, by matching per-modality prototypes | PDS |
 
-## Reading results: three incompatible protocols
+## Reading results: protocols that cannot be mixed
 
 The papers fall into at least four evaluation recipes, and numbers should only be compared within one.
 
@@ -67,26 +65,20 @@ The papers fall into at least four evaluation recipes, and numbers should only b
 | NFNet, **frozen** BERT with a trained projection | pretrained, trained | BERT-base, frozen | LoRS, EDGE, PTM-ST |
 | NFNet and BERT **both frozen**, two trained projections | pretrained, frozen | BERT-base, frozen | RepBlend |
 | NFNet, **trainable** BERT | pretrained, trained | BERT-base, trained | CovMatch, RAHA |
-| **CLIP** text tower with other image backbones | ResNet-50 / ViT-Ti, trained | CLIP, frozen | PDS |
+| **CLIP** text tower with other image backbones | NF-ResNet-50 / ViT-Ti, trained according to the paper, frozen by default in the released code | CLIP, frozen | PDS |
 
 Within the frozen-BERT protocol on Flickr30K at 500 pairs, text→image R@1 is 10.0 for LoRS and 16.0 for PTM-ST
 (each paper's own table); RepBlend reports 17.0 with the image encoder frozen as well, where its full-data
-reference is 23.2 against LoRS's 27.3. Even this is imperfect: RepBlend's and CovMatch's tables carry LoRS's
-published numbers, measured under LoRS's protocol, next to their own, while PTM-ST's re-run of LoRS gives different
-ones (12.7 instead of 10.0), and no paper documents why. Full-data training reaches text→image R@1 of 27.3 with BERT
+reference is 23.2 against LoRS's 27.3. Even this is imperfect: RepBlend's and CovMatch's tables carry LoRS's published numbers, measured under LoRS's protocol, next to their own. PTM-ST re-runs LoRS and gets 12.7 instead of 10.0, without explaining the difference. Full-data training reaches text→image R@1 of 27.3 with BERT
 frozen and 48.7 with BERT trained (CovMatch), so the protocol moves the ceiling itself. PDS compares against LoRS and TESLA-VL re-implemented with a CLIP text tower, so its table is internally
 consistent but cannot be placed next to the others.
 
 ## Where the setting stands
 
-- **Accuracy.** Under shared protocols, trajectory-matching refinements (RepBlend, PTM-ST) and distribution matching
-  with a trainable text tower (CovMatch, RAHA) report the highest recall. Recall remains far below full-data training
-  at every budget reported.
-- **Cost.** Expert-trajectory replay no longer looks necessary. CovMatch and MDM remove most of it while matching or
-  beating LoRS, and EDGE and PDS remove optimization almost entirely, at an accuracy cost that current protocols
+- **Accuracy.** The best reported recall depends on the protocol. With a trainable BERT, [MDA-DD](/papers/mda-dd-2026) reports the highest numbers on Flickr30K (100 pairs: text→image R@1 24.4, image→text 34.4), above CovMatch. With both encoders frozen, [MINT](/papers/mint-2026) leads (500 pairs: 18.1 and 26.9), ahead of [APM](/papers/apm-2026) and RepBlend. With only BERT frozen, PTM-ST leads. RAHA improves on its own rerun of CovMatch at 200 and 500 pairs, but stays below CovMatch's published numbers. At 100 to 1,000 pairs, R@1 stays well below full-data training. The gap closes with budget: with 10% of Flickr30K (about 2,900 pairs), MTT-VL reaches an image→text R@1 of 32.1 against 33.9 for the full set.
+- **Cost.** Expert-trajectory replay no longer looks necessary. CovMatch needs no experts and beats LoRS under its own protocol. MDM drops trajectory replay but keeps the experts. EDGE and PDS remove optimization almost entirely, at an accuracy cost that current protocols
   cannot measure cleanly.
-- **Scale.** Almost every image–text method is evaluated at no more than about a thousand pairs of Flickr30K or COCO.
-  EDGE's CC3M result at 1,000 pairs sits near the random floor. One 2026 paper, [MDA-DD](/papers/mda-dd-2026), reports
+- **Scale.** Most image–text results use at most about a thousand pairs of Flickr30K or COCO. EDGE's CC3M result at 1,000 pairs is close to that of randomly chosen real pairs. One 2026 paper, [MDA-DD](/papers/mda-dd-2026), reports
   5,000 pairs on Flickr30K (mean recall 60.9 against 54.8 for an equally sized real subset); it has not been reproduced. Multimodal condensation has not yet had the
   decoupling moment that took image classification to ImageNet-1K.
 

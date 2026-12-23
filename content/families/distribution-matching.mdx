@@ -8,8 +8,7 @@ By 2021 the strongest condensation methods were bi-level: they unrolled training
 step along it, and synthesis was expensive enough to confine the field to small images. [DM](/papers/dm-2023) asked
 whether training was needed inside the loop at all. If the synthetic images produce the same feature distribution
 as the real images, in the embedding spaces of many randomly initialized networks, perhaps they train a model
-the same way. Dropping the inner loop cut synthesis cost enough to reach larger datasets and architectures. Every
-later member keeps that property.
+the same way. Dropping the inner loop cut synthesis cost enough to reach larger datasets and architectures. Almost every later member keeps that property.
 
 ## What a class mean leaves free
 
@@ -26,8 +25,7 @@ which networks?*
 
 ## Two lines of improvement that converged
 
-**Richer statistics.** [CAFE](/papers/cafe-2022) had already aligned multi-scale features, inside a bi-level
-scheme. After DM:
+**Richer statistics.** Five months after DM's preprint, [CAFE](/papers/cafe-2022) aligned features from several layers, inside a bi-level scheme. Later members kept DM's simple loop:
 
 - [M3D](/papers/m3d-2024) matches kernel MMD, so all moments are aligned.
 - [NCFM](/papers/ncfm-2025) compares characteristic functions, learning the frequencies where the discrepancy is
@@ -50,10 +48,8 @@ dependence on a teacher, whose training cost is usually not counted.
 
 ## Where it stands against trajectory matching
 
-For years the family traded accuracy at small budgets for cost. On the common hard-label CIFAR-10 benchmark at 10
-images per class, the best 2025 result is now ahead of trajectory-matching methods: NCFM reports 71.8% against ATT's
-67.7% and TESLA's 66.4%, with more than 300× less memory. That table does not separate NCFM's metric from an optional
-soft-label curation step, though, so the gap has not been shown closed under a strictly matched hard-label protocol.
+For years the family traded accuracy at small budgets for cost. On the standard CIFAR-10 ConvNet benchmark at 10 images per class, the best 2025 result is now ahead of trajectory-matching methods: NCFM reports 71.8% against ATT's
+67.7% and TESLA's 66.4%. It also needs about 22 times less memory than TESLA (CIFAR-100, 50 images per class); the abstract says over 300 times. Without its optional soft-label and fine-tuning step, NCFM reports 68.9%, about one point above ATT. The label protocols of the other methods are not matched, so the order is not settled.
 What is clearly established is the cost advantage, and the fact that distribution-style objectives are the usual
 first choice when condensation moves to a new data type. See [audio–visual](/settings/audio-visual-omni),
 [vision–language](/settings/vision-language) and [graph](/settings/graph) condensation.
@@ -61,7 +57,6 @@ first choice when condensation moves to a new data type. See [audio–visual](/s
 ## Combining with parameterization
 
 Distribution matching combines naturally with storage-efficient
-[parameterizations](/families/parameterization). M3D and NCFM both report their ImageNet-scale results on top of IDC's
-multi-formation images, and FreD and DDiF show gains with distribution matching as well as gradient and trajectory
+[parameterizations](/families/parameterization). M3D reports all its main results, and NCFM its ImageNet-scale results, on top of IDC's multi-formation images, and FreD and DDiF show gains with distribution matching as well as gradient and trajectory
 matching. Those gains hold under explicit equal-storage accounting, which supports treating parameterization as a design
 choice independent of the matching objective.

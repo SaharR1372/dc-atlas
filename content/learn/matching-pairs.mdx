@@ -9,7 +9,7 @@ answer: "By matching what training on real pairs does, as in lesson 3, with two 
 ## Two weak points of the first method
 
 [Lesson 7](/learn/from-classes-to-pairs) ended with the first method for pairs: trajectory matching from [lesson 3](/learn/three-ways-to-match), run on photos and texts
-together. It left two weak points, and the papers that followed took them on one at a time.
+together. It left two weak points, and the papers that followed worked on them one by one.
 
 - **It treats every pair as one-to-one.** Each synthetic text counts as the right answer for its own image and
   as a wrong answer for all the others.
@@ -22,11 +22,11 @@ Lesson 7 showed two airplane photos and one caption that was true of both. The f
 looks like for twelve pairs from the same gallery. It asks the same pretrained model how well each caption fits
 each photo.
 
-*Guess before you look: plain training treats 12 of the 144 cells as a fit. How many will the model see?*
+<p class="guess"><b>Guess before you look:</b> plain training treats 12 of the 144 cells as a fit. How many will the model see?</p>
 
 <PairMatrix>
 The public CLIP ViT-B/32 model, used as it is, on twelve of the 48 pairs of lesson 7. A cell is the similarity
-(cosine) between the numbers the model makes for the caption and for the photo; the colour runs from the lowest
+(cosine) between the numbers the model makes for the caption and for the photo; the color runs from the lowest
 value in the table to the highest. These are raw similarities of one model, not probabilities, and this is our
 own measurement, not a table from a paper. The twelve were chosen as six sets of look-alikes, so the table shows
 more near-misses than twelve random pairs would. The photos are from COCO; the results later in this lesson are
@@ -48,7 +48,7 @@ Plain training assumes 12 strong cells. The model sees about twice as many. Thes
 effect. Over all 5,000 photos of lesson 7, the model ranks some other photo first for 70% of the captions. Some
 of those are plain mistakes of the model, and some are captions that really do fit another photo as well.
 
-In a large set, one wrongly labelled "wrong answer" is a tiny part of the training signal. In a set of a
+In a large set, one wrongly labeled "wrong answer" is a tiny part of the training signal. In a set of a
 hundred pairs, each one counts much more. That is the argument of the next paper.
 
 ## Store the fit with the data
@@ -72,30 +72,30 @@ On Flickr30K with 100 pairs, in the same set-up as lesson 7 (NFNet image network
 1,000 test photos), LoRS reports 11.8% photo to caption and 8.3% caption to photo at recall at 1. The first
 method stood at 9.9% and 4.7%.
 
-[Lesson 6](/learn/reading-results) taught us to ask where a gain comes from. The paper took its own method apart at 200 pairs (caption
+[Lesson 6](/learn/reading-results) taught us to ask where a gain comes from. The paper removed parts of its method to see what each one does at 200 pairs (caption
 to photo, recall at 1):
 
 | What the set stores next to the pairs | Score |
 |---|---|
 | no table (LoRS's training loss, one-to-one) | 0.2% |
 | only the diagonal, learned: one number per pair for how much it counts | 7.4% |
-| the full learned table | 8.6% |
+| the diagonal plus a small learned correction (LoRS as published) | 8.6% |
 | a table measured with a pretrained CLIP model, as in the figure | 7.4% |
 
 Three things to read from it. LoRS's way of training does not work without a table at all. Most of what the
 table gives is on the diagonal: letting the set weigh its own pairs. The cells off the diagonal, the look-alike
 idea of the figure, add about one point here, and a table measured by a pretrained model did worse than a
-learned one. The paper's comment is that what suits training need not look natural to people. So the figure
+learned one. The paper's comment is that the table that trains best may not make sense to a person. So the figure
 shows why the one-to-one assumption is wrong for real pairs. It does not show what LoRS's table contains.
 
-## The bill for the experts
+## What the experts cost
 
 Trajectory matching needs experts, and for pairs they are expensive. [CovMatch](/papers/covmatch-2025)
 (NeurIPS 2025) put numbers on what it would cost to match the paths of both networks in full on COCO: 132 hours
 on a large GPU to prepare the experts and 120 GB to store them. The first methods kept the language network
 frozen (not trained), and LoRS says it did so for efficiency. Even so, a later paper (RepBlend, below) measures LoRS's experts at 70 minutes each, and twenty are collected. Two answers followed.
 
-### Match less
+### Match only the two small layers
 
 [RepBlend](/papers/repblend-2025) (NeurIPS 2025) keeps LoRS's learned table, keeps both pretrained networks
 frozen, and matches only the two small layers on top of them, one for images and one for text. It reports a
@@ -116,7 +116,7 @@ frozen.
 CovMatch also reports what freezing costs. With the language network frozen, only one small layer on the text
 side can learn, and the paper argues that this is too little to use a larger set. In its plot, LoRS stops
 improving at about a thousand pairs. [PTM-ST](/papers/ptm-st-2026), a 2026 paper, measured something similar:
-in its re-run of LoRS, caption to photo falls from 12.7% at 500 pairs to 9.8% at 1,000. A method that works at a small budget can hit a wall when the budget grows.
+in its re-run of LoRS, caption to photo falls from 12.7% at 500 pairs to 9.8% at 1,000. A method that works at a small budget can stop improving when the budget grows.
 
 ## The numbers, with their set-ups
 
@@ -136,9 +136,8 @@ the one in the figure.
 
 Look at the last column first. With both networks trained, all the real pairs give 61.6%. With the language
 network frozen they give about 34%. The same data and the same test, with more of the network trained, score
-almost twice as high. The random real pairs move too, from 5.2% to 10.0% at 500 pairs. So read down a column
-only where the set-up matches. LoRS against the first method is a fair comparison. CovMatch against LoRS, in
-this table, is not. RepBlend against LoRS is not clean either, because RepBlend trains less of the network.
+almost twice as high. The random real pairs move too, from 5.2% to 10.0% at 500 pairs. So compare two rows only if they have the same set-up. LoRS against the first method is a fair comparison. CovMatch against LoRS, in
+this table, is not. RepBlend against LoRS is not fully fair either, because RepBlend trains less of the network.
 
 CovMatch ran the fair version itself, at 500 pairs. LoRS's pairs, with the language network also trained at
 test time, score 17.7% and 10.0%. CovMatch scores 19.9% and 14.7%. And CovMatch's own pairs, tested with the
@@ -151,17 +150,14 @@ text.
 Two more warnings come from later papers. PTM-ST re-ran LoRS and got 7.8% caption to photo at 100 pairs where
 LoRS reported 8.3%, and 12.7% at 500 pairs where LoRS reported 10.0%. [RAHA](/papers/raha-2026) (ECCV 2026)
 re-ran CovMatch from its public code with a batch of 64 and got 22.8 at 100 pairs where the paper reports 30.5,
-on the mean of the six recall numbers of lesson 7. CovMatch's own test with that batch gave 29.1, so most of the
-gap is not explained. RAHA's own method scores 20.7 in this test, lower than its re-run of CovMatch. So the re-run was not made low to flatter RAHA. A baseline number in this field depends on who ran it, and LoRS itself reports its
-scores with a spread of up to half a point. Do not draw a conclusion from a gap of about one point.
+on the mean of the six recall numbers of lesson 7. CovMatch's own test with that batch gave 29.1, so the batch does not explain most of the gap. RAHA notes that the released settings do not fully match the ones in the paper. A baseline number in this field depends on who ran it. The papers also report a spread between runs, up to 0.7 points for LoRS and 0.9 for CovMatch in the table above. Do not draw a conclusion from a gap of about one point.
 
-## What 2026 added
+## New methods in 2026
 
 The same two directions continued.
 
 - **Better trajectories.** [PTM-ST](/papers/ptm-st-2026) (ICLR 2026) splits the expert's training into phases.
-  Each phase condenses its own share of the pairs, matching a straightened path from the start of the phase to
-  its end. [AMD](/papers/amd-2026) (ICLR 2026) lets the image side
+  Each phase condenses its own share of the pairs, matching a straightened path from the start of the training to the end of that phase. [AMD](/papers/amd-2026) (ICLR 2026) lets the image side
   and the text side start from different points of their expert paths, because the two learn at different
   speeds.
 - **No trajectories.** [MDM](/papers/mdm-2026) (CVPR 2026) matches distributions. It still trains a pool of
@@ -171,16 +167,14 @@ The same two directions continued.
   pass.
 - **Larger budgets.** [MDA-DD](/papers/mda-dd-2026) (NeurIPS 2026) matches a table like CovMatch's against
   several networks at different stages of training. It reports 34.4% and 24.4% with 100 pairs, next to a
-  full-data reference of 61.5% and 47.8%. That is more than twice CovMatch's number at the same budget. It is
-also about what all the real pairs give in the frozen set-up, which shows again how far apart the set-ups are.
+  full-data reference of 61.5% and 47.8%. That is more than twice CovMatch's number at the same budget. It is also about what all the real pairs give in the frozen set-up. This shows again how different the set-ups are.
 
 MDA-DD also reports 5,000 pairs, a budget almost no other paper tests, again on the mean of the six recall
 numbers. Its set scores 60.9. The same number of real pairs scores 54.8. Its run of CovMatch scores 51.7, below
 the real pairs.
 
-Where does this leave you? With 100 pairs, the best sets reach about half of what all the real pairs give in
-the same set-up. With 5,000 pairs, one 2026 method reports a condensed set that beats the same number of real
-pairs. All of it is on two research benchmarks. Nobody trains a production model this way yet.
+Where does this leave you? With 100 pairs, the best sets reach about half of the full-data score on Flickr30K and about a third on COCO (photo to caption, each in its own set-up). With 5,000 pairs, one 2026 method reports a condensed set that beats the same number of real
+pairs. Almost all of it is on small research benchmarks. We know of no production model trained this way.
 
 All of these methods still change pixels and numbers by optimization. The next lesson turns to the other route
 from [lesson 5](/learn/generating-images): asking a generator to make the pairs.

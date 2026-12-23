@@ -79,8 +79,7 @@ explained:
   evidence: >-
     ImageNet-Subset, 128x128, IPC=1 (#Params=491.52k, equal-parameter budget across all parameterizations):
     DDiF 72.0% on ImageNette vs. FreD 66.8%, SPEED 66.9%, Vanilla+RTP 69.6%, HaBa 51.9%, GLaD 38.7% (Table 1).
-    ImageSquawk, same budget: DDiF 67.0% vs. FreD 57.0%, SPEED 60.9%. At 256x256, IPC=1: DDiF 67.8% vs. FreD
-    54.2%, Vanilla (full pixels) 32.1% -- DDiF beats even the uncompressed pixel baseline at higher resolution.
+    ImageSquawk, same budget: DDiF 67.0% vs. Vanilla+RTP 63.2%, SPEED 60.9%, FreD 57.0%. At IPC=10 (Table 2) the lead is small, and SPEED is slightly ahead on two of six subsets. At 256x256 (distribution-matching loss), IPC=1: DDiF 67.8% vs. SPEED 57.7%, FreD 54.2% and one plain image per class 32.1%, all at equal storage.
     Fixed-decoded-instance-count comparison (Table 7): at the same number of decoded instances per class (8),
     DDiF matches FreD's accuracy (67.1 vs 66.8 on ImageNette) using only 77.04k of the 491.52k budget FreD
     needs (15.7% of the budget) -- isolating coding efficiency from raw budget size. Cross-objective (Table 4):
@@ -98,8 +97,7 @@ explained:
     there is no shared component storing cross-instance or cross-class information, unlike rtp-2022's shared
     memories or haba-2022's shared hallucinators/bases -- the paper suggests adding modulation/conditional
     codes as future work rather than solving it here. As with fred-2023, its default headline loss is
-    trajectory matching (mtt-2022), so absolute numbers inherit that objective's expert-trajectory cost, not
-    separately reported for DDiF's own overhead.
+    trajectory matching (mtt-2022), so absolute numbers inherit that objective's expert-trajectory cost. Decoding one 128x128 instance takes 2.49 ms, against 0.46 ms for FreD and 31.33 ms for GLaD (Table 16).
 summary: Parameterizes each synthetic instance as a neural field mapping coordinates to output quantities
   instead of storing pixels directly, theoretically shown to be more expressive than prior parameterizations
   at the same per-instance budget; reports superior performance on several benchmarks and extends beyond
@@ -119,8 +117,7 @@ abstract: Utilizing a large-scale dataset is essential for training high-perform
 awesome_sections:
 - Main / Distilled Dataset Parametrization
 tier_reason: 'A meaningful step in parameterization: stores each instance as a neural field over coordinates, extending
-  parameterization to video, audio and 3D voxels; an extension of the family on a par with FreD rather than a paper
-  needed to understand it.'
+  parameterization to video, audio and 3D voxels.'
 affiliations:
 - Korea Advanced Institute of Science and Technology
 venue_checked_on: '2026-12-18'
