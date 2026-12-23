@@ -12,9 +12,9 @@ A living, citation-checked map of dataset condensation and dataset distillation,
 [![Updated](https://img.shields.io/endpoint?url=https%3A%2F%2Fsaharr1372.github.io%2Fdc-atlas%2Fbadges%2Fupdated.json)](https://saharr1372.github.io/dc-atlas/feed.xml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-3d5a99)](LICENSE)
 
-<a href="https://saharr1372.github.io/dc-atlas/"><img src="docs/images/hero.png" alt="The atlas home page: every paper is a star placed by date and paradigm, joined by its method family" width="900"></a>
-
 </div>
+
+https://github.com/user-attachments/assets/de349e52-2430-469b-bcaa-88430c1da835
 
 ---
 
