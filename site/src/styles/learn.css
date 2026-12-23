@@ -511,3 +511,8 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; border-color:
 .lesson-body details.more > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .lesson-body details.more[open] > summary { margin-bottom: 0.4rem; }
 .lesson-body details.more > :is(p, ul) { font-size: 0.98rem; }
+
+/* A plain picture inside a lesson's text (lesson 2: the fixed-network images). */
+.lesson-fig { margin: 1.2rem 0 1.4rem; }
+.lesson-fig img { display: block; border-radius: 6px; border: 1px solid var(--border); }
+.lesson-fig figcaption { font-size: 0.85rem; margin-top: 0.45rem; }

@@ -9,7 +9,7 @@ answer: "Treat the synthetic examples as the numbers being optimized: train a mo
 ## One loop inside another
 
 Ordinary training keeps the data fixed and changes the model. Condensation turns this around. The model is
-disposable, and the **data** are what is learned.
+used once and thrown away, and the **data** are what is learned.
 
 The first method did this with two loops, one inside the other.
 
@@ -28,21 +28,22 @@ images start as noise.
 <p class="guess"><b>Guess before you press play:</b> will the ten images end up looking like digits?</p>
 
 <MethodFilm method="dd">
-The authors' code with the settings from their instructions: MNIST, a small network called LeNet whose starting weights are
-fixed and known in advance, ten synthetic images, three passes over them, 400 passes over the real digits. The
-network scores 10.4% before training and 89.7% after training on the final ten images here. The paper reports
-12.9% and 93.8% for its own fixed network. A second run here with a different fixed network went from 9.2% to
-91.2%. That run used a different seed, so another fixed network and other starting noise. Results vary by a
-point or two between runs. Each image is shown stretched to its own brightness range, as in the authors' code. The 99% for
-the full data is the paper's number.
+The authors' code with its default setting, random starting weights: MNIST, a small network called LeNet, ten
+synthetic images (their option for one image per digit), three passes over them, 400 rounds of the outer loop. At
+every round a new network with new random weights is drawn. Each point of the curve is the average of 20 new networks,
+each trained on the images of that moment and tested on all 10,000 test digits. Untrained, they score 11.2%; trained
+on the final ten images, 40.4%. The paper reports 79.5% (± 8) for this setting with 100 images; it gives no number
+for ten. Each image is shown stretched to its own brightness range, as in the authors' code. The 99% for the full
+data is the paper's number.
 </MethodFilm>
 
 ### What to notice
 
-- **Watch the tiles, not the network.** The network is reset to the same starting weights at every step. Only
-  the ten images are kept and improved.
-- **Compare an image at the start and at the end.** To a person the final images still look like noise. They are
-  the pixels the search found for this one network. This goes with the fixed network. When the same paper trains for random starting weights, some of its images begin to look like real digits.
+- **Watch the tiles, not the network.** A new network is drawn at every step and thrown away after it. Only the
+  ten images are kept and improved.
+- **Compare an image at the start and at the end.** The noise turns into strokes, and then into digits you can
+  read: a ring for 0, a bar for 1, the corner of a 7. No real digit was copied. The shapes appear because the
+  images must teach any network, whatever its starting weights.
 - **Follow the curve.** Accuracy jumps up and down from one moment to the next. The search is noisy; the trend is
   what matters.
 
@@ -66,8 +67,18 @@ taking gradients of gradients (second-order computation), and the cost grows wit
 This cost limited the paper's experiments. For networks trained from scratch it shows only MNIST and
 CIFAR-10, with 10 to 100 images, and its results depend on how the network is initialized.
 
-The recording above is the easy case: one network whose starting weights are known in advance. When the weights
-are random instead, the same paper reaches 79.5% (± 8) on MNIST. That is with 100 images. With fixed weights, 100 images reach 96.6%.
+The paper also tries an easier case: one network whose starting weights are fixed and known in advance. Then the
+images only have to work for that one network. We ran this too, with the same code and ten images: that network went
+from 10.4% to 89.7% (the paper reports 12.9% to 93.8%). But the final images look like noise to a person:
+
+<figure class="lesson-fig">
+  <img src="/learn/lesson-2/dd-fixed-final.png" width="840" height="84" alt="Ten grey squares of noise, one per digit 0 to 9, with no visible digit shapes." style="image-rendering: pixelated; width: 100%; max-width: 44rem; height: auto;" />
+  <figcaption class="muted">The ten final images for one fixed network (our run of the authors' code). They teach that network well and look like nothing to us.</figcaption>
+</figure>
+
+They are tuned to one set of weights, so they do not help a network that starts anywhere else. With random starting
+weights the score is lower, but the images carry something general about each digit. The paper's numbers with 100
+images: 96.6% for the fixed network, 79.5% (± 8) for random ones.
 
 ## Two ways out
 
@@ -99,8 +110,8 @@ This course follows the second route. Lesson 3 asks: what can a small set copy t
 <details class="check">
 <summary>Check yourself: which is kept from one step to the next, the network, the images, or both?</summary>
 
-Only the images (and, in this method, the learned step sizes). The network goes back to its starting weights
-every time. That is the sense in which the data are learned and the model is disposable.
+Only the images (and, in this method, the learned step sizes). Each step draws a new network and throws it
+away after the check. That is the sense in which the data are learned and the model is used once.
 
 </details>
 

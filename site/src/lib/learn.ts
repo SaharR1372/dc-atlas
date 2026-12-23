@@ -16,7 +16,7 @@ export const PARTS = [
 ] as const;
 
 export const OUTLINE: { id: string; part: (typeof PARTS)[number]["id"]; title: string; question: string }[] = [
-  { id: "what-is-condensation", part: "start", title: "A dataset small enough to hold", question: "Can a handful of examples stand in for thousands?" },
+  { id: "what-is-condensation", part: "start", title: "What is dataset condensation?", question: "Can a handful of examples stand in for thousands?" },
   { id: "learning-the-data", part: "start", title: "Learning the data instead of the model", question: "How can training examples themselves be learned?" },
   { id: "three-ways-to-match", part: "images", title: "Three ways to match", question: "What can a small set copy from a big one, if not the final accuracy?" },
   { id: "the-imagenet-wall", part: "images", title: "Scaling up to ImageNet", question: "Why did matching stop at small images, and what got past it?" },

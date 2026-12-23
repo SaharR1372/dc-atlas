@@ -1,5 +1,5 @@
 ---
-title: "A dataset small enough to hold"
+title: "What is dataset condensation?"
 order: 1
 part: start
 question: "Can a handful of examples stand in for thousands?"
@@ -56,7 +56,7 @@ network architectures, and continual learning. In continual learning, a model ke
 The paper that named the field, [Dataset Distillation](/papers/dd-2018) (Wang, Zhu, Torralba and Efros, 2018),
 compressed the 60,000 training images of MNIST into **10 synthetic images**, one per digit. A network that
 always started from the same fixed weights and trained on those ten images went from 12.9% to 93.8% test accuracy
-([lesson 2](/learn/learning-the-data) explains why the fixed weights matter). Training on all
+([lesson 2](/learn/learning-the-data) shows what changes when the starting weights are random). Training on all
 60,000 gave 99%.
 
 Those ten images do not look like handwritten digits. They are the pixels the search found for that one network.

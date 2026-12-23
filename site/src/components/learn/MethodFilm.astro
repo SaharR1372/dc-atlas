@@ -62,7 +62,7 @@ const VIEW = {
     title: "One step of the loop",
     real: "real digits of this kind (16 of about 6,000)",
     syn: "the one synthetic image",
-    note: "Each step: train the same untrained network on the ten images, check it on a batch of real training digits, then change the ten images so that check would have gone better.",
+    note: "Each step: draw a new untrained network, train it on the ten images, check it on a batch of real training digits, then change the ten images so that check would have gone better.",
     kind: "loop",
   },
 }[method];
@@ -156,8 +156,8 @@ const kicker = method === "dit" ? "Ten of the 100 generated images, one per clas
         )}
         {VIEW.kind === "loop" && (
         <div class="film-angle film-loop">
-          <svg viewBox="0 0 200 150" role="img" aria-label="Three bars: the accuracy of the network before training, after training on the ten synthetic images, and after training on all 60,000 real digits.">
-            <text x="0" y="12">the network before training</text>
+          <svg viewBox="0 0 200 150" role="img" aria-label="Three bars: the accuracy of a new network before training, after training on the ten synthetic images, and after training on all 60,000 real digits.">
+            <text x="0" y="12">a new network before training</text>
             <rect class="b-before" x="0" y="18" height="14" rx="3" /><text class="v-before" y="30"></text>
             <text x="0" y="62">after three passes over the ten images</text>
             <rect class="b-after" x="0" y="68" height="14" rx="3" /><text class="v-after" y="80"></text>
@@ -193,7 +193,7 @@ const kicker = method === "dit" ? "Ten of the 100 generated images, one per clas
       <svg class="film-chart" viewBox="0 0 360 210" role="img" aria-label={gen ? `Share of the 100 ${method === "dit" ? "generated" : "synthetic"} images that a second network, which did not make them, names correctly, at each recorded moment. It rises from 0% to ${d.final}%.` : method === "dd" ? `Test accuracy of the fixed network after training on the ten synthetic images, at each recorded moment. It rises from ${d.acc[0]}% to ${d.final}%. Before training the network scores ${d.random}%.` : `Test accuracy of a new network trained only on the ${total} synthetic images, at each recorded moment. It rises from ${d.acc[0]}% to about ${d.final}%. The same number of random real photos gives ${d.random}%.`}>
         <g class="grid"></g>
         <line class="ref" x1="44" x2="350" style={gen ? "display:none" : undefined} />
-        <text class="ref-label" x="350" text-anchor="end" style={gen ? "display:none" : undefined}>{method === "dit" ? "pure guessing" : gen ? "guessing among 1,000 classes" : method === "dd" ? "the network before training" : `${total === 10 ? "ten" : total} random real photos`}: {d.random.toFixed(1)}%</text>
+        <text class="ref-label" x="350" text-anchor="end" style={gen ? "display:none" : undefined}>{method === "dit" ? "pure guessing" : gen ? "guessing among 1,000 classes" : method === "dd" ? "a new network before training" : `${total === 10 ? "ten" : total} random real photos`}: {d.random.toFixed(1)}%</text>
         <path class="line" fill="none" d="" />
         <line class="cursor" y1="12" y2="176" />
         <circle class="dot" r="5" />
@@ -216,8 +216,8 @@ const kicker = method === "dit" ? "Ten of the 100 generated images, one per clas
       </p>
       ) : method === "dd" ? (
       <p class="film-note muted">
-        Accuracy on the 10,000 MNIST test digits of the one fixed network, after three passes over the ten images above.
-        This is the easy case: the network always starts from the same weights.
+        Accuracy on the 10,000 MNIST test digits, averaged over 20 new networks. Each starts from its own random weights
+        and is trained for three passes over the ten images above, so the images must work for any starting point.
       </p>
       ) : (
       <p class="film-note muted">
@@ -240,7 +240,11 @@ const kicker = method === "dit" ? "Ten of the 100 generated images, one per clas
     </p>
     ) : (
     <p class="film-result">
-      Final evaluation with the <a href={CODE}>authors' code</a>: <b>{d.final}%</b> here with {total === 10 ? "ten" : total} images{ipc > 1 ? ` (${ipc === 10 ? "ten" : ipc} per class)` : ""}, <b>{d.paper}%</b> in the paper.
+      {method === "dd" ? (
+        <Fragment>Final evaluation with the <a href={CODE}>authors' code</a>: <b>{d.final}%</b> here with ten images, averaged over 20 new networks. The paper reports 79.5% with 100 images in this setting.</Fragment>
+      ) : (
+        <Fragment>Final evaluation with the <a href={CODE}>authors' code</a>: <b>{d.final}%</b> here with {total === 10 ? "ten" : total} images{ipc > 1 ? ` (${ipc === 10 ? "ten" : ipc} per class)` : ""}, <b>{d.paper}%</b> in the paper.</Fragment>
+      )}
     </p>
     )}
     <details class="film-recipe muted">
@@ -286,6 +290,7 @@ const kicker = method === "dit" ? "Ten of the 100 generated images, one per clas
     for (const s of linear ? [1, 10, 20, 30, 40, 50].filter((v) => v <= d.total) : [...new Set([1, 10, 100, 1000, 10000, d.total])]) {
       if (s > d.total || (!linear && s !== d.total && d.total / s < 3)) continue;   // the run's last step is always labelled; a round tick too close to it is dropped
       // position of a round step number between the two recorded moments around it
+      if (d.steps.length > 1 && s < d.steps[1]) continue;   // a run recorded every 10 passes has no point to place 1 between
       const k = d.steps.findIndex((v) => v >= s);
       if (k < 0) continue;
       const lg = (v: number) => Math.log(v + 1);
