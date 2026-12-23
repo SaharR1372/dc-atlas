@@ -21,6 +21,7 @@ details.
   concentrates each modality's representations while widening the gap between them. It fixed this while cutting
   per-iteration time about 6.7×.
 - [PTM-ST](/papers/ptm-st-2026) replaced unstable expert trajectories with phase-specific teachers.
+- [P2DE](/papers/p2de-2026) fuses the several captions of an image into one richer caption and lets captions of other pairs that partly fit still count. In RepBlend's set-up it leads at 100 pairs on Flickr30K (image-to-text R@1 18.7 against 16.2, text-to-image 13.5 against 11.5) and is level with RepBlend at 500.
 
 **Distribution matching** (2025–2026) argued that trajectory replay, not optimization, was the cost.
 - [CovMatch](/papers/covmatch-2025) matches image–text cross-covariance without expert trajectories, which makes a
@@ -40,7 +41,7 @@ cross-modal losses on random networks; [DAVDD](/papers/davdd-2025) moved to pret
 ## Why the numbers cannot be pooled
 
 There are at least four evaluation recipes: NFNet trained with frozen BERT (LoRS, EDGE, PTM-ST), both encoders
-frozen with two trained projections (RepBlend), NFNet with trainable BERT (CovMatch, RAHA), and a CLIP text tower
+frozen with two trained projections (RepBlend, P2DE), NFNet with trainable BERT (CovMatch, RAHA), and a CLIP text tower
 (PDS). Full-data training itself reaches text→image R@1 of 27.3 on Flickr30K under the first and 48.7 under the
 third. Even within one recipe, numbers for LoRS at 500 pairs disagree (LoRS publishes text→image R@1 of 10.0; PTM-ST's re-run reports 12.7, without an explanation).
 

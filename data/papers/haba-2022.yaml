@@ -90,11 +90,11 @@ explained:
     comparison with pixel-only baselines. Uses trajectory matching (an expert-trajectory, bi-level-adjacent
     objective) as its default and strongest-performing loss, so its headline numbers inherit that objective's
     expert-trajectory precomputation cost, which is not separately reported here. On the ConvNet at the smallest budget (2 images or 1 basis per class), HaBa is below MTT on ImageNette (51.9% vs. 55.2%) and ImageSquawk (41.9% vs. 43.9%) (Table 8). Bases keep the same spatial shape as real images by default; only limited exploration of smaller/single-channel bases is given.
-summary: Factorizes a distilled dataset into a small set of shared 'bases' and per-image 'hallucination
-  networks' that recombine them into training images, a plug-and-play representation portable to any distillation
-  baseline, with adversarial contrastive constraints on the bases and hallucinators to keep generated
-  images diverse and discriminative; reports improved downstream accuracy while cutting compressed parameters
-  by up to 65%, and about 10 points higher cross-architecture accuracy than baselines.
+summary: Factorizes a distilled dataset into 'bases' stored per class and a few 'hallucination networks' shared
+  by all classes; each pair of a basis and a network gives one training image. It is a plug-and-play representation
+  portable to any distillation baseline, with adversarial contrastive constraints on the bases and hallucinators
+  to keep generated images diverse and discriminative; reports improved downstream accuracy while cutting compressed
+  parameters by up to 65%, and about 10 points higher cross-architecture accuracy than baselines.
 abstract: 'In this paper, we study \xw{dataset distillation (DD)}, from a novel perspective and introduce
   a \emph{dataset factorization} approach, termed \emph{HaBa}, which is a plug-and-play strategy portable
   to any existing DD baseline. Unlike conventional DD approaches that aim to produce distilled and representative

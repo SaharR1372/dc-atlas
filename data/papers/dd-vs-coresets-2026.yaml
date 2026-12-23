@@ -125,5 +125,5 @@ studies:
 - diffusion-guided-synthesis
 - decoupled-synthesis
 - coreset-selection
-tier_reason: 'A notable evaluation study: compares recent diffusion-based and decoupled distilled sets against diversity-aware
+tier_reason: 'A notable evaluation study: compares recent diffusion-based and decoupled distilled sets against strong
   coresets under three label protocols and finds coresets ahead on ImageNet-1K with hard labels.'

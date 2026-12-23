@@ -13,5 +13,5 @@ evidence:
   - paper: hard-truths-soft-labels-2026
     note: With hard labels, only RDED reliably beats random selection on ImageNet-1K among the methods tested, and it can still trail strong coresets.
   - paper: unifying-pruning-distillation-2025
-    note: In one benchmark for pruning and distillation, distilled images trained with soft labels do not always beat random real subsets, and pruning wins when the kept set is small.
+    note: In one benchmark for pruning and distillation, distilled images trained with soft labels do not always beat random real subsets, and the best pruned subsets beat every distilled set tested at 10, 50 and 100 images per class.
 attacked_by: [hard-truths-soft-labels-2026]

@@ -44,11 +44,12 @@ status:
 summary: DeepKKT synthesizes images by optimizing inputs and per-sample Lagrange multipliers against a frozen pretrained
   classifier, so that the classifier's weights approach the negative multiplier-weighted sum of per-sample loss
   gradients (an l1 stationarity distance in Section 4.2; Appendix H's Algorithm 1 writes a squared L2 form). On
-  CIFAR-10 few-shot distillation with a ConvNet pretrained on SVHN, the generated images exceed DC, DSA and DM in
-  the rows where all report results, for example 37.90% against 29.77% for DM at 10 images per class with 10 shots
-  per class (0.2% of training data seen), and the zero-shot rows report 21.68%, 30.35% and 39.35% at 1, 10 and 50
-  images per class. Ranking real images by multiplier also gives a coreset selection result on CIFAR-10, and the
-  same objective supports model inversion and label-conditioned generation on ImageNet.
+  CIFAR-10 few-shot distillation with a CIFAR-10-pretrained ConvNet whose last layer was retrained on SVHN, the
+  generated images exceed DC, DSA and DM in the rows where all report results, for example 37.90% against 29.77%
+  for DM at 10 images per class with 10 shots per class (0.2% of the training data used in synthesis), and the zero-shot
+  rows report 21.68%, 30.35% and 39.35% at 1, 10 and 50 images per class. Ranking real images by multiplier also
+  gives a coreset selection result on CIFAR-10, and the same objective supports model inversion and label-conditioned
+  generation on ImageNet.
 abstract: Deep learning has achieved tremendous success. However, unlike SVMs, which provide direct decision criteria
   and can be trained with a small dataset, it still has significant weaknesses due to its requirement for massive
   datasets during training and the black-box characteristics on decision criteria. This paper addresses these issues
@@ -83,19 +84,23 @@ explained:
     mixture and a panel of latent interpolations, while editing assigns the desired class and aligns the image with
     the DeepKKT loss; none of these is part of the distillation experiments. The multipliers can also rank real
     training images for coreset selection.
-  evidence: 'In Table 2 on CIFAR-10, the synthesis classifier is a ConvNet pretrained on SVHN, according to Appendix
-    D, with fixed class targets. DC, DSA, DM and DSVs are compared where all report results: at 1 image per class
-    with 1 shot per class (0.02%), DSVs reach 22.69% against 16.48%, 15.41% and 13.03%. At 10 images per class with
-    10 shots (0.2%), they reach 37.90% against 25.06%, 26.67% and 29.77%. At 50 images per class with 50 shots (1%),
-    they reach 53.56% against 41.22%, 41.29% and 48.93%. DSV results are reported only at those matched shots and
-    at zero shots. The zero-shot DSV results are 21.68%, 30.35% and 39.35% at 1, 10 and 50 images per class; the
-    table has no zero-shot scores for the baselines, and the authors say they cannot run zero-shot. In Table 1 on
-    CIFAR-10, selecting the highest-multiplier real images gives 48.91% against 46.16% for random selection at 50
-    images per class (1%), 33.69% against 30.08% at 10 (0.2%), and 16.83% against 14.26% at 1 (0.02%).'
+  evidence: 'In Table 2 on CIFAR-10, the synthesis classifier is, according to Appendix D, a ConvNet pretrained
+    on CIFAR-10 whose last layer was then trained on SVHN, so the shot counts leave out what the network had already
+    learned from CIFAR-10, with fixed class targets. DC, DSA, DM and DSVs are compared where all report results:
+    at 1 image per class with 1 shot per class (0.02%), DSVs reach 22.69% against 16.48%, 15.41% and 13.03%. At
+    10 images per class with 10 shots (0.2%), they reach 37.90% against 25.06%, 26.67% and 29.77%. At 50 images
+    per class with 50 shots (1%), they reach 53.56% against 41.22%, 41.29% and 48.93%. DSV results are reported
+    only at those matched shots and at zero shots. The zero-shot DSV results are 21.68%, 30.35% and 39.35% at 1,
+    10 and 50 images per class; the table has no zero-shot scores for the baselines, and the authors say they cannot
+    run zero-shot. In Table 1 on CIFAR-10, selecting the highest-multiplier real images gives 48.91% against 46.16%
+    for random selection at 50 images per class (1%), 33.69% against 30.08% at 10 (0.2%), and 16.83% against 14.26%
+    at 1 (0.02%).'
   limitations: The authors state that the equivalence between DSVs and SVM support vectors is described only intuitively,
     not rigorously. Complementary slackness is not enforced explicitly, because it would need a distance between
     functions and second-order computation, and they argue that DSVs satisfy it implicitly.
 affiliations:
 - Seoul National University
 venue_checked_on: '2026-12-16'
-notes: 'Added 2026-12-16 by the weekly update, from the full text. Curator check 2026-12-16: coreset-selection removed (the paper ranks its own synthetic images, not real data).'
+notes: 'Added 2026-12-16 by the weekly update, from the full text. Curator check 2026-12-16: coreset-selection is
+  not listed as a family: ranking real images by multiplier (Table 1) is a side experiment, the main method synthesizes
+  images..'

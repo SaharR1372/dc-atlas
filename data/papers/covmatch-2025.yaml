@@ -59,53 +59,50 @@ builds_on:
 awesome_sections:
 - Main / Multimodal Distillation
 explained:
-  before: >-
-    MTT-VL and LoRS both apply trajectory matching to image-text pairs but freeze the pretrained
-    text encoder during distillation, training only the image encoder and the projection layers, following the multimodal-DD convention set by MTT-VL that a full text-encoder trajectory
-    is too costly to match.
-  problem: >-
-    The paper diagnoses that a frozen text encoder plus a linear projection lacks the expressiveness
-    to achieve real cross-modal semantic alignment: captions of the same image do not cluster tightly
-    in the resulting embedding space (their Figure 2), and retrieval performance saturates and even
-    degrades below random sampling as the pair budget grows past about 1,000 pairs under this
-    constraint.
-  idea: >-
-    Make both encoders trainable, but sidestep the cost of unrolled trajectory matching (which made a
-    trainable text encoder computationally prohibitive, ~120GB/132 GPU-hours for multimodal MTT) by
-    fixing both encoders within each distillation step and matching the cross-covariance of image and
-    text features (plus per-modality feature regularization) instead of matching multi-step parameter
-    trajectories; under a high-temperature linearization of the contrastive loss the per-step
-    objective becomes closed-form, removing the need for unrolled backpropagation through training.
-  method: >-
-    Synthetic image pixels and text token embeddings are directly optimized. A pretrained NFNet image
-    encoder and a pretrained BERT-base text encoder are held fixed within each distillation step but
-    periodically updated with one gradient step on real data (and reset to pretrained weights every
-    T=50 steps); their projection heads are optimized implicitly through the closed-form per-step
-    solution rather than matched via an unrolled trajectory. The loss (Eq. 13) is
-    $\mathcal L^{\text{CovMatch}}=\mathcal L^{\text{cov}}+\lambda(\mathcal L^{\text{feat}}_v+\mathcal
-    L^{\text{feat}}_l)$: a cross-covariance alignment term $\|\rho\cdot C^{\mathcal T}-C^{\mathcal
-    S}\|_F^2$ matching the cross-covariance between image and text features of real (T) versus
-    synthetic (S) data (with a scale correction $\rho$ for the size mismatch between the real and
-    synthetic sets), plus an L2 term matching per-modality mean projected features between real and
-    synthetic data. At evaluation, both encoders and their projections are fine-tuned end to end on
-    the synthetic set for 100 epochs.
-  evidence: >-
-    NFNet image encoder, BERT-base text encoder (trainable). Flickr30K@100 (Table 2): IR@1/5/10
-    10.1/28.6/40.9, TR@1/5/10 14.8/38.0/50.6, mean recall 30.5, vs LoRS's published 8.3/24.1/35.1,
-    11.8/35.8/49.2, mean 27.4. @500: IR 14.7/38.4/51.4, TR 19.9/46.7/59.5, mean recall 38.4, vs LoRS's
-    published 10.0/28.9/41.6, 15.5/39.8/53.7, mean 31.6 (a 6.8-point absolute gain). COCO@500: IR
-    5.4/18.0/28.2, TR 8.1/23.5/34.6, mean recall 19.6, vs LoRS's published mean 13.5 (a 6.1-point gain).
-    The MTT-VL and LoRS columns equal the LoRS paper's numbers and keep their frozen-text-encoder protocol ("following their original protocols"), while the coreset baselines and CovMatch fine-tune the whole network; full-data reference under CovMatch's protocol is IR@1 48.7 / TR@1 61.6, against 27.3 / 33.9 under the frozen protocol as reported in the LoRS paper. Cost (Table 1): the multimodal-MTT baseline needs 132 GPU-hours of expert training
-    plus 120GB expert-trajectory storage plus 71GB distillation memory; CovMatch needs 0 hours of
-    expert preparation, 0GB storage, 15GB distillation memory, 1.2s/iteration. The key ablations
-    (Table 9, Figure 5c) isolate two mechanisms: freezing the text encoder during distillation only drops mean recall from 38.4 to 29.4 (about 23%); freezing it in both stages, as in the LoRS-style protocol, gives 16.1; and disabling the "online model update" (periodically refreshing the fixed
-    encoders with a real-data gradient step) costs about 6 points, while updating on the synthetic data instead recovers most of that loss but stays below updating on real data. A cross-architecture ablation (Table 3, distilled on
-    NFNet+BERT, evaluated on NF-ResNet/NF-RegNet/ViT image encoders and DistilBERT) shows CovMatch
-    reaches 13.4 to 16.1 average recall on unseen image encoders. MTT-VL (7.0 to 9.6) and LoRS (8.3 to 9.3) are no better there than random real pairs (8.3 to 11.5).
-  limitations: >-
-    The method assumes pretrained image and text encoders are available in the first place and does
-    not address distilling data for from-scratch pretraining. The closed-form step relies on a high-temperature linearization of the contrastive loss, so it only approximates the InfoNCE loss. Absolute retrieval remains far below full-data training even at 500
-    pairs (COCO IR@1 5.4% vs a full-data ceiling around 25.1% reported in the paper's own table).
+  before: MTT-VL and LoRS both apply trajectory matching to image-text pairs but freeze the pretrained text encoder
+    during distillation, training only the image encoder and the projection layers, following the multimodal-DD
+    convention set by MTT-VL that a full text-encoder trajectory is too costly to match.
+  problem: 'The paper diagnoses that a frozen text encoder plus a linear projection lacks the expressiveness to
+    achieve real cross-modal semantic alignment: captions of the same image do not cluster tightly in the resulting
+    embedding space (their Figure 2), and retrieval performance saturates and even degrades below random sampling
+    as the pair budget grows past about 1,000 pairs under this constraint.'
+  idea: Make both encoders trainable, but sidestep the cost of unrolled trajectory matching (which made a trainable
+    text encoder computationally prohibitive, ~120GB/132 GPU-hours for multimodal MTT) by fixing both encoders within
+    each distillation step and matching the cross-covariance of image and text features (plus per-modality feature
+    regularization) instead of matching multi-step parameter trajectories; under a high-temperature linearization
+    of the contrastive loss the per-step objective becomes closed-form, removing the need for unrolled backpropagation
+    through training.
+  method: 'Synthetic image pixels and text token embeddings are directly optimized. A pretrained NFNet image encoder
+    and a pretrained BERT-base text encoder are held fixed while the matching loss is computed, then updated with
+    one gradient step on real data at every distillation step, and reset to pretrained weights every T=50 steps;
+    their projection heads are optimized implicitly through the closed-form per-step solution rather than matched
+    via an unrolled trajectory. The loss (Eq. 13) is $\mathcal L^{\text{CovMatch}}=\mathcal L^{\text{cov}}+\lambda(\mathcal
+    L^{\text{feat}}_v+\mathcal L^{\text{feat}}_l)$: a cross-covariance alignment term $\|\rho\cdot C^{\mathcal T}-C^{\mathcal
+    S}\|_F^2$ matching the cross-covariance between image and text features of real (T) versus synthetic (S) data
+    (with a scale correction $\rho$ for the size mismatch between the real and synthetic sets), plus an L2 term
+    matching per-modality mean projected features between real and synthetic data. At evaluation, both encoders
+    and their projections are fine-tuned end to end on the synthetic set for 100 epochs.'
+  evidence: 'NFNet image encoder, BERT-base text encoder (trainable). Flickr30K@100 (Table 2): IR@1/5/10 10.1/28.6/40.9,
+    TR@1/5/10 14.8/38.0/50.6, mean recall 30.5, vs LoRS''s published 8.3/24.1/35.1, 11.8/35.8/49.2, mean 27.4. @500:
+    IR 14.7/38.4/51.4, TR 19.9/46.7/59.5, mean recall 38.4, vs LoRS''s published 10.0/28.9/41.6, 15.5/39.8/53.7,
+    mean 31.6 (a 6.8-point absolute gain). COCO@500: IR 5.4/18.0/28.2, TR 8.1/23.5/34.6, mean recall 19.6, vs LoRS''s
+    published mean 13.5 (a 6.1-point gain). The MTT-VL and LoRS columns equal the LoRS paper''s numbers and keep
+    their frozen-text-encoder protocol ("following their original protocols"), while the coreset baselines and CovMatch
+    fine-tune the whole network; full-data reference under CovMatch''s protocol is IR@1 48.7 / TR@1 61.6, against
+    27.3 / 33.9 under the frozen protocol as reported in the LoRS paper. Cost (Table 1): the multimodal-MTT baseline
+    needs 132 GPU-hours of expert training plus 120GB expert-trajectory storage plus 71GB distillation memory; CovMatch
+    needs 0 hours of expert preparation, 0GB storage, 15GB distillation memory, 1.2s/iteration. The key ablations
+    (Table 9, Figure 5c) isolate two mechanisms: freezing the text encoder during distillation only drops mean recall
+    from 38.4 to 29.4 (about 23%); freezing it in both stages, as in the LoRS-style protocol, gives 16.1; and disabling
+    the "online model update" (one real-data gradient step on the encoders at each distillation step) costs about
+    6 points, while updating on the synthetic data instead recovers most of that loss but stays below updating on
+    real data. A cross-architecture ablation (Table 3, distilled on NFNet+BERT, evaluated on NF-ResNet/NF-RegNet/ViT
+    image encoders and DistilBERT) shows CovMatch reaches 13.4 to 16.1 average recall on unseen image encoders.
+    MTT-VL (7.0 to 9.6) and LoRS (8.3 to 9.3) are about the same as or worse than random real pairs (8.3 to 11.5).'
+  limitations: The method assumes pretrained image and text encoders are available in the first place and does not
+    address distilling data for from-scratch pretraining. The closed-form step relies on a high-temperature linearization
+    of the contrastive loss, so it only approximates the InfoNCE loss. Absolute retrieval remains far below full-data
+    training even at 500 pairs (COCO IR@1 5.4% vs a full-data ceiling around 25.1% reported in the paper's own table).
 notes: ''
 affiliations:
 - Korea Advanced Institute of Science and Technology

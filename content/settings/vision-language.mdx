@@ -26,6 +26,7 @@ fixed the previous failure:
   representation blending and symmetric projection matching, and cut distillation time per iteration about 6.7×
   relative to LoRS.
 - [PTM-ST](/papers/ptm-st-2026) replaced unstable expert trajectories with phase-specific teachers and a smoothed shortcut trajectory. Its ablation finds the shortcut trajectory contributes the most.
+- [P2DE](/papers/p2de-2026) fuses the several captions of an image into one richer caption and lets captions of other pairs that partly fit still count. In RepBlend's set-up it leads at 100 pairs on Flickr30K (image-to-text R@1 18.7 against 16.2, text-to-image 13.5 against 11.5) and is level with RepBlend at 500.
 
 **Distribution matching.** The next group argued that the expensive part was trajectory replay itself, not
 optimization.
@@ -63,7 +64,7 @@ The papers fall into at least four evaluation recipes, and numbers should only b
 | Protocol | Image encoder at evaluation | Text encoder | Papers |
 |---|---|---|---|
 | NFNet, **frozen** BERT with a trained projection | pretrained, trained | BERT-base, frozen | LoRS, EDGE, PTM-ST |
-| NFNet and BERT **both frozen**, two trained projections | pretrained, frozen | BERT-base, frozen | RepBlend |
+| NFNet and BERT **both frozen**, two trained projections | pretrained, frozen | BERT-base, frozen | RepBlend, P2DE |
 | NFNet, **trainable** BERT | pretrained, trained | BERT-base, trained | CovMatch, RAHA |
 | **CLIP** text tower with other image backbones | NF-ResNet-50 / ViT-Ti, trained according to the paper, frozen by default in the released code | CLIP, frozen | PDS |
 

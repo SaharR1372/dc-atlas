@@ -134,7 +134,7 @@ robustness, fairness) · `application` (continual, federated, NAS, medical, unle
    method. A tree cannot represent that; four facets can.
 2. **Paradigms are ordered by a real axis** — how tightly the learner is coupled to synthesis
    (P1 fully bi-level → P2 surrogate network in the loop → P3 frozen teacher → P4 frozen
-   generator) — which is also the axis along which cost fell and scale rose.
+   generator) — which, from P1 to P3, is also the axis along which cost fell and scale rose.
 3. **It makes the 2024–2026 shifts first-class** (P3, P4, label handling, the vision-language
    setting) instead of appending them to a 2023 tree.
 4. **The atlas map is the Q1 × Q2 matrix.** Its empty cells are research gaps, shown as such.

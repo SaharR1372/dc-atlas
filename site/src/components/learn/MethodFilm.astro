@@ -59,10 +59,10 @@ const VIEW = {
     kind: "sampler",
   },
   dd: {
-    title: "One step of the loop",
+    title: "One round of the loop",
     real: "a few real digits of this kind, for comparison (the check uses a mixed batch of all digits)",
     syn: "the one synthetic image",
-    note: "Each step: draw a new untrained network, train it on the ten images, check it on a batch of real training digits, then change the ten images so that check would have gone better.",
+    note: "Each round: draw a new untrained network, train it on the ten images, check it on a batch of real training digits, then change the ten images so that check would have gone better.",
     kind: "loop",
   },
 }[method];
@@ -241,7 +241,7 @@ const kicker = method === "dit" ? "Ten of the 100 generated images, one per clas
     ) : (
     <p class="film-result">
       {method === "dd" ? (
-        <Fragment>Scored with the <a href={CODE}>authors' evaluation code</a>: <b>{d.final}%</b> here with ten images, averaged over 20 new networks. The paper reports 79.5% with 100 images, 30 training steps and several networks per step.</Fragment>
+        <Fragment>Scored with the <a href={CODE}>authors' evaluation code</a>: <b>{d.final}%</b> here with ten images, averaged over 20 new networks. The paper reports 79.5% with 100 images, 30 training steps and several networks per round.</Fragment>
       ) : (
         <Fragment>Final evaluation with the <a href={CODE}>authors' code</a>: <b>{d.final}%</b> here with {total === 10 ? "ten" : total} images{ipc > 1 ? ` (${ipc === 10 ? "ten" : ipc} per class)` : ""}, <b>{d.paper}%</b> in the paper.</Fragment>
       )}

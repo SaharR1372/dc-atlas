@@ -30,13 +30,12 @@ status:
   verified: true
   verified_on: '2026-12-22'
   source: arxiv-api
-  depth: abstract
-summary: >-
-  Puts dataset pruning (choosing real images) and dataset distillation (making new ones) into one
-  benchmark. The abstract reports that with soft labels, distilled images do not always beat random
-  real subsets, and that pruning beats distillation when the kept set is small. It then proposes
-  PCA (Prune, Combine, Augment), a hard-label method that selects easy real images by pruning
-  scores, combines them, and trains with limited augmentation.
+  depth: full-text
+summary: 'Puts dataset pruning (choosing real images) and dataset distillation (making new ones) into one benchmark.
+  On ImageNet-1K with a ResNet-18 and soft labels, every distilled set tested falls below random real images at
+  50 and 100 images per class (at 50: 52.6% to 56.2% against 57.2%), and the best pruned subsets beat every distilled
+  set at 10, 50 and 100. It then proposes PCA (Prune, Combine, Augment), a hard-label method that selects easy real
+  images by pruning scores, combines them, and trains with limited augmentation.'
 tier_reason: >-
   A notable evaluation study: one of the few benchmarks that compares distilled sets with selected
   real subsets under the same protocol.

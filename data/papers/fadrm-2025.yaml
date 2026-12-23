@@ -89,11 +89,11 @@ builds_on:
 - rded-2024
 - edc-2024
 - cv-dd-2025
-summary: Introduces data-level residual (skip) connections -- Data Residual Matching -- to counter information
-  vanishing during pixel-space synthesis, balancing newly optimized signal against core information already
-  present in the raw data, while optimization-level refinements cut training time and peak GPU memory
-  by half; reports 47.7% (single-model) and 50.0% (multi-model) top-1 on ImageNet-1K with ResNet-18 at
-  0.8% compression, ahead of RDED by 5.7 points and of EDC/CV-DD by 1.4/4.0 points.
+summary: Introduces data-level residual (skip) connections -- Data Residual Matching -- to counter information vanishing
+  during pixel-space synthesis, balancing newly optimized signal against core information already present in the
+  raw data, while optimization-level refinements cut training time and peak GPU memory by half; reports 47.7% (single-model)
+  and 50.0% (multi-model) top-1 on ImageNet-1K with ResNet-18 at 0.8% compression; the single-model version is 5.7
+  points ahead of RDED, and the multi-model version is 1.4 and 4.0 points ahead of EDC and CV-DD.
 abstract: 'Residual connection has been extensively studied and widely applied at the model architecture
   level. However, its potential in the more challenging data-centric approaches remains unexplored. In
   this work, we introduce the concept of Data Residual Matching for the first time, leveraging data-level

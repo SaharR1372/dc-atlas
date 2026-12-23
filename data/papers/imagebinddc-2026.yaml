@@ -64,66 +64,66 @@ builds_on:
 - lors-2024
 - repblend-2025
 explained:
-  before: >-
-    AVDD (and DAVDD) match feature distributions in separate, modality-specific spaces built from
-    audio/visual-only backbones; LoRS reduces the full image-text relationship to a single learned
-    scalar similarity per pair; RepBlend heuristically blends representations to fight modality
-    collapse without a guarantee of preserving joint-modal semantics. Unimodal methods (DM, DSA, MTT)
-    have no mechanism at all for keeping a specific sample's modalities linked together.
-  problem: >-
-    The paper diagnoses that matching each modality's distribution independently (as unimodal methods
-    and AVDD-style per-modality DM do) "critically fails to capture the cross-modal relationships that
-    link the data together" - it can produce synthetic data that is statistically representative
-    within each modality while breaking the pairing between, say, a specific image and its
-    corresponding sound; and that kernel-based statistics like MMD (used by DM/AVDD) only approximate
-    a finite number of moments, leaving room for distributional mismatch that a higher-fidelity
-    statistic could catch.
-  idea: >-
-    Condense inside ImageBind's single, already-aligned joint embedding space (rather than
-    separate per-modality spaces built from scratch), and replace MMD-style feature-mean matching with
-    a Characteristic Function loss that matches the full (Fourier-domain) characteristic function of
-    real versus synthetic embedding distributions - equivalent to matching infinitely many moments
-    rather than just means/variances - applied simultaneously at three levels: within each modality,
-    between real-synthetic hybrid pairs across modalities, and over the full joint multi-modal
-    distribution.
-  method: >-
-    Synthetic data for each modality (for example images and audio) are optimized directly; the paper does not say in which form audio and text are stored. A frozen ImageBind encoder maps every modality into one shared embedding space (pretrained in most tests, randomly initialized for NYU-v2; Table 1 uses a random ConvNet instead); no encoder is trained during distillation. The
-    Characteristic Function Discrepancy (CFD, Eq. 3) computes an L2 distance between the empirical
-    characteristic functions (Fourier transforms of the embedding distributions) of real versus
-    synthetic embeddings, capturing magnitude and phase information rather than only a kernel-weighted
-    mean difference as MMD does. Three losses use CFD: uni-modal alignment (Eq. 5-7) applies CFD
-    separately per modality ($\mathcal L_{uni}=CFD(e_a,\tilde e_a)+CFD(e_v,\tilde e_v)$); cross-modal
-    alignment (Eq. 8-11) forms real and synthetic hybrid pair products ($e_a\odot e_v$ vs. $\tilde
-    e_a\odot\tilde e_v$) and matches them by cosine similarity ($\mathcal L_{cross}=1-\rho_{cross}$);
-    joint-modal alignment (Eq. 12-13) forms batch-mean cross-products of the two modalities' means and
-    matches them similarly ($\mathcal L_{joint}=1-\rho_{joint}$). The total loss (Eq. 14) is a weighted
-    sum $\lambda_{uni}\mathcal L_{uni}+\lambda_{cross}\mathcal L_{cross}+\lambda_{joint}\mathcal
-    L_{joint}$ (appendix A.2: weight 1.0 for the base matching loss and 0.5 for the two other loss parameters). At evaluation, a classifier is
-    trained from scratch on the condensed data (with ImageBind's encoder still frozen as the feature
-    extractor); no classifier is trained during the condensation phase itself.
-  evidence: >-
-    NYU-v2 depth-text classification (Table 3): ImageBindDC 80.43/97.30/98.73% at 1/5/10
-    datapoints-per-class (DPC) vs AVDD 72.22/95.92/98.62% and DM 67.97/89.08/96.89%, vs a 98.62% full-data ceiling. The paper calls 5 DPC lossless, but it is 1.3 points below full data (97.30% vs 98.62%); 10 DPC reaches it (98.73%). The 8.2-point headline gain is at 1 DPC (80.43% against 72.22% for AVDD); at 10 DPC the gap to AVDD is 0.11 points. VGGS-10K (Table 2, ImageBind-guided
-    condensation) at 10 DPC: ImageBindDC 48.89% vs AVDD 46.61%, DM 45.46%, vs a 60.57% full-data ceiling; at 20 DPC 56.11% vs 53.87% (AVDD). AVE at 20 DPC with a randomly initialized ConvNet (Table 1): ImageBindDC 38.41% vs AVDD 36.67%, DM 32.57%, herding 33.04% (full data 52.20%); with ImageBind (Table 2): 75.34% vs AVDD 72.81% (full data 76.93%).
-    Clotho audio-text retrieval (Table 4, 20 DPC): A2T@1 ImageBindDC 0.0362 vs AVDD 0.0316 vs DM 0.0268
-    vs full-data 0.0526; T2A@5 ImageBindDC 0.1567 vs AVDD 0.1330 vs DM 0.1148 vs full-data 0.1674. Cost
-    (Table 6, VGGS-10K, single A100): at 20 DPC, ImageBindDC takes 123.74s/13.39GB versus AVDD's
-    700.1s/14.24GB (about 5.7x faster) and DM's 707.21s/14.24GB; the 75% memory saving (and a 3.4x time saving) is against one training epoch on the full data; the abstract's "more than 4x" time saving fits the comparison with AVDD at 10 and 20 DPC, while at 1 DPC it is 2.8x. The key ablations show: (Figure 3) the CF
-    loss beats MMD-based DM matching consistently across settings (e.g. 1 DPC audio-only: 32.33% vs
-    27.87%; 10 DPC audio+video: 70.34% vs 69.26%); (Figure 4, AVE, additive from uni-modal-only 70.34%)
-    adding the joint-modal or the cross-modal loss helps, and all three combined reach
-    73.67% (a 3.33-point gain over uni-modal alone) - the paper explicitly notes the three terms are
-    synergistic rather than simply additive.
-  limitations: >-
-    The paper states no explicit limitations section. The the best results depend on a frozen, pretrained ImageBind encoder, so its applicability to modalities or domains poorly represented in
-    ImageBind's own pretraining (e.g. specialized medical imagery or rare audio domains) is untested.
-    Despite being framed as "omnimodal," the reported experiments test at most 2-3 modalities jointly
-    per benchmark (audio+video, depth+text, audio+text) - true joint condensation over 4+ modalities
-    simultaneously is not demonstrated. Loss weights ($\lambda_{uni},\lambda_{cross},\lambda_{joint}$)
-    are fixed, and no ablation of their values is shown. Transfer is weak: data made with ImageBind gives a ConvNet only 16.74% on AVE at 10 DPC (Table 5; the text says 14.42%), against 34.42% when the ConvNet itself guides the condensation (Table 1). The joint-modal alignment's specific matrix-multiplication-of-means construction (Eq. 12)
-    is not justified against alternative joint-distribution statistics (e.g. joint CFD, sliced
-    Wasserstein distance). Only qualitative (not quantitative, e.g. no LPIPS/FID) evidence is given for
-    the claim that distilled images preserve better visual/semantic coherence than AVDD's.
+  before: AVDD (and DAVDD) match feature distributions in separate, modality-specific spaces built from audio/visual-only
+    backbones; LoRS reduces the full image-text relationship to a single learned scalar similarity per pair; RepBlend
+    heuristically blends representations to fight modality collapse without a guarantee of preserving joint-modal
+    semantics. Unimodal methods (DM, DSA, MTT) have no mechanism at all for keeping a specific sample's modalities
+    linked together.
+  problem: The paper diagnoses that matching each modality's distribution independently (as unimodal methods and
+    AVDD-style per-modality DM do) "critically fails to capture the cross-modal relationships that link the data
+    together" - it can produce synthetic data that is statistically representative within each modality while breaking
+    the pairing between, say, a specific image and its corresponding sound; and that kernel-based statistics like
+    MMD (used by DM/AVDD) only approximate a finite number of moments, leaving room for distributional mismatch
+    that a higher-fidelity statistic could catch.
+  idea: 'Condense inside ImageBind''s single, already-aligned joint embedding space (rather than separate per-modality
+    spaces built from scratch), and replace MMD-style feature-mean matching with a Characteristic Function loss
+    that matches the full (Fourier-domain) characteristic function of real versus synthetic embedding distributions
+    - equivalent to matching infinitely many moments rather than just means/variances - applied simultaneously at
+    three levels: within each modality, between real-synthetic hybrid pairs across modalities, and over the full
+    joint multi-modal distribution.'
+  method: 'Synthetic data for each modality (for example images and audio) are optimized directly; the paper does
+    not say in which form audio and text are stored. A frozen ImageBind encoder maps every modality into one shared
+    embedding space (pretrained in most tests, randomly initialized for NYU-v2; Table 1 uses a random ConvNet instead);
+    no encoder is trained during distillation. The Characteristic Function Discrepancy (CFD, Eq. 3) computes an
+    L2 distance between the empirical characteristic functions (Fourier transforms of the embedding distributions)
+    of real versus synthetic embeddings, capturing magnitude and phase information rather than only a kernel-weighted
+    mean difference as MMD does. Three losses use CFD: uni-modal alignment (Eq. 5-7) applies CFD separately per
+    modality ($\mathcal L_{uni}=CFD(e_a,\tilde e_a)+CFD(e_v,\tilde e_v)$); cross-modal alignment (Eq. 8-11) forms
+    real and synthetic hybrid pair products ($e_a\odot e_v$ vs. $\tilde e_a\odot\tilde e_v$) and matches them by
+    cosine similarity ($\mathcal L_{cross}=1-\rho_{cross}$); joint-modal alignment (Eq. 12-13) forms batch-mean
+    cross-products of the two modalities'' means and matches them similarly ($\mathcal L_{joint}=1-\rho_{joint}$).
+    The total loss (Eq. 14) is a weighted sum $\lambda_{uni}\mathcal L_{uni}+\lambda_{cross}\mathcal L_{cross}+\lambda_{joint}\mathcal
+    L_{joint}$ (appendix A.2: weight 1.0 for the base matching loss and 0.5 for the two other loss parameters).
+    At evaluation, the ImageBind tests train a new linear head on the frozen encoder, while Table 1 trains a ConvNet
+    on the condensed data; no classifier is trained during the condensation phase itself.'
+  evidence: 'NYU-v2 depth-text classification (Table 3): ImageBindDC 80.43/97.30/98.73% at 1/5/10 datapoints-per-class
+    (DPC) vs AVDD 72.22/95.92/98.62% and DM 67.97/89.08/96.89%, vs a 98.62% full-data ceiling. The paper calls 5
+    DPC lossless, but it is 1.3 points below full data (97.30% vs 98.62%); 10 DPC reaches it (98.73%). The 8.2-point
+    headline gain is at 1 DPC (80.43% against 72.22% for AVDD); at 10 DPC the gap to AVDD is 0.11 points. VGGS-10K
+    (Table 2, ImageBind-guided condensation) at 10 DPC: ImageBindDC 48.89% vs AVDD 46.61%, DM 45.46%, vs a 60.57%
+    full-data ceiling; at 20 DPC 56.11% vs 53.87% (AVDD). AVE at 20 DPC with a randomly initialized ConvNet (Table
+    1): ImageBindDC 38.41% vs AVDD 36.67%, DM 32.57%, herding 33.04% (full data 52.20%); with ImageBind (Table 2):
+    75.34% vs AVDD 72.81% (full data 76.93%). Clotho audio-text retrieval (Table 4, 20 DPC): A2T@1 ImageBindDC 0.0362
+    vs AVDD 0.0316 vs DM 0.0268 vs full-data 0.0526; T2A@5 ImageBindDC 0.1567 vs AVDD 0.1330 vs DM 0.1148 vs full-data
+    0.1674. Cost (Table 6, VGGS-10K, single A100): at 20 DPC, ImageBindDC takes 123.74s/13.39GB versus AVDD''s 700.1s/14.24GB
+    (about 5.7x faster) and DM''s 707.21s/14.24GB; the 75% memory saving (and a 3.4x time saving) is against one
+    training epoch on the full data; the abstract''s "more than 4x" time saving fits the comparison with AVDD at
+    10 and 20 DPC, while at 1 DPC it is 2.8x. The key ablations show: (Figure 3) the CF loss beats MMD-based DM
+    matching consistently across settings (e.g. 1 DPC audio-only: 32.33% vs 27.87%; 10 DPC audio+video: 70.34% vs
+    69.26%); (Figure 4, AVE, additive from uni-modal-only 70.34%) adding the joint-modal or the cross-modal loss
+    helps, and all three combined reach 73.67% (a 3.33-point gain over uni-modal alone) - the paper explicitly notes
+    the three terms are synergistic rather than simply additive.'
+  limitations: 'The paper states no explicit limitations section. The best results depend on a frozen, pretrained
+    ImageBind encoder, so its applicability to modalities or domains poorly represented in ImageBind''s own pretraining
+    (e.g. specialized medical imagery or rare audio domains) is untested. Despite being framed as "omnimodal," the
+    reported experiments test at most 2-3 modalities jointly per benchmark (audio+video, depth+text, audio+text)
+    - true joint condensation over 4+ modalities simultaneously is not demonstrated. Loss weights ($\lambda_{uni},\lambda_{cross},\lambda_{joint}$)
+    are fixed, and no ablation of their values is shown. Transfer is weak: data made with ImageBind gives a ConvNet
+    only 16.74% on AVE at 10 DPC (Table 5; the text says 14.42%), against 34.42% when the ConvNet itself guides
+    the condensation (Table 1). The joint-modal alignment''s specific matrix-multiplication-of-means construction
+    (Eq. 12) is not justified against alternative joint-distribution statistics (e.g. joint CFD, sliced Wasserstein
+    distance). Only qualitative (not quantitative, e.g. no LPIPS/FID) evidence is given for the claim that distilled
+    images preserve better visual/semantic coherence than AVDD''s.'
 notes: 'Setting corrected from the draft''s vision-language to audio-visual-omni: ImageBind spans more
   than two modalities (image/depth/text/audio/…), matching the omnimodal case in docs/taxonomy.md, and
   the setting file already lists this id as a key paper for audio-visual-omni.'

@@ -52,7 +52,7 @@ How far is that above random real images? One study gives random images 58.1% wi
 scale, with a teacher relabeling every crop, the choice between paradigms moves accuracy by a few points at most.
 
 Under **hard labels** the picture changes. [H-GLaD](/papers/h-glad-2025) strips soft labels from both sides and, at 1 IPC, finds GAN-latent optimization far ahead of Minimax and D4M (ImageNette: 45.4% vs 22.8% vs 15.2%). At 10 IPC a later diffusion method is ahead: on a different subset, ImageNet-A, MGD³ reports 63.4% against 55.1% for H-GLaD. On
-ImageNet-1K with hard labels, a diversity-aware coreset beats every diffusion method tested
+ImageNet-1K with hard labels, a coreset chosen by training margin (AUM) beats every diffusion method tested
 ([Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026)). ImageNette at 10 IPC is the exception: there the best diffusion method is ahead with two of three students. At 50 IPC a simple clustering coreset wins again (81.0% against 77.8% with ResNetAP-10). Diffusion-based condensation clearly produces better sets than naive
 generation. Whether its images beat carefully selected real ones at scale is not yet shown.
 

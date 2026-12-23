@@ -101,10 +101,13 @@ explained:
     scores, so its efficiency gain is relative to the sliding-window search, not free. The paper
     states that "expressing non-optimizable DD objectives for evaluation under DCS requires care and
     is an open problem." No wall-clock/GPU-hour costs are reported anywhere in the paper.
-summary: Shows that with abundant or fixed soft labels from a pretrained teacher, coresets fail to convincingly
-  beat random subsets and performance saturates near the full-dataset level regardless of subset quality — unlike
-  the hard-label coreset literature — and that in the hard-label setting only RDED reliably beats random images on ImageNet-1K among the five large-scale methods tested (on TinyImageNet, DM, TM and DATM also beat random); introduces a compute-aware pruning metric (CAD-Prune) and
-  a resulting method (CA2D) that outperforms existing distillation methods on ImageNet-1K with hard labels under a fixed compute budget.
+summary: Shows that with soft labels from a pretrained teacher, fixed or regenerated for every crop, coresets fail
+  to convincingly beat random subsets, and with labels regenerated for every crop performance also saturates near
+  the full-dataset level regardless of subset quality — unlike the hard-label coreset literature — and that in the
+  hard-label setting only RDED reliably beats random images on ImageNet-1K among the five large-scale methods tested
+  (on TinyImageNet, DM, TM and DATM also beat random); introduces a compute-aware pruning metric (CAD-Prune) and
+  a resulting method (CA2D) that outperforms existing distillation methods on ImageNet-1K with hard labels under
+  a fixed compute budget.
 abstract: Despite the perceived success of large-scale dataset distillation (DD) methods, recent evidence finds
   that simple random image baselines perform on-par with state-of-theart DD methods like SRe2L due to the use of
   soft labels during downstream model training. This is in contrast with the findings in coreset literature, where
@@ -124,8 +127,7 @@ abstract: Despite the perceived success of large-scale dataset distillation (DD)
   and establish useful tools to advance dataefficient learning for both coresets and DD.
 awesome_sections:
 - Main / Better Understanding
-notes: Kind kept as analysis-theory for its critique of soft-label evaluation; CA2D's own family (likely decoupled-synthesis,
-  given ImageNet-1K/RDED comparison) is not stated explicitly in the abstract — flagged for review.
+notes: Kind kept as analysis-theory for its critique of soft-label evaluation.
 studies:
 - label-distillation
 - decoupled-synthesis

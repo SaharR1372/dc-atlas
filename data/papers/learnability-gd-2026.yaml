@@ -35,12 +35,13 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: full-text
-summary: Finds that prior diffusion-based distillation methods produce redundant samples -- disjoint subsets
-  of a distilled set share 80-90% overlapping signal -- because they optimize visual diversity or average
-  training dynamics without accounting for sample-to-sample similarity; Learnability-Guided Diffusion
-  instead builds the synthetic set incrementally, training a model on what exists so far and generating
-  new samples guided by learnability scores balanced against validity under a reference model, cutting
-  redundancy by 39.1% and reaching 60.1% on ImageNet-1K, 87.2% on ImageNette and 72.9% on ImageWoof.
+summary: Finds that prior diffusion-based distillation methods produce redundant samples -- disjoint subsets of
+  a distilled set share 80-90% overlapping signal -- because they optimize visual diversity or average training
+  dynamics without accounting for sample-to-sample similarity; Learnability-Guided Diffusion instead builds the
+  synthetic set incrementally, training a model on what exists so far and generating new samples guided by learnability
+  scores balanced against validity under a reference model, cutting redundancy by 39.1% and reaching 60.1% on ImageNet-1K
+  (50 images per class, soft labels), and 87.2% on ImageNette and 72.9% on ImageWoof (100 images per class, hard
+  labels).
 abstract: Training machine learning models on massive datasets is expensive and time-consuming. Dataset
   distillation addresses this by creating a small synthetic dataset that achieves the same performance
   as the full dataset. Recent methods use diffusion models to generate distilled data, either by promoting

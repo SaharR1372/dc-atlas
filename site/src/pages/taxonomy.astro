@@ -34,8 +34,8 @@ const kinds = Object.entries(KIND_LABEL).map(([k, v]) => [k, v, papers().filter(
   <section style="margin-bottom:3rem;">
     <h2 style="font-size:1.5rem; margin:0 0 0.4rem;">Q2 in one picture: paradigms ordered by coupling</h2>
     <p class="measure muted" style="margin:0 0 1.2rem;">
-      Moving down the ladder, less of the learner sits inside the synthesis loop. Cost fell and scale rose
-      in the same order, so the ladder doubles as a history of the field.
+      Moving down the ladder, less of the learner sits inside the synthesis loop. From P1 to P3, cost fell and
+      scale rose in the same order. P4 is not a further step on that line: it adds a strong image prior.
     </p>
     <div style="display:flex; flex-direction:column; gap:0.7rem;">
       {paradigms().filter((p) => p.id !== "lens").map((pd, i) => (

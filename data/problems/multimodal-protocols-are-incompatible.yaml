@@ -3,7 +3,7 @@ type: problem
 statement: Vision–language condensation results are reported under incompatible evaluation protocols.
 why: >-
   Image–text methods differ in which encoders are trained during distillation and evaluation, and in which text
-  encoder is used at all. At least three recipes are in use (frozen BERT, trainable BERT, CLIP text tower), and
+  encoder is used at all. At least four recipes are in use (frozen BERT, both encoders frozen, trainable BERT, CLIP text tower), and
   re-runs of the same baseline at the same budget disagree between papers. Without a shared, versioned
   benchmark, state-of-the-art claims cannot accumulate across papers as they do for image classification.
 status: open

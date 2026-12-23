@@ -37,7 +37,9 @@ status:
   depth: full-text
 summary: Derives a way to compute MTT's unrolled trajectory-matching gradient exactly with constant memory (about
   6x less), letting trajectory matching scale to ImageNet-1K, and introduces a soft-label assignment that improves
-  convergence on datasets with many classes; scales to 50 images per class on ImageNet-1K on a single GPU ((the paper says earlier methods stopped at 2 IPC, although DM reports 11.4% at 50 IPC)) with only a 5.9-point accuracy drop from full-data training using 4.2% of the data.
+  convergence on datasets with many classes; scales to 50 images per class on ImageNet-1K on a single GPU (the paper
+  says earlier methods stopped at 2 IPC, although DM reports 11.4% at 50 IPC) with only a 5.9-point accuracy drop
+  from full-data training using 4.2% of the data.
 abstract: 'Dataset Distillation is a newly emerging area that aims to distill large datasets into much smaller and
   highly informative synthetic ones to accelerate training and reduce storage. Among various dataset distillation
   methods, trajectory-matching-based methods (MTT) have achieved SOTA performance in many tasks, e.g., on CIFAR-10/100.

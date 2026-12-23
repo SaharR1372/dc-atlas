@@ -26,9 +26,11 @@ papers. Unifying batch size and learning-rate schedule shrinks the published spr
 to 6.7 points ([RD³](/papers/rd3-2026)). On CIFAR-100, RDED's images score 1.9% or 47.5% at 10 IPC depending only on the optimizer (SGD or AdamW; [GIFT](/papers/gift-2025)).
 
 **Baselines.** Under each method's own recipe, several soft-label methods score *below* random real images
-([DD-Ranking](/papers/dd-ranking-2025)). On ImageNet-1K with hard labels, a diversity-aware coreset beats all seven recent
+([DD-Ranking](/papers/dd-ranking-2025)). On ImageNet-1K with hard labels, a coreset chosen by training margin (AUM) beats all seven recent
 distilled sets tested, at 10 IPC (18.9% vs 15.6%) and at 50 IPC (43.5% vs 39.3%)
-([Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026)). A coreset's cost is also fixed, while the cost of synthesis grows with the budget.
+([Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026)). A second benchmark agrees
+([PCA](/papers/unifying-pruning-distillation-2025)): on ImageNet-1K at 50 IPC with soft labels and a ResNet-18, all
+six distilled sets tested (52.6% to 56.2%) fall below random real images (57.2%), and the best pruned subset reaches 58.5%. A coreset's cost is also fixed, while the cost of synthesis grows with the budget.
 
 **Storage.** Soft labels exceed the images by more than 30× ([LPLD](/papers/lpld-2024)), and the generators many methods
 rely on cost thousands of accelerator-days to train ([CoDA](/papers/coda-2026)). Neither cost is counted in images-per-class.
@@ -55,6 +57,6 @@ initialization, patch selection, prototypes or inverted latents. In the atlas's 
 longer "distillation or coresets?" but how much synthetic refinement to add on top of a well-chosen real subset, and
 how that should be evaluated.
 
-**For a practitioner (judgment).** If the goal is a small ImageNet-scale training set, start from a diversity-aware
+**For a practitioner (judgment).** If the goal is a small ImageNet-scale training set, start from a strong
 coreset or a realistic-selection method, evaluate with hard labels as well as soft, and count label storage. Use diffusion synthesis when real data cannot be shared, or when the dataset is easy and the budget is very small (about 10 images per class). Check how much depends on a
 generator trained on your target domain.

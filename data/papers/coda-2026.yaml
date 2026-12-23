@@ -64,64 +64,61 @@ builds_on:
 awesome_sections:
 - Main / Generative Distillation / Diffusion
 explained:
-  before: >-
-    Minimax, LD3M, IGD and MGD3 fine-tune or otherwise rely on a diffusion model (often a DiT) that was
-    itself pretrained on the full target dataset, e.g. Minimax's DiT backbone needed roughly 3,000 TPU-days
-    of ImageNet pretraining before distillation could start. D4M avoids that by using a general text-to-image
-    latent diffusion model but only initializes sampling from noised K-means prototypes and then lets the
-    model denoise unguided.
-  problem: >-
-    Two failures, argued from Figure 1: (1) target-trained generators reintroduce the very cost DD is
-    meant to avoid ("putting the cart before the horse"); (2) a truly off-the-shelf text-to-image model
-    (SDXL) suffers distributional mismatch -- its web-scale prior samples cluster in a narrow region that
-    does not cover the target class manifold (52% vs 60% for a target-pretrained LDM on ImageNette IPC10)
-    -- and D4M's initialize-then-drift approach lets the general prior override the informative prototype
-    during unguided denoising.
-  idea: >-
-    Identify the dataset's "intrinsic core distribution" -- its high-density, most representative real
-    samples -- with a density-based (not K-means) discovery pipeline in VAE latent space, then continuously
-    steer an off-the-shelf diffusion model's denoising trajectory toward one assigned representative sample
-    per output image for the entire sampling run, rather than only at initialization.
-  method: >-
-    Distribution Discovery: VAE-encode each class's images (no target-trained feature extractor), apply
-    UMAP dimensionality reduction (tuned to increase local density contrast) then HDBSCAN (robust to
-    non-convex clusters and outliers, unlike K-means); take each cluster's highest-membership point as a
-    representative sample. Since HDBSCAN's cluster count rarely equals IPC, a 3-strategy post-processing
-    scheme (SplitCluster via recursive HDBSCAN+K-means seeding, K-means on the leftover outlier pool, and
-    ForcedSplit with a relaxed min_cluster_size) forces the representative set $S_r$ to exactly IPC samples,
-    deliberately keeping outliers usable rather than discarding them (unlike LOF-based purification, e.g. in VLCP). Distribution Alignment: at every denoising step, from the CFG text-conditional prediction
-    $\epsilon_\theta(z_t,t,c)$ the clean-latent estimate $\hat z_0(z_t)$ is computed in closed form, a
-    guidance vector $g(z_t)=s_j-\hat z_0(z_t)$ pulls it toward the $j$-th representative sample $s_j\in S_r$
-    (one fixed real sample assigned per generated image for the whole trajectory), scaled by strength
-    $\gamma$ and algebraically converted into an equivalent additive correction $\Delta\epsilon_\theta$ in
-    noise space so it composes with standard classifier-free guidance; the last "Prior Injection Steps"
-    (PIS) revert to plain CFG so the model's own prior can finish photorealistic detail. Base generator:
-    SDXL, DPM++ Karras sampler, 50 steps, CFG scale 5.0, class-name-only text prompt; nothing is fine-tuned.
-  evidence: >-
-    ImageIDC/ImageNette, ResNet10-AP, 256x256 (Table 1): CoDA-on-SDXL beats prior SOTA by 2.6/2.7/5.5 points
-    on ImageIDC and 2.4/0.9/3.6 on ImageNette at IPC 10/20/50 (e.g. ImageIDC IPC50: 77.6±0.6 vs SDXL+D4M
-    56.6±0.2 vs SDXL+MGD3 61.4±1.4 vs SDXL raw 45.1±1.8); MGD3 moved onto SDXL falls well below its version on an ImageNet-trained DiT (ImageIDC IPC50: 61.4 vs 72.1), evidencing that MGD3's success depended on the target-trained
-    prior, not its guidance algorithm alone. ImageWoof (Table 2): CoDA beats the prior SOTA (Minimax/MGD3
-    on a target-trained model) at IPC>=50 (e.g. IPC50 ResNet-18: 61.2±0.9 vs MGD3 58.3±1.4 and Minimax 57.1±0.6) but trails in five of the six cells at IPC<=20 (e.g. IPC10 ResNetAP-10: 39.2±0.7 vs MGD3 40.4±1.9). ImageNet-1K soft-label protocol,
-    ResNet-18 teacher/student (Table 4, shared RDED-style KD protocol from Sun et al. 2024): IPC10 44.3±0.1
-    (on par with Minimax 44.3±0.5, below IGD 46.2±0.6, +16.4 over D4M 27.9±0.2); IPC50 60.4±0.2, a new SOTA
-    exceeding IGD 60.3±0.4, Minimax 58.6±0.3 and D4M 55.2±0.1. Ablation of components (Table 6, "R" vs "G"): the real images chosen by Distribution Discovery alone (R, no diffusion sampling) already beat DiT+MGD3 on ImageIDC at every budget and on ImageNette at IPC50 (81.9% vs 79.5%), but not on ImageNette at IPC10 and 20. Generation (G) adds more (ImageIDC IPC50: 75.7±1.9 to 77.6±0.6). On ten classes of Places365 (Table 7, IPC10): 47.0±1.6 with SDXL+CoDA, 41.7±1.6 random, 34.4±1.6 SDXL+K-means. Step-by-step ablation on MGD3-as-base
-    (Fig. 3) shows UMAP preprocessing alone gives a partial gain over raw K-means on SDXL, but only the full HDBSCAN discovery pipeline beats the ImageNet-trained MGD3 baseline, in most settings but not in all. Cost: Distribution
-    Discovery takes 2.2 hours for all 1,000 ImageNet-1K classes;
-    Distribution Alignment adds negligible per-step overhead, generating a 224x224 image in 2.7s (25-step
-    sampling can even outperform 50-step, at 1.3s per 256x256 image).
-  limitations: >-
-    Stated (Appendix A.3): the two key Distribution Discovery hyperparameters (UMAP n_neighbors, HDBSCAN
-    min_cluster_size) drift slightly across datasets since each has its own core-distribution density, so
-    some per-dataset grid search is needed even though it is CPU-cheap; the authors flag automatic
-    hyperparameter selection as future work. Observed: still trails target-trained diffusion methods at low IPC on hard fine-grained datasets (ImageWoof IPC<=20), and IGD at ImageNet-1K IPC10, so the
-    training-free/off-the-shelf claim does not yet dominate uniformly across budgets; representativeness
-    is defined purely by density in VAE-latent space, inheriting whatever class-mixing the VAE's Gaussian
-    prior induces (Fig. 1b-c show poor separability there relative to a target-trained classifier's
-    feature space); the guidance is a single real-sample target per generated image for the entire
-    trajectory, so diversity depends entirely on how many distinct representative samples Distribution
-    Discovery finds, not on any diversity-specific guidance term (contrast with MGD3's explicit diversity
-    stage or Minimax's minimax loss).
+  before: Minimax, LD3M, IGD and MGD3 fine-tune or otherwise rely on a diffusion model (often a DiT) that was itself
+    pretrained on the full target dataset, e.g. Minimax's DiT backbone needed roughly 3,000 TPU-days of ImageNet
+    pretraining before distillation could start. D4M avoids that by using a general text-to-image latent diffusion
+    model but only initializes sampling from noised K-means prototypes and then lets the model denoise unguided.
+  problem: 'Two failures, argued from Figure 1: (1) target-trained generators reintroduce the very cost DD is meant
+    to avoid ("putting the cart before the horse"); (2) a truly off-the-shelf text-to-image model (SDXL) suffers
+    distributional mismatch -- its web-scale prior samples cluster in a narrow region that does not cover the target
+    class manifold (52% vs 60% for a target-pretrained LDM on ImageNette IPC10) -- and D4M''s initialize-then-drift
+    approach lets the general prior override the informative prototype during unguided denoising.'
+  idea: Identify the dataset's "intrinsic core distribution" -- its high-density, most representative real samples
+    -- with a density-based (not K-means) discovery pipeline in VAE latent space, then continuously steer an off-the-shelf
+    diffusion model's denoising trajectory toward one assigned representative sample per output image for the entire
+    sampling run, rather than only at initialization.
+  method: 'Distribution Discovery: VAE-encode each class''s images (no target-trained feature extractor), apply
+    UMAP dimensionality reduction (tuned to increase local density contrast) then HDBSCAN (robust to non-convex
+    clusters and outliers, unlike K-means); take each cluster''s highest-membership point as a representative sample.
+    Since HDBSCAN''s cluster count rarely equals IPC, a 3-strategy post-processing scheme (SplitCluster via recursive
+    HDBSCAN+K-means seeding, K-means on the leftover outlier pool, and ForcedSplit with a relaxed min_cluster_size)
+    forces the representative set $S_r$ to exactly IPC samples, deliberately keeping outliers usable rather than
+    discarding them (unlike LOF-based purification, e.g. in VLCP). Distribution Alignment: at every denoising step,
+    from the CFG text-conditional prediction $\epsilon_\theta(z_t,t,c)$ the clean-latent estimate $\hat z_0(z_t)$
+    is computed in closed form, a guidance vector $g(z_t)=s_j-\hat z_0(z_t)$ pulls it toward the $j$-th representative
+    sample $s_j\in S_r$ (one fixed real sample assigned per generated image for the whole trajectory), scaled by
+    strength $\gamma$ and algebraically converted into an equivalent additive correction $\Delta\epsilon_\theta$
+    in noise space so it composes with standard classifier-free guidance; the last "Prior Injection Steps" (PIS)
+    revert to plain CFG so the model''s own prior can finish photorealistic detail. Base generator: SDXL, DPM++
+    Karras sampler, 50 steps, CFG scale 5.0, class-name-only text prompt; nothing is fine-tuned.'
+  evidence: 'ImageIDC/ImageNette, ResNet10-AP, 256x256 (Table 1): CoDA-on-SDXL beats prior SOTA by 2.6/2.7/5.5 points
+    on ImageIDC and 2.4/0.9/3.6 on ImageNette at IPC 10/20/50 (e.g. ImageIDC IPC50: 77.6±0.6 vs SDXL+D4M 56.6±0.2
+    vs SDXL+MGD3 61.4±1.4 vs SDXL raw 45.1±1.8); MGD3 moved onto SDXL falls well below its version on an ImageNet-trained
+    DiT (ImageIDC IPC50: 61.4 vs 72.1), evidencing that MGD3''s success depended on the target-trained prior, not
+    its guidance algorithm alone. ImageWoof (Table 2): CoDA beats the prior SOTA (Minimax/MGD3 on a target-trained
+    model) at IPC>=50 (e.g. IPC50 ResNet-18: 61.2±0.9 vs MGD3 58.3±1.4 and Minimax 57.1±0.6) but trails in five
+    of the six cells at IPC<=20 (e.g. IPC10 ResNetAP-10: 39.2±0.7 vs MGD3 40.4±1.9). ImageNet-1K soft-label protocol,
+    ResNet-18 teacher/student (Table 4, shared RDED-style KD protocol from Sun et al. 2024): IPC10 44.3±0.1 (on
+    par with Minimax 44.3±0.5, below IGD 46.2±0.6, +16.4 over D4M 27.9±0.2); IPC50 60.4±0.2, a new SOTA exceeding
+    IGD 60.3±0.4, Minimax 58.6±0.3 and D4M 55.2±0.1. Ablation of components (Table 6, "R" vs "G"): the real images
+    chosen by Distribution Discovery alone (R, no diffusion sampling) already beat DiT+MGD3 on ImageIDC at every
+    budget and on ImageNette at IPC50 (81.9% vs 79.5%), but not on ImageNette at IPC10 and 20. Generation (G) adds
+    more (ImageIDC IPC50: 75.7±1.9 to 77.6±0.6). On ten classes of Places365 (Table 7, IPC10): 47.0±1.6 with SDXL+CoDA,
+    41.7±1.6 random, 34.4±1.6 SDXL+K-means. Step-by-step ablation on MGD3-as-base (Fig. 3) shows UMAP preprocessing
+    alone gives a partial gain over raw K-means on SDXL, but only the full HDBSCAN discovery pipeline beats the
+    ImageNet-trained MGD3 baseline, in most settings but not in all. Cost: Distribution Discovery takes 2.2 hours
+    for all 1,000 ImageNet-1K classes; Distribution Alignment adds negligible per-step overhead, generating a 224x224
+    image in 2.7s, or 1.3s with 25 sampling steps (on ImageIDC at IPC10, 25 steps even outperform 50).'
+  limitations: 'Stated (Appendix A.3): the two key Distribution Discovery hyperparameters (UMAP n_neighbors, HDBSCAN
+    min_cluster_size) drift slightly across datasets since each has its own core-distribution density, so some per-dataset
+    grid search is needed even though it is CPU-cheap; the authors flag automatic hyperparameter selection as future
+    work. Observed: still trails target-trained diffusion methods at low IPC on hard fine-grained datasets (ImageWoof
+    IPC<=20), and IGD at ImageNet-1K IPC10, so the training-free/off-the-shelf claim does not yet dominate uniformly
+    across budgets; representativeness is defined purely by density in VAE-latent space, inheriting whatever class-mixing
+    the VAE''s Gaussian prior induces (Fig. 1b-c show poor separability there relative to a target-trained classifier''s
+    feature space); the guidance is a single real-sample target per generated image for the entire trajectory, so
+    diversity depends entirely on how many distinct representative samples Distribution Discovery finds, not on
+    any diversity-specific guidance term (contrast with MGD3''s explicit diversity stage or Minimax''s minimax loss).'
 affiliations:
 - National University of Singapore
 - Shanghai Jiao Tong University

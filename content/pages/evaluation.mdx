@@ -69,6 +69,9 @@ same pattern in 2022, before soft labels: augmentation alone moved CIFAR-10 accu
 
 [DD-Ranking](/papers/dd-ranking-2025) scores each method against random real images trained with *that method's own
 recipe*. On CIFAR-10, SRe2L's improvement over random is negative at 1, 10 and 50 IPC, and RDED's stays within about 2 points of zero. Trajectory matching gains most: at 10 IPC, +30.9 points for MTT (hard labels) and +35.1 for DATM (learned soft labels). On ImageNet-1K with relabeling, current methods underperform random selection given the same labels in most settings.
+A second benchmark agrees ([PCA](/papers/unifying-pruning-distillation-2025)): on ImageNet-1K at 50 IPC with soft
+labels and a ResNet-18, all six distilled sets tested (52.6% to 56.2%) fall below random real images (57.2%), and the
+best pruned subset reaches 58.5%.
 
 [Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026) compares seven recent diffusion-based and decoupled
 methods against three coresets (clustering, AUM and a concept-based one) and random selection, under three label protocols. On ImageNet-1K with hard labels and
@@ -107,7 +110,7 @@ differ in which encoders are pretrained, which are trained during evaluation, an
 
 1. **Report hard-label accuracy first**, and fixed-soft and relabel-with-KD accuracy on the *same* images, so the
    labels' contribution is visible.
-2. **Include random real images and a diversity-aware coreset**, both trained with exactly the same labels,
+2. **Include random real images and a strong coreset such as AUM**, both trained with exactly the same labels,
    augmentation, optimizer, batch size, schedule and epochs as the method. A hardest-examples-only coreset is not enough.
 3. **Count everything stored** (soft labels, decoders, generators, projectors) and report construction time,
    stating whether teacher or generator pre-training is excluded.
