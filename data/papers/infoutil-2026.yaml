@@ -29,7 +29,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Defines Informativeness (information within one sample) and Utility (how essential a sample is to
   the training set) to mathematically characterize optimal dataset distillation, replacing the field's heuristic
   balancing of efficiency and quality; InfoUtil instantiates both with game-theoretic Shapley-value attribution

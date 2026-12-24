@@ -31,7 +31,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: other
-  depth: full-text
+  depth: main-results
 summary: 'Applies dictionary learning and sparse coding to dataset distillation: Spatial-Agnostic Epitomic
   Tokens and Sparse Coding Matrices represent and select the most significant features, decoded by a Feature-Recurrent
   Network into hierarchical, high-compression synthetic images; reports state-of-the-art results on high-resolution

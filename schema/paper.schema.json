@@ -236,9 +236,10 @@
           "enum": [
             "metadata",
             "abstract",
+            "main-results",
             "full-text"
           ],
-          "description": "The deepest source read before the atlas wrote anything about this paper."
+          "description": "The deepest source read before the atlas wrote anything about this paper. main-results: the opening pages, the main tables and the conclusion."
         }
       }
     },

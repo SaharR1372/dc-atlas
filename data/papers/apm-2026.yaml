@@ -31,7 +31,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: openreview
-  depth: full-text
+  depth: main-results
 summary: APM (code name MMDD) replaces the bi-trajectory distillation used by prior multimodal dataset distillation
   methods (aligning expert and student trajectories per modality, which needs many stored checkpoints and double
   backpropagation) with analytic parameter matching, directly matching the closed-form analytic parameters

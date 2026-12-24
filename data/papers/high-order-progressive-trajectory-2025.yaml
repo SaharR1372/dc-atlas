@@ -32,7 +32,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Extends trajectory matching for medical image distillation by matching a shape-wise potential that
   captures the geometry of intermediate points along expert parameter trajectories, not just terminal states,
   and by an easy-to-complex strategy that progressively matches parameters in order of complexity. Reports

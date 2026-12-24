@@ -28,6 +28,8 @@ fixed the previous failure:
 - [PTM-ST](/papers/ptm-st-2026) replaced unstable expert trajectories with phase-specific teachers and a smoothed shortcut trajectory. Its ablation finds the shortcut trajectory contributes the most.
 - [P2DE](/papers/p2de-2026) fuses the several captions of an image into one richer caption and lets captions of other pairs that partly fit still count. In RepBlend's set-up it leads at 100 pairs on Flickr30K (image-to-text R@1 18.7 against 16.2, text-to-image 13.5 against 11.5) and is level with RepBlend at 500.
 
+Another line of work asks what the pairs cover. [ProCo](/papers/proco-2026) argues that condensed pairs repeat the same kind of image–text match. It groups the real pairs by how they retrieve each other, starts from one pair per group, and stores the set as conditional neural fields so that more pairs fit in the same space.
+
 **Distribution matching.** The next group argued that the expensive part was trajectory replay itself, not
 optimization.
 - [CovMatch](/papers/covmatch-2025) matches the cross-covariance of image and text features with encoders fixed per

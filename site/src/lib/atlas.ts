@@ -221,5 +221,5 @@ export const VENUE_TIER_LABEL: Record<string, string> = {
 /** The base path ("/dc-atlas/") for URLs built in client-side code, which base-href.mjs cannot rewrite. */
 export const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const DEPTH_LABEL: Record<string, string> = {
-  metadata: "metadata verified", abstract: "abstract read", "full-text": "full text read",
+  metadata: "metadata verified", abstract: "abstract read", "main-results": "main results read", "full-text": "full text read",
 };

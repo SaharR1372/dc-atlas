@@ -26,7 +26,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Instead of exchanging model parameters, each client distills its private data by bi-level optimization
   into a small set of synthetic samples, called "meta knowledge", using a dynamic per-sample assignment mechanism
   that adapts each training sample's contribution over the course of training, and sends only these samples

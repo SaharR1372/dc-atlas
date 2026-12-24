@@ -27,7 +27,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: 'Speeds up decoupled dataset distillation with a two-phase Exploration-Exploitation Distillation (E2D)
   schedule: a spectral initialization picks full real images that the teacher is confident about and that add
   features not yet covered, an exploration phase applies uniform updates to locate high-loss regions, and an

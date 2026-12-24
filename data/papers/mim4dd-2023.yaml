@@ -25,7 +25,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Adds a mutual-information objective, estimated via an InfoNCE-style contrastive loss between same-label
   (positive) and different-label (negative) real/synthetic sample pairs, as a plug-in regularizer for existing
   distillation methods (tested on MTT, BPTT and DREAM, with gains of up to 4.0 points on CIFAR-10 but almost

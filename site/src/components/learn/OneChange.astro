@@ -2,6 +2,7 @@
 // Lesson 6: one experiment in which the labels change and the image set changes (CIFAR-10, 10 images per class).
 // Three label types, each with two rows (random real photos, condensed images), for two trained networks.
 // Five runs per row, shown as dots with their mean; the lead of the condensed images is printed per pair.
+// On phones the same values are drawn as stacked HTML rows, so all six fit the width.
 import d from "../../data/learn/onechange.json";
 const NETS = Object.keys(d.nets) as (keyof typeof d.nets)[];
 const NETNAME: Record<string, string> = { ConvNet: "small ConvNet", ResNet18: "ResNet-18" };
@@ -12,6 +13,7 @@ const lo = 20, hi = 60;
 const x = (v: number) => L + ((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)) * (PLOT_R - L);
 const rowY = (gi: number, ri: number) => TOP + gi * (2 * ROW + GAP) + ri * ROW + ROW / 2 + 6;
 const H = TOP + 3 * (2 * ROW + GAP) - GAP + 46;
+const pc = (v: number) => (((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)) * 100).toFixed(2);
 const sign = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
 ---
 <figure class="mix onechange" data-onechange>
@@ -56,12 +58,26 @@ const sign = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toF
           );
         })}
       </svg>
-      <p class="onechange-leads">
-        Lead of the condensed images: {["hard", "soft", "both"].map((lab, k) => {
-          const m = (img: string) => d.nets[n].find((q) => q.img === img && q.lab === lab)!.mean;
-          return <span>{k ? "; " : ""}{LAB[lab].toLowerCase()} <b>{sign(m("condensed") - m("random"))}</b></span>;
-        })} points. Slide the chart sideways for the means.
-      </p>
+      <div class="onechange-phone" aria-hidden="true">
+        {["hard", "soft", "both"].map((lab) => {
+          const pair = ["random", "condensed"].map((img) => d.nets[n].find((q) => q.img === img && q.lab === lab)!);
+          return (
+            <section>
+              <p class="ocp-head"><b>{LAB[lab]}</b><span>condensed lead <b>{sign(pair[1].mean - pair[0].mean)}</b></span></p>
+              {pair.map((r) => (
+                <div class={`ocp-row grp-${r.img}`}>
+                  <span class="ocp-lab">{IMG[r.img]}</span><b class="ocp-val">{r.mean.toFixed(1)}%</b>
+                  <div class="ocp-track">
+                    {r.runs.map((v) => <i class="ocp-run" style={`left:${pc(v)}%`}></i>)}
+                    <i class="ocp-mean" style={`left:${pc(r.mean)}%`}></i>
+                  </div>
+                </div>
+              ))}
+            </section>
+          );
+        })}
+        <p class="ocp-axis"><span>{lo}%</span><span>test accuracy on CIFAR-10</span><span>{hi}%</span></p>
+      </div>
     </div>
   ))}
   </div>

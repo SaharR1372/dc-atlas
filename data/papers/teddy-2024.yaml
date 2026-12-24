@@ -27,7 +27,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Replaces the multi-step-gradient dependence of bi-level, trajectory-style dataset distillation with
   a memory-efficient first-order Taylor approximation, and replaces repeated per-iteration model training with
   a pre-cached pool of weak models generated from a single base model, reporting gains over SRe2L of up to

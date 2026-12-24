@@ -32,7 +32,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Initializes the distilled dataset with DP-generated data for realism, then refines it under a small
   privacy budget with a DP-feature-matching (distribution-matching) objective and aligns examples to their
   class distribution with an expert model, alongside a privacy-budget allocation strategy with a theoretical

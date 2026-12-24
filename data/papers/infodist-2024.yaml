@@ -29,7 +29,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Trains a latent diffusion model on histopathology data and builds a distilled, human-readable synthetic
   dataset by selecting the most informative generated images through graph community analysis of the representation
   space, addressing prior distillation methods' unreadable outputs and weak downstream performance. On PathMNIST

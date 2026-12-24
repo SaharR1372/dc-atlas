@@ -28,7 +28,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Diagnoses three problems with matching training trajectories (MTT) — instability of SGD-generated
   expert trajectories, slow convergence, and high storage cost for stored trajectories — and replaces the target
   trajectory with a straight line between the start and the end point of an expert trajectory, an idea taken

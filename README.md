@@ -62,7 +62,7 @@ The rationale is in [`docs/taxonomy.md`](docs/taxonomy.md), and the rules for pl
 ## How it stays correct
 
 - **No claim without a source.** Every entry records how deeply the paper was read (metadata,
-  abstract, full text) and says nothing beyond it. Abstracts are shown only from arXiv (CC0).
+  abstract, main results, full text) and says nothing beyond it. Abstracts are shown only from arXiv (CC0).
 - **Top venues first.** The atlas covers papers in the main track of leading venues, recent
   preprints from established labs, and the papers its narrative rests on. Other preprints are
   added once a peer-reviewed version appears.

@@ -28,7 +28,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Addresses the accuracy decay of dataset distillation at high images-per-class by curriculum-selecting
   real images to combine with the synthetic set at each stage, coarse-to-fine and conditioned on the current
   synthetic data rather than choosing real data once and independently, reporting 92.5% on CIFAR-10 and 71.5%

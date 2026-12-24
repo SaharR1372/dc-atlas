@@ -30,7 +30,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Proposes FOSTER for text-based sequential-recommendation dataset distillation, replacing the bi-level
   gradient computation that language-model-based item encoding makes prohibitively expensive with a first-order
   optimization scheme using trajectory-anchored parameter resets, stochastic item-subset sampling in place

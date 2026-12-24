@@ -26,7 +26,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Extends dataset distillation with soft (distributional) labels learned jointly with the synthetic
   images instead of one hard label per sample, letting a single synthetic sample encode information for multiple
   classes; reports 2-4% accuracy gains over hard-label distillation, over 96% MNIST accuracy from 10 distilled

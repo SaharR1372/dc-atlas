@@ -28,7 +28,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Analyzes distilled datasets through discrete visual tokenizers, introducing a structural score that
   measures how balanced a distilled dataset's token-level composition is, and finds that balanced token composition
   — not divergence from the original data distribution — correlates with higher validation performance; shows

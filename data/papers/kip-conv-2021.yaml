@@ -26,7 +26,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: Extends KIP's kernel-ridge-regression meta-learning to infinitely wide convolutional networks via
   a distributed NTK computation, reporting over 65% CIFAR-10 test accuracy from just 10 datapoints (measured
   with the infinite-width kernel itself; a normally trained network reaches 49.9% from 10 KIP images) — up

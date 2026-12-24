@@ -30,7 +30,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: openreview
-  depth: full-text
+  depth: main-results
 summary: Applies the Information Bottleneck principle to distillation robustness with two loss terms — a performance-aligned
   term to preserve clean accuracy and a robustness-aligned term that aligns feature distributions between synthetic
   and adversarially perturbed images — and introduces an Improved Robustness Ratio (I-RR) metric to evaluate

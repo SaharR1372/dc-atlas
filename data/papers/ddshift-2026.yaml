@@ -33,7 +33,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: cvf
-  depth: full-text
+  depth: main-results
 summary: 'Identifies two distribution shifts in diffusion-based distillation: an optimal synthetic distribution
   should simplify, not replicate, the real data distribution given the synthetic set''s small capacity, and
   the sampling process itself introduces a further deviation from the learned distribution; fixes both with

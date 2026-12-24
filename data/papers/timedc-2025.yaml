@@ -31,7 +31,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: TimeDC condenses time series with two-fold modal matching, decomposition-driven frequency matching
   to preserve spectral structure and curriculum training-trajectory matching (with a buffer of precomputed
   expert trajectories) to preserve temporal dependencies, aiming for effective and generalized condensation

@@ -310,14 +310,25 @@ a.card.pager-link.next { text-align: right; align-items: flex-end; border-color:
 .onechange-plot .run { fill: var(--text-muted); fill-opacity: 0.65; }
 .onechange-plot .grp-condensed .run { fill: var(--p-surrogate-matching); }
 .onechange-plot .mean { stroke: var(--text); stroke-width: 1.5; }
-.onechange-leads { display: none; font-size: 0.85rem; margin: 0.4rem 0 0; }
+.onechange-phone { display: none; }
+.ocp-head { display: flex; justify-content: space-between; gap: 0.6rem; font-size: 0.88rem; margin: 1rem 0 0.35rem; }
+.ocp-head span { color: var(--text-muted); }
+.ocp-head span b { color: var(--text); font-family: var(--font-mono); }
+.ocp-row { display: grid; grid-template-columns: 1fr auto; font-size: 0.82rem; margin: 0 0 0.55rem; }
+.ocp-lab { color: var(--text-muted); }
+.ocp-val { font-family: var(--font-mono); }
+.ocp-track { grid-column: 1 / -1; position: relative; height: 16px; margin-top: 0.15rem; background: var(--bg-sunk); border-radius: 4px; }
+.ocp-run, .ocp-mean { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.ocp-run { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); opacity: 0.65; }
+.grp-condensed .ocp-run { background: var(--p-surrogate-matching); }
+.ocp-mean { width: 2px; height: 16px; background: var(--text); }
+.ocp-axis { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0; }
 .onechange-fact { font-size: 0.95rem; margin: 0.2rem 0 0; max-width: none; }
 @media (max-width: 720px) {
   .onechange-pick { display: grid; grid-template-columns: 1fr 1fr; }
   .onechange { min-width: 0; }
-  .onechange-scroll { overflow-x: auto; max-width: 100%; }
-  .onechange-leads { display: block; position: sticky; left: 0; }
-  .onechange-plot svg { min-width: 640px; }
+  .onechange-phone { display: block; }
+  .onechange-plot svg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 .pairsearch-presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 @media (max-width: 900px) { .pairsearch-presets { display: grid; grid-template-columns: repeat(5, max-content); } }

@@ -27,7 +27,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: aclanthology
-  depth: full-text
+  depth: main-results
 summary: 'Distills text data for fine-tuning BERT. Besides input embeddings and class labels, it learns attention
   labels: target attention probabilities that are optimized as part of the distilled set and that guide the
   attention of BERT during fine-tuning. On AG News, one example per class and one gradient step give 93.2%

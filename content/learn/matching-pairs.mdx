@@ -159,7 +159,11 @@ The same two directions continued.
 - **Better trajectories.** [PTM-ST](/papers/ptm-st-2026) (ICLR 2026) splits the expert's training into phases.
   Each phase condenses its own share of the pairs, matching a straightened path from the start of the training to the end of that phase. [AMD](/papers/amd-2026) (ICLR 2026) lets the image side
   and the text side start from different points of their expert paths, because the two learn at different
-  speeds.
+  speeds. [P2DE](/papers/p2de-2026) (ECCV 2026) joins the several captions of a photo into one richer caption. In
+  RepBlend's set-up it scores 18.7% photo to caption with 100 pairs on Flickr30K, where RepBlend scores 16.2%. With
+  500 pairs the two are level.
+- **Less repetition.** [ProCo](/papers/proco-2026) (AAAI 2026) starts from the idea that many condensed pairs show
+  the same kind of match. It groups the real pairs by kind and starts the small set with one pair from each group.
 - **No trajectories.** [MDM](/papers/mdm-2026) (CVPR 2026) matches distributions. It still trains a pool of
   experts and blends them, but it matches no paths. On a smaller dataset it reports minutes for the condensing
   step where it measures LoRS at hours. On Flickr30K it is level with LoRS caption to photo and a little lower

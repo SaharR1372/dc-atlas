@@ -38,7 +38,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: openreview
-  depth: full-text
+  depth: main-results
 summary: Observes that dataset-condensation matching objectives operate in high-dimensional pixel space even
   though natural images are locally connected and have lower intrinsic dimension, and proposes a plugin that
   instead condenses images into two low-rank matrices, matching raw and synthetic data in this low-dimensional

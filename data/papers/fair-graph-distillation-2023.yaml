@@ -31,7 +31,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: openreview
-  depth: full-text
+  depth: main-results
 summary: Shows that GNNs trained on graphs condensed by existing graph-distillation methods can exhibit more
   severe group-fairness problems than GNNs trained on the original graph, then proposes a fair graph-distillation
   approach that generates small distilled graphs that are both fair and informative. It adds a loss on a new

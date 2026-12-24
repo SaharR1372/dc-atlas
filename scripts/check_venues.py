@@ -261,7 +261,8 @@ def main() -> int:
         ax = axm.get(p.get("arxiv") or "")
         cache[pid] = {"checked": checked, "works": works, "arxiv": ax}
         if works:
-            cites[pid] = max(w["cited_by"] for w in works)  # OpenAlex or Crossref, whichever is higher
+            # OpenAlex or Crossref, whichever is higher; a count never goes down (a paper can have two records)
+            cites[pid] = max([cites.get(pid) or 0] + [w["cited_by"] for w in works])
         issues = []
         if not works:
             issues.append("not found in OpenAlex")

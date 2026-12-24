@@ -90,4 +90,13 @@
   .explorer-filters { grid-template-columns: 1fr 1fr; gap: 0.6rem 0.7rem; padding: 0.8rem; }
   .explorer-filters .filter-q { grid-column: 1 / -1; }
   .explorer-filters select { font-size: 0.85rem; }
+  /* The papers list as stacked entries: date and venue on one line, then the paper, then its family. */
+  #papers thead { display: none; }
+  #papers, #papers tbody { display: block; }
+  #papers tr:not([hidden]) { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.8rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  #papers td { padding: 0; border: 0; min-width: 0; }
+  #papers td:nth-child(1) { white-space: nowrap; }
+  #papers td:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
+  #papers td:nth-child(3) { grid-row: 3; grid-column: 1 / -1; }
+  #papers td:nth-child(4) { grid-row: 1; grid-column: 2; text-align: right; }
 }

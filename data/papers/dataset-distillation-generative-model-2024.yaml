@@ -33,7 +33,7 @@ status:
   verified: true
   verified_on: '2026-09-13'
   source: arxiv-api
-  depth: full-text
+  depth: main-results
 summary: 'Introduces the first dataset-distillation approach for speech, applied to Speech Emotion Recognition
   on IEMOCAP: a GAN that generates HuBERT speech features (not audio) is trained not to reconstruct real utterances
   but to distill discriminative information useful for downstream training, then replaces the dataset as a

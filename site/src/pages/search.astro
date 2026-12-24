@@ -17,11 +17,32 @@ import Base from "../layouts/Base.astro";
     #search mark { background: color-mix(in srgb, var(--link) 22%, transparent); color: inherit; border-radius: 2px; }
     #search .pagefind-ui__search-input::placeholder { color: var(--text-muted); opacity: 1; }
   </style>
+  <p id="search-note" class="muted" role="status" hidden></p>
   <div id="search"></div>
   <script is:inline src="/pagefind/pagefind-ui.js"></script>
   <script is:inline>
     window.addEventListener("DOMContentLoaded", function () {
-      if (window.PagefindUI) new PagefindUI({ element: "#search", showSubResults: true, showImages: false, translations: { placeholder: "Search papers, methods and lessons" } });
+      // Pagefind falls back to words that share only the first letters. Say so when nothing matches the word itself.
+      var note = document.getElementById("search-note"), last = "", close = false;
+      function words(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[\p{L}\p{N}]+/gu) || []; }
+      function shared(a, b) { var i = 0; while (i < a.length && a[i] === b[i]) i++; return i; }
+      function matches(result, term) {
+        var marks = (result.excerpt.match(/<mark>.*?<\/mark>/g) || []).map(function (m) { return words(m.replace(/<[^>]+>/g, "")); }).flat();
+        marks = marks.concat(words((result.meta && result.meta.title) || ""));
+        return words(term).some(function (w) {
+          return marks.some(function (m) { return shared(w, m) >= Math.max(Math.min(w.length, 3), Math.ceil(w.length * 0.6)); });
+        });
+      }
+      if (window.PagefindUI) new PagefindUI({
+        element: "#search", showSubResults: true, showImages: false, translations: { placeholder: "Search papers, methods and lessons" },
+        processTerm: function (t) { last = t; close = false; note.hidden = true; return t; },
+        processResult: function (r) {
+          if (!close) close = matches(r, last);
+          note.hidden = close;
+          if (!close) note.textContent = "No page contains “" + last + "”. These are the closest pages.";
+          return r;
+        },
+      });
       else document.getElementById("search").textContent = "Search index is generated at build time (npm run build).";
     });
   </script>
