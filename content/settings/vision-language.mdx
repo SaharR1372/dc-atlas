@@ -47,9 +47,9 @@ Diffusion with contrastive and diversity losses, then samples pairs. It reports 
 pairs: image→text R@1 13.3 vs 15.5; text→image R@1 6.7 vs 10.0).
 
 **Training-free synthesis.** [PDS](/papers/pds-2026) optimizes nothing. It clusters CLIP image and text embeddings,
-matches the two sets of prototypes, and decodes images with unCLIP, at about 10 seconds per synthesized image.
-[CM2](/papers/cm2-2026) keeps PDS's frozen encoder and decoder but learns the image and text prototypes jointly, so
-that each modality predicts the other's assignment and the pairing is set during learning rather than matched afterwards.
+matches the two sets of prototypes, and decodes images with unCLIP, at about 10 seconds per synthesized image (PDS's measurement).
+[CM2](/papers/cm2-2026) keeps PDS's frozen CLIP encoder and unCLIP decoder and also trains no network, but it optimizes
+the image and text prototypes jointly, so the pairing is set while they are learned rather than matched afterwards.
 
 ## Where each method establishes correspondence
 
@@ -71,7 +71,7 @@ The papers fall into at least four evaluation recipes, and numbers should only b
 | NFNet, **frozen** BERT with a trained projection | pretrained, trained | BERT-base, frozen | LoRS, EDGE, PTM-ST |
 | NFNet and BERT **both frozen**, two trained projections | pretrained, frozen | BERT-base, frozen | RepBlend, P2DE |
 | NFNet, **trainable** BERT | pretrained, trained | BERT-base, trained | CovMatch, RAHA |
-| **CLIP** text tower with other image backbones | NF-ResNet-50 / ViT-Ti, trained according to the paper, frozen by default in the released code | CLIP, frozen | PDS, CM2 |
+| **CLIP** text tower with other image backbones | NF-ResNet-50 / ViT-Ti: trained according to the PDS paper; frozen in PDS's released code and in CM2 | CLIP, frozen | PDS, CM2 |
 
 Within the frozen-BERT protocol on Flickr30K at 500 pairs, text→image R@1 is 10.0 for LoRS and 16.0 for PTM-ST
 (each paper's own table); RepBlend reports 17.0 with the image encoder frozen as well, where its full-data

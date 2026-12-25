@@ -70,6 +70,7 @@ branches:
   papers:
   - edge-2025
   - pds-2026
+  - cm2-2026
 strengths:
   - Cheap relative to matching-based synthesis, often training-free, and it produces realistic high-resolution images.
   - Scales to ImageNet-1K and is flexible in the budget, since samples are generated, not optimized.

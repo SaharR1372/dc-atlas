@@ -35,7 +35,8 @@ Another line of work asks what the pairs cover. [ProCo](/papers/proco-2026) argu
 
 **Training-free.** [PDS](/papers/pds-2026) clusters CLIP image and text embeddings, matches the prototypes, and decodes with
 unCLIP, with no optimization at all. [CM2](/papers/cm2-2026) keeps PDS's frozen encoder and
-decoder but optimizes the paired prototypes instead of matching them.
+decoder but optimizes the paired prototypes (and no network) instead of
+matching them.
 
 **Audio–visual and omnimodal** work compressed the same arc into a few papers. [AVDD](/papers/avdd-2024) used explicit
 cross-modal losses on random networks; [DAVDD](/papers/davdd-2025) moved to pretrained encoders;
