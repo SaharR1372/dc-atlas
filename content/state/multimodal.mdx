@@ -34,7 +34,8 @@ Another line of work asks what the pairs cover. [ProCo](/papers/proco-2026) argu
 **Generative.** [EDGE](/papers/edge-2025) builds correspondence into a fine-tuned diffusion model. It reports 4× (Flickr30K) to 20× (COCO) fewer GPU-hours than LoRS but does not consistently beat it on recall.
 
 **Training-free.** [PDS](/papers/pds-2026) clusters CLIP image and text embeddings, matches the prototypes, and decodes with
-unCLIP, with no optimization at all.
+unCLIP, with no optimization at all. [CM2](/papers/cm2-2026) keeps PDS's frozen encoder and
+decoder but optimizes the paired prototypes instead of matching them.
 
 **Audio–visual and omnimodal** work compressed the same arc into a few papers. [AVDD](/papers/avdd-2024) used explicit
 cross-modal losses on random networks; [DAVDD](/papers/davdd-2025) moved to pretrained encoders;

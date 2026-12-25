@@ -1,0 +1,110 @@
+id: cm2-2026
+type: paper
+title: Learning Paired Image-Text Modes for Multimodal Dataset Distillation
+short: CM2
+arxiv: '2612.38161'
+url: null
+date: '2026-12-23'
+venue:
+  name: arXiv
+  status: preprint
+authors:
+- Sahar Rahimi Malakshan
+- Mohammad Saeed Ebrahimi Saadabadi
+- Ali Dabouei
+- Nasser Nasrabadi
+- Jeremy M. Dawson
+kind: method
+settings:
+- vision-language
+families:
+- diffusion-guided-synthesis
+facets:
+  labels: hard
+  regime: single-level
+  prior:
+  - diffusion
+  - vision-language-model
+  parameterization:
+  - embedding-features
+  - pixels
+  scale:
+  - flickr30k-coco
+tier: catalogued
+links:
+  code: https://github.com/SaharR1372/CM2
+  project: null
+  pdf: https://arxiv.org/pdf/2612.38161
+status:
+  verified: true
+  verified_on: '2026-12-24'
+  source: arxiv-api
+  depth: full-text
+summary: CM2 (Cross-Modal Mode learning) learns K image modes and K text modes jointly in a frozen CLIP embedding
+  space, one pair per budget slot, so that image-text correspondence is set during mode discovery rather than by
+  matching two separate clusterings afterwards, as PDS does. Each modality predicts the other's balanced mode assignment,
+  a mode-level contrastive term aligns same-index modes, and an anchoring term keeps each mode near the real embeddings
+  it summarizes; the modes are then decoded with a frozen unCLIP decoder. Under PDS's protocol (frozen ImageNet-pretrained
+  image backbone, frozen CLIP text encoder with a trained projection head), it reports higher mean recall than PDS
+  in all 16 Flickr30K and MS-COCO settings, by 2.60 and 1.61 points on average.
+abstract: 'Multimodal dataset distillation (MDD) compresses a large image-text corpus into a small synthetic set on
+  which a vision-language model can be trained. Generative MDD methods cluster each modality separately and then
+  pair image and text clusters by a post-hoc assignment; nothing in two independent clusterings forces cluster k to
+  denote the same concept in both modalities, and the non-differentiable matching cannot correct this. We present
+  CM^2 (Cross-Modal Mode learning), which makes cross-modal correspondence part of mode discovery rather than a step
+  after it. CM^2 learns K image and K text modes, one pair per slot of the distillation budget, in a frozen vision-language
+  embedding space. Its core is cross-modal swapped prediction: the image of a pair must predict the mode assignment
+  of its caption and vice versa, with assignments balanced over the K slots, so that index k comes to denote one
+  concept in both modalities. A mode-level contrastive term aligns same-index modes and keeps the two banks distinct,
+  and a mode-anchoring term ties each mode to the raw-scale centroid of the samples it owns, so the learned modes
+  are decoded directly and are themselves the distilled set. CM^2 requires no offline clustering, no post-hoc matching
+  and no generator fine-tuning. It raises cross-modal index agreement by 30-85% over post-hoc matching and reduces
+  mismatched image-caption pairs from 7.2% to 0.1% on Flickr30K at the largest budget. Across two benchmarks, four
+  budgets and two evaluation backbones unseen during distillation, it improves mean retrieval recall over the strongest
+  generative MDD baseline in all 16 settings, by +2.60 on Flickr30K and +1.61 on MS-COCO on average. Code is available
+  at https://github.com/SaharR1372/CM2.'
+explained:
+  before: Generative multimodal methods either fine-tune a diffusion model with a contrastive loss and then sample
+    pairs independently (EDGE), or keep everything frozen, cluster CLIP image and text embeddings separately with
+    k-means, and pair the two sets of prototypes by Hungarian matching before decoding with unCLIP (PDS).
+  problem: Two clusterings run one modality at a time give no reason for cluster k of the images to mean the same
+    thing as cluster k of the captions, and the matching step that pairs them is not differentiable, so it cannot
+    be corrected by training. The paper finds that post-hoc matching leaves more mismatched pairs as the budget grows.
+  idea: Make the modes themselves the trainable parameters and require the two modalities to agree on them. Following
+    swapped-assignment self-supervised learning, the image of a real pair must predict the mode its caption is assigned
+    to, and the reverse, so index k comes to denote one concept in both banks.
+  method: Two K-by-d matrices, one image bank and one text bank, are the only learned parameters; CLIP ViT-L/14 embeddings
+    are computed once and cached. For each modality, a Sinkhorn step computes balanced assignments that spread samples
+    evenly over the K slots, and each modality's soft prediction is trained against the other modality's assignment.
+    A contrastive loss over modes treats the same-index text mode as the positive for each image mode and the other
+    text modes as negatives. An anchoring term pulls each mode toward the weighted mean of the raw embeddings assigned
+    to it, so modes stay where the decoder was trained. After 1,000 AdamW iterations, each text mode is mapped to
+    its nearest real caption and each image mode is decoded by unCLIP with that caption as the condition.
+  evidence: All numbers in this paragraph use PDS's protocol (frozen ImageNet-pretrained NF-ResNet50 or ViT-T/16,
+    frozen CLIP text encoder with a trained projection head, five runs) and mean recall over IR and TR at 1, 5 and
+    10. On Flickr30K with NF-ResNet50, CM2 reports 29.97, 40.14, 44.61 and 48.48 at 100, 300, 500 and 1,000 pairs,
+    against 24.73, 37.57, 40.91 and 44.47 for PDS; on MS-COCO, 12.67 to 25.48 against 11.67 to 22.61. With ViT-T/16
+    the margins are smaller, down to 0.51 points on Flickr30K and 0.49 on MS-COCO at 1,000 pairs. In the ablation at
+    500 pairs, swapped prediction alone stays close to PDS; over all budgets, removing the anchoring term lowers recall
+    in 15 of 16 paired settings (mean 1.28 points). Agreement between each pair's nearest image mode and nearest text mode
+    rises from 0.27-0.33 to 0.51-0.60 on Flickr30K. With OpenCLIP ViT-H/14 and Stable Diffusion through IP-Adapter
+    in place of CLIP and unCLIP, the Flickr30K margin at 100 pairs is 7.04 points with NF-ResNet50. Mode mining takes
+    13 to 79 seconds on Flickr30K against 172 to 1,667 for PDS's clustering and matching, while decoding at about 4.8
+    seconds per pair dominates both.
+  limitations: The evaluation loop inherited from PDS picks the best checkpoint on the test split. The paper keeps
+    it for comparability and repeats only the anchoring comparison with validation-set selection, where the sign is
+    unchanged. The printed spreads cover downstream training alone; decoder and mode-bank seeds move mean recall by
+    up to 1.16 and about 0.5, so differences near one point are not resolved by the intervals. PDS numbers at 100
+    and 300 pairs are the published ones, while those at 500 and 1,000 are the authors' reproduction. The comparison
+    covers methods under this one protocol, so EDGE and other methods that train the backbone with BERT text features
+    are not compared.
+builds_on:
+- pds-2026
+affiliations:
+- West Virginia University
+- Neptune Technologies
+- Oakland University
+venue_checked_on: '2026-12-24'
+admit: true
+admit_reason: The curator's own preprint, added at the curator's request; full text read.
+notes: 'Added 2026-12-24 from the full text (arXiv v1).'
