@@ -125,4 +125,8 @@ If the atlas helps your work, please cite it as:
 Code: [MIT](LICENSE). Written content and data: CC BY 4.0. Abstracts shown on paper pages are arXiv
 metadata (CC0) and remain the authors' words.
 
-Curated by [Sahar Rahimi Malakshan](https://saharr1372.github.io/).
+## Acknowledgments
+
+Curated by [Sahar Rahimi Malakshan](https://saharr1372.github.io/). Discovery is seeded from the community-maintained
+[Awesome Dataset Distillation](https://github.com/Guang000/Awesome-Dataset-Distillation) list (Li, Zhao, Wang); the
+classification and all narratives are the atlas's own.
