@@ -98,3 +98,12 @@ def test_html_spaces_flags_glued_inline_elements_only_in_prose():
     assert not c.scan('<svg><text>a<a href="#">b</a>c</text></svg><script>x="a<a>b"</script>')
     assert not c.scan("<pre>x<code>y</code>z</pre><p>see <code>a<em>b</em>c</code> here</p>")
     assert not c.scan('<p><a title="a.<a>b" href="/x">ok</a></p>')
+
+
+def test_embargo_ignores_dashes_and_case():
+    """A title on the private embargo list blocks the paper even if dashes or capitals differ."""
+    import validate
+    errors, _, _ = validate.run(embargo=["paired image–text modes"])   # en dash; the record has a hyphen
+    assert any("cm2-2026" in e and "embargoed" in e for e in errors)
+    errors, _, _ = validate.run(embargo=[])
+    assert not any("embargoed" in e for e in errors)

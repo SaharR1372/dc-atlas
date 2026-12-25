@@ -23,7 +23,7 @@ UPDATER_DIR="${UPDATER_DIR:-$HOME/.local/share/dc-atlas-updater}"
 DEPLOY_KEY="${DEPLOY_KEY:-$HOME/.ssh/dc_atlas_deploy}"
 LOG_DIR="${LOG_DIR:-$HOME/.local/state/dc-atlas-updater}"
 QUEUE_DIR="${QUEUE_DIR:-$LOG_DIR/monitor}"   # queue, watchlist, review logs: kept on this machine only
-EMBARGO_SRC="${DC_ATLAS_EMBARGO:-$HOME/Documents/VScode-GenAI/dc-atlas/embargo.local.txt}"
+EMBARGO_SRC="${DC_ATLAS_EMBARGO:-$HOME/Documents/VScode-GenAI/dc-atlas/private/embargo.txt}"
 REPO_SLUG="SaharR1372/dc-atlas"
 
 # launchd starts with a bare PATH; claude, codex (a Node script under nvm), node and python live in
@@ -89,7 +89,7 @@ git clean -qfd                      # untracked files go; ignored caches (OpenAl
 rm -rf data/monitor
 if [ -d "$QUEUE_DIR" ]; then cp -R "$QUEUE_DIR" data/monitor; fi   # ignored by git on main
 save_queue() { if [ -d "$UPDATER_DIR/data/monitor" ]; then mkdir -p "$(dirname "$QUEUE_DIR")"; rm -rf "$QUEUE_DIR.tmp"; cp -R "$UPDATER_DIR/data/monitor" "$QUEUE_DIR.tmp"; rm -rf "$QUEUE_DIR"; mv "$QUEUE_DIR.tmp" "$QUEUE_DIR"; fi; }
-cp "$EMBARGO_SRC" embargo.local.txt
+mkdir -p private && cp "$EMBARGO_SRC" private/embargo.txt
 
 # ---- Python environment inside the clone (ignored by git, kept between runs)
 if [ ! -x .venv/bin/python ]; then

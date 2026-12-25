@@ -1,42 +1,27 @@
+# Python and Node
 __pycache__/
 *.pyc
+*.egg-info/
 .venv/
 .pytest_cache/
 node_modules/
+
+# Build output, and files generated from data/ by scripts/build_graph.py
 site/dist/
 site/.astro/
-# generated from data/**/*.yaml by scripts/build_graph.py — regenerate, don't hand-edit or commit
 site/src/data/atlas.json
+site/src/data/redirects.json
 site/public/atlas.json
-.env
-.DS_Store
+site/public/badges/
 
-# third-party README copy used only as local harvest input (re-downloaded by harvest_awesome.py)
-docs/recon/awesome-dd-README.md
-
-# Private working notes: kept on the curator's machine, never published
-CLAUDE.md
-PROJECT_STATE.md
-WORK_QUEUE.md
-CHANGELOG.md
-PLAN.md
-GENAI_ATLAS_NOTES.md
-.claude/
-docs/recon/
-docs/digests/
-docs/digest-guide.md
-docs/synthesis-draft-unimodal.md
-docs/synthesis-outline.md
-docs/placement-doubts.md
-data/drafts/
-*.egg-info/
-embargo.local.txt
+# Local caches and working state of the update scripts
 data/cache/openalex.json
 data/cache/venue-report.md
-docs/placement-review/
-site/public/badges/
-site/src/data/redirects.json
-
-# Weekly update working state (queue, watchlist, model logs): kept on the weekly-update/queue branch
+data/drafts/
 data/monitor/
-DECISIONS.md
+
+# Local settings and private notes
+.env
+.DS_Store
+.claude/
+private/

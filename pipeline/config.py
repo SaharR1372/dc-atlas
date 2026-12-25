@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 SCHEMA = ROOT / "schema"
 SCRIPTS = ROOT / "scripts"
-EMBARGO_FILE = ROOT / "embargo.local.txt"
+EMBARGO_FILE = ROOT / "private" / "embargo.txt"
 
 # scripts/ is not a package; the admission rule and venue parsing live there (atlas_lib.py).
 if str(SCRIPTS) not in sys.path:

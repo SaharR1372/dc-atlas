@@ -40,7 +40,7 @@ DIRS = {
 
 # Work under double-blind review must never appear. Distinctive title fragments live in an
 # untracked file, one per line, so that the list itself does not reveal anything.
-EMBARGO_FILE = ROOT / "embargo.local.txt"
+EMBARGO_FILE = ROOT / "private" / "embargo.txt"
 VENUE_STALE_DAYS = 60
 
 
@@ -144,7 +144,7 @@ def run(data_dir: Path = DATA_DIR, root: Path = ROOT, embargo: list[str] | None 
             chk = p.get("venue_checked_on")
             if not chk or chk < (today - timedelta(days=VENUE_STALE_DAYS)).isoformat():
                 warns.append(f"{where}: preprint venue not re-checked in {VENUE_STALE_DAYS} days (scripts/check_venues.py)")
-        if any(frag in p["title"].lower() for frag in embargo):
+        if any(frag in p["title"].lower() or (norm_title(frag) and norm_title(frag) in norm_title(p["title"])) for frag in embargo):
             errors.append(f"{where}: embargoed work under double-blind review")
         ax = p.get("arxiv")
         if ax:

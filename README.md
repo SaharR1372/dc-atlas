@@ -89,7 +89,7 @@ the classification and all writing are the atlas's own.
 ```
 data/        one YAML file per paper, family, setting and open problem; venue tiers; citations
 schema/      JSON Schema for every entity; data is validated before every build
-content/     long-form essays (MDX): the 2026 synthesis, families, settings, evaluation
+content/     long-form text (MDX): the course, the state of the field, families, settings, evaluation
 site/        the Astro website
 pipeline/    the weekly update: discovery, writing, review, judgment
 scripts/     validation, graph build, venue re-check, coverage and maintenance tools
