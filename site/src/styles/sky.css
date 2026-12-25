@@ -111,6 +111,11 @@
 .hero-btn.primary { background: #eceef0; color: #0b0d14; border-color: #eceef0; }
 .hero-btn.primary:hover { background: #fff; color: #0b0d14; }
 .hero-btn:focus-visible { outline: 2px solid #8fb3ea; outline-offset: 2px; }
+.hero-tour { margin: 0.9rem 0 0; font-size: 0.9rem; }
+.hero-tour a { color: #aeb6cc; text-decoration: none; }
+.hero-tour a span { font-size: 0.75em; margin-right: 0.3em; }
+.hero-tour a:hover { color: #fff; text-decoration: underline; }
+.hero-tour a:focus-visible { outline: 2px solid #8fb3ea; outline-offset: 2px; }
 
 @media (max-width: 900px) {
   .sky-inner { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-top: 2.2rem; }
