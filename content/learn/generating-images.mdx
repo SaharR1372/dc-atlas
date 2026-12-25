@@ -67,7 +67,7 @@ classes. No real photo is shown.
   the ones the network gets wrong.
 - **Read the two numbers together.** Typical here means the network names the picture. Alike is the bar. Turning the dial up makes the pictures more typical. It also makes them more alike.
 - **Find the mark on each bar.** It is where real photos of the class stand. Real photos average 0.72, the lower
-  side 0.75, the higher side 0.82. On average, even the lower setting is a little more alike than real photos (bald eagle is the exception). The higher setting is clearly more alike for all ten classes.
+  side 0.75, the higher side 0.82. On average, even the lower setting is a little more alike than real photos (bald eagle is the exception). The higher setting is more alike than real photos for all ten classes, for most by a wide margin.
 
 A tiny training set needs both. Each picture has to be typical of its class, and the ten or fifty pictures
 together have to cover the different ways the class can look. This one dial cannot give both.
@@ -116,8 +116,13 @@ ResNet-18 trained on all 1.28 million ImageNet-1K photos reaches 69.8%.
 
 **So can you just sample and train?** You can, but it is not always worth it. In the first row, plain samples do worse than the same
 number of random real photos (58.9% against 61.5%). In the second row they do better (59.1% against 54.2%).
-Choosing what to draw adds about 7 points in the rows shown. At other budgets in the same papers it adds between
-about 2 and 8.
+Choosing what to draw adds about 7 points in the rows shown. At other budgets in the same papers the gain ranges
+from nothing (Minimax on ImageIDC at 10 and 20 per class, where plain samples are level or ahead) to about 8
+points.
+
+On all of ImageNet-1K with hard labels the picture reverses. [A 2026 study](/papers/hard-truths-soft-labels-2026)
+found Minimax and D⁴M images at 50 per class below the same number of random real photos (19.6% and 21.6% against
+28.5%, ResNet-18).
 
 ## An earlier route: keep optimizing, inside a generator
 
@@ -135,8 +140,8 @@ to 39.9% for trajectory matching. This is the largest gain; on the paper's nine 
 The cost has not disappeared. It has moved.
 
 - **The generator has seen the data.** DiT was trained on ImageNet-1K itself and is then used to condense
-  ImageNet or a part of it. The same holds for GLaD's generator. D⁴M differs: it uses a general text-to-image model, not a
-  class model trained on ImageNet. A 2026 paper, [CoDA](/papers/coda-2026), tested how much this matters. On a ten-class ImageNet subset at 50 images per class, MGD³ reaches 72.1% with DiT, which was trained on ImageNet. With a general text-to-image model it drops to 61.4%. CoDA, a method designed for such general models, reaches 77.6% (all with ResNetAP-10 at 256×256 pixels).
+  ImageNet or a part of it. The same holds for GLaD's main results, although GLaD showed that a generator trained on unrelated faces, or even an untrained one, helped almost as much. D⁴M differs: it uses a general text-to-image model, not a
+  class model trained on ImageNet. A 2026 paper, [CoDA](/papers/coda-2026), tested how much this matters. On a ten-class ImageNet subset at 50 images per class, MGD³ reaches 72.1% with DiT, which was trained on ImageNet. With a general text-to-image model it drops to 61.4%. CoDA, a method designed for such general models, reaches 77.6% (all with hard labels, ResNetAP-10, 256×256 pixels; random real photos give 68.1%).
 - **Training the generator is not counted.** The same is true of the teacher in lesson 4.
   Training a diffusion model of this size takes far more computing than any method in lessons 3 and 4. Sampling a
   full ImageNet-1K set is cheap next to that, but it is still tens of thousands of pictures.
@@ -144,7 +149,7 @@ The cost has not disappeared. It has moved.
   each of the three answers reads the real dataset.
 - **More samples are not always more information.** [A 2026 study](/papers/learnability-gd-2026) split 50 plain DiT samples per class of ImageNette (ten easy classes) into five parts and found that the parts largely repeat each other.
 - **Soft labels are back.** The ImageNet-1K rows use a teacher's soft labels, with everything lesson 4 said about
-  them. With soft labels, real crops stay close: at 10 images per class on ImageNet-1K, Minimax reports 44.3%
+  them. Under RDED's evaluation protocol, which uses a teacher's soft labels, real crops stay close: at 10 images per class on ImageNet-1K, Minimax reports 44.3%
   for its own images and 42.0% for RDED.
 
 You have now met hard and soft labels, several image sizes and several networks. [Lesson 6](/learn/reading-results) gives a fixed list of

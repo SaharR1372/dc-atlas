@@ -67,8 +67,7 @@ instead of noise. Twenty new networks trained on the final 100 images reach 48.4
 48.9% ± 0.6. The dashed line is measured here, with this method's own test recipe; the paper's table lists 26.0%
 for random photos. The bars and dots are measured afterwards, without augmentation, on untrained networks that the
 run itself never used. With one image per class the same code drives the pixels far outside the range a screen
-can show, and the images turn into regular patterns; they still train a network to 25.8% here (26.0% in the
-paper).
+can show, and the images turn into regular patterns; they still train a network to 25.8% here (the paper's result at one per class is also 26.0%).
 </MethodFilm>
 
 ### What to notice
@@ -77,7 +76,7 @@ paper).
   each dot is the average over the class's ten synthetic images. About two thirds of the starting distance
   between the two gets closed.
 - **Compare an image at step 0 and at the end.** Every image starts as a real photo and ends as a blotchy picture
-  that keeps little more than the colors of its class. Each one now stands in for hundreds of photos, not for
+  in which the subject can still often be made out. Each one now stands in for hundreds of photos, not for
   itself.
 - **Drag from step 1,000 to the end.** Accuracy stays near 49% while the distance that is left shrinks from 39% to
   33%. In this run, after about 1,000 steps a closer match no longer gave higher accuracy.
@@ -99,7 +98,7 @@ more steps on real data. Change the images to shrink that distance.
 <p class="guess"><b>Guess before you press play:</b> the expert trained for two passes over 50,000 photos. Can 50 steps on ten images bring a network to the same place?</p>
 
 <MethodFilm method="mtt">
-The authors' code, a small ConvNet, 5,000 steps, one image per class, starting from ten real photos. Settings are
+The authors' code, a small ConvNet, 5,000 steps (the code's default; the paper ran 10,000, with most of the gain in the first 1,000), one image per class, starting from ten real photos. Settings are
 the ones the authors list for this case, with 100 expert networks as in their instructions (the paper used 200),
 each trained for 6 passes over the data instead of 50, because this setting only reads the first three. Five new
 networks trained on the final ten images reach 44.3% ± 0.6 here; the paper reports 46.3% ± 0.8. This method first
@@ -128,10 +127,11 @@ at one image per class on CIFAR-10 (46.3% against 28.3% and 26.0%), with its own
 authors' code keeps all of them in memory at once (this is called unrolling): the largest runs in the paper used
 up to 144 GB of GPU memory.
 
-**What came next.** Trajectory matching led on small images for several years.
-[FTD](/papers/ftd-2023) made the expert paths easier to follow. [DATM](/papers/datm-2024) chose which part of
+**What came next.** Trajectory matching led most small-image tables from 2022 (MTT) to 2024 (DATM).
+[FTD](/papers/ftd-2023) trained the experts toward flatter paths, so the small errors that build up while
+following them cost less accuracy. [DATM](/papers/datm-2024) chose which part of
 the path to match by the size of the budget and learned the labels as well. With 1,000 images per class on
-CIFAR-10, a fifth of the dataset, it reports 85.5% where the full data gives 84.8%. Distribution matching has since caught up: [NCFM](/papers/ncfm-2025) (CVPR 2025) reports 71.8% on CIFAR-10 at 10 images per class, where DATM reports 66.8%. The recipes differ, so this is not a clean ranking.
+CIFAR-10, a fifth of the dataset, it reports 85.5% with its learned labels, where the full data gives 84.8%. Distribution matching has since caught up: [NCFM](/papers/ncfm-2025) (CVPR 2025) reports 71.8% on CIFAR-10 at the storage of 10 images per class, where DATM reports 66.8%. But NCFM packs four smaller images into each stored one (see IDC below), and DATM learns its labels, so this is not a clean ranking. Without extra labels or fine-tuning, NCFM's own test still gives 68.9%.
 
 ## The three, side by side
 

@@ -3,7 +3,7 @@ title: "Generating pairs"
 order: 9
 part: image-text
 question: "Can a diffusion model make the pairs directly?"
-answer: "Yes. A text-to-image model draws a picture for a caption. Used as it is, that trains no better than random real pairs. Two papers make it work better. One is cheaper than matching but not better. The other trains nothing and leads only in a set-up of its own."
+answer: "Yes, and it is cheaper. A text-to-image model draws a picture for a caption, but used as it is, that trains no better than random real pairs. A generator adjusted for the task (EDGE) costs less than matching and scores lower, clearly so at 500 pairs. Two others (PDS and CM2) train no network at all: they summarize real photo and caption features and draw a picture for each summary. They are tested in a set-up of their own."
 ---
 
 ## The caption is the prompt
@@ -21,13 +21,10 @@ Stable Diffusion v1.5 as published, 30 steps, guidance 7.5, 512 pixels. For each
 was made, each from its own random starting noise, and for these ten captions three more. Nothing was selected:
 these are the first results. "Fit" is the same similarity as in [lesson 8](/learn/matching-pairs), from the same public CLIP ViT-B/32
 model. The test favours the generator: Stable Diffusion reads its prompt with a larger CLIP model, so a CLIP
-model is likely to rate its pictures well. Over the 48 captions, the model picks the right generated picture
-first for 96% of them, against 83% with the real photos. The generated picture scores higher than the real photo
-for 34 of the 48. The 48 generated pictures are also somewhat more alike as a set: 0.56 on average between two
-of them, against 0.49 for the real photos. Part of that can be a shared drawn look, whatever the content. Four
-pictures made from the same caption have an average similarity of 0.84 to each other. The captions come from
-COCO. This is our own measurement of an unchanged generator. It is not the output of either method in this
-lesson. Real photo credits are listed under the first figure of lesson 7.
+model is likely to rate its pictures well. Part of the likeness between generated pictures can be a shared drawn
+look, whatever the content. The captions come from COCO. This is our own measurement of an unchanged generator.
+It is not the output of any method in this lesson. Real photo credits are listed under the second figure of
+lesson 7.
 </GenPair>
 
 ### What to notice
@@ -37,9 +34,9 @@ lesson. Real photo credits are listed under the first figure of lesson 7.
   times.
 - **Look at the real stop sign photo.** The sign fills the frame and the forest is hardly there. The generated
   pictures show both things the caption names, a sign and a forest. The real photo came first and its caption was written later. The generated picture was made from the caption only.
-- **Compare the four tries.** They differ in pose and background, but they share one look: 0.84 on average
-  between two of them. Across the 48 captions the generated pictures are also somewhat more alike (0.56) than
-  the real photos are (0.49).
+- **Compare the four tries.** They differ in pose and background, but they share one look: over the ten
+  captions, two tries of the same caption have a similarity of 0.84 on average. Across the 48 captions the
+  generated pictures are also somewhat more alike (0.56) than the real photos are (0.49).
 - **Pick the traffic sign, the ninth tile.** The letters on the generated signs are nonsense, and the caption's
   surfer is missing or badly drawn. The model still scores the first one about as high as the real sign. A high
   score is not the same as a correct picture.
@@ -126,7 +123,7 @@ but does not work yet.
 <summary>The three cautions, with their numbers</summary>
 
 
-- **Which part helps.** The paper took its method apart on COCO, where every score is under 3%. Each of the two
+- **Which part helps.** The paper took its method apart on COCO, where every recall at 1 is under 3%. Each of the two
   added goals moves caption to photo by about 0.1 point, with no spread reported. Writing new captions is the
   largest single step, from 1.4% to 1.8%. As far as that table goes, the captions matter more than the adjusted
   generator. There is no such table for Flickr30K, where the gain is much larger.
@@ -134,12 +131,12 @@ but does not work yet.
   photo. The LoRS paper reports 5.3% and 2.8%. EDGE does not explain the difference. EDGE itself scores 2.9% and
   1.8%: level with its own LoRS row photo to caption, lower caption to photo, and well below the LoRS paper's
   numbers.
-- **The larger dataset.** EDGE is the only method in its own tables that could be run on CC3M, a set of about
+- **The larger dataset.** EDGE is the only condensation method in its own tables that could be run on CC3M, a set of about
   three million photo and caption pairs collected from the web. With 1,000 pairs it reaches 0.1% and 0.2%,
   where random real pairs give 0.0% and 0.1%. The test has 1,000 pairs, so a blind guess scores 0.1%. The method can run on this dataset. It does not work on it yet.
 </details>
 
-## No training at all
+## No network trained
 
 [PDS](/papers/pds-2026) (ICLR 2026) goes one step further and trains nothing, not even the generator. It builds
 on one fact: a model like the one in our figures already puts photos and captions in one shared space of
@@ -160,9 +157,11 @@ features.
 So a PDS pair is a drawn picture of an average, with a list of numbers as its text. Nothing is optimized and no
 expert is trained.
 
-PDS tests in its own set-up: the language network is the frozen text part of the image-text model, and the
-image network is a different one (a ResNet-50) trained on the small set. It re-built LoRS in that set-up. On
-Flickr30K:
+PDS tests in its own set-up. The language network is the frozen text part of the image-text model. The image
+network is not LoRS's NFNet but NF-ResNet50, pretrained on ImageNet (the paper also reports a small vision
+transformer, ViT-T/16). The paper's text says this network is trained on
+the small set; in its released code it stays frozen too, and only a small layer on the text side is trained.
+PDS re-built LoRS in that set-up. On Flickr30K:
 
 | Flickr30K, PDS's set-up | 100 pairs | 300 pairs |
 |---|---|---|
@@ -173,8 +172,8 @@ Flickr30K:
 Trained on all the real pairs, the same network scores 46.0 / 28.5. PDS alone is also reported at a budget of
 1,500, where it keeps 1,334 pairs and reaches 28.8 / 20.5.
 
-The paper's own tests show that the drawing, the closest caption and the dropping of unmatched pairs each add
-to the score.
+In the paper's own tests, drawing with the closest caption beats using real photos, and dropping unmatched pairs
+adds to the score. Drawing without the caption does not beat real photos in both directions.
 
 <details class="more">
 <summary>Those tests, with their numbers</summary>
@@ -186,7 +185,7 @@ the score falls to 7.4% and 5.3%.
 
 </details>
 
-One caution matters most. The LoRS sets were made with one image network (NFNet) and tested here on another (ResNet-50). Lesson 7 showed that matching methods lose much of their score in such a test. So the table shows that PDS transfers better. It does not show that PDS is better in LoRS's own set-up.
+One caution matters most. The LoRS sets were made with one image network (NFNet) and tested here on another (NF-ResNet50). Lesson 7 showed that matching methods lose much of their score in such a test. So the table shows that PDS transfers better. It does not show that PDS is better in LoRS's own set-up.
 
 <details class="more">
 <summary>The cautions, one by one</summary>
@@ -199,8 +198,32 @@ One caution matters most. The LoRS sets were made with one image network (NFNet)
   The best of them reaches 6.7% and 3.6% at 100 pairs.
 - PDS's stored text only works with the language network that made it, and that same network is used in the
   test.
+- Its released code picks the best checkpoint on the test set.
 - PDS does not compare itself with EDGE. The two papers use different set-ups, so their numbers cannot share a
   table.
+</details>
+
+A December 2026 preprint, [CM2](/papers/cm2-2026), co-written by the author of this site, keeps PDS's frozen models and its
+test. It replaces the grouping, matching and averaging steps: the photo groups and caption groups are learned
+together, by gradient steps, so the pairing is part of the learning. Still no network is trained. Its authors
+report higher mean recall (the average of the six recall numbers of lesson 7) than PDS in all 16 of their
+settings: two datasets, four budgets, two image networks. At 100 pairs on Flickr30K with NF-ResNet50, that is
+14.3 / 11.0 against PDS's 10.2 / 7.9. The lead is much smaller on the second image network, and learning the
+pairing alone scores about the same as PDS in the paper's own test.
+
+<details class="more">
+<summary>The cautions for CM2</summary>
+
+- **Which part helps.** In its own tests, learning the pairing alone scores about the same as PDS. Most of the
+  gain appears only with an added term that keeps each learned group close to the real features it stands for;
+  every variant without it is within about 1.4 points of PDS.
+- **Small margins.** With the second image network (ViT-T/16) the margins are 0.5 to 1.9 points, about what the
+  paper says re-running the generator can change. At 100 pairs on Flickr30K its photo → caption score there is
+  slightly below PDS's (6.4 against 6.6).
+- **The baselines.** The PDS numbers at 500 and 1,000 pairs are CM2's own re-runs.
+- **The test.** Like PDS's code, it picks the best checkpoint on the test set, has no row for random real pairs,
+  and is not compared with matching methods in their own set-ups.
+
 </details>
 
 ## Where this route stands
@@ -209,17 +232,18 @@ Put the two halves of the course next to each other.
 
 - **For classes**, lesson 5 ended with generative methods that are competitive on ImageNet-1K with a teacher's
   labels, and with the cost moved into a generator that others trained.
-- **For pairs**, the generative route is at the start. The atlas lists two papers. EDGE is cheaper than LoRS. With 500 pairs it scores lower. With 1,000 pairs, in EDGE's own runs, the two are close. The other trains nothing. In its own
-  set-up it is ahead of its authors' re-builds of two matching methods.
+- **For pairs**, the generative route is at the start. The atlas lists three papers. EDGE is cheaper than LoRS. With 500 pairs it scores lower. With 1,000 pairs, in EDGE's own runs, the two are close. PDS trains nothing. In its own
+  set-up it is ahead of its authors' re-builds of two matching methods. CM2's authors report it ahead of PDS in
+  that same set-up, by small margins on one of the two networks.
 
-Neither paper reports a small set that matches the full data. Neither compares itself with the matching
+None of them reports a small set that matches the full data. None compares itself with the matching
 methods of 2026, but one of those did it for EDGE: [PTM-ST](/papers/ptm-st-2026) puts EDGE's reported numbers
 next to its own in the same set-up at 1,000 pairs, 23.8% and 17.5% against EDGE's 14.5% and 9.9% on Flickr30K.
-We found no paper that does this for PDS.
+We found no paper that does this for PDS or CM2.
 
 As in lesson 5, the large models are not counted. The generator, the captioner and the image-text model were
 trained by others on far more pairs than the dataset being condensed, and a row of random real pairs does not
-control for that. What the two papers do show is that the expensive part of lessons 7 and 8, the experts and
+control for that. What these papers do show is that the expensive part of lessons 7 and 8, the experts and
 the long optimization, is not the only way to get a usable set of pairs.
 
 If you want a small set of pairs today, the matching methods of lesson 8 still score highest. If you cannot
@@ -234,10 +258,12 @@ The last lesson collects what is still open, in both halves.
 - A text-to-image model turns a caption into a pair. Pairs from an unchanged generator train about as well as
   random real pairs, no better.
 - EDGE adjusts the generator with a contrastive goal and a variety goal, samples once, and writes new captions.
-  It is cheaper than LoRS, by how much depends on what is counted, and not better.
-- PDS trains nothing: it averages groups of real photo and caption features and draws a picture of each average.
-- The text is a readable sentence in EDGE and a list of numbers in PDS.
-- So far the generative route for pairs is cheaper, not better, and rests on two papers in two different
+  It is cheaper than LoRS (by how much depends on what is counted), scores below LoRS at 500 pairs, and at 1,000
+  is level only from photo to caption. It holds its score better on other image networks in its own test, and keeps readable sentences.
+- PDS trains no network while making the set: it averages groups of real photo and caption features and draws a
+  picture of each average. CM2 learns the groups of both sides together.
+- The text is a readable sentence in EDGE and a list of numbers in PDS and CM2.
+- So far the generative route for pairs is cheaper, not better, and rests on three papers in two different
   set-ups.
 
 </div>
@@ -246,9 +272,10 @@ The last lesson collects what is still open, in both halves.
 <summary>Check yourself: a generated picture fits its caption very well by a pretrained model's score. Why is that not enough?</summary>
 
 Because a score for fit says nothing about training. In EDGE's test, 500 pairs from an unchanged generator
-trained a network about as well as 500 random real pairs. The likely reasons are that the pictures are too easy
-and too alike, and that they are drawings tested against real photos. The fit score does not measure any of
-these.
+trained a network about as well as 500 random real pairs. Possible reasons: nothing in the generator's training
+ties a picture to its caption the way contrastive training needs (EDGE's explanation), the pictures may be too
+easy and too alike, and they are drawings tested against real photos. None is proven, and the fit score measures
+none of them.
 
 </details>
 

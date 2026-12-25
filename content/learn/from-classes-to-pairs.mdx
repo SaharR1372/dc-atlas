@@ -2,26 +2,65 @@
 title: "From classes to pairs"
 order: 7
 part: image-text
-question: "What is left of the problem when there are no classes?"
-answer: "The data are pairs of a photo and a sentence, and the task is to find the partner. There are no classes, so the size of the small set is counted in pairs. The score is retrieval, and whether a pair helps depends on the other pairs in the set."
+question: "Can a few hundred photo and caption pairs teach a model to match pictures and words?"
+answer: "Photo and caption pairs are the data behind vision-language models such as CLIP. Condensing them means making a few hundred synthetic pairs that teach two pretrained networks, one for images and one for text, to match photos with their captions. The budget is counted in pairs and the score is retrieval. The first method reached less than a third of the full-data score with 100 pairs."
 ---
 
-## A different kind of data
+## Why pairs
 
-Everything so far was classification: each image belongs to one of a fixed list of classes. Much of today's
-training data does not look like that. It is **pairs**: a photo and a sentence that describes it.
+Everything so far was classification: each image belongs to one of a fixed list of classes, like cat or ship.
+Much of today's training data does not look like that. It is **pairs**: a photo and a sentence that describes it,
+like a picture and its caption on a web page.
 
-A network trained on pairs learns two things at once. One part turns a photo into a list of numbers, the other
-part turns a sentence into a list of numbers of the same length. Take three pairs: an airplane, a stop sign, a
-zebra. Training makes the airplane photo score high with the airplane sentence and low with the other two
-sentences, and the same for each sentence against the three photos. This is called **contrastive** training.
-Afterwards, a photo and a sentence that belong together land close to each other.
+<PairCards>
+Real photos from COCO, a standard image-text dataset, each shown with one of its five captions, unchanged. Photo
+credits are listed under the second figure of this lesson.
+</PairCards>
 
-With no classes to name, the usual test for such a network is **retrieval**: give it a sentence and ask it to
-find the right photo among many, or give it a photo and ask for the right sentence.
+Pairs like these are the data behind **vision-language models**, the models that connect pictures and words.
 
-Below, a **pretrained** network of this kind (one already trained by others on a very large set of pairs) is
-tested on real photos. Nothing is condensed yet. The point is to see what the score means.
+- **[CLIP](https://arxiv.org/abs/2103.00020)** (2021) was trained on 400 million pairs from the internet, with one
+  task: tell which caption goes with which photo. Nobody labeled classes for it. Afterwards it can find photos from
+  a sentence, and sort photos into classes it was never trained on, just by naming them.
+- **Assistants that answer questions about pictures**, such as [LLaVA](https://arxiv.org/abs/2304.08485) (2023), are
+  built from networks trained before: CLIP's image network and a large language model. Pairs teach the two to work
+  together. In LLaVA's first training stage both stay frozen and only a small connecting layer is trained, on
+  595,000 photo and caption pairs.
+
+In both, pairs teach an image network and a language network to agree. That step is what this half of the course
+is about. Its research name is **multimodal dataset distillation**. The question of lesson 1 comes back: could a
+few hundred well-made pairs do the work of all the real ones? Every new idea for such a model, a new network, a new
+loss, a new mix of data, means passing all the pairs through two networks again. A small set that stood in for
+them would make that cheap.
+
+Research is far from that scale. It works mostly on two small benchmarks: Flickr30K, with about 29,000 training
+photos, and COCO, with about 113,000, each photo with five captions. Like LLaVA, it starts from networks trained
+before. Unlike LLaVA, it usually takes an image network and a language network that were each trained on their own
+kind of data. Can a few hundred
+synthetic pairs teach those two to match photos with captions? So far only partly, and nobody uses such sets in
+practice yet.
+
+## How a network learns from pairs
+
+A model for pairs has two networks side by side. The **image network** turns a photo into a list of numbers, its
+features (the word from [lesson 3](/learn/three-ways-to-match)). The **language network** does the same for a
+sentence. A small layer on top of each brings the two lists to the same length, so that a photo and a sentence can
+be compared. Which of these parts are trained, and which are kept fixed, matters for every number in lessons 7 to 9.
+Together with the dataset, the test and the pretrained networks, this choice is what the next lessons call the
+**set-up**.
+
+Take three pairs: an airplane, a stop sign, a zebra. Training makes the airplane photo score high with the
+airplane sentence and low with the other two sentences, and the same for each sentence against the three photos.
+This is called **contrastive** training: every other pair in the same batch serves as a wrong answer. Afterwards,
+a photo and a sentence that belong together land close to each other.
+
+This also changes how a network is scored. In lessons 1 to 6 the score was **accuracy**: the share of real test
+photos put in the right class. With no classes to name, the usual test is **retrieval**: give the network a
+sentence and ask it to find the right photo among many, or give it a photo and ask for the right sentence.
+
+Below, CLIP itself is tested on real photos: the public version, **pretrained** (already trained by OpenAI on its
+400 million pairs). Nothing is condensed yet. CLIP is used here as a ruler, to show what the score means. It is not
+the model that the condensed pairs will train.
 
 <p class="guess"><b>Guess before you try:</b> when the network misses, what kind of photo does it pick?</p>
 
@@ -42,21 +81,23 @@ question, all 48 candidates are ranked by how close their numbers are to the que
   The caption is not a label that belongs to one photo. It fits several.
 
 That last point is the first big difference from classes. A class label is right or wrong. A caption fits other
-photos more or less well. And contrastive training treats every other pair in the same step as a wrong answer,
-so two near-twins are pushed apart even though the caption fits both. Whether a pair helps depends on the other
-pairs in the set.
+photos more or less well. Contrastive training still treats every other pair in the batch as a wrong answer, so the
+airplane caption is pushed away from the other airplane photo, even though it describes it well. In a small set,
+each such false lesson counts a lot. Whether a pair helps depends on the other pairs in the set, and lesson 8
+shows a method built on this.
 
 ## The score: recall at K
 
 The score counts hits. **Recall at 1** (R@1) is the share of questions where the right partner is first.
 **Recall at 5** and **at 10** count it as a hit if the right partner is anywhere in the top five or ten.
 
-There are two directions, and papers give them different names:
+There are two directions. This course writes them as arrows: photo → caption and caption → photo. Papers use two
+names that are easy to mix up, because they name what is found, not what is asked:
 
-- **Image retrieval** (IR): a caption is the question, the answer is a photo.
-- **Text retrieval** (TR): a photo is the question, the answer is a caption.
+- **Text retrieval** (TR) is photo → caption.
+- **Image retrieval** (IR) is caption → photo.
 
-So one result is six numbers: IR and TR, each at 1, 5 and 10. And all six depend on something that accuracy
+So one result is six numbers: both directions, each at 1, 5 and 10. And all six depend on something that accuracy
 never depended on: how many candidates there are to choose from.
 
 <p class="guess"><b>Guess before you look:</b> the network above finds the right photo first for 83% of 48 captions. With 5,000 candidate photos, will it still be about 80%, 50% or 30%?</p>
@@ -88,22 +129,27 @@ This is [lesson 6](/learn/reading-results) again, with new questions.
 
 ## Condensing pairs
 
-Now the condensation problem can be stated. From all the real pairs of a dataset (well over a hundred thousand
-for the two datasets used so far), make a few hundred synthetic pairs, so that a network trained on them
-retrieves well on real test pairs. The reason is the same as before: training on the full set is slow, and a
-small set would make repeated training cheap. Nobody uses such sets in practice yet.
+Now the condensation problem can be stated. From all the real pairs of a dataset, make a few hundred synthetic
+pairs, so that the networks trained on them retrieve well on real test pairs.
 
-Four things change compared with lessons 1 to 6.
+Five things change compared with lessons 1 to 6.
 
+- **The answer is learned too.** For classes, each synthetic image had a fixed target: its label. Here the target
+  of a synthetic image is its synthetic text, which is being changed at the same time, and every other pair in the
+  set serves as a wrong answer. So the set has to be made as a whole, not one image at a time.
 - **The budget is a number of pairs.** There are no classes, so "images per class" has no meaning. Typical
-  budgets are 100 to 1,000 pairs.
+  budgets are 100 to 1,000 pairs. Papers state them against the photos: 100 pairs is about 0.3% of Flickr30K's
+  training photos.
 - **Both halves have to be made.** A synthetic pair is a synthetic image and a synthetic text.
 - **The text is not a sentence.** A sentence is made of words, and words cannot be changed a little at a time
   the way pixels can. Most methods so far store each text as the numbers a language network makes from a
   sentence, and change those numbers, not words. Such a caption cannot be read directly. The first paper shows
-  the closest real sentence instead.
+  the closest real sentence instead. The stored numbers are what comes out of the language network, so a training
+  step on them skips that network, and the set works only with the language network that made it.
 - **The networks are not trained from scratch.** In lessons 1 to 6 the network started from random weights.
-  Here it starts from pretrained networks: one for images, one for language. In the first method the image
+  In the usual set-up it starts from pretrained networks: one trained on images alone, one on text alone. In the first paper's
+  words, they have had "no exposure to the other modality", so matching photos with sentences is learned from
+  the small set only. In the first method the image
   network keeps training, the language network is **frozen** (its weights are not changed), and a small layer on
   top of the language network is trained to bring the two together.
 
@@ -114,9 +160,10 @@ on both halves at once. First, experts are trained on all the real pairs, as in 
 short stretch of training on them moves both to where the experts went.
 
 Its results on Flickr30K with an image network called NFNet and a frozen language network called BERT, at
-recall at 1 on the 1,000-photo test set. The model in the figures was trained on hundreds of millions of pairs. These networks were not. They learn to match photos and sentences from Flickr30K alone, so the numbers are much lower.
+recall at 1 on the 1,000-photo test set. These networks were never trained on pairs. They learn to match photos
+and sentences from Flickr30K alone, so every number is far below CLIP's in the figures.
 
-| Trained on | Photo → caption (TR@1) | Caption → photo (IR@1) |
+| Trained on | Photo → caption | Caption → photo |
 |---|---|---|
 | 100 condensed pairs | 9.9% | 4.7% |
 | 1,000 condensed pairs | 13.3% | 7.9% |
@@ -124,19 +171,28 @@ recall at 1 on the 1,000-photo test set. The model in the figures was trained on
 | all real pairs | 33.9% | 27.3% |
 
 Two things stand out. A hundred condensed pairs beat a thousand selected real ones, clearly in one direction
-and barely in the other. And all of it is far below
-the full data: the gap that [lesson 1](/learn/what-is-condensation) started with is wide open here. On COCO, the larger dataset, the same
-method reaches 2.5% and 6.8% (photo to caption) with 100 and 1,000 pairs.
+and barely in the other. And all of it is far below the full data: the gap that
+[lesson 1](/learn/what-is-condensation) started with is wide open here. The gap is about small budgets, not about
+pairs being impossible to condense: with a set of 10% of Flickr30K's size, the same method reaches 32.1% and
+24.1%, close to the full data.
 
 **Do both halves matter?** The paper tested that at 100 pairs (photo to caption, recall at 1). Condensing only
 the texts gave 1.3%. Condensing only the images gave 3.5%. Condensing both together gave 9.9%. The pair has to
 be made as a pair.
 
-**One warning already.** With a different language network the numbers change completely. Replacing BERT by the
-text part of CLIP, which was itself trained on photo and sentence pairs, raises the 100-pair result from 9.9% to
-31.4% and the full-data result from 33.9% to 61.2%. The choice of pretrained networks is part of every number
-in this half of the course. The pairs are also tied to the network they were made with: tested with other image
-networks, the 9.9% falls to between 3.1% and 5.2%.
+**One warning already.** With a different language network the numbers change completely. The paper repeated
+everything with the text part of CLIP in place of BERT, a network that was itself trained on photo and sentence
+pairs. A 100-pair set made that way scores 31.4% where the BERT set scored 9.9%, and the full data gives 61.2% in
+place of 33.9%. The choice of pretrained networks is part of every number in this half of the course.
+
+<details class="more">
+<summary>Two more results</summary>
+
+- **COCO**, the larger dataset: the same method reaches 2.5% and 6.8% photo to caption with 100 and 1,000 pairs.
+- **Other image networks**: the pairs are tied to the network they were made with. Tested with other image
+  networks, the 9.9% falls to between 3.1% and 5.2%.
+
+</details>
 
 The next lesson follows what came after: methods that tell the network a caption also partly fits other photos,
 and methods that need no experts.
@@ -148,10 +204,15 @@ and methods that need no experts.
 - Pairs have no classes. The budget is a number of pairs, and the score is retrieval: recall at 1, 5 and 10, in
   two directions.
 - A retrieval score depends on how many candidates there are. Never compare scores from different test sets.
-- A caption fits more than one photo. Whether a pair helps depends on the other pairs in the set.
-- Condensed text is a list of numbers, not a sentence, and the networks start from pretrained ones.
-- The first method reached 9.9% with 100 pairs where the full data gives 33.9%, in one set-up. A different
-  language network alone moves that to 31.4%.
+- Pairs train vision-language models. Condensing them asks whether a few hundred synthetic pairs can teach two
+  pretrained networks to match photos with captions.
+- A caption fits more than one photo, and training treats every other photo as wrong. Whether a pair helps
+  depends on the other pairs in the set.
+- In most methods, condensed text is a list of numbers, not a sentence, and works only with the networks that
+  made it.
+- The first method reached 9.9% with 100 pairs where the full data gives 33.9%, in one set-up. Made the same way
+  with a different language network, a set scores 31.4%, where the full data then gives 61.2%. The two cannot be
+  ranked.
 
 </div>
 
@@ -159,8 +220,8 @@ and methods that need no experts.
 <summary>Check yourself: paper A reports R@1 = 31% and paper B reports R@10 = 46% for 100 condensed pairs. Which is better?</summary>
 
 You cannot tell. The first counts only first place, the second the top ten. Even at the same K you would need
-the same direction, the same test set and size, and the same pretrained networks. In this lesson the same 100
-pairs score 9.9% with one language network and 31.4% with another.
+the same direction, the same test set and size, and the same pretrained networks. In this lesson a 100-pair set
+made with one language network scores 9.9%, and one made the same way with another scores 31.4%.
 
 </details>
 
@@ -169,7 +230,8 @@ pairs score 9.9% with one language network and 31.4% with another.
 
 A class label is shared by many images and is either right or wrong. A caption belongs to one photo but fits
 others more or less well, as the two airplane photos showed. Contrastive training treats every other pair in
-the same step as a wrong answer, so near-twins are pushed apart even though the caption fits both.
+the batch as a wrong answer, so the airplane caption is pushed away from the other airplane photo even though it
+describes it well.
 
 </details>
 

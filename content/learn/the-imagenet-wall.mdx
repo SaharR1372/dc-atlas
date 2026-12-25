@@ -16,7 +16,7 @@ keeps every training step of its student network in memory, and needed up to 144
 matching needs gradients of gradients, class by class. Distribution matching avoids both and did run on all 1,000
 classes, but only on images shrunk to 64×64 pixels, and it reached 11.4% with 50 images per class.
 
-Before 2023, results on all 1,000 classes existed only on such shrunken images, and they were low. In 2023, two papers got past this limit in two different ways.
+Before 2023, results on all 1,000 classes existed only on such shrunken images, and they were low. Two papers published in 2023 moved past this in two different ways: one fixed the memory problem but kept the small images, the other worked at full size.
 
 ## First way: keep matching, fix the memory
 
@@ -58,8 +58,8 @@ is most of what the trained network gets.
 
 [SRe²L](/papers/sre2l-2023) (NeurIPS 2023) drops the network that is trained while the images are made. Images
 and network are no longer optimized together; methods built this way are called **decoupled**.
-Lesson 2's method was two loops, one inside the other. Here the loops are pulled apart and each is run once. It
-has three stages.
+Lesson 2's method trained a network on the images inside the loop that changed them. Here the only network is
+trained once, on real photos, before any image is made. It has three stages.
 
 The networks in this lesson are mostly ResNet-18, a standard 18-layer image network.
 
@@ -87,11 +87,11 @@ network trained on the same photos.
 
 ### What to notice
 
-- **Drag to about step 1,000, three quarters along the slider.** Before that you see noise, then lines and colors.
+- **Drag to about step 1,000, four fifths along the slider.** Before that you see noise, then lines and colors.
   By now most subjects can be recognized: a rooster, an ostrich, a tarantula. The pictures come out of the teacher alone. The stripes and repeats are normal for
   this method; these are not meant to pass as photos.
 - **Watch the two meters.** The image is asked for two things. The teacher must name the right class. Over the 100 images this happens early, with some setbacks on the way. And
-  the statistics inside the teacher must look like those it stored from real photos. That gap first gets wider, for about 70 updates. Then it shrinks, with ups and downs. At the end about a tenth of it is left.
+  the statistics inside the teacher must look like those it stored from real photos. That gap first gets wider, by about a quarter, over the first 25 updates. It is back to its starting size by about update 80, then shrinks with ups and downs. At the end about a tenth of it is left.
 - **Follow the curve.** A second network that took no part in the run cannot name any image at first. At the end
   it names 94 of the 100. So a second convolutional network, trained on the same photos, reads them too. That is
   one check, with one kind of network, on one run.
@@ -165,8 +165,9 @@ reports 42.0%. SRe²L reported 21.3%, but with a different training recipe; [les
 much of such a gap can come from the recipe. The paper's own test is more telling: random crops with the same
 teacher labels already reach 37.9%. RDED builds the set in 7 minutes. SRe²L takes 6 hours. Both times assume the trained network already exists. Note what "ten images per class" means here: each image holds four real crops.
 
-Later methods of this family combine both ideas. [EDC](/papers/edc-2024) starts the recover stage from real
-photos instead of noise and reports 48.6% with the same data, budget and network, and its own training recipe.
+Later methods of this family combine both ideas. [EDC](/papers/edc-2024) starts the recover stage from RDED's images instead of
+noise, uses several trained networks instead of one as teachers, and reports 48.6% with the same data, budget and
+student network (ResNet-18), and its own training recipe.
 
 If real crops with a teacher's labels do that well, how much of the accuracy comes from the images, and how much
 from the teacher? That question is [open](/problems#soft-labels-transfer-teacher-knowledge), and [lesson 6](/learn/reading-results) is

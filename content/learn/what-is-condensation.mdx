@@ -20,8 +20,8 @@ Each draw takes one random photo from each class. The random draws and the conde
 same recipe: a small convolutional network is trained from scratch on the ten images, with the training recipe of
 the method that made the condensed images (trajectory matching, [lesson 3](/learn/three-ways-to-match)), and tested on the 10,000 CIFAR-10 test
 photos. One difference: the condensed set is trained with the step size the method learned (0.014 instead of
-0.01), as in the authors' evaluation. This difference does not explain the gap. We scored twelve draws again with the learned step size. The average was 16.5%, almost the same as before (16.6%). Each random draw is the average of three networks; the condensed set is the
-average of five. The condensed images come from a run of the authors' code, which reached 44.3% ± 0.6 (the paper
+0.01), as in the authors' evaluation. This difference does not explain the gap. We scored twelve draws again with the learned step size. The average was 16.4%, almost the same as before (16.6%). Each random draw is the average of three networks; the condensed set is the
+average of five. The condensed images come from a run of the authors' code, which reached 44.3% ± 0.6 with shorter expert runs than the paper's (lesson 3) (the paper
 reports 46.3%). The 84.8% for the full data was not measured here: it is the number reported in that method's
 paper, without a preprocessing step (whitening, lesson 3) that the other two use.
 </DrawCompare>
@@ -37,8 +37,11 @@ condensation**. The same field is also called **dataset distillation**; the two 
 
 Three things in the figure hold for most of the field.
 
-- **The small set is judged by training on it.** Nobody scores the images by how they look. The score is the
-  accuracy of a model that has seen nothing else.
+- **The small set is judged by training on it.** Nobody scores the images by how they look. The score is how well a
+  model trained on the small set alone does on real test data. In lessons 1 to 6 the task is classification, and the score is
+  the share of real test images put in the right class. Lessons 7 to 9 change the task to matching photos with
+  captions, and the score becomes retrieval, explained in [lesson 7](/learn/from-classes-to-pairs); there the networks start pretrained on other data. Lesson 10 looks
+  back at both.
 - **The images can be anything.** They do not have to be real photos, and usually they are not: each one has to replace thousands of photos.
 - **The budget is tiny and fixed.** Here it is one image per class. The usual budgets are 1, 10 or 50
   **images per class**, written IPC.
@@ -48,12 +51,36 @@ the rest of this course is about.
 
 ## Why it is useful
 
-Training a network on these ten images took us about 15 seconds. This helps in two cases: when a model must be trained many times, and when only a little data can be stored. Two of the three papers in lesson 3 (gradient matching and distribution matching) test their condensed sets on such uses: searching over
-network architectures, and continual learning. In continual learning, a model keeps learning new classes and can store only a few examples of the old ones. Today condensation is a research tool. It does not replace a full dataset.
+Training a network on these ten images took us about 15 seconds on a laptop GPU. Making them took far longer, so
+the saving comes when the set is reused. This helps in two cases: when a model must be
+trained many times, and when only a little data can be stored, sent or shared. Papers have tried condensed sets in
+several such places:
+
+- **Searching over network designs.** Many candidate networks are each trained briefly on the small set to rank
+  them. [Gradient matching](/papers/dc-2021) and [distribution matching](/papers/dm-2023), two methods of
+  lesson 3, test this.
+- **Continual learning.** A model keeps learning new classes and can keep only a few examples of the old ones.
+  The same two papers test condensed examples as that memory, and [later work](/papers/summarizing-stream-data-for-2024)
+  condenses a stream of incoming data into a small memory as it arrives.
+- **Federated learning.** Hospitals or phones train one model together without pooling their data. In
+  [FedDM](/papers/feddm-2023) each client sends a small synthetic set in place of model updates, and the paper
+  reports fewer rounds of communication.
+- **Sharing medical data.** [MedSynth](/papers/medsynth-2024) condenses medical image datasets into a small
+  generator that hospitals can share in place of patient images.
+- **Models that match pictures and words.** Models like CLIP learn from hundreds of millions of photo and
+  caption pairs. Lessons 7 to 9 ask whether a few hundred synthetic pairs can stand in for them, so far only on
+  small research datasets.
+- **Reinforcement learning.** [Behaviour distillation](/papers/behaviour-distillation-2024) condenses what an agent
+  needs into a few made-up pairs of a situation and an action, found without any expert examples. The paper reports that in
+  continuous-control tasks as few as four such pairs can train agents to competitive performance.
+
+Each was tested only in its own paper's set-up, and the atlas lists many more. Privacy, a hope for sharing, is disputed
+([lesson 10](/learn/what-is-open)). Today condensation is a research tool. It does not replace a full dataset.
 
 ## Where it started
 
-The paper that named the field, [Dataset Distillation](/papers/dd-2018) (Wang, Zhu, Torralba and Efros, 2018),
+The paper that named the field, [Dataset Distillation](/papers/dd-2018) (Wang, Zhu, Torralba and Efros, 2018;
+the name "condensation" came in 2021 with gradient matching, lesson 3),
 compressed the 60,000 training images of MNIST into **10 synthetic images**, one per digit. A network that
 always started from the same fixed weights and trained on those ten images went from 12.9% to 93.8% test accuracy
 ([lesson 2](/learn/learning-the-data) shows what changes when the starting weights are random). Training on all
@@ -76,7 +103,7 @@ Next: how can a method search for pixels at all?
 
 - Condensation makes a tiny synthetic training set; the test is to train on it and nothing else.
 - The images are made, not picked. Picking is coreset selection.
-- The gap to the full data is still wide.
+- At small budgets the gap to the full data is still wide.
 - Budgets are counted in images per class (IPC): 1, 10 and 50 are the usual ones.
 - "Condensation" and "distillation" of datasets are two names for one idea.
 

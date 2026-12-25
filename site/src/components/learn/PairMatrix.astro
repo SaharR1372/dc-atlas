@@ -38,6 +38,7 @@ const items = PICK.map((n) => ({ n, caption: g.items[n].caption }));
         ))}
       </div>
       <p class="pairmatrix-legend muted"><span>fits less</span><span class="pairmatrix-key" aria-hidden="true"></span><span>fits more</span><span class="pairmatrix-scale">(color runs from the lowest to the highest value in this table)</span></p>
+      <ol class="pairmatrix-keylist muted">{items.map((it) => <li>{it.caption}</li>)}</ol>
     </div>
     <div class="pairmatrix-read">
       <h3 class="film-h">Selected cell</h3>

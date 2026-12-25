@@ -93,8 +93,10 @@ explained:
     (retrieved as the training-set caption closest to the text prototype) as conditioning; the text
     prototype embedding itself is stored as the distilled text. No network (CLIP, unCLIP, or any
     evaluation encoder) is trained during distillation. At evaluation, the frozen CLIP text encoder is
-    paired with a trainable image backbone (ResNet-50 or ViT-Ti/16, distinct from the CLIP image
-    encoder used to build prototypes) fine-tuned on the distilled set.
+    paired with an ImageNet-pretrained image backbone (NF-ResNet50 or ViT-Ti/16, distinct from the CLIP
+    image encoder used to build prototypes). The paper's text says the model is fine-tuned on the
+    distilled set with the text encoder frozen; in the released code the image backbone is also frozen
+    (image_trainable defaults to False) and only the text-side projection is trained.
   evidence: >-
     Flickr30K@100 pairs, ResNet backbone (Table 1): PDS IR@1/5/10 7.9/25.8/37.3, TR@1/5/10
     10.2/28.2/39.0, vs LoRS (distilled with an NFNet image encoder and a CLIP text encoder, then tested on ResNet, so this is a
