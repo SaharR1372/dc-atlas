@@ -86,24 +86,25 @@ explained:
     from the trajectory-matching distance, so only deeper-layer parameters contribute to the loss. What is stored:
     identical to datm-2024 -- per-class synthetic images (pixels) plus learned soft labels; expert trajectories
     remain a synthesis-time cache, now trained with this data schedule.'
-  evidence: 'Table 1 (ConvNet, learned soft labels, DATM value in parens): CIFAR-10 IPC1/10/50/500/1000 = 47.2+/-0.6
-    (46.9) / 67.4+/-0.3 (66.8) / 77.0+/-0.5 (76.1) / 84.6+/-0.3 (83.5) / 86.7+/-0.2% (85.5) vs. full-data 84.8+/-0.1%;
-    CIFAR-100 IPC1/10/50/100 = 28.4+/-0.5 (27.9) / 47.8+/-0.2 (47.2) / 55.9+/-0.3 (55.0) / 58.5+/-0.3% (57.5) vs.
-    full-data 56.2+/-0.3%; Tiny-ImageNet IPC1/10/50 = 17.7+/-0.2 (17.1) / 32.3+/-0.4 (31.1) / 41.6+/-0.4% (39.7)
-    vs. full-data 37.6+/-0.4% -- PAD beats datm-2024 at every IPC in this table, by margins of roughly 0.3-1.9 points.
-    Cross-architecture (CIFAR-100 IPC50, Table 3a): PAD 55.91/52.35/44.97/45.92% on ConvNet/ResNet18/VGG/AlexNet
-    vs. DATM 55.03/51.71/45.38/45.74% -- PAD slightly ahead on ConvNet, ResNet18 and AlexNet, slightly behind on
-    VGG. Against RDED (Table 9, a decoupled-synthesis/realistic-selection method, outside this family): PAD wins
-    CIFAR-10 IPC1/50/500 (26.8/62.3/89.6% vs. RDED''s 23.5/50.2/87.2%) and CIFAR-100 IPC10/50 (50.2/59.3% vs. 48.1/57.0%),
-    but *loses* to RDED on CIFAR-100 IPC1 (16.4% vs. 19.6%) and on Tiny-ImageNet IPC1/10 (10.1/37.2% vs. 12.0/39.6%);
-    it wins on Tiny-ImageNet IPC50 (48.5% vs. 47.6%). Both are trained here with RDED''s teacher-based evaluation,
-    so these numbers do not compare with Table 1. Cost: run on 4x NVIDIA A100 (80GB each), the same hardware as
-    datm-2024. Ablation (Table 3, two benchmarks): neither FIEX nor FIEM alone reaches the full method -- e.g. baseline
-    66.7%, +FIEM 66.9%, +FIEX 67.2%, both 67.4% (CIFAR-10 at IPC10), and baseline 55.0%, +FIEM 55.5%, +FIEX 55.8%,
-    both 56.2% (CIFAR-100 at IPC50, where Table 1 prints 55.9%) -- isolating extraction-stage and embedding-stage
-    misalignment as two separate, additive, real problems, with FIEX (data schedule) contributing somewhat more
-    than FIEM (layer masking) in both cases. A separate comparison shows FIEX beats BLiP (a prior data-utility-based
-    pruning method) at matched IPC.'
+  evidence: >-
+    Table 1 (ConvNet, learned soft labels, DATM value in parens): CIFAR-10 IPC1/10/50/500/1000 =
+    47.2+/-0.6 (46.9) / 67.4+/-0.3 (66.8) / 77.0+/-0.5 (76.1) / 84.6+/-0.3 (83.5) / 86.7+/-0.2% (85.5)
+    vs. full-data 84.8+/-0.1%; CIFAR-100 IPC1/10/50/100 = 28.4+/-0.5 (27.9) / 47.8+/-0.2 (47.2) /
+    55.9+/-0.3 (55.0) / 58.5+/-0.3% (57.5) vs. full-data 56.2+/-0.3%; Tiny-ImageNet IPC1/10/50 =
+    17.7+/-0.2 (17.1) / 32.3+/-0.4 (31.1) / 41.6+/-0.4% (39.7) vs. full-data 37.6+/-0.4% -- PAD beats
+    datm-2024 at every IPC in this table, by margins of roughly 0.3-1.9 points. Cross-architecture
+    (CIFAR-100 IPC50, Table 3a): PAD 55.91/52.35/44.97/45.92% on ConvNet/ResNet18/VGG/AlexNet vs. DATM
+    55.03/51.71/45.38/45.74%. Against RDED (Table 9, a decoupled-synthesis/realistic-selection method,
+    outside this family): PAD wins CIFAR-10 IPC1/50/500 (26.8/62.3/89.6% vs. RDED's 23.5/50.2/87.2%) and
+    CIFAR-100 IPC10/50 (50.2/59.3% vs. 48.1/57.0%), but *loses* to RDED on CIFAR-100 IPC1 (16.4% vs.
+    19.6%) and on Tiny-ImageNet IPC1/10 (10.1/37.2% vs. 12.0/39.6%); it wins on Tiny-ImageNet IPC50
+    (48.5% vs. 47.6%). Both are trained here with RDED's teacher-based evaluation, so these numbers do
+    not compare with Table 1. Ablation (Table 3, two benchmarks): neither FIEX nor FIEM alone reaches
+    the full method -- e.g. baseline 66.7%, +FIEM 66.9%, +FIEX 67.2%, both 67.4% (CIFAR-10 at IPC10),
+    and baseline 55.0%, +FIEM 55.5%, +FIEX 55.8%, both 56.2% (CIFAR-100 at IPC50) -- isolating
+    extraction-stage and embedding-stage misalignment as two separate, additive, real problems, with
+    FIEX (data schedule) contributing somewhat more than FIEM (layer masking) in both cases. A separate
+    comparison shows FIEX beats BLiP (a prior data-utility-based pruning method) at matched IPC.
   limitations: 'The share of masked shallow-layer parameters is tuned per dataset and IPC (0% at IPC=1, up to 75%
     at IPC=1000), while the FIEX ratios are the same for all budgets. Inherits datm-2024''s full cost and label-regime
     profile: the same cached-expert-trajectory infrastructure, 4x 80GB-A100 compute, and learned soft labels (so

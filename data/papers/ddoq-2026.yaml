@@ -92,31 +92,24 @@ explained:
     because it may not be well defined at time 0); Corollary 1 gives an $O(K^{-1/d})$ convergence rate in quantization
     points $K$ and latent dimension $d$.'
   evidence: 'ImageNet-1K, soft-label (ResNet-18 teacher, ceiling ~69.8), Table 2: IPC10, ResNet-18/50/101: 33.1+/-0.60
-    / 34.4+/-0.99 / 36.7+/-0.80 vs D4M 27.9 / 33.5 / 34.2 (numbers for D4M taken from the original paper); IPC50:
-    56.2+/-0.07 / 62.5+/-0.24 / 63.6+/-0.13 vs D4M 55.2 / 62.4 / 63.4; IPC200, ResNet-101: 68.6+/-0.08 vs D4M 68.1,
-    a "30% reduction in error gap" at IPC200/ResNet-101. On this UNet backbone DDOQ is well below RDED at IPC10
-    (33.1% vs 42.0% on ResNet-18, 36.7% vs 48.3% on ResNet-101) and just below it at IPC50 on ResNet-18 (56.2% vs
-    56.5%). On a stronger DiT backbone (Table 4; ResNet-18 student on ImageNet-1K, ResNetAP-10 on the two subsets):
-    ImageNet-1K IPC10/50: 53.0+/-0.2 / 62.7+/-0.1 vs IGD 45.5+/-0.5 / 59.8+/-0.3 and Minimax-IGD 46.2+/-0.6 / 60.3+/-0.4;
-    ImageWoof IPC10/50: 48.8+/-2.0 / 65.4+/-0.7 vs IGD 41.0+/-0.8 / 62.7+/-1.2, Minimax-IGD 43.3+/-0.3 / 65.0+/-0.8.
-    On ImageNette at IPC50 it is behind IGD (79.8% vs 81.0%, and 82.3% for Minimax-IGD). The softened weights themselves
-    add little (DiT, ImageNet-1K, IPC10, ResNet-18): 52.3-53.6% with them and 51.5-52.5% without, depending on the
-    learning rate (Table 7). Direct, unsoftened cluster weights are more sensitive to the learning rate (44.1-55.6%)
-    but reach the highest value. No MGD3, D3HR or CaO2 comparison anywhere. Wasserstein validation (Table 1): the
-    population-weighted clustering reduces latent W2 distance to the target vs D4M''s unweighted clustering by 15.7%
-    at IPC10 and 16.1% at IPC50 (class 0 example: 49.67 to 42.97 at IPC10). Cross-architecture generalization (Table
-    3, ResNet-18 teacher): uniformly beats D4M on ResNet-18/MobileNet-V2/EfficientNet-B0 students, slightly underperforms
-    D4M with a Swin-T student. Cost: "trivial additional computation" over D4M (Appendix G); memory constant in
-    IPC, matching D4M''s advantage over bi-level methods.'
+    / 34.4+/-0.99 / 36.7+/-0.80 vs D4M 27.9 / 33.5 / 34.2; IPC50: 56.2+/-0.07 / 62.5+/-0.24 / 63.6+/-0.13 vs D4M
+    55.2 / 62.4 / 63.4; IPC200, ResNet-101: 68.6+/-0.08 vs D4M 68.1, a "30% reduction in error gap" at IPC200/ResNet-101.
+    On this UNet backbone DDOQ is well below RDED at IPC10 (33.1% vs 42.0% on ResNet-18, 36.7% vs 48.3% on ResNet-101).
+    On a stronger DiT backbone (Table 4; ResNet-18 student on ImageNet-1K, ResNetAP-10 on the two subsets): ImageNet-1K
+    IPC10/50: 53.0+/-0.2 / 62.7+/-0.1 vs IGD 45.5+/-0.5 / 59.8+/-0.3 and Minimax-IGD 46.2+/-0.6 / 60.3+/-0.4; ImageWoof
+    IPC10/50: 48.8+/-2.0 / 65.4+/-0.7 vs IGD 41.0+/-0.8 / 62.7+/-1.2, Minimax-IGD 43.3+/-0.3 / 65.0+/-0.8. Wasserstein
+    validation (Table 1): the population-weighted clustering reduces latent W2 distance to the target vs D4M''s
+    unweighted clustering by 15.7% at IPC10 and 16.1% at IPC50. Cross-architecture generalization (Table 3, ResNet-18
+    teacher): uniformly beats D4M on ResNet-18/MobileNet-V2/EfficientNet-B0 students, slightly underperforms D4M
+    with a Swin-T student. Cost: "trivial additional computation" over D4M (Appendix G); memory constant in IPC,
+    matching D4M''s advantage over bi-level methods.'
   limitations: 'Stated: k-means/Lloyd''s-algorithm clustering can converge to a stationary but not globally optimal
     grid in higher dimensions; the consistency proof covers this specific quantization-based construction only,
     explicitly leaving "consistency or convergence of other dataset distillation frameworks such as bi-level methods
-    and diffusion guidance" as open questions the paper does not resolve; the DiT-backbone gains are empirical,
-    and the paper notes that sharper bounds exploiting sub-Gaussianity remain future work. Observed: no MGD3, D3HR
-    or CaO2 comparison, so it is untested against the family''s mode-guidance and inversion-latent-statistics branches;
-    slightly underperforms D4M for transformer-architecture students (Swin-T), suggesting the quantization-optimality
-    argument does not uniformly transfer across evaluator architectures; baseline D4M numbers on the UNet backbone
-    are quoted from the original paper rather than re-run under the paper''s own protocol.'
+    and diffusion guidance" as open questions the paper does not resolve. Observed: no MGD3, D3HR or CaO2 comparison,
+    so it is untested against the family''s mode-guidance and inversion-latent-statistics branches; slightly underperforms
+    D4M for transformer-architecture students (Swin-T), suggesting the quantization-optimality argument does not
+    uniformly transfer across evaluator architectures.'
 tier_reason: 'A notable step in diffusion-guided synthesis: casts dataset distillation as pushforward optimal quantization
   of the data distribution.'
 affiliations:

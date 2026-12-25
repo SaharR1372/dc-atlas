@@ -81,25 +81,28 @@ explained:
     cosine LR schedule ($\zeta{=}2.5$).
   evidence: >-
     ImageNet-1K, PRISM's own evaluation protocol (Table 1, mean of 3 seeds): ResNet-18, IPC=10 49.4% vs
-    EDC 48.6%, RDED 42.0%, G-VBSM 31.4%, and SRe2L 21.3% (same value and spread as in SRe2L's own paper, while the re-runs in DELT, CIM and CV-DD range from 31.1% to 43.1%);
-    IPC=50 PRISM 59.0% vs EDC 58.0%; IPC=100 PRISM 60.9%. ResNet-101, IPC=50: PRISM 65.9% vs EDC 64.9%. At IPC=10 EDC is ahead on ResNet-50 (54.1% vs 51.1%) and ResNet-101 (51.7% vs 48.5%). Under DELT's evaluation protocol
-    (Table 1, marked $\ddagger$): ResNet-101, IPC=50, PRISM 66.7% vs DELT 66.1%; IPC=100, 70.4% vs 67.6%; at IPC=10 DELT is ahead (48.5% vs 40.7%). Diversity metric (Fig. 4): mean intra-class cosine
-    similarity for PRISM is below 0.83, versus 0.86-0.92 for SRe2L/G-VBSM/DELT, using a pretrained
-    ResNet-18 feature extractor. Recovery-only, no-KD diversity analysis (Table 2, ImageNet-1K, IPC on
-    the order of the full per-class image count, ResNet-18, VRAM at synthesis batch size 100): SRe2L
-    17.9% vs a real-data upper bound of 70.0%; PRISM's full multi-teacher, pre-distillation, 4-BN-teacher
-    configuration reaches 39.1% at 32.5 GB VRAM. With teachers re-sampled during synthesis, one teacher gives 18.3% and two separate teachers give 19.0% (13.0 GB). This test is run without any post-recovery optimization. Most of the gain comes from fixing the teacher per image before synthesis starts (18.3% to 32.4%). Decoupling adds 3.8 points (36.2%) and more batch-norm teachers add 2.9 (39.1%). Apart from this test, no result without relabeling is given, and there is no ImageNet-21K or CIFAR/Tiny-ImageNet result;
-    the authors state this choice is deliberate since PRISM's contribution is only visible at
-    large class count and scale.
+    EDC 48.6%, RDED 42.0%, G-VBSM 31.4%, and SRe2L 21.3%; IPC=50 PRISM 59.0% vs EDC 58.0%; IPC=100 PRISM
+    60.9%. ResNet-101, IPC=50: PRISM 65.9% vs EDC 64.9%. At IPC=10 EDC is ahead on ResNet-50 (54.1% vs
+    51.1%) and ResNet-101 (51.7% vs 48.5%). Under DELT's evaluation protocol (Table 1, marked
+    $\ddagger$): ResNet-101, IPC=50, PRISM 66.7% vs DELT 66.1%; IPC=100, 70.4% vs 67.6%; at IPC=10 DELT
+    is ahead (48.5% vs 40.7%). Diversity metric (Fig. 4): mean intra-class cosine similarity for PRISM
+    is below 0.83, versus 0.86-0.92 for SRe2L/G-VBSM/DELT, using a pretrained ResNet-18 feature
+    extractor. Recovery-only, no-KD diversity analysis (Table 2, ImageNet-1K, IPC on the order of the
+    full per-class image count, ResNet-18, VRAM at synthesis batch size 100): SRe2L 17.9% vs a real-data
+    upper bound of 70.0%; PRISM's full multi-teacher, pre-distillation, 4-BN-teacher configuration
+    reaches 39.1% at 32.5 GB VRAM. With teachers re-sampled during synthesis, one teacher gives 18.3%
+    and two separate teachers give 19.0% (13.0 GB). Most of the gain comes from fixing the teacher per
+    image before synthesis starts (18.3% to 32.4%). Decoupling adds 3.8 points (36.2%) and more
+    batch-norm teachers add 2.9 (39.1%). Apart from this test, no result without relabeling is given,
+    and there is no ImageNet-21K or CIFAR/Tiny-ImageNet result; the authors state this choice is
+    deliberate since PRISM's contribution is only visible at large class count and scale.
   limitations: >-
     VRAM scales linearly with the number of simultaneous BN teachers (6.5 GB for 1 teacher to 32.5 GB
-    for 4, Table 2), capping how many architectural priors can be combined per image on a single GPU;
-    no wall-clock synthesis time or GPU-hour comparison to SRe2L/G-VBSM/EDC is reported, only VRAM.
+    for 4, Table 2), capping how many architectural priors can be combined per image on a single GPU.
     The method still depends entirely on BN-statistics inversion and is not extended to normalization-
     free or LayerNorm/GroupNorm architectures (stated limitation). Cross-architecture generalization to
     unseen student backbones (ViT, ConvNeXt) is explicitly not tested, on the argument that PRISM's own
-    teacher pool already spans architectures -- an argument, not a measurement. Results without relabeling are given only at about 1200 images per class (Table 2, ResNet-18: SRe2L 17.9%, PRISM 39.1%), not at IPC 10, 50 or 100. Restricted to ImageNet-1K; no small-scale (CIFAR/Tiny-ImageNet) or
-    ImageNet-21K results are given.
+    teacher pool already spans architectures -- an argument, not a measurement.
 summary: Argues that decoupled distillation inherits the inductive bias of whichever teacher supervises
   it, over-smoothing intra-class diversity as dataset size grows; PRISM decouples logit-matching from
   batch-normalization-alignment supervision, assigning them to different teacher architectures (a primary

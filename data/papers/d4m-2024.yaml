@@ -93,14 +93,12 @@ explained:
     teacher) 7.7%. Tiny-ImageNet IPC=100: D4M 51.4% vs. SRe2L 50.8% (R18); a "D4M-G" variant, built by simply extracting
     200 of the already-distilled ImageNet-1K classes rather than distilling Tiny-ImageNet from scratch, nearly matches
     or exceeds dedicated D4M (53.3% R18), evidencing the claimed architecture/ dataset-versatility. CIFAR-10/100
-    (Table 1, small-scale, STM baselines KIP/FRePO/DSA/CAFE/TESLA copied from originals): D4M beats FRePo and TESLA
-    on CIFAR-100 IPC=10 by 2.5/3.3 points (45.0% vs. 42.5%/41.7%) but underperforms TESLA on CIFAR-10 IPC=10 (56.2%
-    vs. 66.4%), and the paper itself notes STM still wins at small category counts/IPC, TTM only becoming favorable
-    as classes grow. Cost (Table 6): on ImageNet- 1K, D4M synthesis is 2.7s/image at 6.1GB GPU memory (fixed, architecture-free)
-    vs. SRe2L 5.2s/34.8GB per image; MTT needs 79.9GB, and its 45.0s in the same table is the time of 10 iterations,
-    not of one image (both methods cost more as the matching network grows) — about 1.9 times faster than SRe2L
-    (the text also quotes a factor of 3.82). Key ablations: (1) Table 3 — applying an additional STM step (BN-distribution
-    matching) on top of D4M''s already-generated images *reduces* accuracy at every teacher (e.g. R18 teacher: 27.9%->23.6%,
+    (Table 1, small-scale): D4M beats FRePo and TESLA on CIFAR-100 IPC=10 by 2.5/3.3 points (45.0% vs. 42.5%/41.7%)
+    but underperforms TESLA on CIFAR-10 IPC=10 (56.2% vs. 66.4%), and the paper itself notes STM still wins at small
+    category counts/IPC, TTM only becoming favorable as classes grow. Cost (Table 6): on ImageNet- 1K, D4M synthesis
+    is 2.7s/image at 6.1GB GPU memory (fixed, architecture-free) vs. SRe2L 5.2s/34.8GB per image — about 1.9 times
+    faster than SRe2L. Key ablations: (1) Table 3 — applying an additional STM step (BN-distribution matching) on
+    top of D4M''s already-generated images *reduces* accuracy at every teacher (e.g. R18 teacher: 27.9%->23.6%,
     a 4.3-point drop), because it disrupts the fused image+text information already encoded by the diffusion conditioning
     — architecture matching is actively harmful once TTM is in place, not merely unnecessary; (2) Table 4 — replacing
     prototype initialization with random noise drops ImageNet-1K IPC=10 accuracy from 27.9% to 15.6% (a 12.3-point
@@ -111,9 +109,7 @@ explained:
     soft labels in Table 2, and no hard-label result on ImageNet-1K is reported, so the value of the images without
     soft labels is not known. The paper''s own stated limitation is a "significant performance degradation" at extreme
     low budgets (IPC=1/10), where CIFAR-10 IPC=10 D4M (56.2%) trails TESLA (66.4%) by 10 points despite winning
-    at larger IPC/more classes; text prompts are only class-name-level (no richer per-image captions, unlike later
-    VLM-prompted successors); the strength/guidance-scale hyperparameters (0.7/8) are tuned on ImageNet-1K/ResNet
-    and not shown to transfer automatically to other domains.'
+    at larger IPC/more classes.'
 affiliations:
 - Chinese Academy of Sciences
 - Institute of Computing Technology

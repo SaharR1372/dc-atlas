@@ -86,22 +86,22 @@ explained:
     features of real sequences are clustered into n regions per class and ranked by occupancy. For each of the most
     populated regions, the nearest real sequence among that region's own real members is taken, and each remaining
     region takes its nearest unused generated candidate, which may remain far from the center. The distilled set stores coordinates and labels; student training also needs the frozen teacher, which the storage numbers leave out.
-  evidence: On NTU RGB+D 60 Full49 (cross-subject, CTR-GCN student, five seeds, all sets trained with the same hard-label
-    plus teacher-KL objective), ProMoDD reaches 40.32% at 3 sequences per class versus 35.75% for class-wise k-means.
-    At 10 sequences per class it reaches 56.43% versus 56.31%, and at 100 it reaches 74.30% versus 74.08% for k-means
-    and 74.70% for random. On the Easy10 subset it is slightly below k-means at 5 and 10 sequences per class (87.46% versus 88.11%, and 92.48% versus 93.06%). Coordinate-space DM reaches 12.49% at 10 sequences per class. The same sets train ST-GCN
-    and MS-G3D under the same objective without regeneration (39.69% and 40.41% at 3 sequences per class on Full49).
-    Dense-first assignment beats the reversed assignment in 17 of 20 settings across Medium20, Hard20, Mixed30 and
-    Full49 at 3, 5, 10, 20 and 30 sequences per class, while Easy10 slightly favors the reverse. Offline construction
-    costs 4.56 GPU-h on one RTX 5090 for Full49 at 10 sequences per class, excluding feature-extractor and teacher
-    training. In the TTM ablation, soft teacher targets are the main contributor within the tested settings.
-  limitations: The paper concedes that gains narrow at larger budgets, where real-only selection reaches similar
-    accuracy at lower construction cost. A same-layer control finds no reliable gain from time-varying conditioning,
-    though one table shows a higher mean for it. Each generator is trained once with a single seed, so reported
-    deviations reflect variability in set construction (including diffusion sampling) and student training, but
-    not variability from independently retrained generators. The difficulty-stratified subsets overlap and were
-    ranked with test predictions, so they are descriptive. Generated-sample coverage is not directly measured, and
-    the t-SNE analysis is qualitative. Only single-person NTU RGB+D 60 classes are tested, and the real-to-generated
+  evidence: >-
+    On NTU RGB+D 60 Full49 (cross-subject, CTR-GCN student, five seeds, all sets trained with the same
+    hard-label plus teacher-KL objective), ProMoDD reaches 40.32% at 3 sequences per class versus 35.75%
+    for class-wise k-means. At 10 sequences per class it reaches 56.43% versus 56.31%, and at 100 it
+    reaches 74.30% versus 74.08% for k-means and 74.70% for random. Coordinate-space DM reaches 12.49%
+    at 10 sequences per class. The same sets train ST-GCN and MS-G3D under the same objective without
+    regeneration (39.69% and 40.41% at 3 sequences per class on Full49). Dense-first assignment beats
+    the reversed assignment in 17 of 20 settings across Medium20, Hard20, Mixed30 and Full49 at 3, 5,
+    10, 20 and 30 sequences per class. Offline construction costs 4.56 GPU-h on one RTX 5090 for Full49
+    at 10 sequences per class, excluding feature-extractor and teacher training. In the TTM ablation,
+    soft teacher targets are the main contributor within the tested settings.
+  limitations: >-
+    The paper concedes that gains narrow at larger budgets, where real-only selection reaches similar
+    accuracy at lower construction cost. A same-layer control finds no reliable gain from time-varying
+    conditioning. The difficulty-stratified subsets overlap and were ranked with test predictions, so
+    they are descriptive. Only single-person NTU RGB+D 60 classes are tested, and the real-to-generated
     mix follows a preset budget schedule, with adaptive choice left to future work.
 builds_on:
 - d4m-2024

@@ -65,31 +65,37 @@ explained:
     with a random-real-image-plus-soft-label control under the same unified protocol.
   evidence: >-
     ImageNet-1K, ResNet-18, IPC10, relabel+KD regime (Fig. 1 / Table 2): before unification, published
-    numbers span a 27.3-point range across methods; after RD3's unified protocol, the gap shrinks to
-    6.7 points, and at IPC10 most methods rise (SRe2L +18.9, D4M +17.5, G-VBSM +10.1, CDA +7.7, DWA +4.6, RDED +4.3) but EDC, the best published one, falls slightly (48.6% to 46.9%)
-    (Table 2 deltas: SRe2L +8.4, CDA +3.2, G-VBSM +3.9, DWA +4.0, EDC +2.1, RDED +2.4, D4M +5.0 at
-    IPC50 — i.e. the *original* papers were themselves under-tuned relative to what a good but fixed
-    protocol can achieve). Cross-architecture generalization at IPC50 (Table 3, single ResNet-18
+    numbers span a 27.3-point range across methods; after RD3's unified protocol, the gap shrinks to 6.7
+    points, and at IPC10 most methods rise (SRe2L +18.9, D4M +17.5, G-VBSM +10.1, CDA +7.7, DWA +4.6,
+    RDED +4.3) (Table 2 deltas: SRe2L +8.4, CDA +3.2, G-VBSM +3.9, DWA +4.0, EDC +2.1, RDED +2.4, D4M
+    +5.0 at IPC50 — i.e. the *original* papers were themselves under-tuned relative to what a good but
+    fixed protocol can achieve). Cross-architecture generalization at IPC50 (Table 3, single ResNet-18
     teacher, relabel+KD): performance variance stays within ~5% across the ResNet family but diverges
     sharply on MobileNet-V2 and ViT-B-16, where SRe2L/CDA/DWA degrade substantially (attributed to low
     image diversity) while D4M (generation-based, high diversity) reaches SOTA across most
     architectures. Efficiency (Fig. 3, IPC100, single RTX-3090, excluding classifier-training time):
-    synthesis time varies by up to 100x across methods (the paper's words; the figure shows about 1 hour for RDED and 694 hours for G-VBSM) despite near-identical accuracy — the paper
-    argues efficiency, not accuracy, is now the more informative axis of comparison. Overlooked
-    baseline (Section 5, Table 7): under the soft-label (relabel+KD) regime, random real images with soft labels beat every tested method on CIFAR-10/100, ImageNette and ImageNet-1K at IPC50 and IPC100; at IPC1 and IPC10 the best methods are still ahead on several of them (ImageNet-1K IPC10: random 45.8%, EDC 46.9%). The authors explain that on such coarse-grained datasets random sampling gives the most diversity while staying consistent with the teacher, though decoupled methods still win on fine-grained datasets
-    (TinyImageNet, ImageWoof) where representative image selection matters more. Under hard labels,
-    only Minimax and RDED (both producing realistic, class-representative images) beat random sampling
-    across most datasets/ratios; ImageNette is the exception, where random sampling is ahead of both from IPC10 on. SRe2L, CDA, G-VBSM and DWA mostly fall far below random sampling with hard labels. The paper says the same of EDC and D4M, but its tables are mixed for these two: EDC beats random on TinyImageNet at every budget (Table 15 vs Table 7).
+    synthesis time varies by up to 100x across methods (the paper's words; the figure shows about 1 hour
+    for RDED and 694 hours for G-VBSM) despite near-identical accuracy — the paper argues efficiency,
+    not accuracy, is now the more informative axis of comparison. Overlooked baseline (Section 5, Table
+    7): under the soft-label (relabel+KD) regime, random real images with soft labels beat every tested
+    method on CIFAR-10/100, ImageNette and ImageNet-1K at IPC50 and IPC100; at IPC1 and IPC10 the best
+    methods are still ahead on several of them (ImageNet-1K IPC10: random 45.8%, EDC 46.9%). The authors
+    explain that on such coarse-grained datasets random sampling gives the most diversity while staying
+    consistent with the teacher, though decoupled methods still win on fine-grained datasets
+    (TinyImageNet, ImageWoof) where representative image selection matters more. Under hard labels, only
+    Minimax and RDED (both producing realistic, class-representative images) beat random sampling across
+    most datasets/ratios. SRe2L, CDA, G-VBSM and DWA mostly fall far below random sampling with hard
+    labels.
   limitations: >-
     Confirms rather than resolves the underlying tension: the paper shows evaluation protocol explains
     most of the *inter-method* gap, but does not fully explain why *any* decoupled method beats hard-
     label random sampling in the first place (it attributes this to soft-label/teacher effects, echoing
     label-worth-2024 and DD-Ranking without adding a new mechanism). Efficiency comparisons explicitly
     exclude classifier/teacher training time, understating optimization- and selection-based methods'
-    true deployment cost. Only covers decoupled methods and random selection; gradient, trajectory and distribution matching are not tested. Single-GPU (RTX-3090) timing may not reflect cost at other hardware scales. The
-    "unified protocol" is itself one specific choice of batch size/LR schedule among many plausible
-    ones; the paper does not claim this specific choice is optimal, only that fixing *some* consistent
-    choice collapses most of the reported gap.
+    true deployment cost. Only covers decoupled methods and random selection; gradient, trajectory and
+    distribution matching are not tested. The "unified protocol" is itself one specific choice of batch
+    size/LR schedule among many plausible ones; the paper does not claim this specific choice is
+    optimal, only that fixing *some* consistent choice collapses most of the reported gap.
 summary: >-
   RD3 systematically studies how post-evaluation choices (augmentation, epoch-wise soft labels, and
   other protocol details introduced after decoupled distillation methods such as SRe2L) affect reported

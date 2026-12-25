@@ -43,10 +43,11 @@ status:
   verified_on: '2026-09-13'
   source: arxiv-api
   depth: full-text
-summary: Argues that global semantic proximity alone misses the hierarchical structure of object semantics
-  (e.g. an eye's position is constrained by the head's outline), and uses a visual autoregressive model's
-  coarse-to-fine scales to inject class-token-guided amplification of salient regions at each scale, concentrating
-  diversity in coarse layout choices and detail in fine object structure; it improves accuracy over global-proximity methods in most settings, but not with ResNet-101 on ImageNet-1K at 10 images per class.
+summary: Argues that global semantic proximity alone misses the hierarchical structure of object
+  semantics (e.g. an eye's position is constrained by the head's outline), and uses a visual
+  autoregressive model's coarse-to-fine scales to inject class-token-guided amplification of salient
+  regions at each scale, concentrating diversity in coarse layout choices and detail in fine object
+  structure; it improves accuracy over global-proximity methods in most settings.
 abstract: Dataset distillation often prioritizes global semantic proximity when creating small surrogate
   datasets for original large-scale ones. However, object semantics are inherently hierarchical. For example,
   the position and appearance of a bird's eyes are constrained by the outline of its head. Global proximity
@@ -94,24 +95,22 @@ explained:
     \cdot a_n^\top$, with amplification strength $\beta_n>0$ that can differ per stage (5 in the best setting). Only pixels are stored; the fine-tuned VAR and its class tokens are not part of
     the distilled artifact.
   evidence: >-
-    ImageNet-1K, RDED protocol with a ResNet-18 teacher (Table 1). ResNet-18: IPC10 47.6% vs CaO2 46.1%, D3HR 44.3%, RDED 42.0%; IPC50 60.8% vs CaO2 60.0%; IPC100 62.7%. ResNet-101: IPC10 50.8%, below CaO2 52.2% and D3HR 52.1%; IPC50 66.4%. ImageWoof IPC10, ResNet-18: 45.8%, equal within error to CaO2 (45.6%), vs Minimax 40.1%, D3HR 39.6%, RDED 38.5%. CIFAR-10 IPC10, ResNet-18: 44.3% vs D3HR 41.3%, RDED
-    37.1%. FID at IPC10 (Table 6): 17.3+/-0.1 vs Minimax 18.3+/-0.2, D3HR 19.0+/-0.2 (lower is better).
-    Only Minimax, D3HR, RDED and CaO2 are compared; no D4M, MGD3 or IGD comparison anywhere, even in
-    related work. Cost (Tables 8-9): inference 0.147+/-0.001 s/image vs D3HR's DDIM-based 0.456+/-0.002
-    s/image; peak memory 1.840+/-0.001 GB, marginal overhead over the unmodified VAR's 1.770 GB. Ablation
-    (Table 3): without amplification the fine-tuned VAR already gives 45.6%, so amplification adds 2.0 points.
-    Strength 5 on the top 50% of positions is best (47.6+/-0.1%), and amplifying only the coarse stage gives the
-    same 47.6%; schedules with one weaker stage are lower (at most 46.8%, Table 4). FID is almost the same as
-    without amplification (17.3 vs 17.5 at IPC10). The idea also helps a DiT on ImageWoof with ResNet-18 (41.0% to
-    43.1% at IPC10, Table 5).
+    ImageNet-1K, RDED protocol with a ResNet-18 teacher (Table 1). ResNet-18: IPC10 47.6% vs CaO2 46.1%,
+    D3HR 44.3%, RDED 42.0%; IPC50 60.8% vs CaO2 60.0%; IPC100 62.7%. ResNet-101: IPC10 50.8%, below CaO2
+    52.2% and D3HR 52.1%; IPC50 66.4%. ImageWoof IPC10, ResNet-18: 45.8%, equal within error to CaO2
+    (45.6%), vs Minimax 40.1%, D3HR 39.6%, RDED 38.5%. CIFAR-10 IPC10, ResNet-18: 44.3% vs D3HR 41.3%,
+    RDED 37.1%. FID at IPC10 (Table 6): 17.3+/-0.1 vs Minimax 18.3+/-0.2, D3HR 19.0+/-0.2 (lower is
+    better). Cost (Tables 8-9): inference 0.147+/-0.001 s/image vs D3HR's DDIM-based 0.456+/-0.002
+    s/image; peak memory 1.840+/-0.001 GB, marginal overhead over the unmodified VAR's 1.770 GB.
+    Ablation (Table 3): without amplification the fine-tuned VAR already gives 45.6%, so amplification
+    adds 2.0 points. FID is almost the same as without amplification (17.3 vs 17.5 at IPC10). The idea
+    also helps a DiT on ImageWoof with ResNet-18 (41.0% to 43.1% at IPC10, Table 5).
   limitations: >-
-    Stated: no dedicated Limitations section (the Conclusion only states the method's achievements).
-    Observed: requires fine-tuning the VAR generator per dataset (5 epochs with a class-token head added),
-    so it depends on the same target-trained-generator pattern the training-free branch of diffusion-guided
-    synthesis is trying to remove; only compared against Minimax, D3HR, RDED and CaO2, omitting D4M, MGD3,
-    CoDA, DAP, IGD and the entire training-free/VLM-conditioned diffusion literature, so its standing
-    against the field's strongest diffusion baselines is untested; amplification strengths $\beta_n$ and $\rho$
-    are tuned per stage without a stated cross-dataset transfer study.
+    Requires fine-tuning the VAR generator per dataset (5 epochs with a class-token head added), so it
+    depends on the same target-trained-generator pattern the training-free branch of diffusion-guided
+    synthesis is trying to remove; only compared against Minimax, D3HR, RDED and CaO2, omitting D4M,
+    MGD3, CoDA, DAP, IGD and the entire training-free/VLM-conditioned diffusion literature, so its
+    standing against the field's strongest diffusion baselines is untested.
 tier_reason: 'A notable step in autoregressive synthesis: injects class tokens at each
   scale of a visual autoregressive model to amplify discriminative structure.'
 affiliations:

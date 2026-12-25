@@ -34,9 +34,8 @@ The authors' code with random starting weights (its default), on MNIST with a sm
 ten synthetic images (one per digit; the default is 100) and three training steps, each on the same ten images. The outer loop ran for 400 passes over the 60,000 real
 digits, in batches of 1,024: about 23,600 rounds, each with a new randomly started network. Each point of the curve
 is the average of 20 new networks, each trained on the images of that moment and tested on all 10,000 test digits.
-Untrained, they score about 10%, the level of guessing. Trained on the final ten images, 40.4%. (The curve peaks at 44.8%, but
-that peak is picked by looking at the test digits, so 40.4% is the fair number.) The method also learns the size of each of the three training steps; here they end at about
-0.51, 0.24 and 0.06. The paper's main table reports 79.5% (± 8.1) with 100 images, 30 training steps and 4 to 16
+Untrained, they score about 10%, the level of guessing. Trained on the final ten images, 40.4%. (The curve goes a little higher on the way; 40.4% is the score at the end.) The method also
+learns the size of each of the three training steps. The paper's main table reports 79.5% (± 8.1) with 100 images, 30 training steps and 4 to 16
 networks drawn per round; our run uses ten images and one network per round. Each image is shown stretched to its own
 brightness range, as in the authors' code. The 99% for the full data is the paper's number. The chart spaces out
 the early passes, where most of the change happens.

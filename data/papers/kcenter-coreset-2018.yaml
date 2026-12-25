@@ -64,29 +64,32 @@ explained:
     points) and weakly-supervised (Ladder-network semi-supervised training using unlabeled points too) variants.
     In the loop: only the CNN being actively trained/queried each round (no separate teacher, generator, or bi-level
     optimization).'
-  evidence: 'CIFAR-10, CIFAR-100 and SVHN, fully- and weakly-supervised active learning (Figs. 3-4, accuracy vs.
-    number of labeled points, averaged over 5 random initial pools): k-Center-Greedy (with the robust MIP refinement)
-    outperforms Random selection, Best Empirical Uncertainty, DBAL (Bayesian MC-dropout), Best Oracle Uncertainty
-    (which even sees the true labels to compute uncertainty), k-Medoids, and BMDR across the labeled-point budget
-    curve, by a large margin in the weakly- supervised setting; the paper attributes weakly-supervised methods''
-    extra edge to better learned feature geometry, which its purely geometric criterion exploits more directly.
-    The method is comparatively less effective on CIFAR-100 than CIFAR-10/SVHN, which the paper attributes directly
-    to its own bound scaling with the number of classes $C$. tSNE qualitative check (Fig. 5): the method''s queries
-    evenly cover the feature-space distribution, while the uncertainty-oracle baseline''s queries cluster and fail
-    to cover large regions of the space, visually confirming the covering-radius rationale. Exact vs. greedy solver
-    (Fig. 6, Table 1, CIFAR-100, $b{=}5k$, $|\mathbf{s}^0|{=}10k$): the MIP-refined solution gives a "small but
-    significant" accuracy improvement over the 2-OPT greedy solution alone, at a runtime the paper gives as 360.23s
-    in total (104.2s distance matrix, 2s greedy 2-OPT, 244.03s MIP search; these parts add up to 350.23s) versus
-    greedy alone, both tractable at 50k-image scale on a single workstation CPU.'
-  limitations: The paper's own theoretical bound scales with the number of classes $C$, and the method is empirically
-    weaker on the 100-class CIFAR-100 than on 10-class CIFAR-10/SVHN — an explicit class-count limitation. Theorem
-    1's Lipschitz proof (Lemma 1) is derived for an $\ell_2$ output loss, not the cross-entropy loss actually used
-    in the reported experiments; the paper states its "theoretical study does not extend to cross-entropy loss"
-    though experiments suggest the resulting algorithm still works well with it. The zero-training-error assumption
-    underlying Theorem 1 is acknowledged as "not entirely realistic." The exact MIP refinement is not polynomial-time
-    in the worst case (only empirically tractable at the tested 50k-image scale); the method is never tested at
-    ImageNet scale, and incorporating uncertainty information into the otherwise purely geometric criterion is explicitly
-    left as "an open problem and a fruitful future research direction."
+  evidence: >-
+    CIFAR-10, CIFAR-100 and SVHN, fully- and weakly-supervised active learning (Figs. 3-4, accuracy vs.
+    number of labeled points, averaged over 5 random initial pools): k-Center-Greedy (with the robust
+    MIP refinement) outperforms Random selection, Best Empirical Uncertainty, DBAL (Bayesian
+    MC-dropout), Best Oracle Uncertainty (which even sees the true labels to compute uncertainty),
+    k-Medoids, and BMDR across the labeled-point budget curve, by a large margin in the weakly-
+    supervised setting; the paper attributes weakly-supervised methods' extra edge to better learned
+    feature geometry, which its purely geometric criterion exploits more directly. The method is
+    comparatively less effective on CIFAR-100 than CIFAR-10/SVHN, which the paper attributes directly to
+    its own bound scaling with the number of classes $C$. tSNE qualitative check (Fig. 5): the method's
+    queries evenly cover the feature-space distribution, while the uncertainty-oracle baseline's queries
+    cluster and fail to cover large regions of the space, visually confirming the covering-radius
+    rationale. Exact vs. greedy solver (Fig. 6, Table 1, CIFAR-100, $b{=}5k$, $|\mathbf{s}^0|{=}10k$):
+    the MIP-refined solution gives a "small but significant" accuracy improvement over the 2-OPT greedy
+    solution alone, at a runtime the paper gives as 360.23s in total, tractable at 50k-image scale on a
+    single workstation CPU.
+  limitations: >-
+    The paper's own theoretical bound scales with the number of classes $C$, and the method is
+    empirically weaker on the 100-class CIFAR-100 than on 10-class CIFAR-10/SVHN — an explicit
+    class-count limitation. Theorem 1's Lipschitz proof (Lemma 1) is derived for an $\ell_2$ output
+    loss, not the cross-entropy loss actually used in the reported experiments; the paper states its
+    "theoretical study does not extend to cross-entropy loss" though experiments suggest the resulting
+    algorithm still works well with it. The zero-training-error assumption underlying Theorem 1 is
+    acknowledged as "not entirely realistic." The exact MIP refinement is not polynomial-time in the
+    worst case (only empirically tractable at the tested 50k-image scale); the method is never tested at
+    ImageNet scale.
 summary: 'Poses active learning for CNNs as core-set selection: choose a subset such that a model trained on it
   is competitive with one trained on the full pool, and derives a bound on this gap from the geometry of the selected
   points. Selects points with a k-Center greedy covering criterion in feature space, used throughout dataset condensation

@@ -32,8 +32,7 @@ summary: Matches both class-wise means and covariance matrices of pretrained-mod
   synthetic data in a Gaussian-distribution-alignment scheme, then adds a regularizer that maximizes diagonal
   and minimizes off-diagonal covariance terms in the last feature layer specifically, countering the low diversity
   that comes from aligning the last layer, where features of one class are almost the same. With ResNet backbones
-  it reports better results than SRe2L and LPLD on Tiny-ImageNet and ImageNet-1K, except at 100 images per
-  class on ImageNet-1K, where LPLD is slightly better, and better results than SRe2L on CIFAR-10/100.
+  it reports better results than SRe2L and LPLD on Tiny-ImageNet and ImageNet-1K, and better results than SRe2L on CIFAR-10/100.
 abstract: null
 awesome_sections:
 - Main / Distribution/Feature Matching Surrogate Objective

@@ -68,24 +68,26 @@ explained:
     are kept, not any label tensor.
   evidence: >-
     ImageNet-1K, ResNet-18 eval, all methods under teacher relabel-with-KD-style regimes (Table 1):
-    HeLlO reaches 12.9% (IPC1, +6.3 over RDED's 6.6%), 43.7% (IPC10, +1.7 over RDED's 42.0%), and
-    52.2% (IPC50, versus RDED's 56.5% — a regression at the largest budget tested). Label storage for
+    HeLlO reaches 12.9% (IPC1, +6.3 over RDED's 6.6%), 43.7% (IPC10, +1.7 over RDED's 42.0%), and 52.2%
+    (IPC50, versus RDED's 56.5% — a regression at the largest budget tested). Label storage for
     RDED/SRe2L-style relabeling on ImageNet-1K is 572.2 MB / 5722.0 MB / 28610.2 MB at IPC 1/10/50;
-    HeLlO keeps about 0.8M parameters whatever the IPC, which gives the 0.003% headline at IPC50 (the ratios printed in Table 1 are ten times smaller and seem to be a slip). On ImageNet-100 HeLlO also improves accuracy at IPC1/10/50 (+4.4/+12.9/+7.8) while
-    using #Params only 0.06x of RDED's teacher. Cross-architecture (Table 2, IPC10): HeLlO beats RDED on all 5 evaluation architectures; the largest gains are Swin-V2-Tiny on ImageNet-1K (+11.7) and EfficientNet-B0 on ImageNet-100 (+9.1), suggesting the CLIP-based projector generalizes label quality better than a
-    single-architecture teacher. Ablation (Table 3): starting from plain linear-probe CLIP (28.2% accuracy; the end value matches the ImageNet-1K IPC10 result) and adding multi-weak-teacher guidance (+1.9%), LoRA-like transfer
-    (+13.4%, the largest single gain), text-embedding init (+0.1% but storage falls 1.5M->0.8M
-    params), and image update (+0.1%) reaches 43.7%. Teacher-stage ablation (Table 4, right, only IPC10): earlier teachers are better than late ones, which echoes label-worth-2024's early-stopping finding. The paper says later teachers suit larger IPC but shows no table for it.
+    HeLlO keeps about 0.8M parameters whatever the IPC, which gives the 0.003% headline at IPC50. On
+    ImageNet-100 HeLlO also improves accuracy at IPC1/10/50 (+4.4/+12.9/+7.8) while using #Params only
+    0.06x of RDED's teacher. Cross-architecture (Table 2, IPC10): HeLlO beats RDED on all 5 evaluation
+    architectures; the largest gains are Swin-V2-Tiny on ImageNet-1K (+11.7) and EfficientNet-B0 on
+    ImageNet-100 (+9.1), suggesting the CLIP-based projector generalizes label quality better than a
+    single-architecture teacher. Ablation (Table 3): starting from plain linear-probe CLIP (28.2% accuracy), LoRA-like transfer gives the largest single gain (+13.4%), and the full method reaches 43.7%, the ImageNet-1K IPC10 result. Teacher-stage ablation (Table 4, right,
+    only IPC10): earlier teachers are better than late ones, which echoes label-worth-2024's
+    early-stopping finding.
   limitations: >-
     At the largest tested budget (ImageNet-1K IPC50) HeLlO's accuracy is lower than RDED's despite the
     huge storage saving, so the storage-accuracy trade-off is not uniformly favorable as scale grows.
-    The method depends on a pretrained multimodal foundation model (CLIP) as the label-generation
-    prior, which SRe2L and RDED do not need; this ties
-    accuracy to CLIP's own class-name/text-embedding coverage and may not transfer to domains poorly
-    covered by CLIP's pretraining. Weak-teacher checkpoints are still needed for fine-tuning (though
-    cheaper than a fully trained teacher). No wall-clock or GPU-hour cost of projector fine-tuning is
-    reported, only storage and parameter counts. Evaluated only on ImageNet-100/1K with the RDED-style
-    patch-selection initialization; no small-scale (CIFAR/TinyImageNet) or non-vision setting is tested.
+    The method depends on a pretrained multimodal foundation model (CLIP) as the label-generation prior,
+    which SRe2L and RDED do not need; this ties accuracy to CLIP's own class-name/text-embedding
+    coverage and may not transfer to domains poorly covered by CLIP's pretraining. Weak-teacher
+    checkpoints are still needed for fine-tuning (though cheaper than a fully trained teacher).
+    Evaluated only on ImageNet-100/1K with the RDED-style patch-selection initialization; no small-scale
+    (CIFAR/TinyImageNet) or non-vision setting is tested.
 summary: Replaces stored per-crop soft labels with an image-to-label projector distilled from a foundation
   model (e.g. CLIP) via LoRA-style fine-tuning, so synthetic labels are generated online from synthetic
   images instead of stored, plus an image-optimization step that narrows the gap between original and

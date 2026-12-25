@@ -77,12 +77,11 @@ explained:
     ensemble (Fig. 8, minimal Jensen-Shannon distance at a consistent epoch), while MTT fails to
     learn useful labels this way.
   limitations: >-
-    The paper explicitly restricts to fixing images and only varying labels, so it cannot rule out
-    that jointly learning images and labels does better than either alone; it explicitly notes recent
-    methods still beat the soft-label baseline at low IPC on smaller datasets and concludes both
-    images and labels matter. It only tests image classification (no other modality). The soft-label
-    baseline itself still requires a pretrained expert. No
-    wall-clock/GPU-hour cost comparison is reported.
+    The paper explicitly restricts to fixing images and only varying labels, so it cannot rule out that
+    jointly learning images and labels does better than either alone; it explicitly notes recent methods
+    still beat the soft-label baseline at low IPC on smaller datasets and concludes both images and
+    labels matter. It only tests image classification (no other modality). The soft-label baseline
+    itself still requires a pretrained expert.
 summary: Ablates the many disparate dataset-distillation methods and finds that the single largest common
   factor in their reported performance is the use of soft (probabilistic) labels rather than their specific
   synthesis techniques; shows the soft labels must carry structured information to help, provides empirical

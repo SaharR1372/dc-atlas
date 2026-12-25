@@ -61,22 +61,20 @@ explained:
     loss under the teacher relabel-with-KD regime. CIFAR-100/Tiny-ImageNet, ConvNet eval (Table 1): consistent gains
     across SRe2L/RDED/DATM/G-VBSM, e.g. SRe2L+GIFT +4.3 points on CIFAR-100 IPC10 (33.7->38.0), RDED+GIFT +3.1 (47.5->50.6);
     on ResNet-18 eval gains are smaller (+0.3 to +2.3). ImageNet-1K (Table 2, ConvNet/ResNet-18): RDED+GIFT +1.8
-    at IPC10/ResNet-18 (41.4->43.2), G-VBSM+GIFT +1.2; gains shrink as IPC grows (e.g. RDED +0.5 at IPC100). Higher-IPC
-    CDA comparison (Table 3) up to IPC200 on ImageNet-1K: CDA+GIFT +0.5 (63.4->63.9). Cross-optimizer generalization
-    (Table 8, IPC10): the headline effect — on CIFAR-100, RDED with SGD goes from 1.9% to 53.4% (+51.5) with GIFT,
-    and with Adam from 17.8% to 53.7% (+35.9); SRe2L with SGD goes from 1.5% to 43.0% (+41.5) on CIFAR-100 and 0.6%
-    to 43.8% (+43.2) on Tiny-ImageNet — showing that without GIFT the SRe2L and RDED sets are nearly untrainable
+    at IPC10/ResNet-18 (41.4->43.2), G-VBSM+GIFT +1.2; gains shrink as IPC grows (e.g. RDED +0.5 at IPC100). Cross-optimizer
+    generalization (Table 8, IPC10): the headline effect — on CIFAR-100, RDED with SGD goes from 1.9% to 53.4% (+51.5)
+    with GIFT, and with Adam from 17.8% to 53.7% (+35.9); SRe2L with SGD goes from 1.5% to 43.0% (+41.5) on CIFAR-100
+    and 0.6% to 43.8% (+43.2) on Tiny-ImageNet — showing that without GIFT the SRe2L and RDED sets are nearly untrainable
     with SGD and much weaker with Adam than with AdamW. DATM and G-VBSM train well with all three optimizers. With
     hard labels only, RDED images give 26.6% on CIFAR-100 at IPC10; with soft labels and KL 47.5%; with GIFT 50.6%
     (Table 9). Cost (Table 6, IPC10, ResNet-18): GIFT adds no extra memory and only 1-70 seconds of extra training
     time out of ~2000s total on ImageNet-1K (~3% overhead), confirming the "near-zero cost" claim. Ablation (Section
     5.6) shows both label refinement and the cosine loss contribute; the cosine loss is compared against alternative
-    loss functions and found best, and gamma=0.1 is the tuned optimum (Figure 2).'
-  limitations: "All reported gains are relative to a fixed base method's images and initial soft labels — GIFT cannot\
-    \ fix a poor synthesis method, only how its labels are used. Gains shrink as IPC grows and are smaller on ResNet-18\
-    \ than ConvNet, suggesting benefits partly compensate for weaknesses in low-data/loss-mismatch regimes rather\
-    \ than adding new information.\n DATM's ImageNet-1K synthetic data was unavailable so DATM+GIFT is untested\
-    \ at\nthat scale. No formal \"limitations\" section is given by the authors."
+    loss functions and found best.'
+  limitations: All reported gains are relative to a fixed base method's images and initial soft labels — GIFT cannot
+    fix a poor synthesis method, only how its labels are used. Gains shrink as IPC grows and are smaller on ResNet-18
+    than ConvNet, suggesting benefits partly compensate for weaknesses in low-data/loss-mismatch regimes rather
+    than adding new information.
 summary: Shows that models trained on distilled data are highly sensitive to the loss function used for
   soft labels, and introduces GIFT, a plug-and-play soft-label refinement plus cosine-similarity loss
   that extracts more of the label information already present; reports consistent gains across distillation

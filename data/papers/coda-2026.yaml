@@ -102,13 +102,12 @@ explained:
     par with Minimax 44.3±0.5, below IGD 46.2±0.6, +16.4 over D4M 27.9±0.2); IPC50 60.4±0.2, a new SOTA exceeding
     IGD 60.3±0.4, Minimax 58.6±0.3 and D4M 55.2±0.1. Ablation of components (Table 6, "R" vs "G"): the real images
     chosen by Distribution Discovery alone (R, no diffusion sampling) already beat DiT+MGD3 on ImageIDC at every
-    budget and on ImageNette at IPC50 (81.9% vs 79.5%), but not on ImageNette at IPC10 and 20. Generation (G) adds
-    more (ImageIDC IPC50: 75.7±1.9 to 77.6±0.6). On ten classes of Places365 (Table 7, IPC10): 47.0±1.6 with SDXL+CoDA,
-    41.7±1.6 random, 34.4±1.6 SDXL+K-means. Step-by-step ablation on MGD3-as-base (Fig. 3) shows UMAP preprocessing
-    alone gives a partial gain over raw K-means on SDXL, but only the full HDBSCAN discovery pipeline beats the
-    ImageNet-trained MGD3 baseline, in most settings but not in all. Cost: Distribution Discovery takes 2.2 hours
-    for all 1,000 ImageNet-1K classes; Distribution Alignment adds negligible per-step overhead, generating a 224x224
-    image in 2.7s, or 1.3s with 25 sampling steps (on ImageIDC at IPC10, 25 steps even outperform 50).'
+    budget and on ImageNette at IPC50 (81.9% vs 79.5%). Generation (G) adds more (ImageIDC IPC50: 75.7±1.9 to 77.6±0.6).
+    On ten classes of Places365 (Table 7, IPC10): 47.0±1.6 with SDXL+CoDA, 41.7±1.6 random, 34.4±1.6 SDXL+K-means.
+    Step-by-step ablation on MGD3-as-base (Fig. 3) shows UMAP preprocessing alone gives a partial gain over raw
+    K-means on SDXL, but only the full HDBSCAN discovery pipeline beats the ImageNet-trained MGD3 baseline. Cost:
+    Distribution Discovery takes 2.2 hours for all 1,000 ImageNet-1K classes; Distribution Alignment adds negligible
+    per-step overhead, generating a 224x224 image in 2.7s, or 1.3s with 25 sampling steps.'
   limitations: 'Stated (Appendix A.3): the two key Distribution Discovery hyperparameters (UMAP n_neighbors, HDBSCAN
     min_cluster_size) drift slightly across datasets since each has its own core-distribution density, so some per-dataset
     grid search is needed even though it is CPU-cheap; the authors flag automatic hyperparameter selection as future

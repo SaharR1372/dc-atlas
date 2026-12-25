@@ -64,23 +64,20 @@ explained:
     No change to the relabeling step is described (no storage size or per-crop/stored distinction reported), and
     label regime is otherwise unchanged from SRe2L. Post-eval: ImageNet-1K 300 epochs, AdamW, cosine LR, RandomResizedCrop+Flip;
     CIFAR 400 epochs; Tiny-ImageNet 200 epochs, SGD.'
-  evidence: 'SRe2L baseline (ImageNet-1K and Tiny-ImageNet values equal those in SRe2L''s own paper): CIFAR-10 IPC=10
-    27.2% to DWA 32.6%, IPC=50 47.5% to 53.1%; CIFAR-100 IPC=10 31.6% to 39.6%, IPC=50 52.2% to 60.9%; Tiny-ImageNet
-    IPC=50 41.1% to 52.8%; ImageNet-1K IPC=10 21.3% to 37.9% (+16.6 points), IPC=50 46.8% to 55.2% (+8.4 points),
-    IPC=100 52.8% to 59.2%. Larger teacher/students at ImageNet-1K IPC=50: ResNet-50 55.6% to 62.3%, ResNet-101
-    60.8% to 63.3%. No hard-label result. With a small ConvNet, DWA is below the trajectory methods on CIFAR-10
-    (45.0% vs 66.4% for TESLA at IPC=10) and above them on CIFAR-100 (47.6% vs 41.7%). Overhead: the introduction
-    says the extra computation is below 0.1%, but Table 11 measures 7.3% more time on CIFAR-100 (116.6s to 125.1s
-    per IPC); the two figures in the paper are not consistent with each other. Key ablation (Table 3, CIFAR-100,
-    ResNet-18): no adjustment IPC=10 30.6%/IPC=50 56.1%; random (undirected) $\Delta\theta$ IPC=10 collapses to
-    14.9%/IPC=50 56.2%; directed (DWA) IPC=10 39.6%/IPC=50 60.3% — showing direction, not magnitude of perturbation,
-    is what helps, and that random perturbation actively hurts at low budgets.'
+  evidence: 'SRe2L baseline: CIFAR-10 IPC=10 27.2% to DWA 32.6%, IPC=50 47.5% to 53.1%; CIFAR-100 IPC=10 31.6% to
+    39.6%, IPC=50 52.2% to 60.9%; Tiny-ImageNet IPC=50 41.1% to 52.8%; ImageNet-1K IPC=10 21.3% to 37.9% (+16.6
+    points), IPC=50 46.8% to 55.2% (+8.4 points), IPC=100 52.8% to 59.2%. Larger teacher/students at ImageNet-1K
+    IPC=50: ResNet-50 55.6% to 62.3%, ResNet-101 60.8% to 63.3%. No hard-label result. With a small ConvNet, DWA
+    is below the trajectory methods on CIFAR-10 (45.0% vs 66.4% for TESLA at IPC=10) and above them on CIFAR-100
+    (47.6% vs 41.7%). Overhead: the introduction says the extra computation is below 0.1%, but Table 11 measures
+    7.3% more time on CIFAR-100 (116.6s to 125.1s per IPC). Key ablation (Table 3, CIFAR-100, ResNet-18): no adjustment
+    IPC=10 30.6%/IPC=50 56.1%; random (undirected) $\Delta\theta$ IPC=10 collapses to 14.9%/IPC=50 56.2%; directed
+    (DWA) IPC=10 39.6%/IPC=50 60.3% — showing direction, not magnitude of perturbation, is what helps, and that
+    random perturbation actively hurts at low budgets.'
   limitations: 'The authors state one limitation: the weight adjustment relies on sampling from a random distribution,
-    and a larger variance there can add unexpected noise and hold back performance. No soft-label storage cost is
-    reported although stored labels take most of the space in this family. The method needs batch-norm layers, so
-    it cannot be used directly on Vision Transformers; the appendix tests DeiT-Tiny only in a version with batch
-    norm added. Proposes, but does not implement, sequential/curriculum synthesis for further diversity gains as
-    future work.'
+    and a larger variance there can add unexpected noise and hold back performance. The method needs batch-norm
+    layers, so it cannot be used directly on Vision Transformers; the appendix tests DeiT-Tiny only in a version
+    with batch norm added.'
 builds_on:
 - sre2l-2023
 summary: Provides a theoretical and empirical analysis of diversity within synthesized datasets and argues

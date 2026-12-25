@@ -25,7 +25,7 @@ set. Nothing else changes: the test is still to train a network on them.
 
 <MethodFilm method="dit">
 The authors' sampler and weights (DiT-XL/2, 256×256 pixels, trained on ImageNet-1K), with the guidance strength of
-their script (4.0) and 50 sampling steps (the script's own default is 250). The model is given a class number, not
+their script (4.0) and 50 sampling steps. The model is given a class number, not
 a text prompt, and works on a compressed form of the picture that a second published network turns into pixels.
 One picture for each of the first 100 classes. The networks that judge are a ResNet-18 and a MobileNet-V2 with
 standard published ImageNet weights; they see the middle 224×224 pixels of each picture.
@@ -67,7 +67,7 @@ classes. No real photo is shown.
   the ones the network gets wrong.
 - **Read the two numbers together.** Typical here means the network names the picture. Alike is the bar. Turning the dial up makes the pictures more typical. It also makes them more alike.
 - **Find the mark on each bar.** It is where real photos of the class stand. Real photos average 0.72, the lower
-  side 0.75, the higher side 0.82. On average, even the lower setting is a little more alike than real photos (bald eagle is the exception). The higher setting is more alike than real photos for all ten classes, for most by a wide margin.
+  side 0.75, the higher side 0.82. On average, even the lower setting is a little more alike than real photos. The higher setting is more alike than real photos for all ten classes, for most by a wide margin.
 
 A tiny training set needs both. Each picture has to be typical of its class, and the ten or fifty pictures
 together have to cover the different ways the class can look. This one dial cannot give both.
@@ -117,8 +117,7 @@ ResNet-18 trained on all 1.28 million ImageNet-1K photos reaches 69.8%.
 **So can you just sample and train?** You can, but it is not always worth it. In the first row, plain samples do worse than the same
 number of random real photos (58.9% against 61.5%). In the second row they do better (59.1% against 54.2%).
 Choosing what to draw adds about 7 points in the rows shown. At other budgets in the same papers the gain ranges
-from nothing (Minimax on ImageIDC at 10 and 20 per class, where plain samples are level or ahead) to about 8
-points.
+from nothing to about 8 points.
 
 On all of ImageNet-1K with hard labels the picture reverses. [A 2026 study](/papers/hard-truths-soft-labels-2026)
 found Minimax and D⁴M images at 50 per class below the same number of random real photos (19.6% and 21.6% against

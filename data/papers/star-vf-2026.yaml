@@ -82,13 +82,18 @@ explained:
     and four Transformer blocks for 20,000 iterations, using M-RoPE temporal attention over a 3-frame window and
     8 learned aggregation queries per modality. Its loss combines intensity, gradient, SSIM and temporal-consistency
     terms. Only the fusion model is kept at inference.
-  evidence: In Table 1 on VTMOT infrared-visible fusion, STAR-VF is trained on a source condensed with the default
-    frozen UniVF proxy at about 1/16 of the temporal units, using the C=32, four-block fusion model. It reports
-    CC 0.64, EN 6.73, SSIM 0.65, BiSWE 3.91 and MS2R 0.35. The separate full-data UniVF baseline, a different role
-    for UniVF from the Stage I proxy, reports 0.65, 6.81, 0.65, 3.95 and 0.35. The paper does not assert an overall
-    ranking between the two. Budgets are 1/16.0 on VTMOT, 1/15.9 on YouTube-HDR and 1/16.0 on DAVIS, and 1/13.6
-    on Harvard. On VTMOT, five random compact sources with the same fusion architecture, the same 1/16 budget and
-    the same Stage II protocol average EN 5.64, CC 0.48 and SSIM 0.51. The learned source gives EN 6.73, CC 0.64 and SSIM 0.65. One of the five random sources matches or beats it on these three metrics, and the random average is lower (better) on the two temporal metrics. In Table 6 on VTMOT at 1/16, sources built with ResNet-18 and VGG-16 proxies remain usable for both STAR-VF and UniVF as downstream models. UniVF loses temporal consistency on condensed data (BiSWE 5.10-5.51 vs 3.95 with full data).
+  evidence: >-
+    In Table 1 on VTMOT infrared-visible fusion, STAR-VF is trained on a source condensed with the
+    default frozen UniVF proxy at about 1/16 of the temporal units, using the C=32, four-block fusion
+    model. It reports CC 0.64, EN 6.73, SSIM 0.65, BiSWE 3.91 and MS2R 0.35. The separate full-data
+    UniVF baseline, a different role for UniVF from the Stage I proxy, reports 0.65, 6.81, 0.65, 3.95
+    and 0.35. The paper does not assert an overall ranking between the two. On VTMOT, five random
+    compact sources with the same fusion architecture, the same 1/16 budget and the same Stage II
+    protocol average EN 5.64, CC 0.48 and SSIM 0.51. The learned source gives EN 6.73, CC 0.64 and SSIM
+    0.65. One of the five random sources matches or beats it on these three metrics, and the random
+    average is lower (better) on the two temporal metrics. In Table 6 on VTMOT at 1/16, sources built
+    with ResNet-18 and VGG-16 proxies remain usable for both STAR-VF and UniVF as downstream models.
+    UniVF loses temporal consistency on condensed data (BiSWE 5.10-5.51 vs 3.95 with full data).
   limitations: The paper concedes that performance is bounded by the capacity of the condensed source. It also says
     a fixed budget may become insufficient as the diversity of the original data grows. The short local window does
     not enlarge the observed interval, so large displacements or long occlusions may leave no reliable local evidence.

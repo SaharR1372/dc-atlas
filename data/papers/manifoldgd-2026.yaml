@@ -115,17 +115,18 @@ explained:
     mechanism, not tied to MGD3''s specific Gaussian kernel. $T_{STOP}$ ablation (Fig. 8) shows FID and accuracy
     improve as guidance is applied through early-to-mid denoising up to ~step 25 of 50, then degrade if applied
     too late into the low-noise regime.'
-  limitations: 'Stated (Conclusion): at high noise levels the local neighborhood used to estimate the tangent space
-    is itself corrupted by diffusion noise, biasing the tangent/normal estimate; low-rank tangent approximations
-    struggle on highly curved manifolds, risking over-smoothing and reduced diversity; the paper mitigates these
-    heuristically (adaptive neighborhood size/radius, ridge-regularized covariance, annealing) but states that formal
-    analysis of projection error and curvature sensitivity is future work. Observed: evaluated only under the hard-label
-    protocol, so its absolute numbers (e.g. ImageNet-1k IPC50 21.4%) cannot be compared to the soft-label-protocol
-    numbers most other 2025-2026 diffusion papers report (e.g. CoDA 60.4%, DAP 62.7%) on the same benchmark; the
-    tangent-space estimation adds a k-nearest-neighbor search and eigendecomposition at every denoising step for
-    every sample, and the appendix reports the extra sampling time for one ImageNette sample on an A6000: 0.15 s
-    more than MGD3 and 5.2 s more than DiT; the start depth $s_{start}$ and the neighborhood radius are chosen per
-    dataset.'
+  limitations: >-
+    Stated (Conclusion): at high noise levels the local neighborhood used to estimate the tangent space
+    is itself corrupted by diffusion noise, biasing the tangent/normal estimate; low-rank tangent
+    approximations struggle on highly curved manifolds, risking over-smoothing and reduced diversity;
+    the paper mitigates these heuristically (adaptive neighborhood size/radius, ridge-regularized
+    covariance, annealing) but states that formal analysis of projection error and curvature sensitivity
+    is future work. Observed: evaluated only under the hard-label protocol, so its absolute numbers
+    (e.g. ImageNet-1k IPC50 21.4%) cannot be compared to the soft-label-protocol numbers most other
+    2025-2026 diffusion papers report (e.g. CoDA 60.4%, DAP 62.7%) on the same benchmark; the
+    tangent-space estimation adds a k-nearest-neighbor search and eigendecomposition at every denoising
+    step for every sample, and the appendix reports the extra sampling time for one ImageNette sample on
+    an A6000: 0.15 s more than MGD3 and 5.2 s more than DiT.
 tier_reason: 'A notable step in diffusion-guided synthesis: training-free guidance that projects mode-alignment
   onto a local tangent space so guidance stays on the data manifold.'
 affiliations:

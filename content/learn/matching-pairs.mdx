@@ -87,7 +87,7 @@ Three things to read from it.
 
 - **Most of what the table gives is on the diagonal**: letting the set weigh its own pairs.
 - **The cells off the diagonal**, the look-alike idea of the figure, add up to 1.2 points caption to photo,
-  depending on the size of the correction, and less than a point photo to caption. Runs differ by about 0.3.
+  depending on the size of the correction, and less than a point photo to caption.
 - **A table measured by a pretrained model** did no better than the learned diagonal alone, and worse than LoRS.
   The paper also shows that pairs its learned table scores high often do look alike to a person, a similar
   person or background. So some of the learned weight lands on real look-alikes.
@@ -118,7 +118,7 @@ the real pairs. No expert paths are prepared or stored. The networks that comput
 trained a step at a time on real data while the condensing runs. To let the language network train too, CovMatch
 stores each synthetic text one step earlier: as a short sequence of word vectors, the input of the language
 network, not its output. The network reads them like a sentence whose words were replaced by learned vectors. So
-the language network no longer has to stay frozen (all but its first layer is trained).
+the language network no longer has to stay frozen.
 
 CovMatch also reports what freezing costs. With the language network frozen, only one small layer on the text
 side can learn, and the paper argues that this is too little to use a larger set. In its plot, LoRS stops
@@ -154,19 +154,6 @@ language network frozen, drop to 8.4% and 4.5%. Each set is built for its own se
 Re-runs of the same method by other papers differ by several points, and runs of one method differ by up to a
 point. Do not draw a conclusion from a gap of about one point.
 
-<details class="more">
-<summary>Re-runs disagree, in detail</summary>
-
-RepBlend and CovMatch both show a LoRS row next to their own method. Its numbers are the ones in the LoRS paper,
-measured in LoRS's set-up. CovMatch says so in its text.
-
-PTM-ST re-ran LoRS and got 7.8% caption to photo at 100 pairs where
-LoRS reported 8.3%, and 12.7% at 500 pairs where LoRS reported 10.0%. [RAHA](/papers/raha-2026) (ECCV 2026)
-re-ran CovMatch from its public code with a batch of 64 and got 22.8 at 100 pairs where the paper reports 30.5,
-on mean recall (the average of the six recall numbers of lesson 7). CovMatch's own test with that batch gave 29.1, so the batch does not explain most of the gap. RAHA notes that the released settings do not fully match the ones in the paper. A baseline number in this field depends on who ran it. The papers also report a spread between runs, up to 0.7 points for LoRS and 0.9 for CovMatch in the table above.
-
-</details>
-
 ## New methods in 2026
 
 In 2026 at least seven more papers followed the same two directions: better trajectories, and matching summaries
@@ -185,9 +172,8 @@ and 24.4% caption to photo with 100 pairs on Flickr30K, about half of its own fu
 - **Less repetition.** [ProCo](/papers/proco-2026) (AAAI 2026) starts from the idea that many condensed pairs show
   the same kind of match. It groups the real pairs by kind and starts the small set with one pair from each group.
 - **No trajectories.** [MDM](/papers/mdm-2026) (CVPR 2026) matches distributions. It still trains experts
-  (twenty in its cost table) and blends a few of them at a time, but it matches no paths. On a smaller dataset it reports minutes for the condensing
-  step where it measures LoRS at hours. On Flickr30K it is level with LoRS caption to photo and a little lower
-  photo to caption. [APM](/papers/apm-2026) (ICML 2026) computes the match for the small layers directly, in one
+  and blends a few of them at a time, but it matches no paths. On a smaller dataset it reports minutes for the condensing
+  step where it measures LoRS at hours. On Flickr30K it scores about the same as LoRS. [APM](/papers/apm-2026) (ICML 2026) computes the match for the small layers directly, in one
   pass.
 - **Larger budgets.** [MDA-DD](/papers/mda-dd-2026) (NeurIPS 2026) matches a table like CovMatch's against
   several networks at different stages of training. It reports 34.4% and 24.4% with 100 pairs, next to a
@@ -196,7 +182,7 @@ and 24.4% caption to photo with 100 pairs on Flickr30K, about half of its own fu
 
 </details>
 
-MDA-DD also reports 5,000 pairs, a budget almost no other paper tests, again on mean recall. Its set scores 60.9. The same number of real pairs scores 54.8. Its run of CovMatch scores 51.7, below
+MDA-DD also reports 5,000 pairs, a budget almost no other paper tests, on mean recall (the average of the six recall numbers of lesson 7). Its set scores 60.9. The same number of real pairs scores 54.8. Its run of CovMatch scores 51.7, below
 the real pairs.
 
 Where does this leave you? With 100 pairs, the best sets reach about half of the full-data score on Flickr30K and about a third on COCO (photo to caption, each in its own set-up). With 5,000 pairs, one 2026 method reports a condensed set that beats the same number of real

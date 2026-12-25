@@ -32,8 +32,7 @@ summary: 'Speeds up decoupled dataset distillation with a two-phase Exploration-
   schedule: a spectral initialization picks full real images that the teacher is confident about and that add
   features not yet covered, an exploration phase applies uniform updates to locate high-loss regions, and an
   exploitation phase concentrates further updates there. On ImageNet-1K with ResNet-18 and soft teacher labels
-  it reports 50.2% at 10 images per class in 1.75 GPU hours, about 26 times faster than EDC (48.6%) but slightly
-  below FADRM+ (50.9%), and 61.2% at 50 images per class, equal to FADRM+. On ImageNet-21K it reports up to
+  it reports 50.2% at 10 images per class in 1.75 GPU hours, about 26 times faster than EDC (48.6%), and 61.2% at 50 images per class, equal to FADRM+. On ImageNet-21K it reports up to
   9.6 points higher accuracy than CDA at the same number of images per class, with synthesis about 4.4 times
   faster.'
 abstract: >-

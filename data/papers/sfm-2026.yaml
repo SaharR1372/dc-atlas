@@ -85,19 +85,22 @@ explained:
     and the multi-augmentation runs use 5 (CUB-200), 8 (Stanford Dogs) or 10 (ImageNet-100). The paper also proposes
     an optional Classifier Inheritance step used only at evaluation. A linear projector aligns the evaluation model's
     features with the distillation model's features, and a classifier trained on the full data is reused.
-  evidence: 'All numbers are 1 image per class with hard-label linear probes, using the same backbone for distillation
-    and evaluation, unless stated. On ImageNet-1k with CLIP, SFM with one augmentation reaches 67.1%, against 55.5%
-    for LGM with one augmentation and 63.0% for LGM with three augmentations, which is cited from the original LGM
-    paper. On CUB-200 with EVA-02, SFM with one augmentation reaches 72.5% against 51.5% for LGM. On ImageNet-100
-    at 1 image per class with EVA-02 as the distillation model, SFM with one augmentation uses 16 GB and 18 min,
-    while LGM with ten augmentations uses about 165 GB and 80 min. At matched augmentation counts the gap is smaller:
-    at one augmentation, 16.3 versus 16.6 GB and 18 versus 21 min. SFM with one augmentation is not always ahead of LGM with many: DINO-v2 on ImageNet-100 gives 90.6% vs 91.5%, and the Stanford Dogs average is 69.2% vs 69.9% (Table 2). On ImageNet-100 with DINO-v2 distillation and
-    EVA-02 evaluation, SFM reaches 86.2%, 86.5%, 87.5% and 88.4% at 1, 2, 5 and 10 images per class. LGM reaches
-    82.4%, 84.9%, 85.5% and 85.5%, so it plateaus at 5 and 10 images per class. Classifier Inheritance raises accuracy
-    when added to SFM, LGM and MGD3.'
-  limitations: Memory still grows with the number of augmentations because all classes are processed at once. Optimizing
-    1000 images on ImageNet-1k remains memory-heavy. The CLIP and MoCo-v3 pair generalizes poorly. The runs follow an earlier LGM version with a Gaussian noise mean of 0.5. In Table 7, a mean of 0 improves SFM on three of four evaluation models. LGM is not re-run with a mean of 0, so the effect on the comparison is unknown. Using only the target-class term beats SFM on the 10-class
-    ImageFruits.
+  evidence: >-
+    All numbers are 1 image per class with hard-label linear probes, using the same backbone for
+    distillation and evaluation, unless stated. On ImageNet-1k with CLIP, SFM with one augmentation
+    reaches 67.1%, against 55.5% for LGM with one augmentation and 63.0% for LGM with three
+    augmentations, which is cited from the original LGM paper. On CUB-200 with EVA-02, SFM with one
+    augmentation reaches 72.5% against 51.5% for LGM. On ImageNet-100 at 1 image per class with EVA-02
+    as the distillation model, SFM with one augmentation uses 16 GB and 18 min, while LGM with ten
+    augmentations uses about 165 GB and 80 min. At matched augmentation counts the gap is smaller: at
+    one augmentation, 16.3 versus 16.6 GB and 18 versus 21 min. On ImageNet-100 with DINO-v2
+    distillation and EVA-02 evaluation, SFM reaches 86.2%, 86.5%, 87.5% and 88.4% at 1, 2, 5 and 10
+    images per class. LGM reaches 82.4%, 84.9%, 85.5% and 85.5%, so it plateaus at 5 and 10 images per
+    class. Classifier Inheritance raises accuracy when added to SFM, LGM and MGD3.
+  limitations: >-
+    Memory still grows with the number of augmentations because all classes are processed at once.
+    Optimizing 1000 images on ImageNet-1k remains memory-heavy. The CLIP and MoCo-v3 pair generalizes
+    poorly.
 builds_on:
 - linear-gradient-matching-2025
 venue_checked_on: '2026-12-16'

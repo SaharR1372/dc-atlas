@@ -104,17 +104,25 @@ explained:
     NFNet+BERT protocol; Table 4 reports averaged IR and TR (mean over K=1,5,10), not per-K breakdowns.
     Flickr30K@100: RAHA IR/TR/Mean 18.7/22.7/20.7, vs their reproduction of CovMatch 20.9/24.6/22.8 -
     RAHA trails at this smallest budget. @200: RAHA 23.5/27.9/25.7 vs CovMatch 20.2/23.7/22.0 - RAHA
-    ahead. @500: RAHA 30.0/35.9/32.9 vs CovMatch 26.3/31.5/28.9 - RAHA ahead by a larger margin. COCO@100:
-    RAHA 6.6/7.7/7.2 vs CovMatch 6.5/7.4/7.0 (near tie). @200: RAHA 9.3/11.0/10.2 vs CovMatch 7.4/9.2/8.3.
-    @500: RAHA 12.6/14.9/13.7 vs CovMatch's own table row 9.9/8.3/11.2 (8.3 looks like a typo: Appendix Table A6 gives 12.6, which fits the printed mean). LoRS is ahead of RAHA at 100 and 200 pairs on Flickr30K (27.4 and 29.5 vs 20.7 and 25.7) and COCO (9.4 and 11.4 vs 7.2 and 10.2); at 500 pairs RAHA is slightly ahead (32.9 vs 31.6 and 13.7 vs 13.5). At 1000 pairs (their appendix Table A6): Flickr30K mean
-    RAHA 38.0 vs CovMatch 28.4; COCO mean RAHA 18.6 vs CovMatch 14.2. A reproduction note (their
-    Appendix Table A4) states published CovMatch numbers exceed the authors' own reproduction by about 7.7-12.4 points on Flickr30K and 4.5-8.4 on COCO, and RAHA is reported as outperforming CovMatch under the reproduced protocol at 200/500
-    pairs. Cross-architecture transfer (Table 5, Flickr8K, mean recall on NF-ResNet/NF-RegNet/ViT-B):
-    the mean over unseen encoders is 6.9 / 8.7 / 12.7 for RAHA and 7.3 / 7.2 / 8.7 for CovMatch at 100 / 200 / 500 pairs. RAHA is behind at 100 and ahead from 200. LoRS has 10.2 / 10.8 / 11.0, so RAHA passes it only at 500.
-    Cost: the paper states that at batch size 1 RAHA and CovMatch are similar (~25s/iteration), but the
-    gap grows with batch size due to the SVD/lifting overhead - at batch size 64, RAHA takes ~400s versus
-    CovMatch's ~55s per iteration, i.e. RAHA is substantially slower at scale. The key ablation (Figure
-    2, Flickr8K N=100) adds the two subspace losses: hyperbolic InfoNCE alone gives about 19.0 mean recall, adding only the range loss about 19.1, adding only the residual loss about 18.1, and both together about 20.4 (read from the bars), so the gain appears only when the two are combined.
+    ahead. @500: RAHA 30.0/35.9/32.9 vs CovMatch 26.3/31.5/28.9 - RAHA ahead by a larger margin.
+    COCO@100: RAHA 6.6/7.7/7.2 vs CovMatch 6.5/7.4/7.0 (near tie). @200: RAHA 9.3/11.0/10.2 vs CovMatch
+    7.4/9.2/8.3. @500: RAHA 12.6/14.9/13.7 vs CovMatch's own table row 9.9/8.3/11.2. LoRS is ahead of
+    RAHA at 100 and 200 pairs on Flickr30K (27.4 and 29.5 vs 20.7 and 25.7) and COCO (9.4 and 11.4 vs
+    7.2 and 10.2); at 500 pairs RAHA is slightly ahead (32.9 vs 31.6 and 13.7 vs 13.5). At 1000 pairs
+    (their appendix Table A6): Flickr30K mean RAHA 38.0 vs CovMatch 28.4; COCO mean RAHA 18.6 vs
+    CovMatch 14.2. A reproduction note (their Appendix Table A4) states published CovMatch numbers
+    exceed the authors' own reproduction by about 7.7-12.4 points on Flickr30K and 4.5-8.4 on COCO, and
+    RAHA is reported as outperforming CovMatch under the reproduced protocol at 200/500 pairs.
+    Cross-architecture transfer (Table 5, Flickr8K, mean recall on NF-ResNet/NF-RegNet/ViT-B): the mean
+    over unseen encoders is 6.9 / 8.7 / 12.7 for RAHA and 7.3 / 7.2 / 8.7 for CovMatch at 100 / 200 /
+    500 pairs. RAHA is behind at 100 and ahead from 200. LoRS has 10.2 / 10.8 / 11.0, so RAHA passes it
+    only at 500. Cost: the paper states that at batch size 1 RAHA and CovMatch are similar
+    (~25s/iteration), but the gap grows with batch size due to the SVD/lifting overhead - at batch size
+    64, RAHA takes ~400s versus CovMatch's ~55s per iteration, i.e. RAHA is substantially slower at
+    scale. The key ablation (Figure 2, Flickr8K N=100) adds the two subspace losses: hyperbolic InfoNCE
+    alone gives about 19.0 mean recall, adding only the range loss about 19.1, adding only the residual
+    loss about 18.1, and both together about 20.4 (read from the bars), so the gain appears only when
+    the two are combined.
   limitations: >-
     The paper states performance may degrade under domain-shifted or noisy captions, and that datasets
     with weak semantic hierarchy may see limited gains from the hyperbolic geometry (their Appendix A5).

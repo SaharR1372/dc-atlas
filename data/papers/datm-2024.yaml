@@ -94,19 +94,17 @@ explained:
     55.03 (ConvNet) / 51.71 (ResNet18) / 45.38 (VGG) / 45.74 (AlexNet) vs. FTD 48.90/46.65/43.24/42.20 and MTT 45.68/42.56/41.22/40.29
     -- DATM transfers better than prior trajectory-matching methods at every unseen architecture, not just its training
     architecture. Cost: distillation cost does not scale linearly with IPC (IPC1000 costs only 1.05x IPC50 because
-    late-trajectory matching needs fewer optimization changes per image); run on 4x NVIDIA A100 (80GB each); reducing
-    synthetic steps N from 80 to 40 halves GPU memory at a cost of ~0.4-0.8 accuracy points. Ablation (Fig. 3a/Table,
-    CIFAR-100 IPC50): neither component alone reaches the full method -- no soft label/no difficulty alignment 48.50%,
-    +difficulty alignment only 50.79%, +soft label only 52.96%, both together 55.03% -- isolating that difficulty
-    alignment and learned soft labels are complementary, additive mechanisms, neither sufficient alone.'
+    late-trajectory matching needs fewer optimization changes per image). Ablation (Fig. 3a/Table, CIFAR-100 IPC50):
+    neither component alone reaches the full method -- no soft label/no difficulty alignment 48.50%, +difficulty
+    alignment only 50.79%, +soft label only 52.96%, both together 55.03% -- isolating that difficulty alignment
+    and learned soft labels are complementary, additive mechanisms, neither sufficient alone.'
   limitations: States explicitly that "lossless" holds only for the distillation backbone network (ConvNet); when
     evaluated on other unseen architectures a performance drop remains, attributed to different-capacity models
     needing different amounts of training data. Optimizing soft labels destabilizes low-IPC distillation unless
     paired with the sequential easy-to-hard generation curriculum, adding a new schedule to tune. Distillation cost,
-    while sub-linear in IPC, still needs the same cached expert trajectories as mtt-2022, and the experiments were
-    run on 4 A100 GPUs with 80GB each (memory can be cut with TESLA or fewer synthetic steps); the paper states
-    scaling trajectory matching to larger (e.g. ImageNet-1K-scale) datasets remains hard due to this cost and is
-    left to future work, so "lossless" is demonstrated only at CIFAR-10/100 and Tiny-ImageNet scale.
+    while sub-linear in IPC, still needs the same cached expert trajectories as mtt-2022; the paper states scaling
+    trajectory matching to larger (e.g. ImageNet-1K-scale) datasets remains hard due to this cost and is left to
+    future work, so "lossless" is demonstrated only at CIFAR-10/100 and Tiny-ImageNet scale.
 affiliations:
 - Massachusetts Institute of Technology
 - National University of Singapore

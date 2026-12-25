@@ -49,49 +49,42 @@ awesome_sections:
 builds_on:
 - dc-2021
 explained:
-  before: >-
-    Responds directly to dc-2021 (DC), whose gradient matching is done on raw, unaugmented images, so the condensed set gains little when it is later trained with data augmentation, and to dd-2018
-    (DD) and LD (label distillation), which DSA also compares against on the same benchmarks.
-  problem: >-
-    Standard data augmentation (crop, flip, color, etc.) usually helps training, but applying it naively
-    to a condensed set is wasted or even harmful: the images were optimized without ever "seeing"
-    augmentation, so an augmented view of a synthetic image may no longer carry the same information the
-    gradient-matching objective packed into the original pixels.
-  idea: >-
-    Make the condensed images "augmentation-ready" by exposing gradient matching itself to augmentation:
-    at every matching step, sample one random augmentation and apply the *same* transformation
-    (parameterized by the same random draw $\omega$) to both the real and the synthetic batch before
-    computing their gradients, so the images are optimized to remain informative under the transformation
-    rather than only in their un-augmented form.
-  method: >-
-    Keeps dc-2021's per-class synthetic image set (pixels, hard labels) and per-step gradient-matching
-    loss $D(\nabla_\theta\mathcal{L}(\mathcal{S},\theta_t),\nabla_\theta\mathcal{L}(\mathcal{T},\theta_t))$,
-    but replaces the loss's inputs with gradients computed on augmented batches
-    $\mathcal{A}(\mathcal{S},\omega)$ and $\mathcal{A}(\mathcal{T},\omega)$, where $\omega$ (the
-    augmentation's random parameters -- crop location, rotation angle, etc.) is drawn once per step and
-    applied identically ("Siamese") to both batches (Eq. 3-4). The rest follows dc-2021 (repeated random network initializations, no unrolling), except that the network is also trained on augmented synthetic images between matching steps (Algorithm 1).
-  evidence: >-
-    Table 1 (ConvNet, hard labels): MNIST IPC1/10/50 = 88.7+/-0.6 / 97.8+/-0.1 / 99.2+/-0.1% (full
-    99.6+/-0.0%, DC 91.7/97.4/98.8%); FashionMNIST IPC1/10/50 = 70.6+/-0.6 / 84.6+/-0.3 / 88.7+/-0.2%
-    (full 93.5+/-0.1%, DC 70.5/82.3/83.6%); SVHN IPC1/10/50 = 27.5+/-1.4 / 79.2+/-0.5 / 84.4+/-0.4% (full
-    95.4+/-0.1%, DC 31.2/76.1/82.3% -- DSA is slightly below DC at IPC1 here); CIFAR-10 IPC1/10/50 =
-    28.8+/-0.7 / 52.1+/-0.5 / 60.6+/-0.5% (full 84.8+/-0.1%, DC 28.3/44.9/53.9% -- gains of 7.2 and 6.7 points over DC at IPC10/50, the 7% of the abstract). Table 2: CIFAR-100 IPC1/10 = 13.9+/-0.3
-    / 32.3+/-0.3% (full 56.2+/-0.3%, DC 12.8/25.2%). States "less than 1% data" (50/class) reaches 99.6,
-    94.9, 88.5, 71.5% *relative* to full-data accuracy on MNIST/FashionMNIST/SVHN/CIFAR-10 respectively.
-    Cross-architecture (Table 3, MNIST IPC1): images condensed on ConvNet reach 75.6-89.3% on MLP, ConvNet, LeNet, AlexNet, VGG and ResNet. The five convolutional sources transfer similarly well; the MLP source is weaker (58.7% on VGG). Ablation (Table 4, CIFAR-10 IPC10, for four augmentation types): the full method (Siamese augmentation at condense time,
-    standard augmentation at test time) reaches 49.1/47.9/46.9/46.8% under Crop/Flip/Scale/Rotation vs.
-    45.5% flat with no augmentation anywhere (variant A); applying augmentation independently (not
-    Siamese) to the real and synthetic batches during condensing (variant F, 44.5/46.9/45.7/45.8%) or
-    only at test time with no condense-time augmentation (variant B, 46.9/46.1/45.7/45.0%) both
-    underperform the shared/Siamese variant -- isolating that *consistency* between the real and synthetic
-    augmentation during matching, not just more augmented data, drives the gain.
-  limitations: >-
-    Still inherits dc-2021's single-step, short-horizon gradient-matching objective and its dependence on
-    the specific matching architecture; only tested at the same MNIST/FashionMNIST/SVHN/CIFAR-10/100
-    small-scale benchmarks as dc-2021, no Tiny-ImageNet or ImageNet result. The augmentation family
-    $\Omega$ (crop, flip, scale, rotation, color, cutout) and its parameterization are fixed choices, not
-    learned; DSA is below DC at IPC1 on SVHN (27.5% vs. 31.2%) and MNIST (88.7% vs. 91.7%), showing the augmentation
-    fix is not a uniform win at the smallest budgets. No GPU-hour or memory figure is reported.
+  before: Responds directly to dc-2021 (DC), whose gradient matching is done on raw, unaugmented images, so the
+    condensed set gains little when it is later trained with data augmentation, and to dd-2018 (DD) and LD (label
+    distillation), which DSA also compares against on the same benchmarks.
+  problem: 'Standard data augmentation (crop, flip, color, etc.) usually helps training, but applying it naively
+    to a condensed set is wasted or even harmful: the images were optimized without ever "seeing" augmentation,
+    so an augmented view of a synthetic image may no longer carry the same information the gradient-matching objective
+    packed into the original pixels.'
+  idea: 'Make the condensed images "augmentation-ready" by exposing gradient matching itself to augmentation: at
+    every matching step, sample one random augmentation and apply the *same* transformation (parameterized by the
+    same random draw $\omega$) to both the real and the synthetic batch before computing their gradients, so the
+    images are optimized to remain informative under the transformation rather than only in their un-augmented form.'
+  method: Keeps dc-2021's per-class synthetic image set (pixels, hard labels) and per-step gradient-matching loss
+    $D(\nabla_\theta\mathcal{L}(\mathcal{S},\theta_t),\nabla_\theta\mathcal{L}(\mathcal{T},\theta_t))$, but replaces
+    the loss's inputs with gradients computed on augmented batches $\mathcal{A}(\mathcal{S},\omega)$ and $\mathcal{A}(\mathcal{T},\omega)$,
+    where $\omega$ (the augmentation's random parameters -- crop location, rotation angle, etc.) is drawn once per
+    step and applied identically ("Siamese") to both batches (Eq. 3-4). The rest follows dc-2021 (repeated random
+    network initializations, no unrolling), except that the network is also trained on augmented synthetic images
+    between matching steps (Algorithm 1).
+  evidence: 'Table 1 (ConvNet, hard labels): MNIST IPC1/10/50 = 88.7+/-0.6 / 97.8+/-0.1 / 99.2+/-0.1% (full 99.6+/-0.0%,
+    DC 91.7/97.4/98.8%); FashionMNIST IPC1/10/50 = 70.6+/-0.6 / 84.6+/-0.3 / 88.7+/-0.2% (full 93.5+/-0.1%, DC 70.5/82.3/83.6%);
+    SVHN IPC1/10/50 = 27.5+/-1.4 / 79.2+/-0.5 / 84.4+/-0.4% (full 95.4+/-0.1%, DC 31.2/76.1/82.3%); CIFAR-10 IPC1/10/50
+    = 28.8+/-0.7 / 52.1+/-0.5 / 60.6+/-0.5% (full 84.8+/-0.1%, DC 28.3/44.9/53.9% -- gains of 7.2 and 6.7 points
+    over DC at IPC10/50, the 7% of the abstract). Table 2: CIFAR-100 IPC1/10 = 13.9+/-0.3 / 32.3+/-0.3% (full 56.2+/-0.3%,
+    DC 12.8/25.2%). States "less than 1% data" (50/class) reaches 99.6, 94.9, 88.5, 71.5% *relative* to full-data
+    accuracy on MNIST/FashionMNIST/SVHN/CIFAR-10 respectively. Cross-architecture (Table 3, MNIST IPC1): images
+    condensed on ConvNet reach 75.6-89.3% on MLP, ConvNet, LeNet, AlexNet, VGG and ResNet. Ablation (Table 4, CIFAR-10
+    IPC10, for four augmentation types): the full method (Siamese augmentation at condense time, standard augmentation
+    at test time) reaches 49.1/47.9/46.9/46.8% under Crop/Flip/Scale/Rotation vs. 45.5% flat with no augmentation
+    anywhere (variant A); applying augmentation independently (not Siamese) to the real and synthetic batches during
+    condensing (variant F, 44.5/46.9/45.7/45.8%) or only at test time with no condense-time augmentation (variant
+    B, 46.9/46.1/45.7/45.0%) both underperform the shared/Siamese variant -- isolating that *consistency* between
+    the real and synthetic augmentation during matching, not just more augmented data, drives the gain.'
+  limitations: Still inherits dc-2021's single-step, short-horizon gradient-matching objective and its dependence
+    on the specific matching architecture; only tested at the same MNIST/FashionMNIST/SVHN/CIFAR-10/100 small-scale
+    benchmarks as dc-2021, no Tiny-ImageNet or ImageNet result. The augmentation family $\Omega$ (crop, flip, scale,
+    rotation, color, cutout) and its parameterization are fixed choices, not learned.
 tier_reason: 'Changed the direction of the matching families: differentiable Siamese augmentation of real and synthetic
   batches became the standard protocol that later trajectory and distribution matching methods adopted.'
 affiliations:

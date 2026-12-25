@@ -64,10 +64,9 @@ patterns. Do not compare its accuracy with the other two recordings.
 <MethodFilm method="dm">
 The authors' code, a small ConvNet, 20,000 steps, ten images per class. This method starts from 100 real photos
 instead of noise. Twenty new networks trained on the final 100 images reach 48.4% ± 0.5 here; the paper reports
-48.9% ± 0.6. The dashed line is measured here, with this method's own test recipe; the paper's table lists 26.0%
-for random photos. The bars and dots are measured afterwards, without augmentation, on untrained networks that the
+48.9% ± 0.6. The dashed line is measured here, with this method's own test recipe. The bars and dots are measured afterwards, without augmentation, on untrained networks that the
 run itself never used. With one image per class the same code drives the pixels far outside the range a screen
-can show, and the images turn into regular patterns; they still train a network to 25.8% here (the paper's result at one per class is also 26.0%).
+can show, and the images turn into regular patterns; they still train a network to 25.8% here (the paper's result at one per class is 26.0%).
 </MethodFilm>
 
 ### What to notice
@@ -98,13 +97,13 @@ more steps on real data. Change the images to shrink that distance.
 <p class="guess"><b>Guess before you press play:</b> the expert trained for two passes over 50,000 photos. Can 50 steps on ten images bring a network to the same place?</p>
 
 <MethodFilm method="mtt">
-The authors' code, a small ConvNet, 5,000 steps (the code's default; the paper ran 10,000, with most of the gain in the first 1,000), one image per class, starting from ten real photos. Settings are
-the ones the authors list for this case, with 100 expert networks as in their instructions (the paper used 200),
+The authors' code, a small ConvNet, 5,000 steps, one image per class, starting from ten real photos. Settings are
+the ones the authors list for this case, with 100 expert networks as in their instructions,
 each trained for 6 passes over the data instead of 50, because this setting only reads the first three. Five new
 networks trained on the final ten images reach 44.3% ± 0.6 here; the paper reports 46.3% ± 0.8. This method first
 whitens the images (ZCA, a standard step that removes correlations between pixels and evens out their variance),
 and each picture is stretched to its own brightness range, as in the authors' code. The weight picture is measured
-afterwards for one expert and one starting point; averaged over ten such stretches the result is similar.
+afterwards for one expert and one starting point.
 </MethodFilm>
 
 ### What to notice

@@ -95,12 +95,14 @@ explained:
     CAD-Prune reaches 40.21%/47.40% (IPC50/100) vs. sliding-window EL2N-Best's 38.44%/47.76% at 2-4x less compute for IPC100; CA2D reaches 41.72%/46.32% vs.
     RDED's 38.49%/44.36%.
   limitations: >-
-    Restricted to image classification (stated as future work: multimodal, tasks beyond
-    classification). TM/DATM's DCS-based conclusion about ResNet-18 non-scalability rests on the surrogate-loss correlation and on DATM synthesis runs with ResNet-18 on TinyImageNet (10k steps, hardly any change in loss, accuracy up by only 2-3 points); such synthesis on ImageNet-1K was not tried. CAD-Prune still
-    requires one full compute-matched training run on the whole dataset to obtain its uncertainty
-    scores, so its efficiency gain is relative to the sliding-window search, not free. The paper
-    states that "expressing non-optimizable DD objectives for evaluation under DCS requires care and
-    is an open problem." No wall-clock/GPU-hour costs are reported anywhere in the paper.
+    Restricted to image classification (stated as future work: multimodal, tasks beyond classification).
+    TM/DATM's DCS-based conclusion about ResNet-18 non-scalability rests on the surrogate-loss
+    correlation and on DATM synthesis runs with ResNet-18 on TinyImageNet (10k steps, hardly any change
+    in loss, accuracy up by only 2-3 points); such synthesis on ImageNet-1K was not tried. CAD-Prune
+    still requires one full compute-matched training run on the whole dataset to obtain its uncertainty
+    scores, so its efficiency gain is relative to the sliding-window search, not free. The paper states
+    that "expressing non-optimizable DD objectives for evaluation under DCS requires care and is an open
+    problem."
 summary: Shows that with soft labels from a pretrained teacher, fixed or regenerated for every crop, coresets fail
   to convincingly beat random subsets, and with labels regenerated for every crop performance also saturates near
   the full-dataset level regardless of subset quality — unlike the hard-label coreset literature — and that in the

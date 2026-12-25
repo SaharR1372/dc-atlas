@@ -71,22 +71,25 @@ explained:
     network and dataset fine-tuning are supported as optional add-ons.
   evidence: >-
     CIFAR-10, IPC=10, ConvNet-3: NCFM 71.8% vs. IDM 58.6%, M3D 63.5%, DM 48.9% (Table 1). CIFAR-100,
-    IPC=1: NCFM 34.4% vs. DM 11.4% (+23.0pp) and IDM 20.1%. Tiny-ImageNet, IPC=50: NCFM 29.6% vs. IDM 27.7%.
-    ImageSquawk (128x128), IPC=10: NCFM 72.8% vs. MTT 52.3% (+20.5pp, Table 2). On ImageWoof at IPC=1 MTT is ahead (28.6% vs. 27.2%). Cross-architecture (CIFAR-10,
-    IPC=50, trained on ConvNet): NCFM 77.4/75.5/75.5/73.8% on ConvNet/AlexNet/VGG/ResNet vs. DM 65.2/61.3/59.9/57.0%
-    (Table 4). Cost (Table 3, CIFAR-100, IPC=50, A100): NCFM 1.36s/iter and 2.0GB vs. TESLA 28.24s/iter and 44.2GB (20.8x faster, 22.1x less memory); MTT, FTD and DATM run out of memory.
-    Ablation (Table 5): removing the sampling network psi (both runs without data curation) costs 3.2pp on CIFAR-10
-    IPC=50 (74.2%->77.4%) and 10.1pp on Tiny-ImageNet IPC=10 (14.2%->24.3%), isolating the adversarial
-    frequency-sampling mechanism from the CFD metric itself.
+    IPC=1: NCFM 34.4% vs. DM 11.4% (+23.0pp) and IDM 20.1%. Tiny-ImageNet, IPC=50: NCFM 29.6% vs. IDM
+    27.7%. ImageSquawk (128x128), IPC=10: NCFM 72.8% vs. MTT 52.3% (+20.5pp, Table 2).
+    Cross-architecture (CIFAR-10, IPC=50, trained on ConvNet): NCFM 77.4/75.5/75.5/73.8% on
+    ConvNet/AlexNet/VGG/ResNet vs. DM 65.2/61.3/59.9/57.0% (Table 4). Cost (Table 3, CIFAR-100, IPC=50,
+    A100): NCFM 1.36s/iter and 2.0GB vs. TESLA 28.24s/iter and 44.2GB (20.8x faster, 22.1x less memory);
+    MTT, FTD and DATM run out of memory. Ablation (Table 5): removing the sampling network psi (both
+    runs without data curation) costs 3.2pp on CIFAR-10 IPC=50 (74.2%->77.4%) and 10.1pp on
+    Tiny-ImageNet IPC=10 (14.2%->24.3%), isolating the adversarial frequency-sampling mechanism from the
+    CFD metric itself.
   limitations: >-
     Table 1 does not state its label protocol. Table 5, run without fine-tuning or soft labels, gives equal or lower numbers: 68.9/77.4% on CIFAR-10 (IPC 10/50), 48.7/54.4% on CIFAR-100, and 12.0/24.3/26.5% on Tiny-ImageNet (IPC 1/10/50). Table 1 has 71.8/77.4%, 48.7/54.7% and 18.2/26.8/29.6%. Table 5 is the fairer one to compare with hard-label methods. The hybrid random+pretrained feature extractor and the fine-tuning/
     soft-label option both introduce a pretrained-teacher dependency; the paper does not quantify its cost. No
     ImageNet-1K full-scale result is reported (only 128x128 ImageNet subsets and low-resolution benchmarks).
-summary: Reformulates distribution matching as a minmax problem using a Neural Characteristic Function Discrepancy,
-  where a network optimizes the sampling of characteristic-function frequency arguments to maximize the measured
-  discrepancy while the synthetic data is optimized to minimize it, aligning phase and amplitude of real and synthetic
-  features in the complex plane; reports a 20.5-point gain on ImageSquawk, about 22x less GPU memory than TESLA on CIFAR-100 at IPC 50 (the abstract says over 300x), and the first
-  lossless CIFAR-100 compression on a single 2080 Ti.
+summary: Reformulates distribution matching as a minmax problem using a Neural Characteristic Function
+  Discrepancy, where a network optimizes the sampling of characteristic-function frequency arguments to
+  maximize the measured discrepancy while the synthetic data is optimized to minimize it, aligning phase
+  and amplitude of real and synthetic features in the complex plane; reports a 20.5-point gain on
+  ImageSquawk, about 22x less GPU memory than TESLA on CIFAR-100 at IPC 50, and the first lossless
+  CIFAR-100 compression on a single 2080 Ti.
 abstract: Dataset distillation has emerged as a powerful approach for reducing data requirements in deep learning.
   Among various methods, distribution matching-based approaches stand out for their balance of computational efficiency
   and strong performance. However, existing distance metrics used in distribution matching often fail to accurately

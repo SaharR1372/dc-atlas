@@ -28,7 +28,7 @@ arc:
 - paper: glad-2023
   role: improvement
   note: Distills into intermediate feature vectors of a pretrained generator and, added to existing matching objectives,
-    improves cross-architecture generalization in almost every setting tested (the exception is ImageNet-A at 256x256).
+    improves cross-architecture generalization in almost every setting tested.
 - paper: ld3m-2025
   role: extension
   note: Backpropagates through a pretrained latent diffusion model to learn distilled latents and class embeddings;

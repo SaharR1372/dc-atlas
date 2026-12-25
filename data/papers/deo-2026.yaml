@@ -75,21 +75,16 @@ explained:
     The optimized embeddings are noised and combined with the prompt 'An image of [class]' to generate the images,
     and the distilled set is the generated images. In downstream evaluation, direct training with the images' labels
     is used for ImageWoof, ImageNette and ImageIDC, and teacher soft labels are used for ImageNet-1K and CIFAR-10/100.
-  evidence: On ImageWoof with ResNetAP-10 and direct training, DEO reaches 40.9%, 46.7% and 59.9% at IPC=10, 20
-    and 50, against VLCP's 39.5%, 44.5% and 57.3%. On ImageNet-1K with soft-label supervision, DEO reaches 49.2%
-    at IPC=10 and 61.4% at IPC=50, against VLCP's 46.7% and 60.5%. With soft labels, DEO reaches 41.8% at IPC=10
-    and 64.1% at IPC=50 on CIFAR-10, and 52.4% at IPC=10 and 66.8% at IPC=50 on CIFAR-100. Top-1 accuracies are
-    averaged over three seeds. In the ImageWoof ablation at IPC=10, 20 and 50, the full objective scores highest
-    at all three budgets (40.9, 46.7, 59.9). In cross-architecture tests on ImageWoof with ConvNet and ResNet-18
-    at IPC=10, 20 and 50, DEO beats D4M by 5.4 to 9.2 percentage points depending on backbone and budget. The average
-    cosine distance between samples and class prototypes, measured on the first ten classes, is 0.143 for DEO against
-    0.131 for D4M on CIFAR-100, and 0.132 against 0.121 on ImageNet-1K. Table 6 times per-class cost at IPC=10 on
-    a single NVIDIA A100 (80GB) GPU for the clustering, LLaVA inference, embedding statistics and optimization stages.
-    DEO totals 7.4 minutes against 9.5 for VLCP on CIFAR-100, and 13.4 against 25.2 on ImageNet-1K.
-  limitations: The paper does not state limitations in a dedicated section. It notes that on ImageWoof the marginal
-    gain of raising IPC for DEO diminishes. It also notes that a large covariance weight can overfit noisy covariance
-    estimates at low IPC, and that an excessively large diversity weight over-disperses the embeddings and lowers
-    performance. The default setup fine-tunes Stable Diffusion v1.5 on each dataset.
+  evidence: 'On ImageWoof with ResNetAP-10 and direct training, DEO reaches 40.9%, 46.7% and 59.9% at IPC=10, 20
+    and 50, against VLCP''s 39.5%, 44.5% and 57.3%. On ImageNet-1K with soft-label supervision, DEO reaches 49.2%
+    at IPC=10 and 61.4% at IPC=50, against VLCP''s 46.7% and 60.5%. With soft labels, DEO reaches 41.8% at IPC=10
+    and 64.1% at IPC=50 on CIFAR-10, and 52.4% at IPC=10 and 66.8% at IPC=50 on CIFAR-100. In the ImageWoof ablation
+    at IPC=10, 20 and 50, the full objective scores highest at all three budgets (40.9, 46.7, 59.9). In cross-architecture
+    tests on ImageWoof with ConvNet and ResNet-18 at IPC=10, 20 and 50, DEO beats D4M by 5.4 to 9.2 percentage points
+    depending on backbone and budget. Per-class cost at IPC=10 (Table 6): DEO totals 7.4 minutes against 9.5 for
+    VLCP on CIFAR-100, and 13.4 against 25.2 on ImageNet-1K.'
+  limitations: The paper notes that on ImageWoof the marginal gain of raising IPC for DEO diminishes. The default
+    setup fine-tunes Stable Diffusion v1.5 on each dataset.
 builds_on:
 - d4m-2024
 - vlcp-2025

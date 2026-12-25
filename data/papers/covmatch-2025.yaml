@@ -95,8 +95,7 @@ explained:
     (Table 9, Figure 5c) isolate two mechanisms: freezing the text encoder during distillation only drops mean recall
     from 38.4 to 29.4 (about 23%); freezing it in both stages, as in the LoRS-style protocol, gives 16.1; and disabling
     the "online model update" (one real-data gradient step on the encoders at each distillation step) costs about
-    6 points, while updating on the synthetic data instead recovers most of that loss but stays below updating on
-    real data. A cross-architecture ablation (Table 3, distilled on NFNet+BERT, evaluated on NF-ResNet/NF-RegNet/ViT
+    6 points. A cross-architecture ablation (Table 3, distilled on NFNet+BERT, evaluated on NF-ResNet/NF-RegNet/ViT
     image encoders and DistilBERT) shows CovMatch reaches 13.4 to 16.1 average recall on unseen image encoders.
     MTT-VL (7.0 to 9.6) and LoRS (8.3 to 9.3) are about the same as or worse than random real pairs (8.3 to 11.5).'
   limitations: The method assumes pretrained image and text encoders are available in the first place and does not

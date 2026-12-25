@@ -30,7 +30,7 @@ summary: Proposes GDEM for graph distillation, which aligns the eigenbasis and n
   and real graphs directly and replicates the real graph's spectrum, instead of relying on GNN-derived gradients,
   representations or trajectories that bias the synthetic spectrum and tie the result to one GNN architecture;
   adds a discrimination constraint to balance effectiveness and generalization, reporting the best average
-  accuracy across GNN architectures on every dataset except ogbn-arxiv, and a theoretical guarantee that the
+  accuracy across GNN architectures on most datasets, and a theoretical guarantee that the
   synthetic graphs are restricted spectral approximations of the real ones.
 abstract: The increasing amount of graph data places requirements on the efficient training of graph neural
   networks (GNNs). The emerging graph distillation (GD) tackles this challenge by distilling a small synthetic

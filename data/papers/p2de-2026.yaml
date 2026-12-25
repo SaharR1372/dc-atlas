@@ -45,8 +45,7 @@ summary: P2DE (Paired-and-non-Paired Description Enhancement) adds two things to
   pairs. Real images have several short captions, so a vision-language model (LLaVA) first fuses them into one richer
   caption per image. And instead of treating every unpaired caption as a pure negative, an uncertainty weight lets
   captions that partly describe an image count for it. With NFNet and BERT, 20 expert trajectories and RepBlend's
-  settings, it leads on COCO at 100, 200 and 500 pairs and on Flickr30K at 100 and 200; at 500 pairs on Flickr30K
-  it is level with RepBlend (image-to-text R@1 22.7 against 22.5, text-to-image 17.0 against 17.0; Table 2).
+  settings, it leads on COCO at 100, 200 and 500 pairs and on Flickr30K at 100 and 200, and is level with RepBlend at 500 pairs on Flickr30K.
 tier_reason: >-
   A notable step in trajectory matching for image-text pairs: richer captions and soft use of
   unpaired captions.

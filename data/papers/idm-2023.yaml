@@ -62,14 +62,13 @@ explained:
     (class-aware distribution regularization) is added on top of the same class-wise mean-matching loss as
     dm-2023. No bi-level loop; only the synthetic images are updated by gradient descent.
   evidence: >-
-    CIFAR-10, 10 IPC: IDM 58.6% vs. DM 48.9% (Table 1). CIFAR-100, 10 IPC: 45.1% vs. DM 29.7%, vs. DSA 32.3%.
-    TinyImageNet, 10 IPC: 21.9% vs. DM 12.9%. ImageNet-Subset, 10 IPC: 17.1% vs. DM 11.9%. Cumulative
-    ablation (Table 2, CIFAR-100, 10 IPC): DM 29.7% -> +model sampling 32.0% -> +class-aware regularization
-    34.3% -> +partition-and-expand augmentation 45.1% -- the augmentation gives by far the largest single
-    gain (+10.8pp). Without the partition trick, IDM reaches 53.0% on CIFAR-10 at 10 IPC (DM 48.9%, Table 4), so
-    more than half of its gain there comes from storing several smaller images in one. On ImageNet-Subset, model sampling alone slightly hurts (-1.1pp), which the paper
-    attributes to the model queue being undersized for a harder dataset. Experiments run on a single RTX
-    3090; no wall-clock or memory comparison to DM or to trajectory-matching methods is reported.
+    CIFAR-10, 10 IPC: IDM 58.6% vs. DM 48.9% (Table 1). CIFAR-100, 10 IPC: 45.1% vs. DM 29.7%, vs. DSA
+    32.3%. TinyImageNet, 10 IPC: 21.9% vs. DM 12.9%. ImageNet-Subset, 10 IPC: 17.1% vs. DM 11.9%.
+    Cumulative ablation (Table 2, CIFAR-100, 10 IPC): DM 29.7% -> +model sampling 32.0% -> +class-aware
+    regularization 34.3% -> +partition-and-expand augmentation 45.1% -- the augmentation gives by far
+    the largest single gain (+10.8pp). Without the partition trick, IDM reaches 53.0% on CIFAR-10 at 10
+    IPC (DM 48.9%, Table 4), so more than half of its gain there comes from storing several smaller
+    images in one.
   limitations: >-
     Introduces extra hyperparameters (queue size N_max, per-model training steps K, regularization weight,
     tuned differently per IPC) beyond DM's near-hyperparameter-free recipe. The model queue can underperform

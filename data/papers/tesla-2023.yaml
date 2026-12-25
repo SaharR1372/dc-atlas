@@ -87,21 +87,26 @@ explained:
     (pixels) plus one soft-label vector per image (from the target-step teacher, not re-derived at every
     downstream training epoch); expert trajectories remain a synthesis-time-only cache.
   evidence: >-
-    Table 1 (soft labels used on ImageNet-1K, ConvNet, * = soft label): CIFAR-10 IPC1/10/50 = 48.5+/-0.8 /
-    66.4+/-0.8 / 72.6+/-0.7% vs. full-data 86.0+/-0.1%; CIFAR-100 IPC1/10/50 = 24.8+/-0.4 / 41.7+/-0.3 /
-    47.9+/-0.3% vs. full-data 56.7+/-0.2%; ImageNet-1K IPC1/2/10/50 = 7.7+/-0.2* / 10.5+/-0.3* /
-    17.8+/-1.3* / 27.9+/-1.2* vs. full-data 33.8+/-0.3% -- a 5.9-point gap at IPC50 while using 4.2% of ImageNet-1K's data points. ImageNet-1K is resized to 64x64 and the network is a 4-layer ConvNet, so the full-data accuracy is only 33.8%. Crucially, in this same table MTT has no ImageNet-1K entries at all (every
-    IPC is "-"): the strongest earlier ImageNet-1K result in this table is frepo-2022's kernel-closed-form method, which
-    only reaches IPC2 (9.7+/-0.2%); TESLA's IPC50 27.9% is the reported "18.2% absolute gain over prior
-    SOTA" (27.9 - 9.7), not a gain over MTT, which was never scaled to ImageNet-1K at all. Table 3 ablation
-    (ImageNet-1K, hard vs. soft labels at 1,500 iterations, IPC1/2/10/50): hard-label MTT-with-constant-memory reaches only
-    0.7/1.1/4.4/18.1%, vs. TESLA's soft-label 7.7/10.5/17.8/27.9% -- soft labels alone add 7-13.4 absolute
-    points across IPCs, isolating label richness (not the memory fix) as necessary for many-class scaling.
+    Table 1 (soft labels used on ImageNet-1K, ConvNet, * = soft label): CIFAR-10 IPC1/10/50 = 48.5+/-0.8
+    / 66.4+/-0.8 / 72.6+/-0.7% vs. full-data 86.0+/-0.1%; CIFAR-100 IPC1/10/50 = 24.8+/-0.4 / 41.7+/-0.3
+    / 47.9+/-0.3% vs. full-data 56.7+/-0.2%; ImageNet-1K IPC1/2/10/50 = 7.7+/-0.2* / 10.5+/-0.3* /
+    17.8+/-1.3* / 27.9+/-1.2* vs. full-data 33.8+/-0.3% -- a 5.9-point gap at IPC50 while using 4.2% of
+    ImageNet-1K's data points. ImageNet-1K is resized to 64x64 and the network is a 4-layer ConvNet, so
+    the full-data accuracy is only 33.8%. Crucially, in this same table MTT has no ImageNet-1K entries
+    at all (every IPC is "-"): the strongest earlier ImageNet-1K result in this table is frepo-2022's
+    kernel-closed-form method, which only reaches IPC2 (9.7+/-0.2%); TESLA's IPC50 27.9% is the reported
+    "18.2% absolute gain over prior SOTA" (27.9 - 9.7), not a gain over MTT, which was never scaled to
+    ImageNet-1K at all. Table 3 ablation (ImageNet-1K, hard vs. soft labels at 1,500 iterations,
+    IPC1/2/10/50): hard-label MTT-with-constant-memory reaches only 0.7/1.1/4.4/18.1%, vs. TESLA's
+    soft-label 7.7/10.5/17.8/27.9% -- soft labels alone add 7-13.4 absolute points across IPCs,
+    isolating label richness (not the memory fix) as necessary for many-class scaling.
     Cross-architecture (IPC10, ConvNet-trained data evaluated unseen, Table 2): ImageNet-1K ConvNet
-    17.8%, ResNet18 7.7%, ViT 11.0%, all exceeding Random's 3.6/1.4/3.2%; CIFAR-10 ConvNet 66.4%, ResNet18
-    48.9%, ViT 34.8% (vs. MTT 65.3/46.1/34.6%). Cost (Table 5): on CIFAR-100 MTT uses 17.1+/-0.1GB vs.
-    TESLA's 3.6+/-0.1GB (4.75x reduction) at 11.5 vs. 14.5 sec per 10 iterations (1.25x slower); on ImageNet-1K,
-    MTT-scale memory would be 79.9+/-0.1GB vs. TESLA's 13.9+/-0.1GB (5.75x reduction) at 45.0 vs. 46.0 sec per 10 iterations (1.02x slower; the MTT time is an estimate) -- the constant-memory reformulation costs almost no extra time.
+    17.8%, ResNet18 7.7%, ViT 11.0%, all exceeding Random's 3.6/1.4/3.2%; CIFAR-10 ConvNet 66.4%,
+    ResNet18 48.9%, ViT 34.8% (vs. MTT 65.3/46.1/34.6%). Cost (Table 5): on CIFAR-100 MTT uses
+    17.1+/-0.1GB vs. TESLA's 3.6+/-0.1GB (4.75x reduction) at 11.5 vs. 14.5 sec per 10 iterations (1.25x
+    slower); on ImageNet-1K, MTT-scale memory would be 79.9+/-0.1GB vs. TESLA's 13.9+/-0.1GB (5.75x
+    reduction) at 45.0 vs. 46.0 sec per 10 iterations (1.02x slower) -- the constant-memory
+    reformulation costs almost no extra time.
   limitations: >-
     Soft labels are one vector per image, renewed at each distillation iteration from a target-step teacher checkpoint but fixed for downstream training, not a teacher-relabeling scheme recomputed every downstream training epoch (the
     decoupled-synthesis family's later, stronger approach); the paper itself found using a fully-trained

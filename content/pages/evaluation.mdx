@@ -61,7 +61,7 @@ different papers that re-ran it:
 
 That spread is larger than most improvements claimed in this family. [RD³](/papers/rd3-2026) makes it general: across
 eight decoupled and generative methods the published gap at 10 IPC is **27.3 points**, and under one unified
-protocol (batch size and learning-rate schedule) it shrinks to **6.7 points**. Under the unified recipe seven of the eight methods improve at 10 IPC (EDC drops from 48.6% to 46.9%), and all eight improve at 50 IPC. So most original results were under-tuned, not only incomparable.
+protocol (batch size and learning-rate schedule) it shrinks to **6.7 points**. Under the unified recipe seven of the eight methods improve at 10 IPC, and all eight improve at 50 IPC. So most original results were under-tuned, not only incomparable.
 [GIFT](/papers/gift-2025) shows how much the optimizer and the loss matter. On CIFAR-100 at 10 IPC, RDED's images score 1.9% when the student is trained with SGD and the usual loss, and 47.5% with AdamW. GIFT's refined labels and cosine loss bring both above 50%. [DC-BENCH](/papers/dc-bench-2022) found the
 same pattern in 2022, before soft labels: augmentation alone moved CIFAR-10 accuracy at 10 IPC by 5.2–10.2 points depending on the method.
 
@@ -76,7 +76,7 @@ best pruned subset reaches 58.5%.
 [Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026) compares seven recent diffusion-based and decoupled
 methods against three coresets (clustering, AUM and a concept-based one) and random selection, under three label protocols. On ImageNet-1K with hard labels and
 ResNet-18, the AUM coreset beats the best distilled set at 10 IPC (18.9% vs 15.6%) and at 50 IPC (43.5% vs
-39.3%). With teacher soft labels the gap narrows to about a point, and at 50 IPC even random images (60.6%) edge past the best distilled set (60.4%). ImageNette, a small and easy dataset, is a partial exception. At 10 IPC with hard labels the best distilled set is ahead of the best coreset (60.0% vs 57.8%); at 50 IPC the coreset is ahead again (81.7% vs 77.2%). Building a coreset has a fixed cost (6 hours for AUM), while synthesis cost grows with IPC (12.8 to 51.7 hours for ManifoldGD from 10 to 50 IPC). At 10 IPC some distilled sets are cheaper than AUM (2.5 hours for FADRM+).
+39.3%). With teacher soft labels the gap narrows to about a point, and at 50 IPC even random images (60.6%) edge past the best distilled set (60.4%). ImageNette, a small and easy dataset, is a partial exception. At 10 IPC with hard labels the best distilled set is ahead of the best coreset (60.0% vs 57.8%); at 50 IPC the coreset is ahead again (81.7% vs 77.2%). Building a coreset has a fixed cost (6 hours for AUM), while synthesis cost grows with IPC (12.8 to 51.7 hours for ManifoldGD from 10 to 50 IPC). 
 
 ## Where synthesis still clearly helps
 

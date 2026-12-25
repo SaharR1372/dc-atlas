@@ -83,25 +83,28 @@ explained:
     images are generated and screened with the same rewards, and a stronger frozen teacher for each dataset gives
     pixel-wise pseudo-labels, the same one for all synthetic baselines. The stored dataset is the generated images
     and pseudo-labels.
-  evidence: With SegFormer-B5 students and shared teacher pseudo-labels for synthetic sets, S2-RL reaches 38.83
-    mIoU on COCO at a 2.5 permille ratio against 37.74 for the SD3.5 baseline and 37.39 for Uniform real-image selection
-    (ground-truth masks). On ADE20K at a 1.0% ratio with SegFormer-B5 it reaches 25.47 mIoU against 21.66 for the
-    SD3.5 baseline and 24.10 for Uniform. In the architecture analysis on ADE20K, S2-RL beats Uniform at all three
-    ratios (0.25%, 0.5%, 1.0%) for ResNet, Swin, ConvNeXt, DeepLabV3 with ResNet-50, and SegFormer students. The
-    ablation on ADE20K is cumulative (SD3.5, then alignment, diversity, and set rewards added in sequence) and mIoU
-    rises at each step across the three ratios, so it does not isolate each reward alone. On ADE20K at 1.0% with
-    SegFormer-B5 (202 images per set), unadapted SD3.5 best-of-N screening with about 50 generative GPU-hours gets
-    23.29 mIoU, against 25.47 for S2-RL at about 49 (48 adaptation plus 1 generation); the paper notes this excludes
-    preprocessing, reward evaluation, pseudo-labeling and downstream training. Separately, on ADE20K at 1.0% with
-    UPerNet and ResNet-50, K-Center and Herding rerun with DINOv3 features reach 14.98 and 12.66 mIoU against 15.43
-    for S2-RL.
-  limitations: 'On ADE20K at 1.0%, the policy adaptation costs about 48 GPU-hours, far more than selection baselines,
-    and the paper says this does not establish an end-to-end speedup. The method depends on pretrained generative
-    and segmentation priors, and pseudo-labels can inherit teacher errors. The reward is only a proxy for student
-    utility and could be hacked. Image-level metrics do not track the gains: relative to unadapted SD3.5, ADE20K
-    FID and KID worsen, COCO distribution scores improve modestly, and matched LPIPS is lower on both datasets.
-    S2-RL has higher category-pair recall but lower pair precision. The main UniDD baseline (UniDD*) is a segmentation-oriented
-    adaptation using a pretrained FreestyleNet checkpoint rather than the official implementation, so that comparison carries a caveat. With the same SD3.5 generator the adapted baseline reaches 23.95 mIoU against 25.47 for S2-RL (ADE20K 1.0%, SegFormer-B5).'
+  evidence: >-
+    With SegFormer-B5 students and shared teacher pseudo-labels for synthetic sets, S2-RL reaches 38.83
+    mIoU on COCO at a 2.5 permille ratio against 37.74 for the SD3.5 baseline and 37.39 for Uniform
+    real-image selection (ground-truth masks). On ADE20K at a 1.0% ratio with SegFormer-B5 it reaches
+    25.47 mIoU against 21.66 for the SD3.5 baseline and 24.10 for Uniform. In the architecture analysis
+    on ADE20K, S2-RL beats Uniform at all three ratios (0.25%, 0.5%, 1.0%) for ResNet, Swin, ConvNeXt,
+    DeepLabV3 with ResNet-50, and SegFormer students. The ablation on ADE20K is cumulative (SD3.5, then
+    alignment, diversity, and set rewards added in sequence) and mIoU rises at each step across the
+    three ratios, so it does not isolate each reward alone. On ADE20K at 1.0% with SegFormer-B5 (202
+    images per set), unadapted SD3.5 best-of-N screening with about 50 generative GPU-hours gets 23.29
+    mIoU, against 25.47 for S2-RL at about 49 (48 adaptation plus 1 generation); the paper notes this
+    excludes preprocessing, reward evaluation, pseudo-labeling and downstream training. Separately, on ADE20K at 1.0% with UPerNet and ResNet-50, K-Center and Herding rerun with DINOv3 features reach 14.98 and 12.66 mIoU against 15.43 for S2-RL.
+  limitations: >-
+    On ADE20K at 1.0%, the policy adaptation costs about 48 GPU-hours, far more than selection
+    baselines, and the paper says this does not establish an end-to-end speedup. The method depends on
+    pretrained generative and segmentation priors, and pseudo-labels can inherit teacher errors. The
+    reward is only a proxy for student utility and could be hacked. Image-level metrics do not track the
+    gains: relative to unadapted SD3.5, ADE20K FID and KID worsen, COCO distribution scores improve
+    modestly, and matched LPIPS is lower on both datasets. The main UniDD baseline (UniDD*) is a
+    segmentation-oriented adaptation using a pretrained FreestyleNet checkpoint rather than the official
+    implementation, so that comparison carries a caveat. With the same SD3.5 generator the adapted
+    baseline reaches 23.95 mIoU against 25.47 for S2-RL (ADE20K 1.0%, SegFormer-B5).
 affiliations:
 - Chinese University of Hong Kong
 - Northwestern Polytechnical University

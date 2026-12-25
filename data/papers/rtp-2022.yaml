@@ -81,14 +81,12 @@ explained:
     cosine similarity of addressing coefficients between CIFAR-100 classes shows visually similar classes
     (maple/oak/palm/pine/willow) share memory usage while dissimilar ones (lawn mower/rocket) do not.
   limitations: >-
-    States that the costly inner-loop optimization (100-200-step unrolled BPTT per outer step) may become
-    time-consuming on larger models or datasets, and suggests this could be addressed by pairing the memory
-    formulation with a different (cheaper) learning framework; the largest dataset tested is TinyImageNet, at 1 image per class. No wall-clock or GPU-hour figures are reported for
-    synthesis cost, only "one GPU per experiment run." The equal-storage protocol (matching total parameter
-    count) is a reasonable but not universally adopted accounting convention, and later parameterization papers
-    (fred-2023, ddif-2025) use different conventions, complicating cross-paper comparison. The paper also flags
-    a general societal risk that distilled data may under-represent minority populations, arguing its own
-    higher accuracy is a partial mitigation rather than a solution.
+    States that the costly inner-loop optimization (100-200-step unrolled BPTT per outer step) may
+    become time-consuming on larger models or datasets, and suggests this could be addressed by pairing
+    the memory formulation with a different (cheaper) learning framework; the largest dataset tested is
+    TinyImageNet, at 1 image per class. The equal-storage protocol (matching total parameter count) is a
+    reasonable but not universally adopted accounting convention, and later parameterization papers
+    (fred-2023, ddif-2025) use different conventions, complicating cross-paper comparison.
 summary: Compresses a dataset into compact addressable memories -- a set of bases ('memories') shared
   across classes and combined through learned addressing functions to generate diverse training examples
   -- so compressed size need not grow linearly with the number of classes, and generalized queries beyond

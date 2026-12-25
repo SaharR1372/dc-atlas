@@ -68,19 +68,18 @@ explained:
     300 epochs (1000 at IPC=1); ImageNet-10 and CIFAR use 1000.'
   evidence: 'ImageNet-1K, ResNet-18, IPC=10 (Table 1): EDC 48.6% vs SRe2L 21.3%, G-VBSM 31.4%, RDED 42.0% — the
     latter three as reported in their own papers, so the training recipes differ. IPC=50: EDC 58.0% vs SRe2L 46.8%,
-    G-VBSM 51.8%, RDED 56.5%. Compression ratio 0.78% = 10,000 synthetic images / ~1.28M real training images at
-    IPC=10. CIFAR-100 IPC=10: EDC 63.7% vs RDED 42.6%, G-VBSM 59.5%. Tiny- ImageNet IPC=50: EDC 57.2% vs RDED 58.2%
-    — RDED edges out EDC here, an exception the paper does not resolve. Synthesis cost (Table 23, 4xRTX4090): roughly
-    halves synthesis time (about 9.8h down to about 5h) while raising accuracy, mainly from the real-image-initialization
-    reduction in iterations. Key ablation (Fig. 1, Table 23): starting from G-VBSM (31.4%): real-image start 34.4%,
-    smoother learning-rate schedule 38.7%, flatness 39.5%, small batch and better backbones 46.2%, and the remaining
-    steps 48.6%; Table 5 shows that this last step (46.2% to 48.6%) comes from soft category-aware matching, weak
-    augmentation and EMA evaluation together. No hard-label ablation or result is reported.'
+    G-VBSM 51.8%, RDED 56.5%. CIFAR-100 IPC=10: EDC 63.7% vs RDED 42.6%, G-VBSM 59.5%. Synthesis cost (Table 23,
+    4xRTX4090): roughly halves synthesis time (about 9.8h down to about 5h) while raising accuracy, mainly from
+    the real-image-initialization reduction in iterations. Key ablation (Fig. 1, Table 23): starting from G-VBSM
+    (31.4%): real-image start 34.4%, smoother learning-rate schedule 38.7%, flatness 39.5%, small batch and better
+    backbones 46.2%, and the remaining steps 48.6%; Table 5 shows that this last step (46.2% to 48.6%) comes from
+    soft category-aware matching, weak augmentation and EMA evaluation together. No hard-label ablation or result
+    is reported.'
   limitations: States the design space explored, while broad, may still miss valuable strategies, and that EDC's
-    advantage over RDED shrinks as IPC grows (it loses to RDED at Tiny-ImageNet IPC=50). Applying EDC to a new dataset
-    or task requires substantial re-tuning of its hyperparameters or even redesigning the statistical matching,
-    an open challenge the paper does not solve. Still fully dependent on multiple pretrained teacher/observer networks
-    for both synthesis and relabeling, with no reduction in that dependency relative to SRe2L, G-VBSM or RDED.
+    advantage over RDED shrinks as IPC grows. Applying EDC to a new dataset or task requires substantial re-tuning
+    of its hyperparameters or even redesigning the statistical matching, an open challenge the paper does not solve.
+    Still fully dependent on multiple pretrained teacher/observer networks for both synthesis and relabeling, with
+    no reduction in that dependency relative to SRe2L, G-VBSM or RDED.
 builds_on:
 - sre2l-2023
 - g-vbsm-2024

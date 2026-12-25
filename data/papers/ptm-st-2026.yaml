@@ -103,34 +103,29 @@ explained:
     concatenation of phase subsets $\tilde D_1\cup\dots\cup\tilde D_P$ in order.
   evidence: >-
     NFNet+BERT protocol. Flickr30K@100 (Table 1): IR@1 9.6, TR@10 52.7, vs their own re-run of LoRS at
-    IR@1 7.8, TR@10 44.9 (note: this LoRS re-run differs from lors-2024's own reported IR@1=8.3 at 100
-    pairs - both numbers are reported in the literature for the same nominal baseline/budget).
-    @500: IR@1 16.0, IR@10 54.0, TR@1 22.2, TR@10 64.6, vs their LoRS re-run IR@1 12.7, IR@10 44.9,
-    TR@1 14.7, TR@10 51.1 (again differing from lors-2024's own Table 2 IR@1=10.0/TR@1=15.5 at 500).
-    Full-data teacher ceiling: IR@1 27.3, TR@10 75.2. COCO@100 (Table 2): IR@5 9.0 vs LoRS re-run 6.9;
-    @500: IR@10 30.7, TR@10 30.0 vs LoRS re-run IR@10 19.2, TR@10 20.2 (MTT-VL is
-    better than LoRS on TR@10 here, with 26.0). At 1000 pairs (Table 6),
-    PTM-ST continues improving (Flickr30K IR@1 17.5, TR@10 67.2; COCO IR@1 7.0, TR@10 30.8) while their
-    LoRS re-run saturates or degrades (Flickr30K IR@1 9.8, TR@10 53.5; COCO IR@1 2.5, TR@10 24.1). A
-    large-scale extension to LLaVA-CC3M (595K pairs, Table 3) is tested at 500 pairs: PTM-ST reaches text→image R@1 3.3 against 1.7 for LoRS, and image→text R@1 4.1 against 2.5 (full data: 9.3 and 9.8). The key ablation (Table 4, 500 pairs,
-    additive) starts from a no-PTM/no-ST baseline (Flickr IR@1 12.2, COCO IR@1 3.4), and shows the
-    shortcut trajectory (ST) alone gives the largest single jump (Flickr IR@1 to 14.2), phased teacher
-    modeling (PTM) adds incrementally on top (to 15.4 combined with ST), and EMA contributes a small
-    final refinement (to 15.5 full method) - ST is reported as the most impactful single component.
-    Downstream transfer (Table 5): COCO-VQA accuracy improves from 10.8% (LoRS) to 16.3% (PTM-ST);
-    zero-shot ImageNet-50 accuracy from 18.6% to 22.1%. Experiments run on a single RTX 3090.
+    IR@1 7.8, TR@10 44.9. @500: IR@1 16.0, IR@10 54.0, TR@1 22.2, TR@10 64.6, vs their LoRS re-run IR@1
+    12.7, IR@10 44.9, TR@1 14.7, TR@10 51.1. Full-data teacher ceiling: IR@1 27.3, TR@10 75.2. COCO@100
+    (Table 2): IR@5 9.0 vs LoRS re-run 6.9; @500: IR@10 30.7, TR@10 30.0 vs LoRS re-run IR@10 19.2,
+    TR@10 20.2. At 1000 pairs (Table 6), PTM-ST continues improving (Flickr30K IR@1 17.5, TR@10 67.2;
+    COCO IR@1 7.0, TR@10 30.8) while their LoRS re-run saturates or degrades (Flickr30K IR@1 9.8, TR@10
+    53.5; COCO IR@1 2.5, TR@10 24.1). A large-scale extension to LLaVA-CC3M (595K pairs, Table 3) is
+    tested at 500 pairs: PTM-ST reaches text→image R@1 3.3 against 1.7 for LoRS, and image→text R@1 4.1
+    against 2.5 (full data: 9.3 and 9.8). The key ablation (Table 4, 500 pairs, additive) starts from a
+    no-PTM/no-ST baseline (Flickr IR@1 12.2, COCO IR@1 3.4), and shows the shortcut trajectory (ST)
+    alone gives the largest single jump (Flickr IR@1 to 14.2), phased teacher modeling (PTM) adds
+    incrementally on top (to 15.4 combined with ST), and EMA contributes a small final refinement (to
+    15.5 full method) - ST is reported as the most impactful single component. Downstream transfer
+    (Table 5): COCO-VQA accuracy improves from 10.8% (LoRS) to 16.3% (PTM-ST); zero-shot ImageNet-50
+    accuracy from 18.6% to 22.1%.
   limitations: >-
     The paper states PTM-ST requires manually specifying phase boundaries (interpolation endpoints and
     matching ranges per stage), calling this an "excessive parameterisation" burden and proposing
     adaptive phase selection as future work; the number of phases P is set per budget without a
-    principled selection procedure (P=1 at 100 pairs, 2 at 200 and 500, 3 at 1000, so the 100-pair results do not use phases at all). Proposition 1 covers one SGD step with uniform interpolation and does not compare the shortcut with
-    the original trajectory; that the shortcut is more stable is shown only by experiment. Distilled images
-    show the same "DeepDream-like" texture artifacts common to trajectory-matching distillation.
-    Cross-architecture testing covers NFNet/RegNet/DistilBERT but no vision transformer. A separate test
-    distills and evaluates with frozen DINOv2 and BGE encoders (COCO, 500 pairs: IR@1 9.1 vs 7.7 for LoRS).
-    Directly importing unimodal dynamic trajectory matching (DATM) into this setting was tried and
-    found not to help (Table 8), showing the phased/shortcut mechanism is not a generic drop-in but
-    specific to the diagnosed multimodal instability.
+    principled selection procedure (P=1 at 100 pairs, 2 at 200 and 500, 3 at 1000, so the 100-pair
+    results do not use phases at all). Cross-architecture testing covers NFNet/RegNet/DistilBERT but no
+    vision transformer. Directly importing unimodal dynamic trajectory matching (DATM) into this setting
+    was tried and found not to help (Table 8), showing the phased/shortcut mechanism is not a generic
+    drop-in but specific to the diagnosed multimodal instability.
 notes: ''
 tier_reason: 'A notable step in vision-language condensation: replaces unstable expert trajectories with phase-specific teachers and a smoothed shortcut trajectory.'
 affiliations:

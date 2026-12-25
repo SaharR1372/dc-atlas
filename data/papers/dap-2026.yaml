@@ -65,59 +65,50 @@ builds_on:
 awesome_sections:
 - Main / Generative Distillation / Diffusion
 explained:
-  before: >-
-    Minimax and MGD3 both add hand-designed representativeness/diversity objectives on top of a pretrained
-    diffusion model -- Minimax by fine-tuning with minimax criteria, MGD3 by mode-discovery guidance --
-    treating representativeness as something that must be imposed from outside the generator.
-  problem: >-
-    The paper argues these external constraints are unnecessary complexity: a well-trained diffusion model
-    already has usable diversity and generalization priors (shown via low, matched train/test negative
-    log-likelihood, Table 1) simply by virtue of its score-matching training objective and architecture-
-    agnostic feature extraction, but no prior work exploits the model's own internal features as a
-    representativeness signal, so they resort to bolt-on losses or clustering instead.
-  idea: >-
-    Decompose the desired conditional score $\nabla_x\log p(x|\mathcal{R})=\nabla_x\log p(x)+\nabla_x\log
-    p(\mathcal{R}|x)$: the first (unconditional) term already gives diversity+generalization for free from
-    the pretrained model; the second (representativeness) term can be built, with no retraining, from a
-    Mercer-kernel-induced distance between the diffusion backbone's own intermediate features on synthetic
-    versus real samples, then injected as classifier-style energy guidance during sampling.
-  method: >-
-    Treat the diffusion U-Net or DiT backbone as a feature map $\phi:\mathcal{X}\to\mathbb{R}^n$; define
-    representativeness as a Boltzmann distribution over the average Mercer-kernel-induced distance
-    $\mathcal{D}_\mathcal{K}$ between a synthetic sample's features and features of real training samples
-    of the same class (linear kernel used in practice for tractability), proven (Theorems 3.1-3.2) to be a
-    valid RKHS-norm distance so gradients are well-behaved. During VP-SDE reverse sampling, at each step
-    the noisy synthetic latent and a noised real training sample of the target class are both passed through
-    the same frozen backbone layer (the paper ablates which layer: U-Net "Mid" block for SD, early
-    transformer blocks 4-12 for DiT); the gradient of the feature distance is added to the standard score/
-    noise prediction, scaled by guidance strength $\gamma$ (Algorithm 1). No feature extractor, generator,
-    or classifier is trained; the pretrained SD-v1.5 (general text-to-image) or DiT-XL/2-256 (ImageNet-
-    pretrained, as used by Minimax) backbone is reused as both generator and its own representativeness
-    critic.
-  evidence: >-
-    ImageNet-1K, DiT backbone, ResNet-18 soft-label protocol (Table 2), IPC10/50: 49.1±1.2 / 62.7±1.5,
-    beating IGD 45.5±0.5/59.8±0.3, MGD3 45.6±0.8/60.2±0.1, D3HR 44.3±0.3/59.4±0.1, VLCP 46.7±0.4/60.5±0.2
-    and Minimax 44.3±0.5/58.6±0.3 (baselines the authors did not re-run are copied from the original papers). ImageNette/ImageWoof, hard-label protocol
-    (Table 3), IPC10 ResNet-18: Nette 66.4±0.5 (IGD 67.7±0.3 slightly ahead, attributed by the authors to
-    IGD's architecture-specific influence guidance baked in for ResNet-18); Woof IPC10 ResNet-18: 43.9±0.9, behind IGD 44.8±0.8; Woof IPC50 ResNetAP-10:
-    63.3±0.5 vs IGD 62.7±1.2, Minimax 59.8±0.8, MGD3 56.5±1.9. Isolating ablation (Fig. 5): feature-layer
-    choice matters (mid U-Net layer / early DiT transformer blocks are best; final layers, which favor
-    distribution alignment over representativeness, are worse) and increasing guidance scale $\gamma$
-    raises representativeness (visualized as larger similarity "sector area" in Fig. 2 and higher accuracy)
-    up to a point, after which it distorts the diversity/generalization gradient field and accuracy drops
-    -- directly isolating the representativeness-guidance mechanism from the base model's inherent priors.
-    t-SNE (Fig. 4) shows synthetic features matching real train/test manifolds with intra-class diversity
-    preserved. Cost: no training, but the guidance makes sampling slower. With DiT on one A40, using 1,500 real samples takes 32.3 s per iteration and gives 49.1% on ImageNet-1K at IPC10; using 500 takes 15.3 s and gives 44.6% (Table 11).
-  limitations: >-
-    Stated: future work needed to extend to newer generators (FLUX, SD3.5) and beyond vision. Observed:
-    when applied to DiT, the backbone (DiT-XL/2-256) is itself pretrained on the full ImageNet target
-    dataset, so DAP's strongest ImageNet-1K numbers still depend on a target-trained generator -- exactly
-    the dependency CoDA later criticizes across the family; the guidance scale $\gamma$ requires per-
-    backbone/per-layer tuning (Fig. 5) and is reported to destabilize the other priors if set too high, so
-    the training-free claim trades fine-tuning cost for a sampling-time hyperparameter search; the
-    representativeness distance is computed per-class against real training samples at every guidance
-    step, meaning (unlike D3HR/CoDA style one-shot statistics) it needs repeated access to real data
-    features throughout sampling, not just at initialization.
+  before: Minimax and MGD3 both add hand-designed representativeness/diversity objectives on top of a pretrained
+    diffusion model -- Minimax by fine-tuning with minimax criteria, MGD3 by mode-discovery guidance -- treating
+    representativeness as something that must be imposed from outside the generator.
+  problem: 'The paper argues these external constraints are unnecessary complexity: a well-trained diffusion model
+    already has usable diversity and generalization priors (shown via low, matched train/test negative log-likelihood,
+    Table 1) simply by virtue of its score-matching training objective and architecture- agnostic feature extraction,
+    but no prior work exploits the model''s own internal features as a representativeness signal, so they resort
+    to bolt-on losses or clustering instead.'
+  idea: 'Decompose the desired conditional score $\nabla_x\log p(x|\mathcal{R})=\nabla_x\log p(x)+\nabla_x\log p(\mathcal{R}|x)$:
+    the first (unconditional) term already gives diversity+generalization for free from the pretrained model; the
+    second (representativeness) term can be built, with no retraining, from a Mercer-kernel-induced distance between
+    the diffusion backbone''s own intermediate features on synthetic versus real samples, then injected as classifier-style
+    energy guidance during sampling.'
+  method: 'Treat the diffusion U-Net or DiT backbone as a feature map $\phi:\mathcal{X}\to\mathbb{R}^n$; define
+    representativeness as a Boltzmann distribution over the average Mercer-kernel-induced distance $\mathcal{D}_\mathcal{K}$
+    between a synthetic sample''s features and features of real training samples of the same class (linear kernel
+    used in practice for tractability), proven (Theorems 3.1-3.2) to be a valid RKHS-norm distance so gradients
+    are well-behaved. During VP-SDE reverse sampling, at each step the noisy synthetic latent and a noised real
+    training sample of the target class are both passed through the same frozen backbone layer (the paper ablates
+    which layer: U-Net "Mid" block for SD, early transformer blocks 4-12 for DiT); the gradient of the feature distance
+    is added to the standard score/ noise prediction, scaled by guidance strength $\gamma$ (Algorithm 1). No feature
+    extractor, generator, or classifier is trained; the pretrained SD-v1.5 (general text-to-image) or DiT-XL/2-256
+    (ImageNet- pretrained, as used by Minimax) backbone is reused as both generator and its own representativeness
+    critic.'
+  evidence: 'ImageNet-1K, DiT backbone, ResNet-18 soft-label protocol (Table 2), IPC10/50: 49.1±1.2 / 62.7±1.5,
+    beating IGD 45.5±0.5/59.8±0.3, MGD3 45.6±0.8/60.2±0.1, D3HR 44.3±0.3/59.4±0.1, VLCP 46.7±0.4/60.5±0.2 and Minimax
+    44.3±0.5/58.6±0.3. ImageNette/ImageWoof, hard-label protocol (Table 3), IPC10 ResNet-18: Nette 66.4±0.5 (IGD
+    67.7±0.3 slightly ahead, attributed by the authors to IGD''s architecture-specific influence guidance baked
+    in for ResNet-18); Woof IPC10 ResNet-18: 43.9±0.9, behind IGD 44.8±0.8; Woof IPC50 ResNetAP-10: 63.3±0.5 vs
+    IGD 62.7±1.2, Minimax 59.8±0.8, MGD3 56.5±1.9. Isolating ablation (Fig. 5): feature-layer choice matters (mid
+    U-Net layer / early DiT transformer blocks are best; final layers, which favor distribution alignment over representativeness,
+    are worse) and increasing guidance scale $\gamma$ raises representativeness (visualized as larger similarity
+    "sector area" in Fig. 2 and higher accuracy) up to a point, after which it distorts the diversity/generalization
+    gradient field and accuracy drops -- directly isolating the representativeness-guidance mechanism from the base
+    model''s inherent priors. t-SNE (Fig. 4) shows synthetic features matching real train/test manifolds with intra-class
+    diversity preserved. Cost: no training, but the guidance makes sampling slower. With DiT on one A40, using 1,500
+    real samples takes 32.3 s per iteration and gives 49.1% on ImageNet-1K at IPC10; using 500 takes 15.3 s and
+    gives 44.6% (Table 11).'
+  limitations: 'Stated: future work needed to extend to newer generators (FLUX, SD3.5) and beyond vision. Observed:
+    when applied to DiT, the backbone (DiT-XL/2-256) is itself pretrained on the full ImageNet target dataset, so
+    DAP''s strongest ImageNet-1K numbers still depend on a target-trained generator -- exactly the dependency CoDA
+    later criticizes across the family; the guidance scale $\gamma$ requires per- backbone/per-layer tuning (Fig.
+    5) and is reported to destabilize the other priors if set too high, so the training-free claim trades fine-tuning
+    cost for a sampling-time hyperparameter search.'
 affiliations:
 - Beijing National Research Center for Information Science and Technology
 - Institute of Computing Technology

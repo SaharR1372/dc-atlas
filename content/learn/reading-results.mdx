@@ -33,15 +33,10 @@ hundred images, their augmentation, their learning rate), used unchanged for all
 the ones recorded for lesson 3 with that code; they come from one condensation run. Random real photos are drawn
 anew for each of the five runs. The teacher is the same kind of small ConvNet the condensed images were made
 with, trained for 30 passes on all 50,000 training images (82.6% test accuracy). With teacher labels, the teacher
-answers on every augmented view during training, and both answers are softened with temperature 4. Temperature 1
-was also run and every teacher row is lower with it (for example 42.1% for random real photos with the teacher
-only). Temperature 4 and the equal weights were set by us beforehand and not tuned. In "true class + teacher"
+answers on every augmented view during training, and both answers are softened with temperature 4. Temperature 4 and the equal weights were set by us beforehand and not tuned. In "true class + teacher"
 the true-class part of the loss has half the weight it has with hard labels. The soft-label training is our own
-addition to the authors' routine. How often the teacher names an image correctly is measured on the plain
-images; on augmented views it is 88% and 67%. The random photos come from the teacher's own training set. The
+addition to the authors' routine. The random photos come from the teacher's own training set. The
 ResNet-18 is the one in the authors' code, which differs from the standard network in its normalization layers.
-The two spreads mean different things: the random rows vary the photos and the starting weights, the condensed
-rows only the starting weights of the trained network.
 </OneChange>
 
 ### What to notice

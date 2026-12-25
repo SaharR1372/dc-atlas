@@ -62,20 +62,26 @@ explained:
     term (BN mean/variance computed separately per class rather than globally, because global statistics do not say how images of each class should contribute). The barycenter has one weighted point per synthetic image, and each image is matched to its own point. No diffusion or other generative
     model is used, and there is no bi-level loop.
   evidence: >-
-    ImageNet-1K, ResNet-18 eval: IPC=10, 38.2% vs. SRe2L 21.3%, G-VBSM 31.4% (Table 1); IPC=50, 57.6% vs.
-    SRe2L 46.8%, G-VBSM 51.8%; IPC=100, 60.7% vs. the full-dataset ceiling of 63.1%. The closest baselines are SCDD (32.1% at IPC=10) and CDA (53.5% at IPC=50). ImageNette, IPC=10: 64.8% vs. MTT 63.0%, DataDAM 59.4%, SRe2L 54.2%. At IPC=1 MTT is ahead of WMDD (47.7 vs 40.2% on ImageNette, 8.8 vs 7.6% on Tiny ImageNet). Cross-architecture (ImageNet-1K, IPC=50): ResNet-18 57.83%,
-    ResNet-50 61.22%, ViT-Tiny 34.25% (markedly weaker on ViT). Cost (Table 3, ImageNette, IPC=1, RTX 3090):
-    WMDD 0.013s/iter, 1.22GB, 207.5s total vs. SRe2L 0.015s/1.14GB/194.9s (comparable, since both use a single
-    pretrained teacher rather than sampling many random networks per step) vs. DM 1.965s/9.93GB/4018s and DC
-    2.154s/11.90GB/6348s (19-31x more total time, 8-10x more memory). Ablation (Table 4, IPC=10): Wasserstein loss + per-class BN
-    is best on every dataset (ImageNette 64.7%, TinyImageNet 41.8%, ImageNet-1K 38.1%); dropping per-class BN
-    costs 4-11pp; given per-class BN, the Wasserstein loss adds 0.8-1.7 points over cross-entropy, and with standard BN it is worse than cross-entropy on Tiny-ImageNet (36.6 vs 38.0%) and ImageNet-1K (26.8 vs 35.9%). Putting MMD into the full method gives near-random performance (Sec. 5.5). In a plain comparison without extra tricks on Tiny-ImageNet the gap is small beyond IPC=1: 9.03 vs 10.45% at IPC=10 and 19.1 vs 20.41% at IPC=50 (Figure 4).
+    ImageNet-1K, ResNet-18 eval: IPC=10, 38.2% vs. SRe2L 21.3%, G-VBSM 31.4% (Table 1); IPC=50, 57.6%
+    vs. SRe2L 46.8%, G-VBSM 51.8%; IPC=100, 60.7% vs. the full-dataset ceiling of 63.1%. The closest
+    baselines are SCDD (32.1% at IPC=10) and CDA (53.5% at IPC=50). ImageNette, IPC=10: 64.8% vs. MTT
+    63.0%, DataDAM 59.4%, SRe2L 54.2%. At IPC=1 MTT is ahead of WMDD (47.7 vs 40.2% on ImageNette, 8.8
+    vs 7.6% on Tiny ImageNet). Cross-architecture (ImageNet-1K, IPC=50): ResNet-18 57.83%, ResNet-50
+    61.22%, ViT-Tiny 34.25% (markedly weaker on ViT). Cost (Table 3, ImageNette, IPC=1, RTX 3090): WMDD
+    0.013s/iter, 1.22GB, 207.5s total vs. SRe2L 0.015s/1.14GB/194.9s (comparable, since both use a
+    single pretrained teacher rather than sampling many random networks per step) vs. DM
+    1.965s/9.93GB/4018s and DC 2.154s/11.90GB/6348s (19-31x more total time, 8-10x more memory).
+    Ablation (Table 4, IPC=10): Wasserstein loss + per-class BN is best on every dataset (ImageNette
+    64.7%, TinyImageNet 41.8%, ImageNet-1K 38.1%); dropping per-class BN costs 4-11pp; given per-class
+    BN, the Wasserstein loss adds 0.8-1.7 points over cross-entropy, and with standard BN it is worse
+    than cross-entropy on Tiny-ImageNet (36.6 vs 38.0%) and ImageNet-1K (26.8 vs 35.9%). Putting MMD
+    into the full method gives near-random performance (Sec. 5.5).
   limitations: >-
-    Requires a classifier pretrained on the full real dataset, tying the method's accuracy ceiling to that
-    classifier's feature quality -- a real, if amortizable, cost not present in random-network distribution
-    matching. Performance on Vision Transformers is notably weaker ("probably due to their data-hungry
-    property," per the paper). Not tested outside vision. The paper acknowledges the method "inherently
-    reflects existing biases" in the source datasets. Evaluation uses soft teacher labels (the FKD step, as in SRe2L), so these numbers are not comparable with hard-label distribution-matching results.
+    Requires a classifier pretrained on the full real dataset, tying the method's accuracy ceiling to
+    that classifier's feature quality -- a real, if amortizable, cost not present in random-network
+    distribution matching. Performance on Vision Transformers is notably weaker ("probably due to their
+    data-hungry property," per the paper). Evaluation uses soft teacher labels (the FKD step, as in
+    SRe2L), so these numbers are not comparable with hard-label distribution-matching results.
 summary: Computes the Wasserstein barycenter of pretrained-classifier features from the real data and optimizes
   synthetic images to align with this barycenter in feature space, combined with per-class batch-norm statistics
   to preserve intra-class variation, reporting state-of-the-art results across several high-resolution dataset-distillation

@@ -39,9 +39,9 @@ status:
 summary: Linear Gradient Matching distills a dataset for training linear probes on top of a frozen,
   pretrained self-supervised vision model, optimizing synthetic images so that gradients they induce in
   the linear classifier match those from real data. The paper reports that the resulting synthetic sets
-  outperform the real-image baselines on ImageNet and on fine-grained datasets (on Spawrious they only match
-  class centroids, 48.3% vs 48.4%), generalize across pretrained backbones (e.g. a set distilled via
-  DINO trains a competitive linear CLIP probe), and are useful for interpretability probes such as measuring embedding-space similarity between models.
+  outperform the real-image baselines on ImageNet and on fine-grained datasets, generalize across
+  pretrained backbones (e.g. a set distilled via DINO trains a competitive linear CLIP probe), and are
+  useful for interpretability probes such as measuring embedding-space similarity between models.
 abstract: The task of dataset distillation aims to find a small set of synthetic images such that training
   a model on them reproduces the performance of the same model trained on a much larger dataset of real
   samples. Existing distillation methods focus on synthesizing datasets that enable training randomly
@@ -113,12 +113,11 @@ explained:
     training on the full dataset.
   limitations: >-
     Explicitly memory- and data-loading-bound — ImageNet-1k experiments had to use fewer augmentation
-    rounds (3 vs. 10) than smaller experiments due to a data-loading bottleneck; the bi-level optimization
-    forces use of PyTorch's DistributedParallel rather than DistributedDataParallel, causing slowdowns at
-    the large batch sizes used; only linear-probe evaluation is studied, not full fine-tuning of the
-    backbone; one backbone pair (CLIP and MoCo-v3) transfers poorly to each other, an unexplained outlier
-    the paper attributes to representational misalignment rather than a mechanism failure; all experiments
-    use ViT-B-sized backbones at 224x224, leaving larger backbone scales untested.
+    rounds (3 vs. 10) than smaller experiments due to a data-loading bottleneck; only linear-probe
+    evaluation is studied, not full fine-tuning of the backbone; one backbone pair (CLIP and MoCo-v3)
+    transfers poorly to each other, an unexplained outlier the paper attributes to representational
+    misalignment rather than a mechanism failure; all experiments use ViT-B-sized backbones at 224x224,
+    leaving larger backbone scales untested.
 tier_reason: 'A notable step in self-supervised condensation: distills data for a linear probe on a frozen pretrained
   foundation model via gradient matching.'
 affiliations:

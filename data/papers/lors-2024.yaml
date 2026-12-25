@@ -83,16 +83,16 @@ explained:
     target, so the student is trained to reproduce the learned soft affinities, not just match its own
     pairs.
   evidence: >-
-    With NFNet+BERT on Flickr30K, LoRS$_{\text{wBCE}}$ reports IR@1/5/10 = 8.3/24.1/35.1 and TR@1/5/10
-    = 11.8/35.8/49.2 at 100 pairs, rising to IR@1/5/10 = 10.0/28.9/41.6 and TR@1/5/10 = 15.5/39.8/53.7
-    at 500 pairs (Table 2). On COCO at 100/500 pairs, IR@1 = 1.8/2.8 and TR@1 = 3.3/5.3 (Table 3).
-    The coreset and MTT-VL columns equal the numbers in the MTT-VL paper; the adapted TESLA$_{\text{wBCE}}$ baseline is new. The key ablation (Table 5, 200 pairs) isolates
-    the loss and the low-rank structure: replacing wBCE with plain BCE collapses IR@1 from 8.6 to 0.1;
-    removing the similarity matrix entirely (identity matrix, i.e. classic one-to-one matching) also collapses it, to IR@1 = 0.2; removing only the low-rank $L,R$ term (keeping diagonal $\omega$
-    only) gives IR@1 = 7.4, still above the identity-matrix ablation but below the full factorization
-    (8.6), showing both the learned similarity structure and its low-rank correction matter. Storage
-    and time overhead are small: with $r=20$-$50$ the similarity matrix adds about 0.07-0.3% extra
-    storage and no measurable extra time in Table 10 (6.35 s against 6.47 s per iteration); the text states 0.8%.
+    With NFNet+BERT on Flickr30K, LoRS$_{\text{wBCE}}$ reports IR@1/5/10 = 8.3/24.1/35.1 and TR@1/5/10 =
+    11.8/35.8/49.2 at 100 pairs, rising to IR@1/5/10 = 10.0/28.9/41.6 and TR@1/5/10 = 15.5/39.8/53.7 at
+    500 pairs (Table 2). On COCO at 100/500 pairs, IR@1 = 1.8/2.8 and TR@1 = 3.3/5.3 (Table 3). The key
+    ablation (Table 5, 200 pairs) isolates the loss and the low-rank structure: replacing wBCE with
+    plain BCE collapses IR@1 from 8.6 to 0.1; removing the similarity matrix entirely (identity matrix,
+    i.e. classic one-to-one matching) also collapses it, to IR@1 = 0.2; removing only the low-rank $L,R$
+    term (keeping diagonal $\omega$ only) gives IR@1 = 7.4, still above the identity-matrix ablation but
+    below the full factorization (8.6), showing both the learned similarity structure and its low-rank
+    correction matter. Storage and time overhead are small: with $r=20$-$50$ the similarity matrix adds
+    about 0.07-0.3% extra storage and no measurable extra time.
   limitations: >-
     The paper only distills text as continuous embeddings, not tokens, and states that direct
     distillation of text tokens is left to future work. It notes an explicit storage/performance

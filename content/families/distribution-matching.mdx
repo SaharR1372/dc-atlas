@@ -49,7 +49,7 @@ dependence on a teacher, whose training cost is usually not counted.
 ## Where it stands against trajectory matching
 
 For years the family traded accuracy at small budgets for cost. On the standard CIFAR-10 ConvNet benchmark at 10 images per class, the best 2025 result is now ahead of trajectory-matching methods: NCFM reports 71.8% against ATT's
-67.7% and TESLA's 66.4%. It also needs about 22 times less memory than TESLA (CIFAR-100, 50 images per class); the abstract says over 300 times. Without its optional soft-label and fine-tuning step, NCFM reports 68.9%, about one point above ATT. The label protocols of the other methods are not matched, so the order is not settled.
+67.7% and TESLA's 66.4%. It also needs about 22 times less memory than TESLA (CIFAR-100, 50 images per class). Without its optional soft-label and fine-tuning step, NCFM reports 68.9%, about one point above ATT. The label protocols of the other methods are not matched, so the order is not settled.
 What is clearly established is the cost advantage, and the fact that distribution-style objectives are the usual
 first choice when condensation moves to a new data type. See [audio–visual](/settings/audio-visual-omni),
 [vision–language](/settings/vision-language) and [graph](/settings/graph) condensation.

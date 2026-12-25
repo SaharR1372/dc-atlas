@@ -91,7 +91,7 @@ network trained on the same photos.
   By now most subjects can be recognized: a rooster, an ostrich, a tarantula. The pictures come out of the teacher alone. The stripes and repeats are normal for
   this method; these are not meant to pass as photos.
 - **Watch the two meters.** The image is asked for two things. The teacher must name the right class. Over the 100 images this happens early, with some setbacks on the way. And
-  the statistics inside the teacher must look like those it stored from real photos. That gap first gets wider, by about a quarter, over the first 25 updates. It is back to its starting size by about update 80, then shrinks with ups and downs. At the end about a tenth of it is left.
+  the statistics inside the teacher must look like those it stored from real photos. That gap first gets wider, then shrinks with ups and downs. At the end about a tenth of it is left.
 - **Follow the curve.** A second network that took no part in the run cannot name any image at first. At the end
   it names 94 of the 100. So a second convolutional network, trained on the same photos, reads them too. That is
   one check, with one kind of network, on one run.
@@ -125,10 +125,7 @@ The images are the final ones from the recording above. The teacher is the same 
 the image is first cropped at random (between 8% and 100% of it), and the pasted box has a random place and size.
 Here there is no crop, and the box is centered with three fixed sizes, so it always covers the middle of the
 picture, where the subject usually is. That makes the effect stronger than with a random box. The answers shown
-are the teacher's raw ones. For training, the authors' settings divide the teacher's scores by a temperature of
-20, which flattens the answer: on these 100 images the right class then gets 0.25% on average, where a plain
-guess would give 0.1%. The student's own scores are divided by 20 too, so it still learns which classes the teacher
-ranks high.
+are the teacher's raw ones, before the flattening described below.
 </MixLabel>
 
 ### What to notice

@@ -98,14 +98,12 @@ explained:
     17.20% vs. 16.60% vs. 15.10% mAP), isolating the context-extension mechanism as a positive contributor
     though a modest one (+0.4-0.6 mAP over Bbox) relative to the overall gain over DCOD.
   limitations: >-
-    Relies on ground-truth bounding boxes during synthesis (the paper's own stated limitation), restricting
-    applicability to fully unsupervised or label-scarce settings — the method redistributes real annotated
-    crops rather than synthesizing genuinely novel appearance; the two overlap/confidence thresholds
-    ($\tau{=}0.6$, $\eta{=}0.2$) and placement-attempt budget ($M{=}40$) are fixed, and the tests that support them are shown only on COCO; the observer model used for screening and soft-label generation must
-    itself be a detector already trained on (or near) the target distribution, so the method is not fully
-    label-free even though it needs no bi-level optimization; the theoretical guarantee (Theorem 1) only
-    shows the add-then-remove objective dominates add-only, not that the chosen objective itself correlates
-    tightly with downstream detector accuracy.
+    Relies on ground-truth bounding boxes during synthesis (the paper's own stated limitation),
+    restricting applicability to fully unsupervised or label-scarce settings — the method redistributes
+    real annotated crops rather than synthesizing genuinely novel appearance; the observer model used
+    for screening and soft-label generation must itself be a detector already trained on (or near) the
+    target distribution, so the method is not fully label-free even though it needs no bi-level
+    optimization.
 facets:
   regime: selection
   labels: soft-relabel

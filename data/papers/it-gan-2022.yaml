@@ -77,16 +77,14 @@ explained:
     scratch with SGD.
   evidence: >-
     Whole-set learning (CIFAR-10/100, using the full learned latent set, ResNet18, hard labels, Table
-    1): GAN 77.8%/45.2%, GAN Inversion 82.9%/55.0%, IT-GAN 85.7%/60.1%, real-data upper bound 93.4%/74.1%.
-    Against DM at matched 25%-of-dataset storage budget (Table 2, hard labels): CIFAR-10 ConvNet 82.8%
-    vs. DM 80.8% (upper bound 84.8%); CIFAR-10 ResNet18 85.7% vs. DM 85.1%; CIFAR-100 ConvNet 55.7% vs.
-    DM 50.5% (upper bound 56.2%); CIFAR-100 ResNet18 60.1% vs. DM 56.7%. Cross-architecture (Table 3,
-    latents learned with ConvNet only): 82.8-86.0% on CIFAR-10 and 55.7-60.4% on CIFAR-100 across ConvNet,
-    VGG19, ResNet18, WRN-16-8, MobileNetV2, i.e. no architecture-specific collapse. Key ablation (Table
-    T6, appendix): with latent batches mixed/re-split randomly every iteration, accuracy without the regularizer $R$ ($\lambda=0$) is 69.7% vs. 71.1% with the best $\lambda$ (with fixed batches: 70.6% vs. 71.3%), so $R$ helps prevent
-    independently-optimized latent batches from becoming redundant copies of each other. No GPU-hour or
-    wall-clock cost is reported; storage cost is quantified instead (40.8MB total: 16.4MB frozen BigGAN
-    + 24.4MB of 128-d latents, vs. 162MB raw CIFAR).
+    1): GAN 77.8%/45.2%, GAN Inversion 82.9%/55.0%, IT-GAN 85.7%/60.1%, real-data upper bound
+    93.4%/74.1%. Against DM at matched 25%-of-dataset storage budget (Table 2, hard labels): CIFAR-10
+    ConvNet 82.8% vs. DM 80.8% (upper bound 84.8%); CIFAR-10 ResNet18 85.7% vs. DM 85.1%; CIFAR-100
+    ConvNet 55.7% vs. DM 50.5% (upper bound 56.2%); CIFAR-100 ResNet18 60.1% vs. DM 56.7%.
+    Cross-architecture (Table 3, latents learned with ConvNet only): 82.8-86.0% on CIFAR-10 and
+    55.7-60.4% on CIFAR-100 across ConvNet, VGG19, ResNet18, WRN-16-8, MobileNetV2, i.e. no
+    architecture-specific collapse. Storage cost: 40.8MB total: 16.4MB frozen BigGAN + 24.4MB of 128-d
+    latents, vs. 162MB raw CIFAR.
   limitations: >-
     Tested only at CIFAR resolution (32x32) and compared with dataset condensation (DM) only at a very large "25% of dataset" storage budget. Smaller sets (50 to 1250 latent vectors per class on CIFAR-10, Fig. 5) are compared only with GAN and GAN inversion, so it is unclear how IT-GAN stands against condensation methods at the usual 1/10/50 images per class; the generator is a BigGAN trained from
     scratch on the exact target dataset (CIFAR-10 or CIFAR-100), so none of the reported gain is attributable

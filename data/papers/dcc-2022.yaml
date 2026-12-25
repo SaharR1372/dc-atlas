@@ -56,47 +56,51 @@ awesome_sections:
 builds_on:
 - dc-2021
 explained:
-  before: >-
-    Responds to dc-2021 (DC) and dsa-2021 (DSA), both of which match gradients class-by-class (each
-    synthetic class's gradient is matched only to its own real class's gradient). It also compares with selection baselines (random, C-score, GraNd, EL2N) and kip-2021 (KIP) on SVHN and CIFAR.
-  problem: >-
-    Proves formally and empirically that class-wise gradient matching can perform *worse* than random
-    real-image selection when a class's images are dominated by task-irrelevant, class-common features
-    (e.g. wheels, headlights and roads shared by every "truck" image) rather than task-relevant,
-    class-discriminative features (a truck's logo or trailer shape). Because the matching loss for each
-    class is computed independently, nothing in the objective tells it to prefer the discriminative
-    features over the common ones, so it can spend the synthetic set's limited capacity on information
-    that does not help classification.
-  idea: >-
-    Match the sum of the gradients over all classes instead of matching each class alone. The sum keeps the differences between classes and plays down what they share, so the synthetic images spend their capacity on what separates the classes. Early in condensation, begin with a few steps of class-wise matching, because the summed loss is less stable right after the network is re-initialized.
-  method: >-
-    Builds on dc-2021's per-step gradient-matching objective (network re-initialized repeatedly; gradients
-    on synthetic vs. real class batches matched via a distance $D$), but replaces the class-by-class loss with a class-collective one (Eq. 10): the gradients of all classes are summed first, for the real and for the synthetic data, and one distance is measured between the two sums. The sum carries the differences between classes, which is the contrastive signal in the name. A bi-level warm-up uses the old class-wise matching loss in the first 10 inner steps of the first 250 of 1,000 outer loops, and the class-collective loss after that; "bi-level" here means the inner and outer loops, not unrolled training. The paper motivates the warm-up with the kernel velocity, which peaks each time the network is re-initialized. DCC denotes the method
-    applied to plain (unaugmented) matching; DSAC denotes the same contrastive loss combined with
-    dsa-2021's Siamese differentiable augmentation. Only per-class synthetic images (pixels, hard labels)
-    are stored; no extra artifact beyond dc-2021's.
-  evidence: >-
-    Table 1 (fine-grained ImageNet-derived classes, ConvNet, hard labels; ipc=10 shown): on Automobile,
-    Random 12.2% vs. DC 11.0% (DC *below* random) vs. DSA 19.1% vs. DCC 18.6% vs. DSAC 22.1%; on Terrier,
-    Random 5.6% vs. DC 4.6% (below random) vs. DSA 5.1% vs. DCC 6.4% vs. DSAC 6.2%; on Fish, Random 14.7%
-    vs. DC 13.5% (below random) vs. DSA 18.7% vs. DCC 20.4% vs. DSAC 22.3% -- DC falls below random
-    selection on 3 of 6 fine-grained subsets tested, while DCC and DSAC are above random and DC in every case; DSAC is also above DSA in every case, and DCC in most. Table 2 (SVHN/CIFAR-10/CIFAR-100, DC/DSA/DCC/DSAC): SVHN IPC1/10/50 -- DC 34.6/76.2/
-    82.7%, DSA 36.0/78.9/84.4%, DCC 34.3/76.2/83.3%, DSAC 47.5/80.5/87.2% (full 92.1+/-0.2%); CIFAR-10
-    IPC1/10/50 -- DC 28.2/44.7/54.8%, DSA 28.7/52.1/60.6%, DCC 32.9/49.4/61.6%, DSAC 34.0/54.5/64.2%
-    (full 81.6+/-0.3%); CIFAR-100 IPC1/10/50 -- DC 12.8/26.6/32.1%, DSA 13.9/32.4/38.6%, DCC 13.3/30.6/
-    40.0%, DSAC 14.6/33.5/39.3% (full 52.5+/-0.3%) -- DCC beats or ties DC at every setting except SVHN IPC1 (34.3 vs. 34.6), and DSAC beats DSA at all nine settings. At CIFAR-10 IPC10 DCC alone trails DSA (49.4 vs. 52.1), so the class-collective loss does not always replace augmentation. Cross-architecture (CIFAR-10, 50 images per class, condensed with ConvNet and evaluated on ConvNet/LeNet/AlexNet/VGG/ResNet):
-    DSAC reaches 64.1/42.6/48.2/56.0/53.9% vs. DSA's 60.4/40.3/46.0/50.7/49.7% and DC's 54.8/33.8/40.9/
-    39.3/23.9% -- ahead at every architecture. Without augmentation, DCC falls to 27.3% on ResNet. Ablation (Table, bi-level warm-up on/off,
-    CIFAR-10/100 IPC1/10/50): warm-up changes accuracy by -0.5 to +4.6 points, mostly at small budgets (e.g. CIFAR-10 IPC1 DCC
-    28.3->32.9 with warm-up; CIFAR-100 IPC10 DSAC 29.3->33.5), confirming the warm-up's stabilizing effect
-    though the gain is uneven across settings and datasets.
-  limitations: >-
-    The below-random-selection critique and the contrastive fix are demonstrated mainly on constructed
-    fine-grained/task-irrelevant-heavy ImageNet subsets and standard SVHN/CIFAR-10/100 benchmarks, not at
-    Tiny-ImageNet or larger scale; still single-step gradient matching at its core, inheriting the
-    short-horizon-signal weakness the trajectory-matching family was built to address. The class-collective loss alone (DCC) does not always beat augmentation alone (DSA) -- e.g. CIFAR-10 IPC10, DCC trails DSA
-    -- so the strongest results (DSAC) require combining both fixes rather than the contrastive signal
-    replacing augmentation. No GPU-hour or memory figure reported.
+  before: Responds to dc-2021 (DC) and dsa-2021 (DSA), both of which match gradients class-by-class (each synthetic
+    class's gradient is matched only to its own real class's gradient). It also compares with selection baselines
+    (random, C-score, GraNd, EL2N) and kip-2021 (KIP) on SVHN and CIFAR.
+  problem: Proves formally and empirically that class-wise gradient matching can perform *worse* than random real-image
+    selection when a class's images are dominated by task-irrelevant, class-common features (e.g. wheels, headlights
+    and roads shared by every "truck" image) rather than task-relevant, class-discriminative features (a truck's
+    logo or trailer shape). Because the matching loss for each class is computed independently, nothing in the objective
+    tells it to prefer the discriminative features over the common ones, so it can spend the synthetic set's limited
+    capacity on information that does not help classification.
+  idea: Match the sum of the gradients over all classes instead of matching each class alone. The sum keeps the
+    differences between classes and plays down what they share, so the synthetic images spend their capacity on
+    what separates the classes. Early in condensation, begin with a few steps of class-wise matching, because the
+    summed loss is less stable right after the network is re-initialized.
+  method: 'Builds on dc-2021''s per-step gradient-matching objective (network re-initialized repeatedly; gradients
+    on synthetic vs. real class batches matched via a distance $D$), but replaces the class-by-class loss with a
+    class-collective one (Eq. 10): the gradients of all classes are summed first, for the real and for the synthetic
+    data, and one distance is measured between the two sums. The sum carries the differences between classes, which
+    is the contrastive signal in the name. A bi-level warm-up uses the old class-wise matching loss in the first
+    10 inner steps of the first 250 of 1,000 outer loops, and the class-collective loss after that; "bi-level" here
+    means the inner and outer loops, not unrolled training. The paper motivates the warm-up with the kernel velocity,
+    which peaks each time the network is re-initialized. DCC denotes the method applied to plain (unaugmented) matching;
+    DSAC denotes the same contrastive loss combined with dsa-2021''s Siamese differentiable augmentation. Only per-class
+    synthetic images (pixels, hard labels) are stored; no extra artifact beyond dc-2021''s.'
+  evidence: 'Table 1 (fine-grained ImageNet-derived classes, ConvNet, hard labels; ipc=10 shown): on Automobile,
+    Random 12.2% vs. DC 11.0% (DC *below* random) vs. DSA 19.1% vs. DCC 18.6% vs. DSAC 22.1%; on Terrier, Random
+    5.6% vs. DC 4.6% (below random) vs. DSA 5.1% vs. DCC 6.4% vs. DSAC 6.2%; on Fish, Random 14.7% vs. DC 13.5%
+    (below random) vs. DSA 18.7% vs. DCC 20.4% vs. DSAC 22.3% -- DC falls below random selection on 3 of 6 fine-grained
+    subsets tested, while DCC and DSAC are above random and DC in every case; DSAC is also above DSA in every case,
+    and DCC in most. Table 2 (SVHN/CIFAR-10/CIFAR-100, DC/DSA/DCC/DSAC): SVHN IPC1/10/50 -- DC 34.6/76.2/ 82.7%,
+    DSA 36.0/78.9/84.4%, DCC 34.3/76.2/83.3%, DSAC 47.5/80.5/87.2% (full 92.1+/-0.2%); CIFAR-10 IPC1/10/50 -- DC
+    28.2/44.7/54.8%, DSA 28.7/52.1/60.6%, DCC 32.9/49.4/61.6%, DSAC 34.0/54.5/64.2% (full 81.6+/-0.3%); CIFAR-100
+    IPC1/10/50 -- DC 12.8/26.6/32.1%, DSA 13.9/32.4/38.6%, DCC 13.3/30.6/ 40.0%, DSAC 14.6/33.5/39.3% (full 52.5+/-0.3%)
+    -- DSAC beats DSA at all nine settings. At CIFAR-10 IPC10 DCC alone trails DSA (49.4 vs. 52.1), so the class-collective
+    loss does not always replace augmentation. Cross-architecture (CIFAR-10, 50 images per class, condensed with
+    ConvNet and evaluated on ConvNet/LeNet/AlexNet/VGG/ResNet): DSAC reaches 64.1/42.6/48.2/56.0/53.9% vs. DSA''s
+    60.4/40.3/46.0/50.7/49.7% and DC''s 54.8/33.8/40.9/ 39.3/23.9% -- ahead at every architecture. Ablation (Table,
+    bi-level warm-up on/off, CIFAR-10/100 IPC1/10/50): warm-up changes accuracy by -0.5 to +4.6 points, mostly at
+    small budgets (e.g. CIFAR-10 IPC1 DCC 28.3->32.9 with warm-up; CIFAR-100 IPC10 DSAC 29.3->33.5), confirming
+    the warm-up''s stabilizing effect though the gain is uneven across settings and datasets.'
+  limitations: The below-random-selection critique and the contrastive fix are demonstrated mainly on constructed
+    fine-grained/task-irrelevant-heavy ImageNet subsets and standard SVHN/CIFAR-10/100 benchmarks, not at Tiny-ImageNet
+    or larger scale; still single-step gradient matching at its core, inheriting the short-horizon-signal weakness
+    the trajectory-matching family was built to address. The class-collective loss alone (DCC) does not always beat
+    augmentation alone (DSA) -- e.g. CIFAR-10 IPC10, DCC trails DSA -- so the strongest results (DSAC) require combining
+    both fixes rather than the contrastive signal replacing augmentation.
 affiliations:
 - NAVER Cloud (South Korea)
 - Naver (South Korea)

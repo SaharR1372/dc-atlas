@@ -79,22 +79,26 @@ explained:
     backpropagating through the $N$ student steps into the images. A mini-batch scheme over all classes (Eq. 3) samples a fresh mini-batch of synthetic images, taken from different classes, at every inner step to control memory when the
     synthetic set is large. Labels are fixed/hard.
   evidence: >-
-    Table 1 (ConvNet-128, hard labels; ZCA whitening for CIFAR-10 IPC1/10 and CIFAR-100 IPC1/50 only): CIFAR-10 IPC1 46.3+/-0.8%, IPC10 65.3+/-0.7%, IPC50
-    71.6+/-0.2% vs. full-data 84.8+/-0.1%; CIFAR-100 IPC1 24.3+/-0.3%, IPC10 40.1+/-0.4%, IPC50
-    47.7+/-0.2% vs. full-data 56.2+/-0.3%; Tiny-ImageNet (64x64) IPC1 8.8+/-0.3%, IPC10 23.2+/-0.2%, IPC50
-    28.0+/-0.3% vs. full-data 37.6+/-0.4%, beating DC/DSA/DM/CAFE/CAFE+DSA at every matched IPC. Table 2
-    vs. kip-2021 on the same 128-width ConvNet: CIFAR-10 IPC1 46.3% vs. KIP 38.3% (49.9% on a 1024-width
-    net), IPC10 65.3% vs. 57.6%, IPC50 71.5% vs. 65.8%; CIFAR-100 IPC1 24.3% vs. 18.2%, IPC10 39.4% vs.
-    32.8%. Table 4, 128x128 ImageNet subsets, IPC1/10 vs. full data: ImageNette 47.7/63.0% (full 87.4%),
-    ImageWoof 28.6/35.8% (full 67.0%), ImageFruit 26.6/40.3% (full 63.9%), ImageMeow 30.7/40.4% (full
-    66.7%), ImageSquawk 39.4/52.3% (full 87.5%), ImageYellow 45.2/60.0% (full 84.4%) -- the first
-    trajectory-matching result above 64x64 resolution. Cross-architecture, CIFAR-10 IPC10, ConvNet-trained
-    data evaluated on unseen nets: ResNet 46.4%, VGG 50.3%, AlexNet 34.2% (vs. DSA 42.8/43.2/35.9% and KIP
-    36.8/42.1/24.4%). Cost: expert trajectories took ~3 sec/epoch on CIFAR (8 GPU-hours total for 200
-    CIFAR experts, ~60MB/expert) and ~11 sec/epoch on the ImageNet subsets (15 GPU-hours for 100 experts,
+    Table 1 (ConvNet-128, hard labels; ZCA whitening for CIFAR-10 IPC1/10 and CIFAR-100 IPC1/50 only):
+    CIFAR-10 IPC1 46.3+/-0.8%, IPC10 65.3+/-0.7%, IPC50 71.6+/-0.2% vs. full-data 84.8+/-0.1%; CIFAR-100
+    IPC1 24.3+/-0.3%, IPC10 40.1+/-0.4%, IPC50 47.7+/-0.2% vs. full-data 56.2+/-0.3%; Tiny-ImageNet
+    (64x64) IPC1 8.8+/-0.3%, IPC10 23.2+/-0.2%, IPC50 28.0+/-0.3% vs. full-data 37.6+/-0.4%, beating
+    DC/DSA/DM/CAFE/CAFE+DSA at every matched IPC. Table 2 vs. kip-2021 on the same 128-width ConvNet:
+    CIFAR-10 IPC1 46.3% vs. KIP 38.3% (49.9% on a 1024-width net), IPC10 65.3% vs. 57.6%, IPC50 71.5%
+    vs. 65.8%; CIFAR-100 IPC1 24.3% vs. 18.2%, IPC10 39.4% vs. 32.8%. Table 4, 128x128 ImageNet subsets,
+    IPC1/10 vs. full data: ImageNette 47.7/63.0% (full 87.4%), ImageWoof 28.6/35.8% (full 67.0%),
+    ImageFruit 26.6/40.3% (full 63.9%), ImageMeow 30.7/40.4% (full 66.7%), ImageSquawk 39.4/52.3% (full
+    87.5%), ImageYellow 45.2/60.0% (full 84.4%) -- the first trajectory-matching result above 64x64
+    resolution. Cross-architecture, CIFAR-10 IPC10, ConvNet-trained data evaluated on unseen nets:
+    ResNet 46.4%, VGG 50.3%, AlexNet 34.2% (vs. DSA 42.8/43.2/35.9% and KIP 36.8/42.1/24.4%). Cost:
+    expert trajectories took ~3 sec/epoch on CIFAR (8 GPU-hours total for 200 CIFAR experts,
+    ~60MB/expert) and ~11 sec/epoch on the ImageNet subsets (15 GPU-hours for 100 experts,
     ~120MB/expert); the largest single distillation run used up to 144GB VRAM over 6xRTX6000 GPUs.
-    Ablation (Table 5, CIFAR-100 IPC1): the full method reaches 24.3%, against 22.9% without real-image initialization, 20.7% without differentiable augmentation and 19.1% without ZCA whitening. With expert start epochs taken from a wider range, the result without ZCA is 22.7% (Fig. 8), and the paper calls ZCA "not critical"; the paper separately shows varying the matched expert-epoch offset $M$ and student steps
-    $N$ both materially change accuracy. Experts are trained once and reused for every run, which saves time.
+    Ablation (Table 5, CIFAR-100 IPC1): the full method reaches 24.3%, against 22.9% without real-image
+    initialization, 20.7% without differentiable augmentation and 19.1% without ZCA whitening. With
+    expert start epochs taken from a wider range, the result without ZCA is 22.7% (Fig. 8), and the
+    paper calls ZCA "not critical"; the paper separately shows varying the matched expert-epoch offset
+    $M$ and student steps $N$ both materially change accuracy.
   limitations: >-
     States explicitly that pre-computing and storing expert trajectories is a real up-front cost, both in
     compute (8-15 GPU-hours per dataset's expert pool) and disk (tens to hundreds of MB per expert),

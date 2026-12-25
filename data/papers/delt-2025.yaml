@@ -61,36 +61,32 @@ builds_on:
 awesome_sections:
 - Main / Decoupled Distillation
 explained:
-  before: Decoupled methods (SRe2L, CDA, G-VBSM, WMDD) recover every synthetic image independently against
-    the same global teacher statistics (batch-norm running means/variances and class logits). Bi-level
-    matching methods (FRePo, RCIG, RaT-BPTT, gradient/distribution/trajectory matching) supervise with
-    local real batches but do not scale to ImageNet-1K. G-VBSM increased diversity by adding backbones
-    and statistics, at a large cost in synthesis time.
-  problem: Batch-to-global matching reuses one supervision signal for all images of a class, so independently
-    optimized images converge to similar solutions; the paper measures this as high intra-class cosine
-    similarity of ResNet-18 features on ImageNet-1K.
-  idea: Split each class's budget into sequential sub-batches that join one shared recovery loop at staggered
-    times. Early-joining batches are optimized for many iterations and drift far from their real-image
-    initialization; late-joining batches stay close to it. The concatenated set therefore spans a range
-    of optimization depths, which adds diversity and saves compute without extra models.
-  method: 'SRe2L-style recovery (teacher cross-entropy plus batch-norm statistic matching) with a pretrained ResNet-18 teacher, initialized from
-    real image patches of medium difficulty, as ranked by the teacher. Two hyperparameters: a maximum iteration count for
-    the first sub-batch (e.g. 4,000) and a round interval after which the next sub-batch joins (e.g. 500),
-    all under one Adam schedule. Students are trained with SRe2L/FKD-style per-crop soft labels from the
-    teacher: AdamW, 300 epochs, RandAugment, RandomResizedCrop and flips.'
-  evidence: 'ImageNet-1K with ResNet-18 students and teacher soft labels (Table 1): 46.1% at IPC 10 and
-    59.2% at IPC 50, against RDED''s 42.0% and 56.5%; 66.1% at IPC 50 with ResNet-101. Recovery time at
-    IPC 50 falls from 29.0 h (SRe2L/CDA) to 17.6 h, a 39.3% reduction (Table 6). Adding the staggered
-    schedule to real-image initialization raises IPC-10 accuracy from 43.5% to 46.1% on ImageNet-1K and
-    from 39.4% to 43.0% on CIFAR-10. No hard-label results are reported. Note: Table 1 quotes SRe2L at
-    21.3% (IPC 10, ResNet-18), while the paper''s own cross-architecture table re-runs SRe2L under CDA''s
-    configuration at 41.9%. That gap shows how strongly the evaluation recipe moves decoupled-method numbers.'
-  limitations: The authors note a remaining gap to full-data training and possible privacy leakage from
-    images kept close to real initializations. The staggered schedule cannot be used at IPC 1, because there is only
-    one image per class. There, with ResNet-18, RDED is stronger on ImageNette (35.8% vs 24.1%), while DELT is
-    slightly ahead on CIFAR-10 (24.0% vs 22.9%). RDED is clearly better on ImageNet-100 at IPC 10 across backbones,
-    and also ahead on Tiny-ImageNet at IPC 50 with ResNet-18 (58.2% vs 55.7%). All results depend on teacher soft labels, and the paper
-    does not report label storage.
+  before: Decoupled methods (SRe2L, CDA, G-VBSM, WMDD) recover every synthetic image independently against the same
+    global teacher statistics (batch-norm running means/variances and class logits). Bi-level matching methods (FRePo,
+    RCIG, RaT-BPTT, gradient/distribution/trajectory matching) supervise with local real batches but do not scale
+    to ImageNet-1K. G-VBSM increased diversity by adding backbones and statistics, at a large cost in synthesis
+    time.
+  problem: Batch-to-global matching reuses one supervision signal for all images of a class, so independently optimized
+    images converge to similar solutions; the paper measures this as high intra-class cosine similarity of ResNet-18
+    features on ImageNet-1K.
+  idea: Split each class's budget into sequential sub-batches that join one shared recovery loop at staggered times.
+    Early-joining batches are optimized for many iterations and drift far from their real-image initialization;
+    late-joining batches stay close to it. The concatenated set therefore spans a range of optimization depths,
+    which adds diversity and saves compute without extra models.
+  method: 'SRe2L-style recovery (teacher cross-entropy plus batch-norm statistic matching) with a pretrained ResNet-18
+    teacher, initialized from real image patches of medium difficulty, as ranked by the teacher. Two hyperparameters:
+    a maximum iteration count for the first sub-batch (e.g. 4,000) and a round interval after which the next sub-batch
+    joins (e.g. 500), all under one Adam schedule. Students are trained with SRe2L/FKD-style per-crop soft labels
+    from the teacher: AdamW, 300 epochs, RandAugment, RandomResizedCrop and flips.'
+  evidence: 'ImageNet-1K with ResNet-18 students and teacher soft labels (Table 1): 46.1% at IPC 10 and 59.2% at
+    IPC 50, against RDED''s 42.0% and 56.5%; 66.1% at IPC 50 with ResNet-101. Recovery time at IPC 50 falls from
+    29.0 h (SRe2L/CDA) to 17.6 h, a 39.3% reduction (Table 6). Adding the staggered schedule to real-image initialization
+    raises IPC-10 accuracy from 43.5% to 46.1% on ImageNet-1K and from 39.4% to 43.0% on CIFAR-10. No hard-label
+    results are reported.'
+  limitations: The authors note a remaining gap to full-data training and possible privacy leakage from images kept
+    close to real initializations. The staggered schedule cannot be used at IPC 1, because there is only one image
+    per class. There, with ResNet-18, RDED is stronger on ImageNette (35.8% vs 24.1%). RDED is clearly better on
+    ImageNet-100 at IPC 10 across backbones. All results depend on teacher soft labels.
 facets:
   labels: soft-relabel
   parameterization: [pixels]

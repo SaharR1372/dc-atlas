@@ -67,14 +67,16 @@ explained:
     across K experts. Synchronous Hyperspherical Mixup spherically interpolates paired image and text embeddings
     with shared partners and coefficients during student training, with the baseline similarity supervision retained.
     Encoders are frozen and only projection heads are trained.
-  evidence: On Flickr30K with 100 pairs and NFNet+BERT for distillation and evaluation, MINT reaches 54.2 IR@10
-    and 65.5 TR@10 versus APM at 47.1 and 57.2. On MS-COCO with a nominal 100-pair budget (99 pairs synthesized)
-    and NFNet+BERT, it gains 6.4 and 5.1 percentage points on IR@10 and TR@10 over APM. In an ablation on MS-COCO
-    at 100 pairs (NFNet+BERT for distillation and evaluation), Mean recall rises from 14.4 to 21.5 with all components,
-    and adding the proxy loss alone gives 16.6. For Flickr30K at 500 pairs (499 for MINT), distilled with NFNet+BERT
-    and evaluated with ResNet+BERT or RegNet+BERT, MINT has the best IR and Mean on both, while RepBlend has a slightly higher TR on RegNet+BERT (22.8 vs 22.7). With frozen DINOv2+BGE encoders on Flickr30K at 100 pairs, MINT beats BTM and RepBlend
-    on all six retrieval metrics. On Flickr30K at 100 pairs with NFNet+BERT, distillation takes 2.1 s per iteration
-    versus 1.7 for RepBlend.
+  evidence: >-
+    On Flickr30K with 100 pairs and NFNet+BERT for distillation and evaluation, MINT reaches 54.2 IR@10
+    and 65.5 TR@10 versus APM at 47.1 and 57.2. On MS-COCO with a nominal 100-pair budget and
+    NFNet+BERT, it gains 6.4 and 5.1 percentage points on IR@10 and TR@10 over APM. In an ablation on
+    MS-COCO at 100 pairs (NFNet+BERT for distillation and evaluation), Mean recall rises from 14.4 to
+    21.5 with all components, and adding the proxy loss alone gives 16.6. For Flickr30K at 500 pairs,
+    distilled with NFNet+BERT and evaluated with ResNet+BERT or RegNet+BERT, MINT has the best IR and
+    Mean on both. With frozen DINOv2+BGE encoders on Flickr30K at 100 pairs, MINT beats BTM and RepBlend
+    on all six retrieval metrics. On Flickr30K at 100 pairs with NFNet+BERT, distillation takes 2.1 s
+    per iteration versus 1.7 for RepBlend.
   limitations: The proxy uses the linear mappings within the projection heads, while later nonlinear transformations
     and normalization can modify the joint effects, so it only approximates the full heads. Gram-term augmentation
     gave no consistent benefit across datasets. The method does not eliminate the parameter-relation mismatch, only

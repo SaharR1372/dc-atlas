@@ -91,22 +91,26 @@ explained:
     the backward pass rather than storing the full graph. Default diffusion steps are $T{=}10$ (128x128) or
     $T{=}20$ (256x256).
   evidence: >-
-    CIFAR-10 IPC=1, cross-arch avg. over AlexNet/ResNet18/VGG11/ViT, hard labels (Table 2a): LD3M(DC) 28.6%
-    vs. GLaD(trained G) 26.3% vs. pixel-space DC 26.0%; LD3M(DM) 24.9% vs. GLaD(DM) 23.8%; sampling-based
-    D4M reported ~10% under this same protocol. CIFAR-10 IPC=50 ConvNet (Table 2b, note differing
-    optimization/IPC across rows): LD3M (with MTT) 73.2% vs. D4M 72.8% vs. decoupled SRe2L 60.2% (SRe2L's number is
-    from its own IPC=1K report). ImageNet 10-class subsets, 128x128, IPC=1, avg. over 10 subsets and 4 archs
-    (Table 3): LD3M improves the average over GLaD by 1.1 points with DC (29.8% to 30.9%), 3.5 with DM (22.4% to 25.9%) and 1.4 with MTT (29.0% to 30.4%); the paper prints relative gains (+3.76% for DC, +16.34% for DM). At IPC=10 (Table 4, ImageNet A-E) LD3M also beats GLaD with DC and DM, reaching 47.1-47.3% average. At 256x256, IPC=1 (Table 5) LD3M beats GLaD by ~+2pp averaged across three
-    generator-pretraining sources (ImageNet/FFHQ/Random) and by ~+7pp over pixel space. Cost: at T=20 on an
-    A100-40GB, LD3M uses slightly less peak memory than GLaD (29.4GB vs. 31.2GB) and is faster (574 vs. 693
-    min total distillation). Key ablations: (1) Table 6 isolates the diffusion process itself — removing it
-    (autoencoder-only, akin to Duan et al.) drops DC/IPC=1 ImageNet-A-E average from 36.5% to 35.3%,
-    similar to GLaD's 35.4%, so the autoencoder alone gives no gain over GLaD and the diffusion process adds 1.2 points; (2) Table 7 isolates the gradient-flow fix — learnable conditioning alone gives 15.8% avg
-    (ImageNette, MTT, IPC=1), adding learnable $\mathcal{Z}$ raises it to 22.3% (still below GLaD's 26.6%),
-    and only adding the decaying residual (Eq. 7) reaches 28.1%, confirming the skip connection, not latent
-    learnability alone, is what makes diffusion-based end-to-end optimization competitive; (3) Table 8 shows
-    real-image latent initialization vastly outperforms Gaussian-noise initialization for DC/DM (e.g. DC
-    ImageNette 32.9% vs. 13.1%), while MTT is comparatively robust to initialization.
+    CIFAR-10 IPC=1, cross-arch avg. over AlexNet/ResNet18/VGG11/ViT, hard labels (Table 2a): LD3M(DC)
+    28.6% vs. GLaD(trained G) 26.3% vs. pixel-space DC 26.0%; LD3M(DM) 24.9% vs. GLaD(DM) 23.8%;
+    sampling-based D4M reported ~10% under this same protocol. CIFAR-10 IPC=50 ConvNet (Table 2b, note
+    differing optimization/IPC across rows): LD3M (with MTT) 73.2% vs. D4M 72.8% vs. decoupled SRe2L
+    60.2%. ImageNet 10-class subsets, 128x128, IPC=1, avg. over 10 subsets and 4 archs (Table 3): LD3M
+    improves the average over GLaD by 1.1 points with DC (29.8% to 30.9%), 3.5 with DM (22.4% to 25.9%)
+    and 1.4 with MTT (29.0% to 30.4%). At IPC=10 (Table 4, ImageNet A-E) LD3M also beats GLaD with DC
+    and DM, reaching 47.1-47.3% average. At 256x256, IPC=1 (Table 5) LD3M beats GLaD by ~+2pp averaged
+    across three generator-pretraining sources (ImageNet/FFHQ/Random) and by ~+7pp over pixel space.
+    Cost: at T=20 on an A100-40GB, LD3M uses slightly less peak memory than GLaD (29.4GB vs. 31.2GB) and
+    is faster (574 vs. 693 min total distillation). Key ablations: (1) Table 6 isolates the diffusion
+    process itself — removing it (autoencoder-only, akin to Duan et al.) drops DC/IPC=1 ImageNet-A-E
+    average from 36.5% to 35.3%, similar to GLaD's 35.4%, so the autoencoder alone gives no gain over
+    GLaD and the diffusion process adds 1.2 points; (2) Table 7 isolates the gradient-flow fix —
+    learnable conditioning alone gives 15.8% avg (ImageNette, MTT, IPC=1), adding learnable
+    $\mathcal{Z}$ raises it to 22.3% (still below GLaD's 26.6%), and only adding the decaying residual
+    (Eq. 7) reaches 28.1%, confirming the skip connection, not latent learnability alone, is what makes
+    diffusion-based end-to-end optimization competitive; (3) Table 8 shows real-image latent
+    initialization vastly outperforms Gaussian-noise initialization for DC/DM (e.g. DC ImageNette 32.9%
+    vs. 13.1%), while MTT is comparatively robust to initialization.
   limitations: >-
     The LDM used is trained on ImageNet, i.e. matched to the target distribution for the ImageNet-subset
     experiments (only the 256x256 table separately tests FFHQ- and randomly-initialized generators, and
@@ -114,10 +118,8 @@ explained:
     out-of-distribution-generator finding); the paper's own stated limitation (Appendix E) is that the
     linear decay schedule for the residual may not fully solve vanishing gradients at larger T, and
     alternative (non-linear) decay schedules are left untested; evaluated only on CIFAR-10 and 10-class
-    ImageNet subsets up to 256x256, not full ImageNet-1K (explicitly named as future work, "contingent on
-    computational resources"); hard labels only, single RTX A6000/A100 hardware; the SRe2L/D4M numbers in
-    Table 2b are copied from their original papers under different IPC/optimization protocols, flagged by
-    the paper itself as not a like-for-like comparison.
+    ImageNet subsets up to 256x256, not full ImageNet-1K (explicitly named as future work, "contingent
+    on computational resources"); hard labels only.
 affiliations:
 - German Research Centre for Artificial Intelligence
 venue_checked_on: '2026-12-15'

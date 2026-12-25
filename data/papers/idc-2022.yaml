@@ -73,13 +73,12 @@ explained:
     4x larger stored set (68.8% at 200x16x16 px), showing the gain is from co-optimizing storage with the
     formation function, not just from resolution reduction itself.
   limitations: >-
-    IDC requires more training steps to converge than baselines because of the formation process, though a
-    fixed-training-step comparison (Table 2) still favors IDC. Optimal multi-formation factor is dataset- and
-    resolution-dependent and must be tuned (2 for CIFAR-10, 3-4 for ImageNet), with no automatic selection rule. Multi-formation can hurt when storage is larger: on FashionMNIST at 50 images per class IDC reaches 86.2% against 89.1% for IDC-I (Table 10), and on CIFAR-10 at 500 images per class IDC is below the other methods (Fig. 9). No GPU-hour or wall-clock synthesis cost is reported (only per-step evaluation training time in
-    Table 2, which measures downstream training, not condensation cost). The matching objective is gradient
-    matching, not distribution matching; the paper explicitly discusses (Section "Discussion on Dataset
-    Structure") that deviating from same-shape storage toward dictionary codes or generator parameterizations
-    was considered but not pursued because such structures can require more storage or compute than they save.
+    IDC requires more training steps to converge than baselines because of the formation process, though
+    a fixed-training-step comparison (Table 2) still favors IDC. Optimal multi-formation factor is
+    dataset- and resolution-dependent and must be tuned (2 for CIFAR-10, 3-4 for ImageNet), with no
+    automatic selection rule. Multi-formation can hurt when storage is larger: on FashionMNIST at 50
+    images per class IDC reaches 86.2% against 89.1% for IDC-I (Table 10), and on CIFAR-10 at 500 images
+    per class IDC is below the other methods (Fig. 9).
 facets:
   parameterization:
   - downsampled-multiformation

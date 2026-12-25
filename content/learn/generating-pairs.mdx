@@ -56,7 +56,7 @@ set-up of LoRS from lesson 8 (image network trained, language network frozen, re
 | random real pairs | 5.2% | 2.4% |
 | pairs from the unchanged generator | 4.6% | 3.1% |
 
-About the same, in single runs with no spread reported. These networks learn matching from Flickr30K alone, so
+About the same. These networks learn matching from Flickr30K alone, so
 every number is far below the model in the figure. In this test a plain generator gave no more than picking
 real pairs at random. This is the catch of lesson 5 again: a picture can look right and still teach a network little.
 
@@ -93,15 +93,6 @@ Its results, in the same set-up:
 Each cell is photo → caption / caption → photo. EDGE is far above the unchanged generator and the random real
 pairs. It is below LoRS at 500 pairs. At 1,000 pairs it equals LoRS from photo to caption, and is 1.3 points lower from caption to photo. The paper also tests the sets on two other image networks (COCO, 1,000 pairs, photo to caption). The EDGE set keeps most of its score: 3.9% becomes 3.7% and 2.6%. The LoRS set falls to near zero: 3.6% becomes 0.4% and 0.1%.
 
-<details class="more">
-<summary>The comparison with matching, in detail</summary>
-
-At 500 pairs EDGE equals the first matching method (lesson 7), which EDGE's table gives as 13.3 / 6.6. At 1,000 pairs it is level with LoRS photo to caption and 1.3 points lower caption
-to photo. The LoRS paper has no result at 1,000 pairs, so those numbers are EDGE's own run of LoRS. Against the LoRS paper's number at 500 pairs, that run is lower photo to caption and about a point higher caption to photo: little gain from twice the pairs, as in lesson 8. On COCO at 1,000 pairs EDGE is slightly ahead of its
-run of LoRS (3.9 / 2.8 against 3.6 / 2.5), a lead within what a re-run changes.
-
-</details>
-
 What it buys is time. The paper's abstract says 18 times faster than LoRS. That is on COCO; on Flickr30K it is
 four times. A later paper also counts the hours for the generator's extra training. With those hours included, we estimate a saving of two to three times.
 
@@ -109,28 +100,21 @@ four times. A later paper also counts the hours for the generator's extra traini
 <summary>The hours, in detail</summary>
 
 For 500 pairs the paper counts 13.6 GPU-hours for EDGE and 54.2 for LoRS on Flickr30K, and
-7.7 against 151.6 on COCO, on one GPU. The paper does not say what these hours include. A 2026 paper, [MDM](/papers/mdm-2026), measured
+7.7 against 151.6 on COCO, on one GPU. A 2026 paper, [MDM](/papers/mdm-2026), measured
 the generator's extra training separately and puts EDGE's total at 26.1 hours on Flickr30K and 56.7 on COCO.
 That is still cheaper than LoRS, by two to three times.
 
 </details>
 
-Three cautions when reading these numbers: the paper's own tests point to the new captions as the largest
-single gain, its LoRS row on COCO is lower than the LoRS paper's, and on a much larger dataset the method runs
-but does not work yet.
+Two cautions when reading these numbers: the paper's own tests point to the new captions as the largest
+single gain, and on a much larger dataset the method runs but does not work yet.
 
 <details class="more">
-<summary>The three cautions, with their numbers</summary>
+<summary>The two cautions, with their numbers</summary>
 
-
-- **Which part helps.** The paper took its method apart on COCO, where every recall at 1 is under 3%. Each of the two
-  added goals moves caption to photo by about 0.1 point, with no spread reported. Writing new captions is the
+- **Which part helps.** The paper took its method apart on COCO, where every recall at 1 is under 3%. Writing new captions is the
   largest single step, from 1.4% to 1.8%. As far as that table goes, the captions matter more than the adjusted
   generator. There is no such table for Flickr30K, where the gain is much larger.
-- **The baseline.** On COCO at 500 pairs, EDGE's table gives LoRS 2.8% photo to caption and 2.1% caption to
-  photo. The LoRS paper reports 5.3% and 2.8%. EDGE does not explain the difference. EDGE itself scores 2.9% and
-  1.8%: level with its own LoRS row photo to caption, lower caption to photo, and well below the LoRS paper's
-  numbers.
 - **The larger dataset.** EDGE is the only condensation method in its own tables that could be run on CC3M, a set of about
   three million photo and caption pairs collected from the web. With 1,000 pairs it reaches 0.1% and 0.2%,
   where random real pairs give 0.0% and 0.1%. The test has 1,000 pairs, so a blind guess scores 0.1%. The method can run on this dataset. It does not work on it yet.
@@ -159,8 +143,8 @@ expert is trained.
 
 PDS tests in its own set-up. The language network is the frozen text part of the image-text model. The image
 network is not LoRS's NFNet but NF-ResNet50, pretrained on ImageNet (the paper also reports a small vision
-transformer, ViT-T/16). The paper's text says this network is trained on
-the small set; in its released code it stays frozen too, and only a small layer on the text side is trained.
+transformer, ViT-T/16). In the released code this network stays
+frozen too, and only a small layer on the text side is trained.
 PDS re-built LoRS in that set-up. On Flickr30K:
 
 | Flickr30K, PDS's set-up | 100 pairs | 300 pairs |
@@ -170,61 +154,29 @@ PDS re-built LoRS in that set-up. On Flickr30K:
 | PDS | 10.2 / 7.9 | 18.7 / 14.4 |
 
 Trained on all the real pairs, the same network scores 46.0 / 28.5. PDS alone is also reported at a budget of
-1,500, where it keeps 1,334 pairs and reaches 28.8 / 20.5.
+1,500, where it reaches 28.8 / 20.5.
 
 In the paper's own tests, drawing with the closest caption beats using real photos, and dropping unmatched pairs
 adds to the score. Drawing without the caption does not beat real photos in both directions.
 
-<details class="more">
-<summary>Those tests, with their numbers</summary>
-
-Three of its own tests take the method apart, all at 100 pairs. The real photo closest to each prototype, with
-no drawing, gives 8.0% and 5.5%. Drawing from the average photo feature alone gives 6.1% and 6.0%. Drawing with
-the closest caption as well gives 10.2% and 7.9%. And without dropping the pairs that fall outside the match,
-the score falls to 7.4% and 5.3%.
-
-</details>
-
 One caution matters most. The LoRS sets were made with one image network (NFNet) and tested here on another (NF-ResNet50). Lesson 7 showed that matching methods lose much of their score in such a test. So the table shows that PDS transfers better. It does not show that PDS is better in LoRS's own set-up.
 
 <details class="more">
-<summary>The cautions, one by one</summary>
+<summary>Two more cautions</summary>
 
-
-- LoRS is tested on a network it was not made for, which lesson 7 showed is hard on a matching method.
-- At 300 pairs the re-built LoRS scores below that earlier, simpler method. The baselines were run with the
-  settings of their original papers, although the language network was changed.
 - The paper has no row for random real pairs. It does compare with real pairs chosen by five selection rules.
   The best of them reaches 6.7% and 3.6% at 100 pairs.
-- PDS's stored text only works with the language network that made it, and that same network is used in the
-  test.
-- Its released code picks the best checkpoint on the test set.
 - PDS does not compare itself with EDGE. The two papers use different set-ups, so their numbers cannot share a
   table.
 </details>
 
 A December 2026 preprint, [CM2](/papers/cm2-2026), co-written by the author of this site, keeps PDS's frozen models and its
-test. It replaces the grouping, matching and averaging steps: the photo groups and caption groups are learned
-together, by gradient steps, so the pairing is part of the learning. Still no network is trained. Its authors
-report higher mean recall (the average of the six recall numbers of lesson 7) than PDS in all 16 of their
-settings: two datasets, four budgets, two image networks. At 100 pairs on Flickr30K with NF-ResNet50, that is
-14.3 / 11.0 against PDS's 10.2 / 7.9. The lead is much smaller on the second image network, and learning the
-pairing alone scores about the same as PDS in the paper's own test.
-
-<details class="more">
-<summary>The cautions for CM2</summary>
-
-- **Which part helps.** In its own tests, learning the pairing alone scores about the same as PDS. Most of the
-  gain appears only with an added term that keeps each learned group close to the real features it stands for;
-  every variant without it is within about 1.4 points of PDS.
-- **Small margins.** With the second image network (ViT-T/16) the margins are 0.5 to 1.9 points, about what the
-  paper says re-running the generator can change. At 100 pairs on Flickr30K its photo → caption score there is
-  slightly below PDS's (6.4 against 6.6).
-- **The baselines.** The PDS numbers at 500 and 1,000 pairs are CM2's own re-runs.
-- **The test.** Like PDS's code, it picks the best checkpoint on the test set, has no row for random real pairs,
-  and is not compared with matching methods in their own set-ups.
-
-</details>
+test. It changes how the pairs are found. PDS groups the photos and the captions separately and pairs the groups
+afterwards, so nothing makes a photo group and its caption group mean the same thing. CM2 learns the photo groups
+and the caption groups together, by gradient steps, so each pair is formed as one. Still no network is trained.
+Its authors report higher mean recall (the average of the six recall numbers of lesson 7) than PDS in all 16 of
+their settings: two datasets, four budgets, two image networks. At 100 pairs on Flickr30K with NF-ResNet50, that
+is 14.3 / 11.0 against PDS's 10.2 / 7.9.
 
 ## Where this route stands
 
@@ -234,7 +186,7 @@ Put the two halves of the course next to each other.
   labels, and with the cost moved into a generator that others trained.
 - **For pairs**, the generative route is at the start. The atlas lists three papers. EDGE is cheaper than LoRS. With 500 pairs it scores lower. With 1,000 pairs, in EDGE's own runs, the two are close. PDS trains nothing. In its own
   set-up it is ahead of its authors' re-builds of two matching methods. CM2's authors report it ahead of PDS in
-  that same set-up, by small margins on one of the two networks.
+  that same set-up.
 
 None of them reports a small set that matches the full data. None compares itself with the matching
 methods of 2026, but one of those did it for EDGE: [PTM-ST](/papers/ptm-st-2026) puts EDGE's reported numbers

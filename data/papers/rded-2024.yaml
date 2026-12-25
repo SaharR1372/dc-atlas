@@ -70,19 +70,24 @@ explained:
   evidence: >-
     ImageNet-1K, ResNet-18 (Table 2): IPC=10, RDED 42.0% vs SRe2L 21.3%; IPC=50, 56.5% vs 46.8%.
     ResNet-101: IPC=10 48.3% vs 30.9%; IPC=50 61.2% vs 60.8%. Tiny-ImageNet, ResNet-18: IPC=10 41.9% vs
-    SRe2L 16.1%; IPC=50 58.2% vs 41.1%; with ResNet-101 at IPC=50 it is slightly below SRe2L (41.2% vs 42.5%). On small ConvNet-distilled CIFAR-10, RDED is weaker than
-    trajectory matching (IPC=10 50.2% vs MTT 65.3%; IPC=50 68.4% vs DATM 76.1%), but stronger on CIFAR-100 at IPC=10 and 50 (IPC=10 48.1% vs DATM 47.2% and MTT 40.1%), and weaker there at IPC=1 (19.6% vs DATM 27.9%). Synthesis cost (Table 3, one RTX-4090, 100 images at once,
-    ResNet-18): 39.89ms/image and 1.57GB peak memory for RDED vs 2113.23ms/image and 9.14GB for SRe2L —
-    the "10 IPC of ImageNet-1K in 7 minutes vs 6 hours, 42% vs 21%" headline claim. RDED's main results use region-level soft labels; before relabeling it reaches 15.2% on ImageNet-1K at IPC=10 (Table 8). Baselines such as MTT do not relabel with a teacher, so part of the gap to them in Table 2 comes from the labels. Key ablation (Table 9): realism-score
-    selection beats Random, Herding and K-Means selection on the larger datasets but ties with Herding on CIFAR-100 and loses to K-Means on CIFAR-10 (e.g. ImageNet-1K 42.0%
-    vs Random 37.9%, Herding 38.4%, K-Means 38.2%). Relabeling matters far more: it raises ImageNet-1K IPC=10 from 15.2% to 42.1%.
+    SRe2L 16.1%; IPC=50 58.2% vs 41.1%. On small ConvNet-distilled CIFAR-10, RDED is weaker than
+    trajectory matching (IPC=10 50.2% vs MTT 65.3%; IPC=50 68.4% vs DATM 76.1%), but stronger on
+    CIFAR-100 at IPC=10 and 50 (IPC=10 48.1% vs DATM 47.2% and MTT 40.1%), and weaker there at IPC=1
+    (19.6% vs DATM 27.9%). Synthesis cost (Table 3, one RTX-4090, 100 images at once, ResNet-18):
+    39.89ms/image and 1.57GB peak memory for RDED vs 2113.23ms/image and 9.14GB for SRe2L — the "10 IPC
+    of ImageNet-1K in 7 minutes vs 6 hours, 42% vs 21%" headline claim. RDED's main results use
+    region-level soft labels; before relabeling it reaches 15.2% on ImageNet-1K at IPC=10 (Table 8).
+    Baselines such as MTT do not relabel with a teacher, so part of the gap to them in Table 2 comes
+    from the labels. Key ablation (Table 9): realism-score selection beats Random, Herding and K-Means
+    selection on the larger datasets but ties with Herding on CIFAR-100 and loses to K-Means on CIFAR-10
+    (e.g. ImageNet-1K 42.0% vs Random 37.9%, Herding 38.4%, K-Means 38.2%). Relabeling matters far more:
+    it raises ImageNet-1K IPC=10 from 15.2% to 42.1%.
   limitations: >-
     States the method struggles at IPC=1 on both high- and low-resolution datasets and its efficacy
     diminishes on smaller datasets generally. Depends on a pretrained observer model trained on the full
     real dataset and on that dataset containing enough real, well-scoring patches — a reliance on real
     data availability and diversity that a later critique (Hard truths about soft labels) ties directly
-    to both RDED's strength under hard labels and its limits. No formal limitations section; these points
-    are embedded in the experiments discussion rather than argued explicitly.
+    to both RDED's strength under hard labels and its limits.
 builds_on:
 - sre2l-2023
 summary: Identifies realism, diversity and efficiency as the properties large-scale dataset distillation

@@ -47,56 +47,46 @@ abstract: As the state-of-the-art machine learning methods in many fields rely o
 awesome_sections:
 - Main / Gradient/Trajectory Matching Surrogate Objective
 explained:
-  before: >-
-    Responds to dd-2018's bi-level backprop-through-training, which the paper frames as expensive and
-    hard to scale because it must unroll and differentiate through many training steps, and to
-    coreset-selection methods (random, herding, k-center, forgetting), which are cheap but limited to
-    real images and shown to plateau well below synthesized data at the same budget.
-  problem: >-
-    Bi-level dataset distillation (dd-2018) requires backpropagating through an entire (possibly
-    multi-step) inner training procedure to know how changing the synthetic images affects final model
-    performance -- expensive, higher-order, and hard to scale to more steps or larger networks. The paper
-    asks whether a cheaper, local proxy for "trains like the real data" exists.
-  idea: >-
-    Instead of matching final trained performance (which requires unrolling many steps), match the
-    gradient a network computes on the synthetic set to the gradient it computes on the real set, at
-    every step of an ordinary training trajectory -- if the two gradients agree at each step, the
-    parameter trajectories induced by training on either set will stay close, without ever
-    backpropagating through more than one step.
-  method: >-
-    Optimizes a small per-class synthetic image set (pixels only, fixed hard labels). In the loop:
-    initialize a network from a random $\theta_0\sim P_{\theta_0}$, and at each of T outer steps compute
-    the classification-loss gradient $\nabla_\theta\mathcal{L}^{\mathcal{S}}(\theta_t)$ on a synthetic
-    class-batch and $\nabla_\theta\mathcal{L}^{\mathcal{T}}(\theta_t)$ on the corresponding real
-    class-batch, then minimize their distance $D(\cdot,\cdot)$ (Eq. 9) by updating the synthetic images
-    via one SGD step; periodically update $\theta_t$ itself by training on the synthetic images. The
-    distance is a layer-wise, per-output-node cosine distance (Eq. 10) -- gradients are grouped by output
-    node rather than flattened across the whole network -- which the paper finds is the effective choice
-    (vs. a single flattened Euclidean or Cosine distance over all parameters). The whole procedure is
-    repeated over many random initializations $\theta_0$ so the synthetic set is not tied to one network.
-  evidence: >-
-    Table 1 (ConvNet, hard labels, coreset baselines vs. Ours vs. whole dataset): MNIST IPC1/10/50 =
-    91.7+/-0.5 / 97.4+/-0.2 / 98.8+/-0.2% (full 99.6+/-0.0%); FashionMNIST IPC1/10/50 = 70.5+/-0.6 /
-    82.3+/-0.4 / 83.6+/-0.4% (full 93.5+/-0.1%); SVHN IPC1/10/50 = 31.2+/-1.4 / 76.1+/-0.6 / 82.3+/-0.3%
-    (full 95.4+/-0.1%); CIFAR-10 IPC1/10/50 = 28.3+/-0.5 / 44.9+/-0.5 / 53.9+/-0.5% (full 84.8+/-0.1%),
-    beating random/herding/k-center/forgetting coreset selection at every IPC on every dataset. CIFAR-100
-    (Table T13, appendix): IPC1/10 = 12.8+/-0.3 / 25.2+/-0.3% (full 56.2+/-0.3%); no IPC50 reported.
-    Cost (Table T15): on MNIST/LeNet, DD uses 785MB/160min for 79.5+/-8.1% vs. DC's 653MB/46min for
-    93.9+/-0.6%; on CIFAR-10/AlexCifarNet, DD uses 3211MB/214min for 36.8+/-1.2% vs. DC's 1445MB/105min
-    for 39.1+/-1.2% -- less memory, less time, and higher accuracy than dd-2018's bi-level BPTT at the
-    same budget. Ablation (Table T11, MNIST IPC1, matched train/test architecture): the layer-wise
-    per-output-node cosine distance ("Ours") reaches 70.5/91.7/85.0/82.7/81.7/89.4% on
-    MLP/ConvNet/LeNet/AlexNet/VGG/ResNet vs. a flattened whole-network Euclidean distance's
-    69.3/92.7/65.0/66.2/57.1/68.0% and a flattened Cosine distance's 45.2/69.2/61.1/58.3/55.0/68.8% --
-    the layer-wise grouping (not cosine similarity alone) is what keeps accuracy high on deeper
-    architectures (LeNet/AlexNet/VGG/ResNet), where flattened distances degrade sharply.
-  limitations: >-
-    Uses data augmentation only on MNIST and in the CIFAR-10 comparison with DD (Appendix A), and has no augmentation inside the matching loss (added by dsa-2021, its direct successor); only reports IPC 1/10/50 on MNIST/FashionMNIST/SVHN/CIFAR-10 and IPC 1/10 (no 50) on
-    CIFAR-100, with no Tiny-ImageNet or ImageNet-scale result. The single-step gradient-matching signal
-    is short-horizon by construction -- it only guarantees local agreement between synthetic- and
-    real-data gradients at sampled points along a trajectory, not that the trajectories stay close over
-    many steps, a gap dcc-2022 shows can make it underperform random selection on fine-grained data and
-    that mtt-2022 addresses directly by matching multi-step trajectories instead.
+  before: Responds to dd-2018's bi-level backprop-through-training, which the paper frames as expensive and hard
+    to scale because it must unroll and differentiate through many training steps, and to coreset-selection methods
+    (random, herding, k-center, forgetting), which are cheap but limited to real images and shown to plateau well
+    below synthesized data at the same budget.
+  problem: Bi-level dataset distillation (dd-2018) requires backpropagating through an entire (possibly multi-step)
+    inner training procedure to know how changing the synthetic images affects final model performance -- expensive,
+    higher-order, and hard to scale to more steps or larger networks. The paper asks whether a cheaper, local proxy
+    for "trains like the real data" exists.
+  idea: Instead of matching final trained performance (which requires unrolling many steps), match the gradient
+    a network computes on the synthetic set to the gradient it computes on the real set, at every step of an ordinary
+    training trajectory -- if the two gradients agree at each step, the parameter trajectories induced by training
+    on either set will stay close, without ever backpropagating through more than one step.
+  method: 'Optimizes a small per-class synthetic image set (pixels only, fixed hard labels). In the loop: initialize
+    a network from a random $\theta_0\sim P_{\theta_0}$, and at each of T outer steps compute the classification-loss
+    gradient $\nabla_\theta\mathcal{L}^{\mathcal{S}}(\theta_t)$ on a synthetic class-batch and $\nabla_\theta\mathcal{L}^{\mathcal{T}}(\theta_t)$
+    on the corresponding real class-batch, then minimize their distance $D(\cdot,\cdot)$ (Eq. 9) by updating the
+    synthetic images via one SGD step; periodically update $\theta_t$ itself by training on the synthetic images.
+    The distance is a layer-wise, per-output-node cosine distance (Eq. 10) -- gradients are grouped by output node
+    rather than flattened across the whole network -- which the paper finds is the effective choice (vs. a single
+    flattened Euclidean or Cosine distance over all parameters). The whole procedure is repeated over many random
+    initializations $\theta_0$ so the synthetic set is not tied to one network.'
+  evidence: 'Table 1 (ConvNet, hard labels, coreset baselines vs. Ours vs. whole dataset): MNIST IPC1/10/50 = 91.7+/-0.5
+    / 97.4+/-0.2 / 98.8+/-0.2% (full 99.6+/-0.0%); FashionMNIST IPC1/10/50 = 70.5+/-0.6 / 82.3+/-0.4 / 83.6+/-0.4%
+    (full 93.5+/-0.1%); SVHN IPC1/10/50 = 31.2+/-1.4 / 76.1+/-0.6 / 82.3+/-0.3% (full 95.4+/-0.1%); CIFAR-10 IPC1/10/50
+    = 28.3+/-0.5 / 44.9+/-0.5 / 53.9+/-0.5% (full 84.8+/-0.1%), beating random/herding/k-center/forgetting coreset
+    selection at every IPC on every dataset. CIFAR-100 (Table T13, appendix): IPC1/10 = 12.8+/-0.3 / 25.2+/-0.3%
+    (full 56.2+/-0.3%); no IPC50 reported. Cost (Table T15): on MNIST/LeNet, DD uses 785MB/160min for 79.5+/-8.1%
+    vs. DC''s 653MB/46min for 93.9+/-0.6%; on CIFAR-10/AlexCifarNet, DD uses 3211MB/214min for 36.8+/-1.2% vs. DC''s
+    1445MB/105min for 39.1+/-1.2% -- less memory, less time, and higher accuracy than dd-2018''s bi-level BPTT at
+    the same budget. Ablation (Table T11, MNIST IPC1, matched train/test architecture): the layer-wise per-output-node
+    cosine distance ("Ours") reaches 70.5/91.7/85.0/82.7/81.7/89.4% on MLP/ConvNet/LeNet/AlexNet/VGG/ResNet vs.
+    a flattened whole-network Euclidean distance''s 69.3/92.7/65.0/66.2/57.1/68.0% and a flattened Cosine distance''s
+    45.2/69.2/61.1/58.3/55.0/68.8% -- the layer-wise grouping (not cosine similarity alone) is what keeps accuracy
+    high on deeper architectures (LeNet/AlexNet/VGG/ResNet), where flattened distances degrade sharply.'
+  limitations: Has no augmentation inside the matching loss (added by dsa-2021, its direct successor); only reports
+    IPC 1/10/50 on MNIST/FashionMNIST/SVHN/CIFAR-10 and IPC 1/10 (no 50) on CIFAR-100, with no Tiny-ImageNet or
+    ImageNet-scale result. The single-step gradient-matching signal is short-horizon by construction -- it only
+    guarantees local agreement between synthetic- and real-data gradients at sampled points along a trajectory,
+    not that the trajectories stay close over many steps, a gap dcc-2022 shows can make it underperform random selection
+    on fine-grained data and that mtt-2022 addresses directly by matching multi-step trajectories instead.
 affiliations:
 - University of Edinburgh
 venue_checked_on: '2026-12-15'

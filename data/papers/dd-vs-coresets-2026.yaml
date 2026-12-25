@@ -35,64 +35,57 @@ status:
   source: arxiv-api
   depth: full-text
 explained:
-  before: >-
-    label-worth-2024 (Qin et al.) and DD-Ranking showed soft labels and training tricks inflate
-    reported DD accuracy relative to random images; RD3 showed the same for post-evaluation protocol
-    variance among decoupled methods. Apart from concurrent studies that the paper names, no prior work directly benchmarked current diffusion-guided
-    and decoupled DD methods (VLCP, D3HR, Minimax, DiT-Distillation, MGD3, ManifoldGD, FADRM+)
-    against strong coreset-selection baselines (AUM, concept-guided CCS) under one standardized
-    protocol at ImageNet scale; most DD papers either omit CS baselines or compare only to random
-    selection or weak coresets.
-  problem: >-
-    DD papers routinely claim superiority over coreset selection on the assumption that a subset of
-    real images is fundamentally less expressive than synthesized data, but this claim is rarely
-    tested against strong CS methods under the same evaluation pipeline, and DD accuracy is known to
-    be sensitive to which of several training protocols (hard-label, single-teacher, multi-teacher)
-    is used.
-  idea: >-
-    Hold the dataset, architecture, IPC and training protocol fixed and vary only whether the
-    condensed set was built by distillation or by coreset selection; if strong coresets match or beat
-    distilled sets under every protocol while costing far less to build and covering the data
-    distribution better, DD's claimed intrinsic advantage over selection does not hold at ImageNet
-    scale.
-  method: >-
-    Benchmarks seven DD methods (three generative training-based: VLCP, D3HR, Minimax; three
-    generative training-free/guided: DiT-Distillation, MGD3, ManifoldGD; one non-generative decoupled:
-    FADRM+) against four CS methods (uniform random, clustering, AUM margin-based scoring, concept-bottleneck
-    AUM) on ImageNet-1K, ImageNet-100 and ImageNette at IPC 10/50, training ResNet-18/ResNet-50 (plus
-    ResNet-AP-10 on the smaller sets) from scratch under three evaluation protocols: hard label (CutMix
-    + random-resize-crop, no teacher), single-teacher soft label (RDED's per-crop relabeling with one
-    ResNet-18 teacher), and multi-teacher soft label (EDC's protocol: four teachers' MSE loss plus
-    hard-label cross-entropy). CS coresets use a per-class-adapted Coverage-centric Coreset Selection
-    (stratified sampling over an importance score after discarding the least reliable hardest samples,
-    Alg. 1/App. B) rather than picking pure-hardest examples, since prior work shows hardest-only
-    selection fails catastrophically at small IPC. AUM scores use one ResNet-18 trained 60 epochs on
-    the full dataset; concept scores use a frozen CLIP/LLaVA-derived concept bottleneck trained for 100
-    epochs, avoiding a full-scale training run. Also measures representativeness (min-max cosine
-    coverage of a validation set) and diversity (1 minus max intra-set cosine similarity) in a frozen ResNet-18 feature space (checked in four more feature spaces in the appendix), FID, and construction wall-clock time.
-  evidence: >-
-    ImageNet-1K, ResNet-18/50, same IPC and dataset, three label regimes on the same condensed sets
-    (Table 2) — hard label: AUM beats the best DD method by +3.3 points at IPC10 (18.9% vs. 15.6% for
-    ManifoldGD) and by +4.2 at IPC50 (43.5% vs. 39.3%) on ResNet-18; on ResNet-50, AUM beats the best DD method (DiT-Distillation, 12.5%) by +4.8 at IPC10 (17.3%) and beats the best DD method (44.8% MGD3) by
-    +4.1 at IPC50 (48.9%); several DD methods (VLCP, D3HR, DiT) underperform even random selection under hard labels at IPC50. Single-teacher soft label (RDED protocol): gaps narrow but CS stays
-    ahead or ties — ResNet-18 IPC50, Concepts 61.0% edges out the best DD method ManifoldGD 60.4%;
-    ResNet-50 IPC50, Clustering reaches 66.2% vs. best DD (ManifoldGD) 65.6%. Multi-teacher
-    soft label (EDC protocol): CS consistently ahead — ResNet-18 IPC50, Clustering 60.7% vs. best DD (ManifoldGD) 59.8%. On the small, easily-separable ImageNette (10 classes), at IPC10 the best distilled sets win under hard labels (ResNet-18: ManifoldGD 60.0% vs Clustering 57.8% and AUM 57.0%), but at IPC50 Clustering wins (81.7% vs 77.2%). The paper concludes that the advantage of distillation is limited to small budgets and specific evaluation protocols. Construction cost
-    (Table 5, ImageNet-1K, excludes any teacher/generative-model pretraining): DD methods scale
-    linearly with IPC (ManifoldGD 12.8h at IPC10 -> 51.7h at IPC50; FADRM+ 2.5h -> 12.5h) while CS is
-    IPC-independent (AUM 6.0h at both IPC10 and IPC50; Concepts 3.0h at both). Representativeness-
-    diversity scatter (Fig. 1b) shows AUM in the high-representativeness/high-diversity corner while DD
-    methods match CS on representativeness but trail on diversity, and a qualitative comparison (Fig.
-    4, "Bald Eagle" class) shows AUM covering varied pose/background/lighting while VLCP/ManifoldGD
-    repeat near-identical canonical views and FADRM+ shows visible synthesis artifacts.
-  limitations: >-
-    Restricted to image classification. Restricted to ImageNet-1K and its subsets because most DD
-    methods only release distilled sets for that dataset; several generative DD methods require
-    training a generative model on the full dataset, which the authors note makes them impractical to
-    extend to new domains within this evaluation. Does not include gradient/trajectory/distribution-
-    matching or kernel-based bi-level DD methods (only decoupled and diffusion-guided/generative
-    methods are tested) or hard-label-native coreset baselines like forgetting/k-center directly (its scored CS methods are clustering, AUM and a concept-based score). AUM's own scoring pass requires one 60-epoch ResNet-18 training run on the full dataset (Table 5 lists 6.0 hours for AUM). The hard-label protocol applies CutMix/random-resize-crop uniformly,
-    which the paper does not ablate against a no-augmentation control (unlike DC-BENCH).
+  before: label-worth-2024 (Qin et al.) and DD-Ranking showed soft labels and training tricks inflate reported DD
+    accuracy relative to random images; RD3 showed the same for post-evaluation protocol variance among decoupled
+    methods. Apart from concurrent studies that the paper names, no prior work directly benchmarked current diffusion-guided
+    and decoupled DD methods (VLCP, D3HR, Minimax, DiT-Distillation, MGD3, ManifoldGD, FADRM+) against strong coreset-selection
+    baselines (AUM, concept-guided CCS) under one standardized protocol at ImageNet scale; most DD papers either
+    omit CS baselines or compare only to random selection or weak coresets.
+  problem: DD papers routinely claim superiority over coreset selection on the assumption that a subset of real
+    images is fundamentally less expressive than synthesized data, but this claim is rarely tested against strong
+    CS methods under the same evaluation pipeline, and DD accuracy is known to be sensitive to which of several
+    training protocols (hard-label, single-teacher, multi-teacher) is used.
+  idea: Hold the dataset, architecture, IPC and training protocol fixed and vary only whether the condensed set
+    was built by distillation or by coreset selection; if strong coresets match or beat distilled sets under every
+    protocol while costing far less to build and covering the data distribution better, DD's claimed intrinsic advantage
+    over selection does not hold at ImageNet scale.
+  method: 'Benchmarks seven DD methods (three generative training-based: VLCP, D3HR, Minimax; three generative training-free/guided:
+    DiT-Distillation, MGD3, ManifoldGD; one non-generative decoupled: FADRM+) against four CS methods (uniform random,
+    clustering, AUM margin-based scoring, concept-bottleneck AUM) on ImageNet-1K, ImageNet-100 and ImageNette at
+    IPC 10/50, training ResNet-18/ResNet-50 (plus ResNet-AP-10 on the smaller sets) from scratch under three evaluation
+    protocols: hard label (CutMix + random-resize-crop, no teacher), single-teacher soft label (RDED''s per-crop
+    relabeling with one ResNet-18 teacher), and multi-teacher soft label (EDC''s protocol: four teachers'' MSE loss
+    plus hard-label cross-entropy). CS coresets use a per-class-adapted Coverage-centric Coreset Selection (stratified
+    sampling over an importance score after discarding the least reliable hardest samples, Alg. 1/App. B) rather
+    than picking pure-hardest examples, since prior work shows hardest-only selection fails catastrophically at
+    small IPC. AUM scores use one ResNet-18 trained 60 epochs on the full dataset; concept scores use a frozen CLIP/LLaVA-derived
+    concept bottleneck trained for 100 epochs, avoiding a full-scale training run. Also measures representativeness
+    (min-max cosine coverage of a validation set) and diversity (1 minus max intra-set cosine similarity) in a frozen
+    ResNet-18 feature space (checked in four more feature spaces in the appendix), FID, and construction wall-clock
+    time.'
+  evidence: 'ImageNet-1K, ResNet-18/50, same IPC and dataset, three label regimes on the same condensed sets (Table
+    2) — hard label: AUM beats the best DD method by +3.3 points at IPC10 (18.9% vs. 15.6% for ManifoldGD) and by
+    +4.2 at IPC50 (43.5% vs. 39.3%) on ResNet-18; on ResNet-50, AUM beats the best DD method (DiT-Distillation,
+    12.5%) by +4.8 at IPC10 (17.3%) and beats the best DD method (44.8% MGD3) by +4.1 at IPC50 (48.9%); several
+    DD methods (VLCP, D3HR, DiT) underperform even random selection under hard labels at IPC50. Single-teacher soft
+    label (RDED protocol): gaps narrow but CS stays ahead or ties — ResNet-18 IPC50, Concepts 61.0% edges out the
+    best DD method ManifoldGD 60.4%; ResNet-50 IPC50, Clustering reaches 66.2% vs. best DD (ManifoldGD) 65.6%. Multi-teacher
+    soft label (EDC protocol): CS consistently ahead — ResNet-18 IPC50, Clustering 60.7% vs. best DD (ManifoldGD)
+    59.8%. On the small, easily-separable ImageNette (10 classes), at IPC10 the best distilled sets win under hard
+    labels (ResNet-18: ManifoldGD 60.0% vs Clustering 57.8% and AUM 57.0%), but at IPC50 Clustering wins (81.7%
+    vs 77.2%). The paper concludes that the advantage of distillation is limited to small budgets and specific evaluation
+    protocols. Construction cost (Table 5, ImageNet-1K, excludes any teacher/generative-model pretraining): DD methods
+    scale linearly with IPC (ManifoldGD 12.8h at IPC10 -> 51.7h at IPC50; FADRM+ 2.5h -> 12.5h) while CS is IPC-independent
+    (AUM 6.0h at both IPC10 and IPC50; Concepts 3.0h at both). Representativeness- diversity scatter (Fig. 1b) shows
+    AUM in the high-representativeness/high-diversity corner while DD methods match CS on representativeness but
+    trail on diversity, and a qualitative comparison (Fig. 4, "Bald Eagle" class) shows AUM covering varied pose/background/lighting
+    while VLCP/ManifoldGD repeat near-identical canonical views and FADRM+ shows visible synthesis artifacts.'
+  limitations: Restricted to image classification. Restricted to ImageNet-1K and its subsets because most DD methods
+    only release distilled sets for that dataset; several generative DD methods require training a generative model
+    on the full dataset, which the authors note makes them impractical to extend to new domains within this evaluation.
+    Does not include gradient/trajectory/distribution- matching or kernel-based bi-level DD methods (only decoupled
+    and diffusion-guided/generative methods are tested) or hard-label-native coreset baselines like forgetting/k-center
+    directly (its scored CS methods are clustering, AUM and a concept-based score).
 summary: Benchmarks seven state-of-the-art dataset-distillation methods against four coreset-selection strategies (random, clustering, AUM and concept-based)
   on ImageNet-1K, ImageNet-100 and ImageNette under three standardized evaluation protocols, finding that some distillation
   methods fail to beat random subsets and that the strongest ones are comparable to or worse than coresets on these

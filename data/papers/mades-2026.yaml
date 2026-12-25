@@ -86,12 +86,12 @@ explained:
     10x128 on DVS128 Gesture give MaDeS the highest mean on EventMamba, ResNet-18 voxel and VGG-SNN. Ablations show
     both loss terms help. The state pool is a one-time cost that can be reused across SPC budgets for the same dataset
     and EPS.
-  limitations: The paper concedes that the discrimination weight is dataset-specific, that every synthetic sample
-    gets the same number of events, and that state pools are built separately for each EPS. In the SECNet benchmark
-    results of Table 1, IDM beats it at SPC=1 on DVS128 Gesture and at 1x128 on N-MNIST, and individual evaluators
-    sometimes favor other methods even where the mean follows SECNet. Accuracy sometimes falls as EPS increases
-    at low SPC, and in the wider budget grid Herding can slightly outperform it when both SPC and EPS are high,
-    as on N-MNIST and THU-EACT-50. When EventMamba is the distillation network, IDM is slightly better on EventMamba itself (57.7% against 57.0%, Table 12), although MaDeS has the best mean over the four networks. A pool of checkpoints spaced evenly over training works about as well as the maturity-based pool (Table 17).
+  limitations: >-
+    The paper concedes that the discrimination weight is dataset-specific, that every synthetic sample
+    gets the same number of events, and that state pools are built separately for each EPS. In the
+    SECNet benchmark results of Table 1, IDM beats it at SPC=1 on DVS128 Gesture and at 1x128 on
+    N-MNIST. Accuracy sometimes falls as EPS increases at low SPC. A pool of checkpoints spaced evenly
+    over training works about as well as the maturity-based pool (Table 17).
 builds_on:
 - dm-2023
 - dd3d-2025

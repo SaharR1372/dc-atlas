@@ -84,36 +84,35 @@ explained:
     successive IPC-b blocks with a reduced ("stale") learning rate on previously distilled blocks.
   evidence: >-
     Standard benchmarks (Table 1, narrow ConvNet): CIFAR-10 IPC 1/10/50 = 53.2/69.4/75.3%; CIFAR-100 IPC
-    1/10/50 = 35.3/47.5/50.6%; CUB-200 IPC 1/10 = 13.8/17.7%; Tiny-ImageNet IPC 1/10 = 20.1/24.4%. Labels are learned together with the images, except for CIFAR-10 at IPC 1 and 10. State of the art on CIFAR-10, CIFAR-100 and CUB-200 at IPC 10/50 (level with FTD on CIFAR-100 at IPC50 on narrow networks: 50.6 vs. 50.7%), and statistically matching rcig-2023
-    (a kernel-closed-form method) across IPC 1/10/50 overall, without any inner-loop approximation. On Tiny-ImageNet it is below RCIG on wide networks (20.3/24.9 vs. 25.6/29.4% at IPC 1/10).
-    Combined with linear-basis parameterization (Deng and Russakovsky 2022): CIFAR-10 IPC1/10 improves
-    from 53.2/69.4% to 68.2/72.8% (+1.8 and +1.6 points over LinBa alone). Wide-vs-narrow-network transfer
-    (Sec. 4.1): RaT-BPTT trained on a narrow network transfers to wide-network evaluation with slightly higher accuracy
-    (e.g. CIFAR-100 IPC1: 35.3% narrow vs. 36.5% wide-transfer), whereas kernel-based methods evaluated on
-    the narrow networks they were not tuned for drop sharply (RCIG CIFAR-100 IPC1: 39.3% wide-evaluated vs.
-    35.5% when re-evaluated narrow; FRePo Tiny-ImageNet IPC10: 25.4% wide vs. 22.4% narrow) -- the paper's
-    central claim that RaT-BPTT "generalizes gracefully" in both directions while surrogate methods are
-    architecture-width-dependent. Ablation on the truncation window (Sec 4.3, Fig. 6): random-uniform
-    window placement beats both a fixed T-BPTT window and forward/backward-moving windows throughout
-    training, isolating randomized window position (not just truncation) as the mechanism; placing the window more often in the early phase can add a further 0.4 points on CIFAR-10 IPC10 but is dropped
-    to keep the method simple. Intercorrelation finding: subsampling 5 images/class from a jointly
+    1/10/50 = 35.3/47.5/50.6%; CUB-200 IPC 1/10 = 13.8/17.7%; Tiny-ImageNet IPC 1/10 = 20.1/24.4%.
+    Labels are learned together with the images, except for CIFAR-10 at IPC 1 and 10. State of the art
+    on CIFAR-10, CIFAR-100 and CUB-200 at IPC 10/50, and statistically matching rcig-2023 (a
+    kernel-closed-form method) across IPC 1/10/50 overall, without any inner-loop approximation. On
+    Tiny-ImageNet it is below RCIG on wide networks (20.3/24.9 vs. 25.6/29.4% at IPC 1/10). Combined
+    with linear-basis parameterization (Deng and Russakovsky 2022): CIFAR-10 IPC1/10 improves from
+    53.2/69.4% to 68.2/72.8% (+1.8 and +1.6 points over LinBa alone). Wide-vs-narrow-network transfer
+    (Sec. 4.1): RaT-BPTT trained on a narrow network transfers to wide-network evaluation with slightly
+    higher accuracy (e.g. CIFAR-100 IPC1: 35.3% narrow vs. 36.5% wide-transfer), whereas kernel-based
+    methods evaluated on the narrow networks they were not tuned for drop sharply (RCIG CIFAR-100 IPC1:
+    39.3% wide-evaluated vs. 35.5% when re-evaluated narrow; FRePo Tiny-ImageNet IPC10: 25.4% wide vs.
+    22.4% narrow) -- the paper's central claim that RaT-BPTT "generalizes gracefully" in both directions
+    while surrogate methods are architecture-width-dependent. Ablation on the truncation window (Sec
+    4.3, Fig. 6): random-uniform window placement beats both a fixed T-BPTT window and
+    forward/backward-moving windows throughout training, isolating randomized window position (not just
+    truncation) as the mechanism. Intercorrelation finding: subsampling 5 images/class from a jointly
     distilled IPC50 set performs worse than 5 random real images per class for both KIP- and
     RaT-BPTT-distilled data, though RaT-BPTT degrades less than KIP; Boost-DD's strongly-boosted variant
-    nearly matches jointly-distilled accuracy while yielding genuinely nested, budget-flexible subsets. No
-    GPU-hour/wall-clock headline number is given, but the paper states RaT-BPTT's memory use "often
-    exceed[s] that of directly training the model" because it still must store all intermediate parameters
-    across the unrolled window.
+    nearly matches jointly-distilled accuracy while yielding genuinely nested, budget-flexible subsets.
   limitations: >-
     States explicitly (Appendix A) that GPU memory consumption is substantial -- often exceeding direct
     training -- because RaT-BPTT still unrolls and backpropagates over multiple steps, and that larger
     models would need activation checkpointing to manage this, unlike the kernel-closed-form family's
-    closed-form (unrolling-free) inner solve. Design choices (window size, unrolling length, uniform vs. early-phase window sampling) are guided by empirical tuning rather than theory. A hardness-score
-    analysis (Appendix D) shows that increasing IPC does not proportionally distill harder ("forgettable")
-    examples -- easy, unforgettable examples are captured well at all IPC, but hard examples remain
-    under-distilled regardless of budget, identifying a specific bottleneck to further scaling. The
-    boosting fix for intercorrelation is only partial: boosted blocks still show inter-block correlation
-    (an early block's subsampled accuracy differs from a later block's), and only the strongly-boosted variant keeps the earlier blocks unchanged, at a very small loss of accuracy. Evaluated only on image-classification
-    benchmarks up to Tiny-ImageNet scale; no ImageNet-1K result and no soft-label/teacher-relabeling scheme.
+    closed-form (unrolling-free) inner solve. A hardness-score analysis (Appendix D) shows that
+    increasing IPC does not proportionally distill harder ("forgettable") examples -- easy,
+    unforgettable examples are captured well at all IPC, but hard examples remain under-distilled
+    regardless of budget, identifying a specific bottleneck to further scaling. Evaluated only on
+    image-classification benchmarks up to Tiny-ImageNet scale; no ImageNet-1K result and no
+    soft-label/teacher-relabeling scheme.
 tier_reason: 'Core to the meta-learning/BPTT family today: returns to backpropagation through time and stabilizes
   it with randomly placed truncation windows, giving very strong CIFAR-10 results (hard labels at 1 and 10 images per class, learned labels at 50).'
 affiliations:

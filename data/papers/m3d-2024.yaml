@@ -78,8 +78,11 @@ explained:
     M3D 1.1h vs. DM 1.4h vs. IDC 70.1h; IPC=20, M3D 3.1h vs. IDC 92.8h (about 30x faster than IDC, slightly
     faster than DM). Ablation (Table 1, CIFAR-10, IPC=10): first/second/third-order moment distances shrink
     from DM''s 4.91/7.37/6.76 to M3D''s 0.82/1.23/1.64 as accuracy rises from 48.9% to 63.5%, but M3D also uses the multi-formation parameterization here. Adding second- and third-moment terms to DM alone gives 53.9%, so moment matching explains only part of the gain.'
-  limitations: No full ImageNet-1K evaluation is reported, only subsets of up to 100 classes. Kernel choice
-    is ablated only lightly (no visible difference between Gaussian, polynomial and linear in Fig. 6b, which gives no numbers). The main results combine the MMD loss with the multi-formation parameterization, so part of the 63.5% on CIFAR-10 (IPC=10) comes from the latter; with the M3D loss alone, DM rises from 48.9% to 54.7% (Table 5). There is no such test on ImageNet.
+  limitations: >-
+    No full ImageNet-1K evaluation is reported, only subsets of up to 100 classes. The main results
+    combine the MMD loss with the multi-formation parameterization, so part of the 63.5% on CIFAR-10
+    (IPC=10) comes from the latter; with the M3D loss alone, DM rises from 48.9% to 54.7% (Table 5).
+    There is no such test on ImageNet.
 builds_on:
 - dm-2023
 - idm-2023

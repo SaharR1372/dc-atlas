@@ -85,17 +85,14 @@ explained:
     semantic tags (Fig. 9, Table 1) finds individual BPTT/MTT distilled images are predictive of
     specific non-class semantics (e.g. "yellow car", "parking lot") beyond the one-hot label.
   limitations: >-
-    The main analysis is on CIFAR-10 with a small ConvNet and four methods (BPTT, DM, GM, MTT); the appendix
-    repeats the mixing and prediction tests on CIFAR-100 and TinyImageNet and with IDC and FreD, with similar results.
-    The paper does not test decoupled/relabel+KD methods (SRe2L-style) or ImageNet-1K, so it is
-    unclear whether "compresses early-training dynamics" still describes methods that rely on a
-    pretrained teacher rather than a bi-level/surrogate objective. The curvature analysis explicitly
-    could not draw the same clean conclusion for distribution/gradient matching data (curvature
-    fluctuates rather than flattening cleanly), so the "early training dynamics" story is best
-    supported for BPTT/MTT specifically. Influence functions require expensive leave-one-out
-    retraining (only tractable at the 100-image scale studied) and the semantic-extraction step
-    depends on a separate multimodal model (LLaVA) to generate ground-truth attributes, which is
-    itself an added source of noise/bias not present in the class labels.
+    The main analysis is on CIFAR-10 with a small ConvNet and four methods (BPTT, DM, GM, MTT); the
+    appendix repeats the mixing and prediction tests on CIFAR-100 and TinyImageNet and with IDC and
+    FreD, with similar results. The paper does not test decoupled/relabel+KD methods (SRe2L-style) or
+    ImageNet-1K, so it is unclear whether "compresses early-training dynamics" still describes methods
+    that rely on a pretrained teacher rather than a bi-level/surrogate objective. The curvature analysis
+    explicitly could not draw the same clean conclusion for distribution/gradient matching data
+    (curvature fluctuates rather than flattening cleanly), so the "early training dynamics" story is
+    best supported for BPTT/MTT specifically.
 summary: Finds that distilled data cannot substitute for real data outside the standard dataset-distillation evaluation
   setting, that the distillation process retains high task performance mainly by compressing information about real
   models' early training dynamics, and provides an interpretation framework showing individual distilled data points

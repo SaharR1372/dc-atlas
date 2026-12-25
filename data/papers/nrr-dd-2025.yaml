@@ -79,17 +79,20 @@ explained:
     ImageNet-1K, full soft-label relabel+KD regime (Table 1, IPC values as columns): ResNet-18, IPC=10
     NRR-DD 46.1% vs RDED 42.0%, SRe2L 21.3%; IPC=50 NRR-DD 60.2% vs RDED 56.5%, SRe2L 46.8%. ResNet-101,
     IPC=10 NRR-DD 51.3% vs RDED 48.3%, SRe2L 30.9%; IPC=50 NRR-DD 64.3% vs RDED 61.2%, SRe2L 60.8%.
-    Genuine hard-label and compressed-label results (Table 2, ImageNet-1K, ResNet-18, IPC=10): RDED
-    with soft labels (SL) 42.0%, RDED with one-hot hard labels (OH) 16.3%, RDED with 2-element compact
-    labels (CL) 22.2%, NRR-DD with DBR alone (no label refinement) 34.3%, NRR-DD with DBR+label-
-    refinement 37.2%. The "Recover rate" of DBR alone, (DBR-OneHot)/(SoftLabel-OneHot), is 70%, i.e. DBR recovers 70%
-    of the soft-label-vs-hard-label accuracy gap while storing only 2 scalars per crop instead of 1,000
-    (IPC=200 ImageNet-1K: 0.2 GB vs 120 GB for full soft labels, a ~500x reduction, stated in the
-    abstract/intro and demonstrated via the Table 2 recover-rate results at IPC=10/50). At IPC=1, DBR with label refinement beats RDED with soft labels on ImageNette and ImageNet-1K with both ConvNet and ResNet-18 (Table 2); DBR alone does so in only one of these four cases (ImageNet-1K, ResNet-18). Cost (Table 11, ResNet-18, 100 images on ImageNet-1K): NRR-DD 520.65 ms vs SRe2L 2113.23 ms
-    and RDED 39.89 ms; peak memory 9.14 GB, matching SRe2L, versus RDED's 1.57 GB -- refinement costs
-    more than RDED's selection-only pipeline but far less than full BN-statistics inversion from noise.
-    Key ablation (Table 4, referenced in text): CIDD alone (patch selection only, no refinement) already
-    beats RDED; adding NRR on top adds roughly a further 15-point gain on CIFAR-10/ResNet-18, isolating the refinement step from the selection step. The two tables disagree on the ResNet-18 numbers of the full method: Table 4 gives 65.1% on CIFAR-10 and 51.3% on ImageNet-1K, which are the ResNet-101 values of Table 1, where ResNet-18 has 72.2% and 46.1%.
+    Genuine hard-label and compressed-label results (Table 2, ImageNet-1K, ResNet-18, IPC=10): RDED with
+    soft labels (SL) 42.0%, RDED with one-hot hard labels (OH) 16.3%, RDED with 2-element compact labels
+    (CL) 22.2%, NRR-DD with DBR alone (no label refinement) 34.3%, NRR-DD with DBR+label- refinement
+    37.2%. The "Recover rate" of DBR alone, (DBR-OneHot)/(SoftLabel-OneHot), is 70%, i.e. DBR recovers
+    70% of the soft-label-vs-hard-label accuracy gap while storing only 2 scalars per crop instead of
+    1,000 (IPC=200 ImageNet-1K: 0.2 GB vs 120 GB for full soft labels, a ~500x reduction, stated in the
+    abstract/intro and demonstrated via the Table 2 recover-rate results at IPC=10/50). At IPC=1, DBR
+    with label refinement beats RDED with soft labels on ImageNette and ImageNet-1K with both ConvNet
+    and ResNet-18 (Table 2). Cost (Table 11, ResNet-18, 100 images on ImageNet-1K): NRR-DD 520.65 ms vs
+    SRe2L 2113.23 ms and RDED 39.89 ms; peak memory 9.14 GB, matching SRe2L, versus RDED's 1.57 GB --
+    refinement costs more than RDED's selection-only pipeline but far less than full BN-statistics
+    inversion from noise. Key ablation (Table 4, referenced in text): CIDD alone (patch selection only,
+    no refinement) already beats RDED; adding NRR on top adds roughly a further 15-point gain on
+    CIFAR-10/ResNet-18, isolating the refinement step from the selection step.
   limitations: >-
     Stated: performance depends on CAM quality, which is sensitive to how the teacher itself was
     trained, and the paper does not explore improving CAMs directly; DBR's memory savings trade off

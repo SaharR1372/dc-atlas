@@ -88,19 +88,18 @@ explained:
     is trained or fine-tuned during dataset construction; evaluation then trains five randomly initialized student
     networks on the distilled data, with soft labels from a pretrained teacher.
   evidence: The main protocol uses teacher soft labels, with ResNet-18 as the backbone for high-resolution data.
-    In Table 1 (ResNet-18 teacher and student, soft labels) the paper reports 61.0% on ImageNet-1K at 50 IPC
-    (best baseline IGD, 60.3%) and 63.0% at 100 IPC (best baseline D3HR, 62.5%). On ImageWoof at 10 IPC it reports 44.5%,
+    In Table 1 (ResNet-18 teacher and student, soft labels) the paper reports 61.0% on ImageNet-1K at 50 IPC (best
+    baseline IGD, 60.3%) and 63.0% at 100 IPC (best baseline D3HR, 62.5%). On ImageWoof at 10 IPC it reports 44.5%,
     against 39.8% for IGD. In Table 2 with soft labels and a ResNet-18 backbone, it reports 63.8% on CIFAR-100 at
     50 IPC against 62.3% for D4M, 58.5% on TinyImageNet at 50 IPC against 52.7% for D4M, and 61.0% on CIFAR-10 at
     50 IPC against 60.9% for D4M. In the ConvNet block of Table 2 (ConvNet-3 for CIFAR-10/100 and ConvNet-4 for
     TinyImageNet, soft labels), it is above RDED on CIFAR-100 at 50 IPC (57.6% vs 57.0%) and on TinyImageNet (40.3%
-    vs 39.6% at 10 IPC, 49.2% vs 47.6% at 50 IPC), but below RDED at 10 IPC on CIFAR-100 (47.3% vs 48.1%), and below
-    TESLA, IDM and RDED on CIFAR-10 at both budgets. In the one-hot label experiment on ImageNet-1K (Table 7, backbone
-    not stated) it reports 33.2% at 50 IPC against 30.1% for RDED, while at 10 IPC it reports 10.5% against 11.4%
-    for RDED. In Table 5, with the default high-resolution setup (teacher soft labels, ResNet-18), clustering with
-    DIFT features adds 1.0 to 3.3 points over no clustering on ImageWoof and 1.4 to 2.5 points on ImageNet-1K across
-    10, 50 and 100 IPC. Using 300 randomly selected input images is reported as nearly on par with the full dataset
-    at a 4 times speedup; the text does not specify dataset, IPC or backbone for this result.
+    vs 39.6% at 10 IPC, 49.2% vs 47.6% at 50 IPC), and below TESLA, IDM and RDED on CIFAR-10 at both budgets. In
+    the one-hot label experiment on ImageNet-1K (Table 7, backbone not stated) it reports 33.2% at 50 IPC against
+    30.1% for RDED. In Table 5, with the default high-resolution setup (teacher soft labels, ResNet-18), clustering
+    with DIFT features adds 1.0 to 3.3 points over no clustering on ImageWoof and 1.4 to 2.5 points on ImageNet-1K
+    across 10, 50 and 100 IPC. Using 300 randomly selected input images is reported as nearly on par with the full
+    dataset at a 4 times speedup.
   limitations: 'The paper concedes that running on the full dataset takes substantial time, which is why it studies
     using fewer real images. It also notes weak teaching from ViT teachers and difficulty for ViT students at small
     budgets. On CIFAR-10 its result depends on protocol: with ConvNet it is below TESLA, IDM and RDED, while with

@@ -84,9 +84,10 @@ explained:
     is much worse than real-image initialization. On one NVIDIA L40S, MIPA is about 5.8-8.0x faster than MKDT on CIFAR-10 and CIFAR-100 across the 0.2%, 1% and 2% budgets; on Tiny ImageNet the gain falls from about 5.1x at 0.2% to 1.2x at 2%. This excludes SSL teacher pretraining, and MKDT expert
     generation is timed separately. MIPA also cuts intermediate disk storage by more than 250x against MKDT on all
     three datasets (CIFAR-10, CIFAR-100, Tiny ImageNet).
-  limitations: Some gains over the strongest baselines are small relative to run-to-run variability, and transfer
-    to Aircraft and Dogs is less stable. KRR-ST and MKDT are evaluated image-only, which is not their original protocol.
-    A gap to full-data pretraining remains, and the method needs a teacher pretrained on the full dataset.
+  limitations: >-
+    Some gains over the strongest baselines are small relative to run-to-run variability, and transfer
+    to Aircraft and Dogs is less stable. A gap to full-data pretraining remains, and the method needs a
+    teacher pretrained on the full dataset.
 affiliations:
 - Ivey Business School
 - Queen's University

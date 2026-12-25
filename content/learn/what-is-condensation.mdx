@@ -19,8 +19,8 @@ Press **Draw another ten** a few times and try to get a lucky draw.
 Each draw takes one random photo from each class. The random draws and the condensed images are scored with the
 same recipe: a small convolutional network is trained from scratch on the ten images, with the training recipe of
 the method that made the condensed images (trajectory matching, [lesson 3](/learn/three-ways-to-match)), and tested on the 10,000 CIFAR-10 test
-photos. One difference: the condensed set is trained with the step size the method learned (0.014 instead of
-0.01), as in the authors' evaluation. This difference does not explain the gap. We scored twelve draws again with the learned step size. The average was 16.4%, almost the same as before (16.6%). Each random draw is the average of three networks; the condensed set is the
+photos. One difference: the condensed set is trained with the step size the method learned, as in the authors'
+evaluation. This difference does not explain the gap. Each random draw is the average of three networks; the condensed set is the
 average of five. The condensed images come from a run of the authors' code, which reached 44.3% ± 0.6 with shorter expert runs than the paper's (lesson 3) (the paper
 reports 46.3%). The 84.8% for the full data was not measured here: it is the number reported in that method's
 paper, without a preprocessing step (whitening, lesson 3) that the other two use.

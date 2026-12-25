@@ -106,27 +106,26 @@ explained:
     32.3±1.2/53.7±2.2, D3HR 39.6±1.0/57.6±0.4, VLCP(DDVLCP) 39.9±2.6/58.9±1.5 -- all under one shared
     hard/soft-label-whichever-is-higher protocol (paper reports the higher of the two per Minimax's and
     RDED's conventions). ImageNette (Table 2), ResNetAP-10, IPC10/50: 62.9±1.2/84.2±1.0 vs Minimax
-    58.6±0.4/83.7±0.4, D4M 60.9±1.7/77.7±1.1. ImageIDC (Table 3), ResNet-18, IPC1/10/50: 28.5±2.0/56.2±0.6/
-    78.5±1.5 vs Minimax 22.4±0.6/51.9±1.4/78.3±0.2, DiT baseline 26.7±1.4/54.1±0.4/76.4±0.3. Ablation
-    (Table 4, ImageWoof/ImageNette IPC10/50): DiT baseline 34.7/49.3 (Woof), 58.9/82.9 (Nette); +IM alone
-    37.3/53.5 and 60.0/81.5; +S3 alone 40.9/54.9 and 62.2/81.3; +ImS3 combined 41.8/61.0 and 62.9/84.2 --
-    at IPC10 both parts help. At IPC50 on ImageNette each part alone is below the baseline, and only the combination is above it; on ImageWoof the combination gains more than either part (61.0 vs 54.9 and 53.5). On ImageNet-1K at IPC10 the gain is very small (45.6% vs 45.5% for MGD3, Table 12), and so is the gain over
-    CaO2 on ImageWoof with ResNet-18 at IPC10 (45.9% vs 45.6%, in the separate comparison of Table 6). With
-    ConvNet-6 at IPC100 on ImageWoof it is below VLCP (61.0 vs 62.7, Table 1). A real-data-accessibility check (Table 13, appendix) shows S3 still works using only
-    diffusion-generated images (no real centroids) as the reference, at a moderate cost (IPC10 Woof:
-    39.6±0.4 gen-centroid vs 41.8±0.3 real-centroid).
+    58.6±0.4/83.7±0.4, D4M 60.9±1.7/77.7±1.1. ImageIDC (Table 3), ResNet-18, IPC1/10/50:
+    28.5±2.0/56.2±0.6/ 78.5±1.5 vs Minimax 22.4±0.6/51.9±1.4/78.3±0.2, DiT baseline
+    26.7±1.4/54.1±0.4/76.4±0.3. Ablation (Table 4, ImageWoof/ImageNette IPC10/50): DiT baseline
+    34.7/49.3 (Woof), 58.9/82.9 (Nette); +IM alone 37.3/53.5 and 60.0/81.5; +S3 alone 40.9/54.9 and
+    62.2/81.3; +ImS3 combined 41.8/61.0 and 62.9/84.2 -- at IPC10 both parts help. At IPC50 on
+    ImageNette each part alone is below the baseline, and only the combination is above it; on ImageWoof
+    the combination gains more than either part (61.0 vs 54.9 and 53.5). On ImageNet-1K at IPC10 the
+    gain is very small (45.6% vs 45.5% for MGD3, Table 12). A real-data-accessibility check (Table 13,
+    appendix) shows S3 still works using only diffusion-generated images (no real centroids) as the
+    reference, at a moderate cost (IPC10 Woof: 39.6±0.4 gen-centroid vs 41.8±0.3 real-centroid).
   limitations: >-
-    Stated: none explicitly flagged as a "Limitations" section in the main text (only future-facing
-    Conclusion). Observed: Inversion-Matching requires per-dataset fine-tuning of an already target-trained
-    DiT-XL/2 backbone (adapter-based, but still gradient updates and DDIM inversion during training), so it
-    does not remove the target-trained-generator dependency CoDA later criticizes -- it deepens it, since
-    inversion of real images is required at fine-tuning time. Selective Subgroup Sampling still needs access
-    to real per-class images to compute reference centroids $r_i$ in its main configuration (a
+    Inversion-Matching requires per-dataset fine-tuning of an already target-trained DiT-XL/2 backbone
+    (adapter-based, but still gradient updates and DDIM inversion during training), so it does not
+    remove the target-trained-generator dependency CoDA later criticizes -- it deepens it, since
+    inversion of real images is required at fine-tuning time. Selective Subgroup Sampling still needs
+    access to real per-class images to compute reference centroids $r_i$ in its main configuration (a
     generated-centroid fallback is shown but underperforms, e.g. 39.6 vs 41.8 at IPC10 on ImageWoof).
-    Evaluation reports "the higher of hard-label or soft-label protocol" per setting rather than a single
-    fixed protocol, which makes its numbers harder to compare cell-by-cell against papers that fix one
-    protocol throughout. The subgroup count $G$ and weights $\alpha,\beta$ are tuned per dataset, and the cost is reported only in the appendix and only for ImageWoof at IPC10 (one RTX 4090): 26.5 minutes in
-    total, against 33.5 for Minimax and 21 for MGD3.
+    Evaluation reports "the higher of hard-label or soft-label protocol" per setting rather than a
+    single fixed protocol, which makes its numbers harder to compare cell-by-cell against papers that
+    fix one protocol throughout.
 tier_reason: 'A notable step in diffusion-guided synthesis: argues likelihood-trained diffusion over-concentrates
   in dense regions and widens coverage with inversion-guided fine-tuning.'
 affiliations:

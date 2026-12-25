@@ -41,7 +41,7 @@ the family's later history is about recovering that without paying for it.
    over the whole set. [IMS3](/papers/ims3-2026) names the underlying tension: a model trained for likelihood
    over-represents dense regions and under-covers the class boundaries a classifier needs.
 5. **New generators.** [HIERAMP](/papers/hieramp-2026) uses a visual autoregressive model's coarse-to-fine scales as
-   separate control points. [Path-guided flow matching](/papers/path-guided-fm-2026) counts 32 function evaluations against 50 for the diffusion methods (its appendix says 48 steps) and reports 78% mode coverage against MGD³'s 30%. Neither has yet been compared head-to-head with the strongest
+   separate control points. [Path-guided flow matching](/papers/path-guided-fm-2026) counts 32 function evaluations against 50 for the diffusion methods and reports 78% mode coverage against MGD³'s 30%. Neither has yet been compared head-to-head with the strongest
    training-free diffusion methods.
 
 ## What the numbers support
@@ -53,7 +53,7 @@ scale, with a teacher relabeling every crop, the choice between paradigms moves 
 
 Under **hard labels** the picture changes. [H-GLaD](/papers/h-glad-2025) strips soft labels from both sides and, at 1 IPC, finds GAN-latent optimization far ahead of Minimax and D4M (ImageNette: 45.4% vs 22.8% vs 15.2%). At 10 IPC a later diffusion method is ahead: on a different subset, ImageNet-A, MGD³ reports 63.4% against 55.1% for H-GLaD. On
 ImageNet-1K with hard labels, a coreset chosen by training margin (AUM) beats every diffusion method tested
-([Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026)). ImageNette at 10 IPC is the exception: there the best diffusion method is ahead with two of three students. At 50 IPC a simple clustering coreset wins again (81.0% against 77.8% with ResNetAP-10). Diffusion-based condensation clearly produces better sets than naive
+([Do distilled sets outperform coresets?](/papers/dd-vs-coresets-2026)). Diffusion-based condensation clearly produces better sets than naive
 generation. Whether its images beat carefully selected real ones at scale is not yet shown.
 
 ## Open problems specific to this family

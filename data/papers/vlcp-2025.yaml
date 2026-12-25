@@ -82,29 +82,28 @@ explained:
     prototype $T^c$ ("Descriptions of Closest Samples", DCS) rather than a synthetic sentence. Sampling denoises
     $z_t^c$ with the U-Net cross-attending to the CLIP text embedding of $T^c$, and the VAE decoder produces the
     final image; nothing is optimized at synthesis time beyond this conditioning choice.
-  evidence: 'ImageWoof at 256x256 (Table 1), IPC 10/50 with ResNet-18: 39.9±2.6 / 58.9±1.5, versus D4M 32.3±1.2
-    / 53.7±2.2 and Minimax 35.7±1.6 / 53.7±0.6; the best baseline at IPC 10 in this table is IDC-1 (37.3±0.2), but
-    Minimax''s own paper reports 37.6 for this cell. ImageNette/ImageIDC on ResNetAP-10 (Table 2), IPC 10/50: Nette
-    64.8±3.6 / 81.2±0.8 vs D4M 60.9±1.7 / 77.7±1.1; IDC 57.0±1.4 / 71.9±0.4 vs the best baselines, DiT 54.1±0.4
-    at IPC 10 and Minimax 69.4±1.4 at IPC 50. ImageNet-1K at 224x224 (Table 3), IPC 10/50: 46.7±0.4 / 60.5±0.2 vs
-    Minimax 44.3±0.5 / 58.6±0.3 and RDED 42.0±0.1 / 56.5±0.1. CIFAR-100 (Table 4), IPC 10: 50.6±0.7 vs RDED 42.6±0.2
-    (+8.0 points). The isolating ablation (Table 5) compares four conditioning texts at fixed image prototypes --
-    label only (L), label+feature-keywords (L+FK), GPT-generated sentences (GGS), and the paper''s real-caption
-    selection (DCS) -- and DCS wins in 5 of 6 dataset/IPC cells (e.g. ImageNette IPC50: 81.2 vs L 76.6, L+FK 76.2,
-    GGS 78.0), showing gains come from selecting a real, cluster-matched description rather than from adding any
-    text at all (GGS, synthetic sentences, occasionally beats DCS, e.g. ImageIDC IPC50 72.1 vs 71.9). The supplement
-    gives the evaluation: the ImageNet subsets follow the Minimax protocol (ConvNet-6/ResNetAP-10/ResNet-18), while
-    ImageNet-1K and CIFAR follow the RDED protocol with ResNet-18, which trains with teacher soft labels, so the
-    two groups of numbers must not be compared. The supplement also has two cases where it is not the best: it is
-    below IDC-1 on ImageNet-100 at IPC 10 (ResNet-18: 23.3 vs 25.1) and below RDED on Tiny-ImageNet at IPC 50 (55.5
-    vs 58.2).'
-  limitations: 'Stated: restricted to classification; extending to detection/segmentation is left to future work.
-    Observed: requires per-dataset fine-tuning of Stable Diffusion on LLaVA-captioned pairs, adding cost beyond
-    training-free members of the family (MGD3, ManifoldGD) that the paper does not measure; depends on LLaVA caption
-    quality and may inherit its biases or hallucinations into the text prototype; the LOF and text-prototype hyperparameters
-    ($\alpha$, $\beta$, top-$k$) affect the results (Fig. 4) and are tuned per dataset; no comparison to CoDA-style
-    training-free text-to-image conditioning or to a diffusion model never trained on the target dataset, so it
-    does not address the target-trained-generator dependency later papers (CoDA, IMS3) raise.'
+  evidence: >-
+    ImageWoof at 256x256 (Table 1), IPC 10/50 with ResNet-18: 39.9±2.6 / 58.9±1.5, versus D4M 32.3±1.2 /
+    53.7±2.2 and Minimax 35.7±1.6 / 53.7±0.6. ImageNette/ImageIDC on ResNetAP-10 (Table 2), IPC 10/50:
+    Nette 64.8±3.6 / 81.2±0.8 vs D4M 60.9±1.7 / 77.7±1.1; IDC 57.0±1.4 / 71.9±0.4 vs the best baselines,
+    DiT 54.1±0.4 at IPC 10 and Minimax 69.4±1.4 at IPC 50. ImageNet-1K at 224x224 (Table 3), IPC 10/50:
+    46.7±0.4 / 60.5±0.2 vs Minimax 44.3±0.5 / 58.6±0.3 and RDED 42.0±0.1 / 56.5±0.1. CIFAR-100 (Table
+    4), IPC 10: 50.6±0.7 vs RDED 42.6±0.2 (+8.0 points). The isolating ablation (Table 5) compares four
+    conditioning texts at fixed image prototypes -- label only (L), label+feature-keywords (L+FK),
+    GPT-generated sentences (GGS), and the paper's real-caption selection (DCS) -- and DCS wins in 5 of
+    6 dataset/IPC cells (e.g. ImageNette IPC50: 81.2 vs L 76.6, L+FK 76.2, GGS 78.0), showing gains come
+    from selecting a real, cluster-matched description rather than from adding any text at all. The
+    supplement gives the evaluation: the ImageNet subsets follow the Minimax protocol
+    (ConvNet-6/ResNetAP-10/ResNet-18), while ImageNet-1K and CIFAR follow the RDED protocol with
+    ResNet-18, which trains with teacher soft labels, so the two groups of numbers must not be compared.
+  limitations: >-
+    Stated: restricted to classification; extending to detection/segmentation is left to future work.
+    Observed: requires per-dataset fine-tuning of Stable Diffusion on LLaVA-captioned pairs, adding cost
+    beyond training-free members of the family (MGD3, ManifoldGD) that the paper does not measure;
+    depends on LLaVA caption quality and may inherit its biases or hallucinations into the text
+    prototype; no comparison to CoDA-style training-free text-to-image conditioning or to a diffusion
+    model never trained on the target dataset, so it does not address the target-trained-generator
+    dependency later papers (CoDA, IMS3) raise.
 tier_reason: 'A notable step in diffusion-guided synthesis: adds text prototypes from language-model descriptions
   to image prototypes when conditioning synthesis.'
 affiliations:

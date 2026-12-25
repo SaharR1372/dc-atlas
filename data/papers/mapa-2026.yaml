@@ -83,13 +83,14 @@ explained:
     ablation with the same prototype count, random anchors give 69.86 in place of 73.42, so the gain in that comparison
     depends on real anchors. During distillation on MosMedData at IPC=10, latent methods use one to two orders of
     magnitude less peak memory than voxel methods.
-  limitations: The paper says the gains are not significant in every setting, and several seed-paired intervals
-    include zero. In the matched-count control, where latent methods get the same per-class count as voxel methods,
-    MAPA at IPC=1 is below several baselines because one prototype and one anchor per class leave multi-anchor allocation
-    inactive. Results depend on a separate frozen autoencoder for each dataset. Mode estimates are not validated
-    against clinical subtypes, the anchor count is set a priori from dataset documentation, and regression tasks
-    are left for future work. Total time including autoencoder training can exceed voxel distillation. The severity
-    analysis is exploratory and has very small strata.
+  limitations: >-
+    The paper says the gains are not significant in every setting, and several seed-paired intervals
+    include zero. In the matched-count control, where latent methods get the same per-class count as
+    voxel methods, MAPA at IPC=1 is below several baselines because one prototype and one anchor per
+    class leave multi-anchor allocation inactive. Results depend on a separate frozen autoencoder for
+    each dataset. Mode estimates are not validated against clinical subtypes, the anchor count is set a
+    priori from dataset documentation. Total time including autoencoder training can exceed voxel
+    distillation.
 builds_on:
 - dm-2023
 affiliations:

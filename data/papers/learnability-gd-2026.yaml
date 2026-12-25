@@ -104,28 +104,27 @@ explained:
     not the diffusion model).
   evidence: >-
     ImageNette hard-label protocol (Table 1), IPC50/100 on ResNet-18: 85.0±0.9 / 86.9±0.6 vs IGD
-    81.0±0.7/84.4±0.8, MGD3 81.5±3.4/85.6±0.2, Minimax 78.1±0.6/81.3±0.7. ImageWoof, ResNet-18, IPC50/100:
-    65.1±0.7/72.9±0.6 vs IGD 62.0±1.1/70.6±1.8, MGD3 63.9±0.3/71.3±0.5. At IPC50 on ImageWoof, IGD is slightly ahead on the other two networks (ConvNet-6 54.2 vs 53.9, ResNetAP-10 62.7 vs 62.5). ImageNet-1K soft-label protocol
-    (Table 2), IPC50, ResNet-18: 60.1±0.1, essentially matching MGD3 60.2±0.1 and beating IGD 59.8±0.3,
-    Minimax 58.6±0.3, DiT 52.9±0.6, RDED 56.5±0.1, all under one shared protocol. Redundancy diagnostic
-    (Fig. 2, ImageNette, 50 IPC split into five 10-IPC increments): cross-increment accuracy averages 94.7%
-    for DiT and 87.1% for IGD but only 57.65% for LGD, a 39.1% reduction versus DiT, directly evidencing
-    reduced information overlap. Component ablation (Table 7, ImageNette IPC20-50, ResNetAP-10, additive
-    over DiT baseline): +Learnability Guidance alone gives +4.7 to +7.0 points; + Deviation Guidance an
-    additional +1.9 to +3.3; + Learnability Ranking a further +0.3 to +1.2 -- isolating that all three
-    pieces (guidance, diversity repulsion, selection) contribute independently and additively, cumulative
-    gain +8.1 to +10.0 over DiT. A difficulty-distribution analysis (Fig. 5) shows LGD's Jensen-Shannon
-    divergence from the real data's difficulty distribution (0.40) is 5x better than DiT (2.04) and 4x
-    better than IGD (1.57).
+    81.0±0.7/84.4±0.8, MGD3 81.5±3.4/85.6±0.2, Minimax 78.1±0.6/81.3±0.7. ImageWoof, ResNet-18,
+    IPC50/100: 65.1±0.7/72.9±0.6 vs IGD 62.0±1.1/70.6±1.8, MGD3 63.9±0.3/71.3±0.5. ImageNet-1K
+    soft-label protocol (Table 2), IPC50, ResNet-18: 60.1±0.1, essentially matching MGD3 60.2±0.1 and
+    beating IGD 59.8±0.3, Minimax 58.6±0.3, DiT 52.9±0.6, RDED 56.5±0.1, all under one shared protocol.
+    Redundancy diagnostic (Fig. 2, ImageNette, 50 IPC split into five 10-IPC increments):
+    cross-increment accuracy averages 94.7% for DiT and 87.1% for IGD but only 57.65% for LGD, a 39.1%
+    reduction versus DiT, directly evidencing reduced information overlap. Component ablation (Table 7,
+    ImageNette IPC20-50, ResNetAP-10, additive over DiT baseline): +Learnability Guidance alone gives
+    +4.7 to +7.0 points; + Deviation Guidance an additional +1.9 to +3.3; + Learnability Ranking a
+    further +0.3 to +1.2 -- isolating that all three pieces (guidance, diversity repulsion, selection)
+    contribute independently and additively, cumulative gain +8.1 to +10.0 over DiT. A
+    difficulty-distribution analysis (Fig. 5) shows LGD's Jensen-Shannon divergence from the real data's
+    difficulty distribution (0.40) is 5x better than DiT (2.04) and 4x better than IGD (1.57).
   limitations: >-
-    Stated: none in a dedicated Limitations section; the Conclusion frames the incremental/curriculum idea
-    as a "foundation" for future staged-learning-dynamics methods, implying the specific instantiation is a
-    first step. Observed: requires training a learner model to convergence at every one of $K$ incremental
-    stages plus maintaining a separate reference model trained on the full target dataset, substantially
-    more synthesis-time compute than a single-pass guided-sampling method (MGD3, ManifoldGD, CoDA); no
-    GPU-hour or wall-clock comparison to those training-free alternatives is given; uses IGD-distilled images as the default seed for the first increment, although DiT samples or random real images give almost the same result (ImageNette, 50 IPC: 84.4% with IGD, 84.5% with DiT, 83.8% with random real images); the ablation without the reference-model regularizer
-    ("DiT+Loss", Fig. 6) is shown to drift out-of-distribution, indicating the method is sensitive to the
-    weighting $\omega$ between current-model and reference-model loss.
+    Requires training a learner model to convergence at every one of $K$ incremental stages plus
+    maintaining a separate reference model trained on the full target dataset, substantially more
+    synthesis-time compute than a single-pass guided-sampling method (MGD3, ManifoldGD, CoDA); no
+    GPU-hour or wall-clock comparison to those training-free alternatives is given; the ablation without
+    the reference-model regularizer ("DiT+Loss", Fig. 6) is shown to drift out-of-distribution,
+    indicating the method is sensitive to the weighting $\omega$ between current-model and
+    reference-model loss.
 tier_reason: 'A notable step in diffusion-guided synthesis: measures high overlap between successively generated
   increments and guides sampling by learnability so the set, not the sample, improves.'
 affiliations:
